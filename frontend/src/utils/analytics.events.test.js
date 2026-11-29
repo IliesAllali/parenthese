@@ -43,8 +43,8 @@ afterEach(() => {
   Object.values(posthog).forEach((fn) => fn.mockReset())
 })
 
-describe('pont du site vers l’app', () => {
-  it('reprend l’identifiant de visite du site, puis l’efface de l’adresse, sans rien écrire sur l’appareil', async () => {
+describe('identifiant de visite reçu dans le lien', () => {
+  it('reprend l’identifiant de visite, puis l’efface de l’adresse, sans rien écrire sur l’appareil', async () => {
     const { writes, location } = fakePage('https://app.parenthese.io/?account=register&source=landing&ph=0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b&phs=0193a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5c&ref=google#cle=abc')
     await loadWithKey()
     const config = posthog.init.mock.calls[0][1]
@@ -53,14 +53,14 @@ describe('pont du site vers l’app', () => {
     expect(location.search).toBe('?account=register&source=landing')
     expect(location.hash).toBe('#cle=abc')
     expect(writes).toEqual([])
-    expect(posthog.register).toHaveBeenCalledWith(expect.objectContaining({ from_site: true, source: 'landing', arrival_ref: 'google', in_app: false }))
+    expect(posthog.register).toHaveBeenCalledWith(expect.objectContaining({ bridged: true, source: 'landing', arrival_ref: 'google', in_app: false }))
   })
 
   it('refuse un identifiant mal formé et garde un nouvel identifiant', async () => {
     fakePage('https://app.parenthese.io/?ph=<script>&ref=n-importe-quoi')
     await loadWithKey()
     expect(posthog.init.mock.calls[0][1].bootstrap).toBeUndefined()
-    expect(posthog.register).toHaveBeenCalledWith(expect.objectContaining({ from_site: false, arrival_ref: 'aucun' }))
+    expect(posthog.register).toHaveBeenCalledWith(expect.objectContaining({ bridged: false, arrival_ref: 'aucun' }))
   })
 
   it('ramène un référent externe à une liste fermée', async () => {
@@ -89,7 +89,7 @@ describe('propriétés communes et identité', () => {
     fakePage('https://app.parenthese.io/?source=ketella')
     const analytics = await loadWithKey()
     analytics.identifyUser('user-1')
-    expect(posthog.identify).toHaveBeenCalledWith('user-1', {}, { first_source: 'ketella', first_ref: 'aucun', first_from_site: false })
+    expect(posthog.identify).toHaveBeenCalledWith('user-1', {}, { first_source: 'ketella', first_ref: 'aucun', first_bridged: false })
   })
 
   it('rattache l’arbre provisoire au compte retrouvé, sans rien fusionner quand c’est le même', async () => {

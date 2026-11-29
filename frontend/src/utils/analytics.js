@@ -134,7 +134,7 @@ export function initAppAnalytics() {
   if (!key) return
 
   enabled = true
-  Object.assign(commonProps, { app_version: getAppVersion(), in_app: isInAppBrowser(), from_site: Boolean(distinctId), source: getSource(), arrival_ref: getArrivalRef() || 'aucun' })
+  Object.assign(commonProps, { app_version: getAppVersion(), in_app: isInAppBrowser(), bridged: Boolean(distinctId), source: getSource(), arrival_ref: getArrivalRef() || 'aucun' })
   const bootstrap = distinctId ? { distinctID: distinctId, ...(sessionId ? { sessionID: sessionId } : {}) } : undefined
   import('posthog-js')
     .then(({ default: posthog }) => {
@@ -243,7 +243,7 @@ export function trackAppEvent(eventName, properties = {}) {
 export function identifyUser(distinctId) {
   const normalizedDistinctId = String(distinctId || '').trim()
   if (!normalizedDistinctId) return
-  const setOnce = { first_source: getSource(), first_ref: getArrivalRef() || 'aucun', first_from_site: Boolean(readBridge().distinctId) }
+  const setOnce = { first_source: getSource(), first_ref: getArrivalRef() || 'aucun', first_bridged: Boolean(readBridge().distinctId) }
   if (ph) {
     ph.identify(normalizedDistinctId, {}, setOnce)
     return
