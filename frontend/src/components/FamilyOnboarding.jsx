@@ -6,9 +6,8 @@ import { t } from '../i18n/index.js'
 import { readContributorName } from '../utils/contributorName.js'
 import { candidateLabels } from '../utils/selfMatch.js'
 import PortraitThumb from './PortraitThumb.jsx'
+import { withEmphasis } from '../utils/richText.jsx'
 
-// Accueil de la famille arrivée par le lien qui porte la clé (flow invité, validé le 20/11) : le nom de l'arbre,
-// le prénom, facultatif, et « Voir l'arbre ». Le prénom signe les visites et les envois, et sert à « C'est vous ? ».
 export function FamilyWelcome({ visible, treeName, askName = true, onLook }) {
   const [name, setName] = useState(() => readContributorName())
 
@@ -21,7 +20,7 @@ export function FamilyWelcome({ visible, treeName, askName = true, onLook }) {
 
   if (!visible) return null
 
-  const [welcomeBefore, welcomeAfter] = t('Bienvenue dans {name}').split('{name}')
+  const [welcomeBefore, welcomeAfter] = t('{name} vous souhaite la bienvenue').split('{name}')
 
   return (
     <div className="pz-overlay fo-overlay">
@@ -33,7 +32,9 @@ export function FamilyWelcome({ visible, treeName, askName = true, onLook }) {
         onSubmit={(e) => { e.preventDefault(); onLook?.(askName ? name.trim() : '') }}
       >
         <h1 id="foWelcomeTitle" className="pz-title fo-title">
-          {welcomeBefore}<em>{treeName || t("l'arbre de la famille")}</em>{welcomeAfter}
+          {treeName
+            ? <>{welcomeBefore}<em>{treeName}</em>{welcomeAfter}</>
+            : withEmphasis(t("Bienvenue dans <em>l'arbre de la famille</em>"))}
         </h1>
         {askName && (
           <div className="pz-field">

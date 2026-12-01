@@ -4,6 +4,7 @@ import './ContributionSessionModal.css'
 import PzBusy from './PzBusy.jsx'
 import { readContributorName } from '../utils/contributorName'
 import { t } from '../i18n/index.js'
+import { withEmphasis } from '../utils/richText.jsx'
 
 function formatAction(action) {
   if (action === 'create') return t('Ajout')
@@ -59,8 +60,6 @@ function ContributionSessionModal({ visible, changes = [], recap = {}, loading =
 
   if (!visible) return null
 
-  const [titleBefore, titleAfter] = t('Envoyer vos {em}').split('{em}')
-
   return (
     <div className="pz-overlay" onClick={onCancel}>
       <div
@@ -76,7 +75,7 @@ function ContributionSessionModal({ visible, changes = [], recap = {}, loading =
 
         <div className="pz-modal-head">
           <p className="pz-eyebrow">{t('Votre contribution')}</p>
-          <h2 id="contrib-session-title" className="pz-title">{titleBefore}<em>{t('modifications')}</em>{titleAfter}</h2>
+          <h2 id="contrib-session-title" className="pz-title">{withEmphasis(t('Envoyer vos <em>modifications</em>'))}</h2>
           <p className="pz-sub">{t("La personne qui gère l'arbre les relit, puis elles apparaissent pour toute la famille.")}</p>
         </div>
 
