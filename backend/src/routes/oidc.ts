@@ -239,7 +239,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
         identity = await finishAuthorization(query, pending)
       } catch (error) {
         request.log.warn({ err: error }, 'OIDC callback rejected')
-        return redirectToApp(reply, returnTo, `oidc_error=${callbackErrorCode(error)}`)
+        return redirectToApp(reply, returnTo, `oidc_error=${await callbackErrorCode(error)}`)
       }
 
       // Départ d'un arbre provisoire (« Gardez votre arbre ») : le ticket désigne un compte sans email, qui devient le
