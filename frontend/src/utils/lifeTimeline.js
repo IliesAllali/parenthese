@@ -104,13 +104,24 @@ export function describeDate(date, end, precision) {
   }
 }
 
-export const UNION_END_REASONS = ['divorce', 'separation', 'death']
+const ROUGH_PRECISIONS = ['about', 'estimated', 'calculated']
 
-export function unionPeriod({ startYear, endYear, endReason } = {}, stillTogether = false) {
-  if (startYear && endYear) return startYear === endYear ? String(startYear) : `${startYear}–${endYear}`
-  if (endYear) return t('jusqu’en {end}', { end: endYear })
-  if (!startYear) return ''
-  return stillTogether && !endReason ? t('depuis {year}', { year: startYear }) : String(startYear)
+function yearLabel(year, precision) {
+  if (ROUGH_PRECISIONS.includes(precision)) return t('vers {year}', { year })
+  if (precision === 'before') return t('avant {year}', { year })
+  if (precision === 'after') return t('après {year}', { year })
+  return String(year)
+}
+
+export function unionPeriod({ startYear, endYear, endReason, startDatePrecision = null, endDatePrecision = null } = {}, stillTogether = false) {
+  const start = startYear ? yearLabel(startYear, startDatePrecision) : ''
+  const end = endYear ? yearLabel(endYear, endDatePrecision) : ''
+  if (start && end) return start === end ? start : `${start}–${end}`
+  if (end) return end === String(endYear) ? t('jusqu’en {end}', { end: endYear }) : t('fin {end}', { end })
+  if (!start) return ''
+  if (!stillTogether || endReason) return start
+  if (ROUGH_PRECISIONS.includes(startDatePrecision)) return t('depuis environ {year}', { year: startYear })
+  return start === String(startYear) ? t('depuis {year}', { year: startYear }) : start
 }
 
 export function unionSentence(married, start, end) {
@@ -190,6 +201,7 @@ export function buildLifeTimeline(person, family = {}, life = null) {
     })
   }
 
+  const unionEnds = new Map()
   for (const union of family.unions || []) {
     const detail = lifeUnions.get(String(union.id)) || {}
     const year = yearOf(detail.startDate) ?? union.startYear
@@ -203,7 +215,10 @@ export function buildLifeTimeline(person, family = {}, life = null) {
     const partnerDeath = union.partner ? yearOf(union.partner.deathDate) ?? union.partner.deathYear : null
     const anchor = year ? null : (childYears.length ? Math.min(...childYears) : null) ?? endYear ?? (within(partnerDeath) ? partnerDeath : null)
     const married = union.unionType !== 'union' && Boolean(year || detail.startPlace || extra)
-    const period = endYear || (bothAlive(person, union.partner) && !endReason) ? unionPeriod({ startYear: year, endYear, endReason }, true) : ''
+    const period = endYear || (bothAlive(person, union.partner) && !endReason)
+      ? unionPeriod({ startYear: year, endYear, endReason, startDatePrecision: detail.startDatePrecision, endDatePrecision: detail.endDatePrecision }, true)
+      : ''
+    if (endYear && (!endReason || endReason === 'divorce')) unionEnds.set(String(union.id), { date: detail.endDate || String(endYear), precision: detail.endDatePrecision || null })
     out.push({
       key: `union-${union.id}`, year, sortYear: anchor, order: year ? 2 : 1, kind: 'mile',
       title: married ? t('Mariage avec {name}', { name: partnerName }) : t('En couple avec {name}', { name: partnerName }),
@@ -214,7 +229,7 @@ export function buildLifeTimeline(person, family = {}, life = null) {
         endDate: detail.endDate || (endYear ? String(endYear) : ''), endDatePrecision: detail.endDatePrecision || null, endReason,
       },
       meta: year
-        ? joinMeta(place, detail.startDatePrecision ? describeDate(detail.startDate, null, detail.startDatePrecision) : '', period, ageAt(birthDate, detail.startDate || year))
+        ? joinMeta(place, !period && detail.startDatePrecision ? describeDate(detail.startDate, null, detail.startDatePrecision) : '', period, ageAt(birthDate, detail.startDate || year))
         : joinMeta(place, period || t('date inconnue')),
       note: extra?.notes || '', sources: extra?.sources || '',
       ...milestoneFields(extra, { type: 'marriage', unionId: union.id }),
@@ -234,7 +249,9 @@ export function buildLifeTimeline(person, family = {}, life = null) {
 
   for (const event of events) {
     if (['birth', 'death', 'marriage'].includes(event.type)) continue
-    const year = yearOf(event.date)
+    const unionEnd = event.type === 'divorce' && event.unionId ? unionEnds.get(String(event.unionId)) : null
+    const when = unionEnd ? { date: unionEnd.date, dateEnd: null, datePrecision: unionEnd.precision } : event
+    const year = yearOf(when.date)
     let title = eventTitle(event)
     if (event.unionId) {
       const union = (family.unions || []).find((u) => String(u.id) === String(event.unionId))
@@ -242,7 +259,7 @@ export function buildLifeTimeline(person, family = {}, life = null) {
     }
     out.push({
       key: `event-${event.id}`, year, order: 1, kind: 'minor', title,
-      meta: joinMeta(formatPlace(event.place || ''), year ? describeDate(event.date, event.dateEnd, event.datePrecision) : t('date inconnue'), ageAt(birthDate, event.date || year)),
+      meta: joinMeta(formatPlace(event.place || ''), year ? describeDate(when.date, when.dateEnd, when.datePrecision) : t('date inconnue'), ageAt(birthDate, when.date || year)),
       note: event.notes || '', sources: event.sources || '',
       mediaIds: event.mediaIds || [],
       // Seuls les moments propres à la personne se modifient depuis l'onglet (pas ceux d'une union)

@@ -37,4 +37,26 @@ describe('période d’une union', () => {
     expect(byKey(widowed, 'union-end-u1')).toBeUndefined()
     expect(byKey(widowed, 'partner-death-u1')).toMatchObject({ year: 2015 })
   })
+
+  it('la période porte la précision, sans la répéter à côté', () => {
+    expect(unionPeriod({ startYear: 1998, endYear: 2004, startDatePrecision: 'about' })).toBe('vers 1998–2004')
+    expect(unionPeriod({ startYear: 1998, endYear: 2004, endDatePrecision: 'estimated' })).toBe('1998–vers 2004')
+    expect(unionPeriod({ startYear: 2018, startDatePrecision: 'about' }, true)).toBe('depuis environ 2018')
+    expect(unionPeriod({ startYear: 1900, startDatePrecision: 'before' }, true)).toBe('avant 1900')
+    expect(unionPeriod({ endYear: 2005, endDatePrecision: 'about' })).toBe('fin vers 2005')
+    const rough = entriesOf({ startYear: 1998, endYear: 2004 }, { unions: [{ id: 'u1', startDate: '1998-01-01', startDatePrecision: 'about', endDate: '2004-01-01' }] })
+    expect(byKey(rough, 'union-u1').meta).toBe('vers 1998–2004 · 23 ans')
+    const ongoing = entriesOf({ startYear: 2018 }, { unions: [{ id: 'u1', startDate: '2018-01-01', startDatePrecision: 'about' }] })
+    expect(byKey(ongoing, 'union-u1').meta).toBe('depuis environ 2018 · 43 ans')
+  })
+
+  it('un divorce raconté par un événement prend la date de fin du couple', () => {
+    const life = {
+      unions: [{ id: 'u1', startDate: '2002-01-01', endDate: '2005-06-14', endReason: 'divorce' }],
+      events: [{ id: 'e1', type: 'divorce', unionId: 'u1', date: '2004-01-01', place: 'Lyon', notes: 'Jugement du tribunal' }],
+    }
+    const entries = entriesOf({ startYear: 2002, endYear: 2005 }, life)
+    expect(byKey(entries, 'event-e1')).toMatchObject({ year: 2005, meta: 'Lyon · 14 juin · 30 ans', note: 'Jugement du tribunal' })
+    expect(byKey(entries, 'union-end-u1')).toBeUndefined()
+  })
 })

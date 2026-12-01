@@ -502,6 +502,7 @@ export default {
   "En couple {since}.": "Together {since}.",
   "Mariage {when}, fin {end}.": "Married {when}, ended {end}.",
   "En couple {when}, fin {end}.": "Together {when}, ended {end}.",
+  "fin {end}": "ended {end}",
   "depuis environ {year}": "since about {year}",
   "depuis {date}": "since {date}",
   "depuis le {date}": "since {date}",

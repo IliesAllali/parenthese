@@ -172,7 +172,7 @@ export function familyExtras(fam: Node, records: GedcomRecords): UnionExtras {
     const type = FAMILY_EVENT_TYPES[c.tag]
     if (!type || events.length >= MAX_EVENTS_PER_OWNER) continue
     const event = readEvent(c, type, records)
-    // « 1 DIV Y » sans rien d'autre dit quand même qu'il y a eu divorce
+    if (type === 'divorce' && !event.place && !event.description && !hasDetails(event)) continue
     if (!event.date && !event.place && !event.description && !event.label && !hasDetails(event) && c.value.toUpperCase() !== 'Y') continue
     events.push(event)
   }

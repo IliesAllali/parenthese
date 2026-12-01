@@ -494,6 +494,7 @@ export default {
   "En couple {since}.": "Zusammen {since}.",
   "Mariage {when}, fin {end}.": "Heirat {when}, Ende {end}.",
   "En couple {when}, fin {end}.": "Zusammen {when}, Ende {end}.",
+  "fin {end}": "Ende {end}",
   "depuis environ {year}": "seit etwa {year}",
   "depuis {date}": "seit {date}",
   "depuis le {date}": "seit dem {date}",

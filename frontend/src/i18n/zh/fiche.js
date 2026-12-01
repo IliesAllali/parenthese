@@ -501,6 +501,7 @@ export default {
   "En couple {since}.": "{since}在一起。",
   "Mariage {when}, fin {end}.": "{when}结婚，{end}结束。",
   "En couple {when}, fin {end}.": "{when}在一起，{end}结束。",
+  "fin {end}": "{end}结束",
   "depuis environ {year}": "约{year}起",
   "depuis {date}": "{date}起",
   "depuis le {date}": "{date}起",

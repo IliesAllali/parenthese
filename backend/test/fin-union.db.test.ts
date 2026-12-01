@@ -75,6 +75,26 @@ describe.skipIf(!TEST_DB)('fin d’une union (vraie base)', () => {
     expect(await graphUnion()).toMatchObject({ endDate: null, endDatePrecision: null, endReason: null })
   })
 
+  it('un divorce importé avec ses détails s’exporte en un seul DIV, à la date du couple', async () => {
+    const content = [
+      '0 HEAD', '1 CHAR UTF-8',
+      '0 @I1@ INDI', '1 NAME Jeanne /Bernard/', '1 SEX F', '1 FAMS @F1@',
+      '0 @I2@ INDI', '1 NAME Paul /Lefort/', '1 SEX M', '1 FAMS @F1@',
+      '0 @F1@ FAM', '1 HUSB @I2@', '1 WIFE @I1@', '1 MARR', '2 DATE 1990', '1 DIV', '2 DATE 1999', '2 PLAC Lyon', '2 NOTE Jugement du tribunal',
+      '0 TRLR',
+    ].join('\n')
+    expect((await call('POST', `/trees/${treeId}/import/gedcom`, token, { content })).status).toBe(200)
+    const graph = (await call('GET', `/trees/${treeId}/graph`, token)).body.graph
+    const jeanne = graph.persons.find((p: { firstName: string }) => p.firstName === 'Jeanne').id
+    const union = graph.unions.find((u: { partner1PersonId: string; partner2PersonId: string }) => [u.partner1PersonId, u.partner2PersonId].includes(jeanne))
+    expect(union).toMatchObject({ endDate: '1999-01-01', endReason: 'divorce' })
+    expect((await call('PATCH', `/trees/${treeId}/unions/${union.id}`, token, { endDate: '2000-01-01', endDatePrecision: 'about' })).status).toBe(200)
+    const gedcom = String((await call('GET', `/trees/${treeId}/export/gedcom`, token)).body)
+    const family = gedcom.split(/\r?\n(?=0 )/).find((block) => /^0 @F/.test(block) && block.includes(`@I${jeanne}@`))!
+    expect(family.match(/^1 DIV/gm)).toHaveLength(1)
+    expect(family).toMatch(/1 DIV\r?\n2 DATE ABT 2000\r?\n2 PLAC Lyon\r?\n2 NOTE Jugement du tribunal/)
+  })
+
   it('une proposition de la famille peut dire la fin d’une union', async () => {
     const unlock = await call('POST', `/trees/${treeId}/access/unlock`, undefined, { password: 'partage-unions-1' })
     expect(unlock.status).toBe(200)

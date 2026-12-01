@@ -492,6 +492,7 @@ export default {
   "En couple {since}.": "Insieme {since}.",
   "Mariage {when}, fin {end}.": "Matrimonio {when}, fine {end}.",
   "En couple {when}, fin {end}.": "Insieme {when}, fine {end}.",
+  "fin {end}": "fine {end}",
   "depuis environ {year}": "dal {year} circa",
   "depuis {date}": "da {date}",
   "depuis le {date}": "dal {date}",
