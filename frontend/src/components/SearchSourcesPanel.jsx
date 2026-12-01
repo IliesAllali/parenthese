@@ -3,7 +3,8 @@ import { ArrowUpRight, Search, X } from 'lucide-react'
 import './AddPersonPanel.css'
 import './SearchSourcesPanel.css'
 import PzBusy from './PzBusy.jsx'
-import { t, dateLocale } from '../i18n/index.js'
+import { t } from '../i18n/index.js'
+import { formatLongDate } from '../utils/dateInput.js'
 import { fetchSearchSources, searchSource } from '../api/searchSourcesApi.js'
 import { SEARCH_LINKS, SEARCH_LINK_REGIONS } from '../data/searchLinks.js'
 import { changesFromResult, personFromResult } from '../utils/searchResultChanges.js'
@@ -29,18 +30,6 @@ const SOURCE_INFO = {
   },
 }
 
-// « 1898 », « 1898-03 » ou « 1898-03-14 » dans la langue de l'interface
-function formatDate(value) {
-  if (!value) return ''
-  const [year, month, day] = value.split('-').map(Number)
-  if (!month) return String(year)
-  const date = new Date(Date.UTC(year, month - 1, day || 1))
-  const options = day ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' }
-  const text = date.toLocaleDateString(dateLocale, { ...options, timeZone: 'UTC' })
-  // « 1er janvier », pas « 1 janvier »
-  return dateLocale.startsWith('fr') && day === 1 ? text.replace(/^1 /, '1er ') : text
-}
-
 // « Né le 24 août 1898 à Monségur (40) », accordé au sexe quand la source le donne
 const VERBS = {
   birth: { M: (when) => t('Né {when}', { when }), F: (when) => t('Née {when}', { when }), null: (when) => t('Né(e) {when}', { when }) },
@@ -50,7 +39,7 @@ const VERBS = {
 function eventSentence(kind, event, sex) {
   if (!event?.date && !event?.place) return null
   const parts = []
-  if (event.date) parts.push(event.date.length === 10 ? t('le {date}', { date: formatDate(event.date) }) : t('en {date}', { date: formatDate(event.date) }))
+  if (event.date) parts.push(event.date.length === 10 ? t('le {date}', { date: formatLongDate(event.date) }) : t('en {date}', { date: formatLongDate(event.date) }))
   if (event.place) parts.push(t('à {place}', { place: event.place }))
   return (VERBS[kind][sex] || VERBS[kind].null)(parts.join(' '))
 }
