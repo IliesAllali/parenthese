@@ -20,7 +20,7 @@ import { createHmac } from 'node:crypto'
 import { reserveTreeUnlockAttempt, serializePasswordCheck } from '../lib/unlock-guard.js'
 import type { MembershipRole } from '../types/auth.js'
 import { findParentChildValidationError, findUnionValidationError } from '../utils/relationship-guards.js'
-import { personPrecisionResets, typedDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
+import { personPrecisionResets, typedDatePrecisionSchema, unionDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
 import { sexSchema } from '../lib/person-sex.js'
 import { ContributionRouteError, resolveSubmissionContext } from './contributions.js'
 
@@ -131,8 +131,6 @@ const patchPersonSchema = z
   .refine((value) => Object.keys(value).length > 0, {
     message: 'at_least_one_field_required',
   })
-
-const unionDatePrecisionSchema = z.enum(['about', 'estimated', 'calculated', 'before', 'after']).optional().nullable()
 
 const createUnionSchema = z.object({
   partner1PersonId: z.string().min(1),

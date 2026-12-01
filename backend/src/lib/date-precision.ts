@@ -49,4 +49,6 @@ export function unionPrecisionResets(current: UnionDates | null, next: Partial<U
   return out
 }
 
+export const unionDatePrecisionSchema = z.enum(['about', 'estimated', 'calculated', 'before', 'after']).optional().nullable()
+
 export const unionEndReasonSchema = z.enum(['divorce', 'separation', 'death']).optional().nullable()

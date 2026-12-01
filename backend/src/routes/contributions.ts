@@ -15,7 +15,7 @@ import { mediaPeopleSchema, normalizeMediaPeople, replaceMediaPeople } from '../
 import type { Actor, MembershipRole } from '../types/auth.js'
 import { findParentChildValidationError, findUnionValidationError } from '../utils/relationship-guards.js'
 import { nextSiblingOrder } from '../lib/sibling-order.js'
-import { personPrecisionResets, typedDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
+import { personPrecisionResets, typedDatePrecisionSchema, unionDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
 import { sexOrNull, sexSchema } from '../lib/person-sex.js'
 
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/
@@ -119,8 +119,6 @@ const personUpdateSchema = z
   .refine((value) => Object.keys(value).length > 0, {
     message: 'at_least_one_person_field_required',
   })
-
-const unionDatePrecisionSchema = z.enum(['about', 'estimated', 'calculated', 'before', 'after']).optional().nullable()
 
 const unionCreateSchema = z.object({
   partner1PersonId: z.string().min(1),
