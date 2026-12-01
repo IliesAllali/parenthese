@@ -2852,7 +2852,6 @@ function App() {
         oidcSignIn ??= OIDC_RETURN.code ? auth.handleOidcExchange(OIDC_RETURN.code, OIDC_KEEP_REASON ? { keepReason: OIDC_KEEP_REASON } : { from: getSlugFromPathname() ? 'shared_tree' : 'account' }) : Promise.resolve(false)
         const signedIn = await oidcSignIn
         if (!active) return
-        // Le message d'un refus nomme le fournisseur : on attend les options de l'instance
         if (!signedIn) await authOptionsReady
         if (!active) return
         if (!signedIn && auth.restoreUserProfile?.()?.provisional === true && auth.restoreUserToken()) {
@@ -2861,7 +2860,7 @@ function App() {
             error: getAccountErrorMessage({ payload: { error: OIDC_RETURN.error || 'oidc_failed' } }, providerName),
           }
         } else if (!signedIn) {
-          if (OIDC_RETURN.error) auth.setAccountError(getAccountErrorMessage({ payload: { error: OIDC_RETURN.error } }, providerName))
+          if (OIDC_RETURN.error) auth.setProviderError(getAccountErrorMessage({ payload: { error: OIDC_RETURN.error } }, providerName))
           setAccountEntryMode('login')
           tree.setBootState('account')
           return
@@ -3842,6 +3841,7 @@ function App() {
           userEmail={auth.userAuth.user?.email || ''}
           loading={auth.accountLoading}
           errorMessage={auth.accountError}
+          providerErrorMessage={auth.providerError}
           onLogin={auth.handleLogin}
           onRegister={auth.handleRegister}
           onOidcLogin={providerAvailable ? () => { trackAppEvent('oidc_started', { purpose: 'invitation' }); window.location.assign(oidcStartUrl(`/invitation/${INVITATION_TOKEN}`)) } : undefined}
@@ -3902,6 +3902,7 @@ function App() {
           authenticated={auth.authenticated && !auth.provisional}
           loading={auth.accountLoading}
           errorMessage={auth.accountError}
+          providerErrorMessage={auth.providerError}
           trees={auth.accountTrees}
           activeTreeId={tree.treeContext.treeId}
           defaultMode={accountEntryMode}

@@ -37,6 +37,19 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
     expect(html).toContain("La connexion n'a pas abouti. Réessayez.")
   })
 
+  it('fournisseur et mot de passe : le refus du fournisseur sous son bouton, pas au-dessus du formulaire', () => {
+    const html = render({ onOidcLogin: noop, oidcName: 'Authentik', providerErrorMessage: 'Authentik ne reconnaît pas Parenthèse.' })
+    const error = html.indexOf('Authentik ne reconnaît pas Parenthèse.')
+    expect(error).toBeGreaterThan(html.indexOf('Continuer avec Authentik'))
+    expect(error).toBeLessThan(html.indexOf('id="accountEmail"'))
+    expect(html.split('role="alert"')).toHaveLength(2)
+  })
+
+  it('le refus nomme le fournisseur et l’étape', () => {
+    expect(getAccountErrorMessage({ payload: { error: 'oidc_client_rejected' } }, 'GitLab')).toMatch(/^GitLab ne reconnaît pas Parenthèse/)
+    expect(getAccountErrorMessage({ payload: { error: 'oidc_denied' } }, 'GitLab')).toMatch(/^GitLab a refusé la connexion/)
+  })
+
   it('suppression d’un compte sans mot de passe : email différent, ou connexion trop ancienne', () => {
     expect(getAccountDeletionErrorMessage({ status: 403, payload: { error: 'invalid_password' } }, { confirmEmail: 'x@example.com' }))
       .toBe("Cette adresse n'est pas celle du compte.")
@@ -53,7 +66,7 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
   })
 
   it('chaque refus au retour du fournisseur a sa phrase', () => {
-    for (const code of ['oidc_failed', 'oidc_unavailable', 'oidc_email_unverified', 'oidc_email_taken', 'oidc_email_missing', 'password_login_disabled', 'invalid_handoff']) {
+    for (const code of ['oidc_failed', 'oidc_unavailable', 'oidc_denied', 'oidc_client_rejected', 'oidc_email_unverified', 'oidc_email_taken', 'oidc_email_missing', 'password_login_disabled', 'invalid_handoff']) {
       const message = getAccountErrorMessage({ payload: { error: code } })
       expect(message).not.toBe("Erreur backend. Vérifiez que l'API et la base sont lancées.")
     }

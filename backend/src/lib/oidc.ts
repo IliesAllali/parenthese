@@ -134,3 +134,22 @@ export async function finishAuthorization(callbackQuery: string, pending: OidcPe
     firstName: firstName?.slice(0, 60) ?? null,
   }
 }
+
+const CLIENT_REJECTIONS = new Set(['invalid_client', 'unauthorized_client'])
+const NETWORK_CODES = new Set(['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET'])
+
+function isNetworkFailure(error: unknown): boolean {
+  for (let current = error, depth = 0; current && depth < 5; current = (current as { cause?: unknown }).cause, depth++) {
+    const { name, code, message } = current as { name?: string; code?: string; message?: string }
+    if (name === 'AbortError' || name === 'TimeoutError' || (code && NETWORK_CODES.has(code)) || message === 'fetch failed') return true
+  }
+  return false
+}
+
+export function callbackErrorCode(error: unknown): string {
+  if (error instanceof client.AuthorizationResponseError) return 'oidc_denied'
+  if (error instanceof client.WWWAuthenticateChallengeError && error.cause.some((challenge) => CLIENT_REJECTIONS.has(String(challenge.parameters.error)))) return 'oidc_client_rejected'
+  if (error instanceof client.ResponseBodyError && CLIENT_REJECTIONS.has(error.error)) return 'oidc_client_rejected'
+  if (isNetworkFailure(error)) return 'oidc_unavailable'
+  return 'oidc_failed'
+}

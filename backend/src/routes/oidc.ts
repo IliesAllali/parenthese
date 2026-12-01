@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { env } from '../config/env.js'
 import {
   appBaseUrl,
+  callbackErrorCode,
   finishAuthorization,
   isOidcEnabled,
   safeReturnTo,
@@ -237,9 +238,8 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       try {
         identity = await finishAuthorization(query, pending)
       } catch (error) {
-        // Refus chez le fournisseur, state ou nonce faux, ID token invalide (signature, émetteur, audience, date)
         request.log.warn({ err: error }, 'OIDC callback rejected')
-        return redirectToApp(reply, returnTo, 'oidc_error=oidc_failed')
+        return redirectToApp(reply, returnTo, `oidc_error=${callbackErrorCode(error)}`)
       }
 
       // Départ d'un arbre provisoire (« Gardez votre arbre ») : le ticket désigne un compte sans email, qui devient le

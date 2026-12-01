@@ -24,6 +24,7 @@ const InvitationScreen = ({
   userEmail = '',
   loading = false,
   errorMessage = '',
+  providerErrorMessage = '',
   onLogin,
   onRegister,
   onOidcLogin,
@@ -115,6 +116,7 @@ const InvitationScreen = ({
             {invitation.oidc && onOidcLogin && (
               <ProviderButton name={invitation.oidc.name} onClick={onOidcLogin} alone={!invitation.passwordLogin} />
             )}
+            {providerErrorMessage && <div className="account-error pz-error" role="alert">{providerErrorMessage}</div>}
             {invitation.oidc && invitation.passwordLogin && <div className="pz-divider">{t('ou')}</div>}
             {invitation.passwordLogin && (
               <>

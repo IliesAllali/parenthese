@@ -49,6 +49,7 @@ export function useAuth() {
   const [lastOpenedTree, setLastOpenedTree] = useState(null)
   const [accountLoading, setAccountLoading] = useState(false)
   const [accountError, setAccountError] = useState('')
+  const [providerError, setProviderError] = useState('')
 
   const authenticated = Boolean(userAuth.token)
   const provisional = authenticated && userAuth.user?.provisional === true
@@ -102,6 +103,7 @@ export function useAuth() {
     const wasProvisional = loadUserProfile()?.provisional === true
     setAccountLoading(true)
     setAccountError('')
+    setProviderError('')
 
     try {
       const result = await request()
@@ -124,6 +126,7 @@ export function useAuth() {
   const handleRegister = async (firstName, email, password, invitationToken) => {
     setAccountLoading(true)
     setAccountError('')
+    setProviderError('')
 
     try {
       const result = await registerUser(firstName, email, password, invitationToken)
@@ -168,6 +171,7 @@ export function useAuth() {
   const handleKeep = async (email, password, keepReason = 'menu') => {
     setAccountLoading(true)
     setAccountError('')
+    setProviderError('')
     try {
       const result = await keepProvisionalAccount(userAuth.token, email, password)
       await openSession(result.token, { ...(userAuth.user || {}), ...result.user }, { method: 'password', keepReason })
@@ -185,6 +189,7 @@ export function useAuth() {
     const token = userAuth.token
     setAccountLoading(true)
     setAccountError('')
+    setProviderError('')
 
     try {
       if (token) {
@@ -249,6 +254,7 @@ export function useAuth() {
     lastOpenedTree,
     accountLoading, setAccountLoading,
     accountError, setAccountError,
+    providerError, setProviderError,
     authenticated,
     provisional,
     loadAccountTrees,
