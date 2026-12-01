@@ -4,24 +4,21 @@ import { X, Paperclip, Images, FileText, Mic, Play, Check } from 'lucide-react'
 import { t } from '../i18n/index.js'
 import { shortNameLabel } from '../utils/personName.js'
 import { createLifeEvent, updateLifeEvent, deleteLifeEvent, updateUnion } from '../api/treeApi.js'
-import { DESCRIBED_TYPES, eventTitle } from '../utils/lifeTimeline.js'
+import { DESCRIBED_TYPES, eventTitle, unionSentence } from '../utils/lifeTimeline.js'
 import { vitalChanges } from '../utils/lifeStatus.js'
 import { inferMediaTypeFromMimeType } from '../utils/mediaUpload.js'
+import { dateSpanToText, parseDateSpan } from '../utils/dateInput.js'
 import { readContributorName, saveContributorName } from '../utils/contributorName.js'
 import { toOpaqueTreeId, trackAppEvent } from '../utils/analytics.js'
 import { sizeBucket } from '../utils/photoImport.js'
 import './MomentSheet.css'
 import ImmichAssetPicker from './ImmichAssetPicker.jsx'
 import { fetchImmichConfig } from '../api/immichApi.js'
+import SegmentedChoice from './SegmentedChoice.jsx'
+import DateSpanField from './DateSpanField.jsx'
+import AddLinks from './AddLinks.jsx'
+import { useRevealedFields } from '../hooks/useRevealedFields.js'
 
-// Fiche « Ajouter un moment » de l'onglet Vie : quoi, quand, où, et des souvenirs (photo, vidéo, acte en
-// PDF, enregistrement). La date exacte, la fin, la source et la note restent dans « Plus de détails ».
-// Trois usages : ajouter (administrateur ou famille), modifier un moment (administrateur), et compléter une
-// naissance ou un décès (administrateur). Pour un couple, la fiche dit aussi si c'est un mariage, et en garde la
-// date et le lieu (onglet Vie, 28/10). La date et le lieu d'une naissance ou d'un décès sont ceux de la fiche :
-// ils s'enregistrent comme dans Infos (onVitalSave), et un décès ajouté marque la personne décédée (live du 22/11).
-
-// Suggestions touchables : le texte exact devient le type correspondant (exporté en GEDCOM sous sa balise)
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
   { label: t('Déménagement'), type: 'residence' },
@@ -36,13 +33,24 @@ const UNION_END_CHOICES = [
 ]
 const ACCEPTED_FILES = 'image/*,video/*,audio/*,application/pdf'
 const FILE_ICONS = { video: Play, audio: Mic, document: FileText }
+const UNION_KINDS = [
+  { value: true, label: t('Mariage') },
+  { value: false, label: t('Union') },
+]
+const UNION_LINKS = [
+  { key: 'place', label: t('Lieu') },
+  { key: 'media', label: t('Photo ou document') },
+  { key: 'sources', label: t('Source') },
+  { key: 'notes', label: t('Note') },
+]
 
-// « Décès » tapé ou touché dans « Quoi ? » : le décès de la fiche, pas un moment à part
 const foldWord = (value) => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const DEATH_WORDS = new Set([foldWord(t('Décès')), 'deces'])
 
 const yearOf = (value) => String(value ?? '').match(/^(\d{4})/)?.[1] || ''
 const exactDay = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? '')) && !String(value).endsWith('-01-01') ? value : '')
+const boundOf = (date, precision) => (date ? { date, precision: precision || null } : null)
+const sentPrecision = (bound) => (bound?.precision === 'about' ? 'about' : null)
 
 function FileThumb({ type, url }) {
   if (type === 'photo' && url) return <img src={url} alt="" />
@@ -52,12 +60,10 @@ function FileThumb({ type, url }) {
 
 export default function MomentSheet({ person, entry = null, treeId, token, medias = [], isAdmin = false, onUploadFile, onClose, onSaved, onDelete, onUnionSaved, onVitalSave }) {
   const event = entry?.event || null
-  // Couple : sa date et son lieu vivent sur le couple, pas sur le moment
   const union = entry?.milestone && entry?.union ? entry.union : null
   const editing = Boolean(event)
   const canSaveVital = isAdmin && Boolean(onVitalSave)
   const personDeceased = person.isAlive === false || Boolean(person.deathDate || person.deathYear)
-  // Naissance ou décès : leur date et leur lieu vivent sur la fiche
   const vitalOf = (type) => (canSaveVital && (type === 'birth' || type === 'death') ? type : null)
   const fromPerson = (type) => ({
     date: person[`${type}Date`] || (person[`${type}Year`] ? String(person[`${type}Year`]) : ''),
@@ -69,7 +75,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     ? { date: union.startDate, datePrecision: union.startDatePrecision, place: union.startPlace }
     : entryVital ? fromPerson(entryVital) : event
   const [what, setWhat] = useState(() => (event && !entry?.milestone ? eventTitle(event) : ''))
-  // Nouveau moment « Décès » pour une personne en vie : il devient son décès
   const typedDeath = !entry && canSaveVital && !personDeceased && DEATH_WORDS.has(foldWord(what))
   const vital = entryVital || (typedDeath ? 'death' : null)
   const milestone = entry?.milestone || (typedDeath ? { type: 'death' } : null)
@@ -78,18 +83,20 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const [approx, setApprox] = useState(() => ['about', 'estimated', 'calculated', 'between'].includes(dated?.datePrecision))
   const [place, setPlace] = useState(dated?.place || '')
   const [day, setDay] = useState(() => exactDay(dated?.date))
-  // Ce que la fiche avait : seuls les champs changés repartent, une précision « mars 1950 » reste intacte
   const [initialDated] = useState(() => ({
     year: yearOf(dated?.date), day: exactDay(dated?.date), place: dated?.place || '',
     approx: ['about', 'estimated', 'calculated', 'between'].includes(dated?.datePrecision),
   }))
-  const [endYear, setEndYear] = useState(() => yearOf(union ? union.endDate : event?.dateEnd))
-  const [endDay, setEndDay] = useState(() => exactDay(union?.endDate))
-  const [endApprox, setEndApprox] = useState(() => ['about', 'estimated', 'calculated'].includes(union?.endDatePrecision))
+  const [endYear, setEndYear] = useState(() => yearOf(event?.dateEnd))
+  const [initialSpanText] = useState(() => (union ? dateSpanToText(boundOf(union.startDate, union.startDatePrecision), boundOf(union.endDate, union.endDatePrecision)) : ''))
+  const [spanText, setSpanText] = useState(initialSpanText)
+  const span = parseDateSpan(spanText, { allowMonth: false })
+  const spanEnded = span.status === 'ok' && Boolean(span.end)
   const [endReason, setEndReason] = useState(() => union?.endReason || '')
   const [sources, setSources] = useState(event?.sources || '')
   const [notes, setNotes] = useState(event?.notes || '')
   const [linkedIds, setLinkedIds] = useState(() => (entry?.mediaIds || []).map(String))
+  const fields = useRevealedFields({ place: dated?.place, media: linkedIds.length > 0, sources: event?.sources, notes: event?.notes })
   const [files, setFiles] = useState([])
   const [picking, setPicking] = useState(false)
   const [immichConfigured, setImmichConfigured] = useState(false)
@@ -108,9 +115,8 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const firstFieldRef = useRef(null)
   const created = useRef(null)
   const fileRef = useRef(null)
-  const hasDetails = Boolean(day || endDay || (!union && endYear) || sources || notes)
-  // Les champs « Quand ? » et « Où ? » : un moment à soi, un couple, une naissance ou un décès
-  const withWhen = !milestone || Boolean(union) || Boolean(vital)
+  const hasDetails = Boolean(day || endYear || sources || notes)
+  const withWhen = !milestone || Boolean(vital)
 
   useEffect(() => { firstFieldRef.current?.focus() }, [])
   useEffect(() => {
@@ -118,7 +124,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [busy, onClose])
-  // Aperçus des fichiers choisis : libérés quand on en retire un, et tous à la fermeture
   const filesRef = useRef(files)
   useEffect(() => { filesRef.current = files }, [files])
   useEffect(() => () => filesRef.current.forEach((f) => f.preview && URL.revokeObjectURL(f.preview)), [])
@@ -129,7 +134,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
 
   const mediaById = new Map(medias.map((m) => [String(m.id), m]))
   const linked = linkedIds.map((id) => mediaById.get(id)).filter(Boolean)
-  // Souvenirs qu'on peut rattacher : ceux de la fiche, sauf les citations (du texte, pas un document)
   const pickable = medias.filter((m) => m.type !== 'citation')
   const yearValid = !year || /^\d{4}$/.test(year)
   const endValid = !endYear || (/^\d{4}$/.test(endYear) && (!year || Number(endYear) >= Number(year)))
@@ -165,7 +169,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     const suggestion = SUGGESTIONS.find((s) => s.label.toLowerCase() === text.toLowerCase())
     const type = editing ? event.type : (suggestion?.type || 'custom')
     const textField = DESCRIBED_TYPES.includes(type) ? 'description' : 'label'
-    // Une suggestion reprise telle quelle n'a pas besoin de libellé : le type suffit
     const textValue = !editing && suggestion ? null : text
     const start = day || year || null
     let datePrecision = null
@@ -191,7 +194,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     setBusy(true)
     setError('')
     try {
-      // Un fichier refusé au milieu de l'envoi : le moment est déjà créé, on ne le recrée pas en réessayant
       const isNew = !editing && !created.current
       let eventId = event?.id || created.current?.id || null
       let status = created.current?.status || 'approved'
@@ -200,16 +202,20 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
         if (Object.keys(changes).length > 0) await onVitalSave(changes)
       }
       if (union) {
-        const start = day || (year ? `${year}-01-01` : null)
-        const end = endDay || (endYear ? `${endYear}-01-01` : null)
         const unionType = married ? 'mariage' : 'union'
+        const typed = span.status === 'ok' || span.status === 'empty' ? span : null
+        const datesChanged = Boolean(typed) && spanText.trim() !== initialSpanText
+        const start = datesChanged ? typed.start?.date || null : union.startDate || null
+        const end = datesChanged ? typed.end?.date || null : union.endDate || null
+        const reason = end ? endReason || null : datesChanged ? null : union.endReason || null
         await updateUnion(treeId, union.id, {
-          unionType, startDate: start, startDatePrecision: start && approx && !day ? 'about' : null, startPlace: place.trim() || null,
-          endDate: end, endDatePrecision: end && endApprox && !endDay ? 'about' : null, endReason: endReason || null,
+          unionType,
+          startPlace: place.trim() || null,
+          ...(datesChanged ? { startDate: start, startDatePrecision: sentPrecision(typed.start), endDate: end, endDatePrecision: sentPrecision(typed.end) } : {}),
+          ...(reason !== (union.endReason || null) ? { endReason: reason } : {}),
         }, token)
-        onUnionSaved?.(union.id, { unionType, startYear: start ? Number(start.slice(0, 4)) : null, endYear: end ? Number(end.slice(0, 4)) : null, endReason: endReason || null })
+        onUnionSaved?.(union.id, { unionType, startYear: start ? Number(start.slice(0, 4)) : null, endYear: end ? Number(end.slice(0, 4)) : null, endReason: reason })
       }
-      // Un couple sans mariage ni extras, une naissance ou un décès sans extras : leur date est sur le couple ou la fiche
       const extras = Boolean(sources.trim() || notes.trim() || linkedIds.length || files.length)
       const needsRow = union ? married || extras : vital ? extras : true
       if (editing) {
@@ -226,7 +232,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
         if (status === 'pending') trackAppEvent('proposal_sent', { kind: 'moment', changes: sizeBucket(1 + files.length), status: 'pending', tree_id })
       }
       if (!isAdmin && name.trim()) saveContributorName(name.trim())
-      // Chaque fichier envoyé sort de la liste : un nouvel essai n'envoie que ceux qui restent
       const momentTitle = entry?.milestone ? entry.title : what.trim()
       const uploaded = files.length > 0
       for (const item of files) {
@@ -242,7 +247,6 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   }
 
   const remove = async () => {
-    // Suppression annulable : la fiche s'en charge
     if (onDelete) {
       onDelete(event)
       return
@@ -256,6 +260,75 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       setError(t('La suppression n’a pas abouti. Réessayez dans un instant.'))
       setBusy(false)
     }
+  }
+
+  const mediaField = () => (
+    <div className="pz-field">
+      <span className="pz-label">{union ? t('Photo ou document') : <>{t('Souvenirs')} <span className="ms-optional">{t('facultatif')}</span></>}</span>
+      <p className="pz-small ms-hint">{t('Une photo, une vidéo, un enregistrement ou un document, comme un acte en PDF. Ils rejoignent aussi ses souvenirs.')}</p>
+      {(linked.length > 0 || files.length > 0) && (
+        <ul className="ms-files">
+          {linked.map((media) => (
+            <li key={media.id} className="ms-file">
+              <FileThumb type={media.type} url={media.url} />
+              <span className="ms-file-name">{media.label}</span>
+              <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => toggleLinked(String(media.id))} disabled={busy}>{t('Retirer')}</button>
+            </li>
+          ))}
+          {files.map((item) => (
+            <li key={item.key} className="ms-file">
+              <FileThumb type={item.type} url={item.preview} />
+              <span className="ms-file-name">{item.file.name}</span>
+              <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => removeFile(item.key)} disabled={busy}>{t('Retirer')}</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="ms-file-actions">
+        {isAdmin && immichConfigured && <button type="button" className="ms-file-add" disabled={busy} onClick={() => setPickingImmich((value) => !value)}>{t('Depuis Immich')}</button>}
+        <button type="button" ref={union ? fields.focusRef('media') : milestone && !vital ? firstFieldRef : undefined} className="ms-file-add" onClick={() => fileRef.current?.click()} disabled={busy || !onUploadFile}>
+          <Paperclip size={15} strokeWidth={1.8} />
+          {t('Ajouter un fichier')}
+        </button>
+        {pickable.length > 0 && (
+          <button type="button" className="ms-file-add" aria-expanded={picking} onClick={() => setPicking((v) => !v)} disabled={busy}>
+            <Images size={15} strokeWidth={1.8} />
+            {t('Choisir parmi ses souvenirs')}
+          </button>
+        )}
+      </div>
+      {pickingImmich && <ImmichAssetPicker treeId={treeId} token={token} onSelect={(file) => addFiles([file])} onClose={() => setPickingImmich(false)} />}
+      <input ref={fileRef} type="file" accept={ACCEPTED_FILES} multiple hidden onChange={(e) => { addFiles(e.target.files || []); e.target.value = '' }} />
+      {picking && (
+        <div className="ms-pick" role="group" aria-label={t('Souvenirs de {name}', { name: shortNameLabel(person) })}>
+          {pickable.map((media) => {
+            const on = linkedIds.includes(String(media.id))
+            return (
+              <button key={media.id} type="button" className={`ms-pick-item${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => toggleLinked(String(media.id))} title={media.label}>
+                <FileThumb type={media.type} url={media.url} />
+                {on && <span className="ms-pick-check"><Check size={12} strokeWidth={3} /></span>}
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+  const sourcesField = (ref) => (
+    <div className="pz-field">
+      <label htmlFor="ms-sources">{t('Source')}</label>
+      <textarea id="ms-sources" ref={ref} rows={2} value={sources} maxLength={4000} onChange={(e) => setSources(e.target.value)} placeholder={t('Registre, acte, archive, témoignage… une par ligne')} />
+    </div>
+  )
+  const notesField = (ref) => (
+    <div className="pz-field">
+      <label htmlFor="ms-notes">{t('Note')}</label>
+      <textarea id="ms-notes" ref={ref} rows={2} value={notes} maxLength={4000} onChange={(e) => setNotes(e.target.value)} />
+    </div>
+  )
+  const chooseMarried = (value) => {
+    setMarried(value)
+    if (!value && endReason === 'divorce') setEndReason('separation')
   }
 
   const title = entry?.milestone ? entry.title : editing ? t('Modifier ce moment') : t('Ajouter à la vie de {name}', { name: shortNameLabel(person) })
@@ -273,116 +346,80 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
         </div>
 
         <form className="ms-form" onSubmit={(e) => { e.preventDefault(); save() }}>
-          {union && (
-            <label className="ms-check ms-married">
-              <input type="checkbox" checked={married} onChange={(e) => { setMarried(e.target.checked); if (!e.target.checked && endReason === 'divorce') setEndReason('separation') }} />
-              {t('C’était un mariage')}
-            </label>
-          )}
-          {withWhen && (
+          {union ? (
             <>
-              {!entry?.milestone && <div className="pz-field">
-                <label htmlFor="ms-what">{t('Quoi ?')}</label>
-                <input id="ms-what" ref={firstFieldRef} value={what} maxLength={120} onChange={(e) => setWhat(e.target.value)} placeholder={t('Service militaire, premier emploi, départ pour Paris…')} />
-                {!editing && (
-                  <div className="ms-chips">
-                    {SUGGESTIONS.map((s) => (
-                      <button key={s.type} type="button" className={`ms-chip${what === s.label ? ' is-on' : ''}`} onClick={() => setWhat(s.label)}>{s.label}</button>
-                    ))}
-                    {canSaveVital && !personDeceased && (
-                      <button type="button" className={`ms-chip${typedDeath ? ' is-on' : ''}`} onClick={() => setWhat(t('Décès'))}>{t('Décès')}</button>
-                    )}
-                  </div>
-                )}
-                {typedDeath && <p className="pz-small ms-hint">{t('La fiche passera en « Décédé(e) », avec cette date et ce lieu.')}</p>}
-              </div>}
-
-              <div className="ms-row">
-                <div className="pz-field ms-year">
-                  <label htmlFor="ms-year">{t('Quand ?')}</label>
-                  <input id="ms-year" ref={union || entryVital ? firstFieldRef : undefined} inputMode="numeric" maxLength={4} value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!yearValid || undefined} disabled={Boolean(day)} />
-                </div>
-                <label className="ms-check">
-                  <input type="checkbox" checked={approx} onChange={(e) => setApprox(e.target.checked)} disabled={Boolean(day) && (Boolean(union) || !endYear)} />
-                  {t('environ')}
-                </label>
-              </div>
-
-              <div className="pz-field">
-                <label htmlFor="ms-place">{t('Où ?')} <span className="ms-optional">{t('facultatif')}</span></label>
-                <input id="ms-place" value={place} maxLength={300} onChange={(e) => setPlace(e.target.value)} placeholder={t('Ville ou adresse')} />
-              </div>
-
-              {union && (
+              <SegmentedChoice options={UNION_KINDS} value={married} onChange={chooseMarried} label={t('Mariage ou union')} />
+              <DateSpanField
+                id="ms-when"
+                label={t('Quand ?')}
+                text={spanText}
+                span={span}
+                readback={span.status === 'ok' ? unionSentence(married, span.start, span.end) : ''}
+                onChange={setSpanText}
+                inputRef={firstFieldRef}
+                placeholder={t('2002, vers 2002, 2002–2005…')}
+              />
+              {spanEnded && (
                 <div className="pz-field">
-                  <label htmlFor="ms-end">{t('Fin de l’union')} <span className="ms-optional">{t('facultatif')}</span></label>
-                  <div className="ms-row">
-                    <input id="ms-end" className="ms-year" inputMode="numeric" maxLength={4} value={endYear} onChange={(e) => setEndYear(e.target.value.replace(/[^0-9]/g, ''))} placeholder={t('Année')} aria-invalid={!endValid || undefined} disabled={Boolean(endDay)} />
-                    <label className="ms-check">
-                      <input type="checkbox" checked={endApprox} onChange={(e) => setEndApprox(e.target.checked)} disabled={Boolean(endDay)} />
-                      {t('environ')}
-                    </label>
-                  </div>
-                  <div className="ms-chips" role="group" aria-label={t('Fin de l’union')}>
+                  <span className="pz-label" id="ms-end-label">{t('Comment ça s’est fini ?')}</span>
+                  <div className="ms-chips" role="group" aria-labelledby="ms-end-label">
                     {UNION_END_CHOICES.filter((choice) => married || !choice.married).map((choice) => (
                       <button key={choice.reason} type="button" className={`ms-chip${endReason === choice.reason ? ' is-on' : ''}`} aria-pressed={endReason === choice.reason} onClick={() => setEndReason((current) => (current === choice.reason ? '' : choice.reason))}>{choice.label}</button>
                     ))}
                   </div>
                 </div>
               )}
+              {fields.isShown('place') && (
+                <div className="pz-field">
+                  <label htmlFor="ms-place">{t('Lieu')}</label>
+                  <input id="ms-place" ref={fields.focusRef('place')} value={place} maxLength={300} onChange={(e) => setPlace(e.target.value)} placeholder={t('Ville ou adresse')} />
+                </div>
+              )}
+              {fields.isShown('media') && mediaField()}
+              {fields.isShown('sources') && sourcesField(fields.focusRef('sources'))}
+              {fields.isShown('notes') && notesField(fields.focusRef('notes'))}
+              <AddLinks links={UNION_LINKS} fields={fields} disabled={busy} />
+            </>
+          ) : (
+            <>
+              {withWhen && (
+                <>
+                  {!entry?.milestone && <div className="pz-field">
+                    <label htmlFor="ms-what">{t('Quoi ?')}</label>
+                    <input id="ms-what" ref={firstFieldRef} value={what} maxLength={120} onChange={(e) => setWhat(e.target.value)} placeholder={t('Service militaire, premier emploi, départ pour Paris…')} />
+                    {!editing && (
+                      <div className="ms-chips">
+                        {SUGGESTIONS.map((s) => (
+                          <button key={s.type} type="button" className={`ms-chip${what === s.label ? ' is-on' : ''}`} onClick={() => setWhat(s.label)}>{s.label}</button>
+                        ))}
+                        {canSaveVital && !personDeceased && (
+                          <button type="button" className={`ms-chip${typedDeath ? ' is-on' : ''}`} onClick={() => setWhat(t('Décès'))}>{t('Décès')}</button>
+                        )}
+                      </div>
+                    )}
+                    {typedDeath && <p className="pz-small ms-hint">{t('La fiche passera en « Décédé(e) », avec cette date et ce lieu.')}</p>}
+                  </div>}
+
+                  <div className="ms-row">
+                    <div className="pz-field ms-year">
+                      <label htmlFor="ms-year">{t('Quand ?')}</label>
+                      <input id="ms-year" ref={entryVital ? firstFieldRef : undefined} inputMode="numeric" maxLength={4} value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!yearValid || undefined} disabled={Boolean(day)} />
+                    </div>
+                    <label className="ms-check">
+                      <input type="checkbox" checked={approx} onChange={(e) => setApprox(e.target.checked)} disabled={Boolean(day) && !endYear} />
+                      {t('environ')}
+                    </label>
+                  </div>
+
+                  <div className="pz-field">
+                    <label htmlFor="ms-place">{t('Où ?')} <span className="ms-optional">{t('facultatif')}</span></label>
+                    <input id="ms-place" value={place} maxLength={300} onChange={(e) => setPlace(e.target.value)} placeholder={t('Ville ou adresse')} />
+                  </div>
+                </>
+              )}
+              {mediaField()}
             </>
           )}
-
-          <div className="pz-field">
-            <span className="pz-label">{t('Souvenirs')} <span className="ms-optional">{t('facultatif')}</span></span>
-            <p className="pz-small ms-hint">{t('Une photo, une vidéo, un enregistrement ou un document, comme un acte en PDF. Ils rejoignent aussi ses souvenirs.')}</p>
-            {(linked.length > 0 || files.length > 0) && (
-              <ul className="ms-files">
-                {linked.map((media) => (
-                  <li key={media.id} className="ms-file">
-                    <FileThumb type={media.type} url={media.url} />
-                    <span className="ms-file-name">{media.label}</span>
-                    <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => toggleLinked(String(media.id))} disabled={busy}>{t('Retirer')}</button>
-                  </li>
-                ))}
-                {files.map((item) => (
-                  <li key={item.key} className="ms-file">
-                    <FileThumb type={item.type} url={item.preview} />
-                    <span className="ms-file-name">{item.file.name}</span>
-                    <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm" onClick={() => removeFile(item.key)} disabled={busy}>{t('Retirer')}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="ms-file-actions">
-              {isAdmin && immichConfigured && <button type="button" className="ms-file-add" disabled={busy} onClick={() => setPickingImmich((value) => !value)}>{t('Depuis Immich')}</button>}
-              <button type="button" ref={milestone && !union && !vital ? firstFieldRef : undefined} className="ms-file-add" onClick={() => fileRef.current?.click()} disabled={busy || !onUploadFile}>
-                <Paperclip size={15} strokeWidth={1.8} />
-                {t('Ajouter un fichier')}
-              </button>
-              {pickable.length > 0 && (
-                <button type="button" className="ms-file-add" aria-expanded={picking} onClick={() => setPicking((v) => !v)} disabled={busy}>
-                  <Images size={15} strokeWidth={1.8} />
-                  {t('Choisir parmi ses souvenirs')}
-                </button>
-              )}
-            </div>
-            {pickingImmich && <ImmichAssetPicker treeId={treeId} token={token} onSelect={(file) => addFiles([file])} onClose={() => setPickingImmich(false)} />}
-            <input ref={fileRef} type="file" accept={ACCEPTED_FILES} multiple hidden onChange={(e) => { addFiles(e.target.files || []); e.target.value = '' }} />
-            {picking && (
-              <div className="ms-pick" role="group" aria-label={t('Souvenirs de {name}', { name: shortNameLabel(person) })}>
-                {pickable.map((media) => {
-                  const on = linkedIds.includes(String(media.id))
-                  return (
-                    <button key={media.id} type="button" className={`ms-pick-item${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => toggleLinked(String(media.id))} title={media.label}>
-                      <FileThumb type={media.type} url={media.url} />
-                      {on && <span className="ms-pick-check"><Check size={12} strokeWidth={3} /></span>}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
 
           {!isAdmin && (
             <div className="pz-field">
@@ -391,35 +428,27 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
             </div>
           )}
 
-          <details className="ms-more" open={hasDetails || (milestone && !union && !vital) ? true : undefined}>
-            <summary>{milestone && !union && !vital ? t('Source et note') : t('Plus de détails')}</summary>
-            <div className="ms-more-body">
-              {withWhen && (
-                <div className="ms-row">
-                  <div className="pz-field">
-                    <label htmlFor="ms-day">{t('Date exacte')}</label>
-                    <input id="ms-day" type="date" value={day} onChange={(e) => { setDay(e.target.value); if (e.target.value) setYear(e.target.value.slice(0, 4)) }} />
+          {!union && (
+            <details className="ms-more" open={hasDetails || (milestone && !vital) ? true : undefined}>
+              <summary>{milestone && !vital ? t('Source et note') : t('Plus de détails')}</summary>
+              <div className="ms-more-body">
+                {withWhen && (
+                  <div className="ms-row">
+                    <div className="pz-field">
+                      <label htmlFor="ms-day">{t('Date exacte')}</label>
+                      <input id="ms-day" type="date" value={day} onChange={(e) => { setDay(e.target.value); if (e.target.value) setYear(e.target.value.slice(0, 4)) }} />
+                    </div>
+                    {!vital && <div className="pz-field ms-year">
+                      <label htmlFor="ms-end">{t('Jusqu’en')}</label>
+                      <input id="ms-end" inputMode="numeric" maxLength={4} value={endYear} onChange={(e) => setEndYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!endValid || undefined} />
+                    </div>}
                   </div>
-                  {union && <div className="pz-field">
-                    <label htmlFor="ms-end-day">{t('Date exacte de fin')}</label>
-                    <input id="ms-end-day" type="date" value={endDay} onChange={(e) => { setEndDay(e.target.value); if (e.target.value) setEndYear(e.target.value.slice(0, 4)) }} />
-                  </div>}
-                  {!union && !vital && <div className="pz-field ms-year">
-                    <label htmlFor="ms-end">{t('Jusqu’en')}</label>
-                    <input id="ms-end" inputMode="numeric" maxLength={4} value={endYear} onChange={(e) => setEndYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!endValid || undefined} />
-                  </div>}
-                </div>
-              )}
-              <div className="pz-field">
-                <label htmlFor="ms-sources">{t('Source')}</label>
-                <textarea id="ms-sources" rows={2} value={sources} maxLength={4000} onChange={(e) => setSources(e.target.value)} placeholder={t('Registre, acte, archive, témoignage… une par ligne')} />
+                )}
+                {sourcesField()}
+                {notesField()}
               </div>
-              <div className="pz-field">
-                <label htmlFor="ms-notes">{t('Note')}</label>
-                <textarea id="ms-notes" rows={2} value={notes} maxLength={4000} onChange={(e) => setNotes(e.target.value)} />
-              </div>
-            </div>
-          </details>
+            </details>
+          )}
 
           {error && <p className="pz-error" role="alert">{error}</p>}
 

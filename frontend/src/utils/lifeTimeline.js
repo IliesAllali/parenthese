@@ -9,6 +9,7 @@ import { t, dateLocale } from '../i18n/index.js'
 import { fullNameLabel, shortNameLabel } from './personName.js'
 import { formatPlace } from './place.js'
 import { ageInYears } from './age.js'
+import { datePhrase, sincePhrase } from './dateInput.js'
 
 const EVENT_LABELS = {
   baptism: t('Baptême'),
@@ -102,6 +103,14 @@ export function unionPeriod({ startYear, endYear, endReason } = {}, stillTogethe
   if (endYear) return t('jusqu’en {end}', { end: endYear })
   if (!startYear) return ''
   return stillTogether && !endReason ? t('depuis {year}', { year: startYear }) : String(startYear)
+}
+
+export function unionSentence(married, start, end) {
+  if (!start) return t('Fin {end}.', { end: datePhrase(end) })
+  if (!end) return married ? t('Mariage {when}.', { when: datePhrase(start) }) : t('En couple {since}.', { since: sincePhrase(start) })
+  return married
+    ? t('Mariage {when}, fin {end}.', { when: datePhrase(start), end: datePhrase(end) })
+    : t('En couple {when}, fin {end}.', { when: datePhrase(start), end: datePhrase(end) })
 }
 
 const isDeceased = (p) => Boolean(p && (p.isAlive === false || p.deathDate || p.deathYear))
