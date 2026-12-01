@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateEntryToText, dateSpanToText, dateWarnings, dateToInputText, datePhrase, formatDigitsAsDate, formatLongDate, isYearOnly, parseDateEntry, parseDateInput, parseDateSpan, sincePhrase } from './dateInput.js'
+import { dateEntryToText, dateSpanToText, dateWarnings, dateToInputText, datePhrase, formatDigitsAsDate, formatLongDate, isYearOnly, keepUnchangedBounds, parseDateEntry, parseDateInput, parseDateSpan, sincePhrase } from './dateInput.js'
 
 describe('saisie d’une date (issue #77)', () => {
   it('une année seule ou une date complète', () => {
@@ -282,5 +282,39 @@ describe('un seul champ pour une date ou une période (feuille du couple)', () =
     expect(sincePhrase({ date: '2005-06-14', precision: null })).toBe('depuis le 14 juin 2005')
     expect(formatLongDate('1898')).toBe('1898')
     expect(formatLongDate('1898-03')).toBe('mars 1898')
+  })
+})
+
+describe('période annoncée et précisions que le champ ne sait pas écrire', () => {
+  const fr = { format: { order: 'dmy', sep: '/' } }
+  const year = (y, precision = null) => ({ date: `${y}-01-01`, precision })
+
+  it('« de … à », « du … au », « dal … al », « von … bis », « from … to »', () => {
+    for (const text of ['de 2002 à 2005', 'De 2002 à 2005', 'dal 2002 al 2005', 'von 2002 bis 2005', 'from 2002 to 2005']) {
+      expect(parseDateSpan(text, fr)).toEqual({ status: 'ok', start: year(2002), end: year(2005) })
+    }
+    expect(parseDateSpan('du 14/06/2002 au 2005', fr)).toEqual({ status: 'ok', start: { date: '2002-06-14', precision: null }, end: year(2005) })
+    expect(parseDateSpan('de vers 2002 à 2005', fr)).toEqual({ status: 'ok', start: year(2002, 'about'), end: year(2005) })
+    for (const text of ['de 2002', 'du –2005', 'de 2005 à 2002']) expect(parseDateSpan(text, fr).status).not.toBe('ok')
+  })
+
+  it('la phrase dit avant, après, depuis, jusqu’en', () => {
+    expect(datePhrase(year(1900, 'before'))).toBe('avant 1900')
+    expect(datePhrase(year(1900, 'after'))).toBe('après 1900')
+    expect(datePhrase(year(1900, 'between'))).toBe('après 1900')
+    expect(datePhrase(year(1900, 'from'))).toBe('depuis 1900')
+    expect(datePhrase(year(1900, 'to'))).toBe('jusqu’en 1900')
+    expect(datePhrase(year(1900, 'calculated'))).toBe('vers 1900')
+    expect(sincePhrase(year(1900, 'before'))).toBe('avant 1900')
+  })
+
+  it('une borne inchangée se reconnaît malgré une précision que le champ réécrit', () => {
+    const span = parseDateSpan('1900–vers 1920', fr)
+    expect(keepUnchangedBounds(span, year(1900, 'before'), year(1920, 'estimated'))).toEqual({
+      start: year(1900, 'before'), end: year(1920, 'estimated'), startChanged: false, endChanged: false,
+    })
+    expect(keepUnchangedBounds(parseDateSpan('1900', fr), { date: '1900', precision: null }, null)).toMatchObject({ startChanged: false, endChanged: false })
+    expect(keepUnchangedBounds(parseDateSpan('1901', fr), year(1900), null)).toMatchObject({ start: year(1901), startChanged: true, endChanged: false })
+    expect(keepUnchangedBounds(parseDateSpan('2005–2002', fr), null, null)).toBeNull()
   })
 })

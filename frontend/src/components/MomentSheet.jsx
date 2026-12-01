@@ -18,6 +18,7 @@ import SegmentedChoice from './SegmentedChoice.jsx'
 import DateSpanField from './DateSpanField.jsx'
 import AddLinks from './AddLinks.jsx'
 import { useRevealedFields } from '../hooks/useRevealedFields.js'
+import { endReasonFor, unionUpdate } from '../utils/unionEdit.js'
 
 const SUGGESTIONS = [
   { label: t('Baptême'), type: 'baptism' },
@@ -50,7 +51,6 @@ const DEATH_WORDS = new Set([foldWord(t('Décès')), 'deces'])
 const yearOf = (value) => String(value ?? '').match(/^(\d{4})/)?.[1] || ''
 const exactDay = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? '')) && !String(value).endsWith('-01-01') ? value : '')
 const boundOf = (date, precision) => (date ? { date, precision: precision || null } : null)
-const sentPrecision = (bound) => (bound?.precision === 'about' ? 'about' : null)
 
 function FileThumb({ type, url }) {
   if (type === 'photo' && url) return <img src={url} alt="" />
@@ -88,11 +88,13 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     approx: ['about', 'estimated', 'calculated', 'between'].includes(dated?.datePrecision),
   }))
   const [endYear, setEndYear] = useState(() => yearOf(event?.dateEnd))
-  const [initialSpanText] = useState(() => (union ? dateSpanToText(boundOf(union.startDate, union.startDatePrecision), boundOf(union.endDate, union.endDatePrecision)) : ''))
-  const [spanText, setSpanText] = useState(initialSpanText)
+  const [spanText, setSpanText] = useState(() => (union ? dateSpanToText(boundOf(union.startDate, union.startDatePrecision), boundOf(union.endDate, union.endDatePrecision)) : ''))
   const span = parseDateSpan(spanText, { allowMonth: false })
   const spanEnded = span.status === 'ok' && Boolean(span.end)
   const [endReason, setEndReason] = useState(() => union?.endReason || '')
+  const [spanError, setSpanError] = useState(false)
+  const unionEdit = union ? unionUpdate({ union, span, married, endReason, place }) : null
+  const reasonShown = spanEnded || Boolean(union?.endReason)
   const [sources, setSources] = useState(event?.sources || '')
   const [notes, setNotes] = useState(event?.notes || '')
   const [linkedIds, setLinkedIds] = useState(() => (entry?.mediaIds || []).map(String))
@@ -191,6 +193,11 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
 
   const save = async () => {
     if (!canSave) return
+    if (union && !unionEdit) {
+      setSpanError(true)
+      firstFieldRef.current?.focus()
+      return
+    }
     setBusy(true)
     setError('')
     try {
@@ -202,19 +209,9 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
         if (Object.keys(changes).length > 0) await onVitalSave(changes)
       }
       if (union) {
-        const unionType = married ? 'mariage' : 'union'
-        const typed = span.status === 'ok' || span.status === 'empty' ? span : null
-        const datesChanged = Boolean(typed) && spanText.trim() !== initialSpanText
-        const start = datesChanged ? typed.start?.date || null : union.startDate || null
-        const end = datesChanged ? typed.end?.date || null : union.endDate || null
-        const reason = end ? endReason || null : datesChanged ? null : union.endReason || null
-        await updateUnion(treeId, union.id, {
-          unionType,
-          startPlace: place.trim() || null,
-          ...(datesChanged ? { startDate: start, startDatePrecision: sentPrecision(typed.start), endDate: end, endDatePrecision: sentPrecision(typed.end) } : {}),
-          ...(reason !== (union.endReason || null) ? { endReason: reason } : {}),
-        }, token)
-        onUnionSaved?.(union.id, { unionType, startYear: start ? Number(start.slice(0, 4)) : null, endYear: end ? Number(end.slice(0, 4)) : null, endReason: reason })
+        const { payload, startYear, endYear, reason } = unionEdit
+        await updateUnion(treeId, union.id, payload, token)
+        onUnionSaved?.(union.id, { unionType: payload.unionType, startYear, endYear, endReason: reason })
       }
       const extras = Boolean(sources.trim() || notes.trim() || linkedIds.length || files.length)
       const needsRow = union ? married || extras : vital ? extras : true
@@ -328,7 +325,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   )
   const chooseMarried = (value) => {
     setMarried(value)
-    if (!value && endReason === 'divorce') setEndReason('separation')
+    setEndReason((current) => endReasonFor(value, current))
   }
 
   const title = entry?.milestone ? entry.title : editing ? t('Modifier ce moment') : t('Ajouter à la vie de {name}', { name: shortNameLabel(person) })
@@ -354,12 +351,13 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
                 label={t('Quand ?')}
                 text={spanText}
                 span={span}
-                readback={span.status === 'ok' ? unionSentence(married, span.start, span.end) : ''}
-                onChange={setSpanText}
+                readback={span.status === 'ok' && unionEdit ? unionSentence(married, unionEdit.bounds.start, unionEdit.bounds.end) : ''}
+                onChange={(value) => { setSpanError(false); setSpanText(value) }}
+                showError={spanError}
                 inputRef={firstFieldRef}
                 placeholder={t('2002, vers 2002, 2002–2005…')}
               />
-              {spanEnded && (
+              {reasonShown && (
                 <div className="pz-field">
                   <span className="pz-label" id="ms-end-label">{t('Comment ça s’est fini ?')}</span>
                   <div className="ms-chips" role="group" aria-labelledby="ms-end-label">

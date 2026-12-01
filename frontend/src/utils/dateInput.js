@@ -205,8 +205,18 @@ export function formatLongDate(value) {
 const ABOUT_PRECISIONS = ['about', 'estimated', 'calculated']
 const shownPrecision = (precision) => (ABOUT_PRECISIONS.includes(precision) ? 'about' : precision === 'month' ? 'month' : null)
 
+function wordedPhrase(precision, year) {
+  if (precision === 'before') return t('avant {year}', { year })
+  if (precision === 'after' || precision === 'between') return t('après {year}', { year })
+  if (precision === 'from') return t('depuis {year}', { year })
+  if (precision === 'to') return t('jusqu’en {year}', { year })
+  return ''
+}
+
 export function datePhrase({ date, precision }) {
   const year = String(date).slice(0, 4)
+  const worded = wordedPhrase(precision, year)
+  if (worded) return worded
   const shown = shownPrecision(precision)
   if (shown === 'about') return t('vers {year}', { year })
   if (shown === 'month') return t('en {date}', { date: formatLongDate(String(date).slice(0, 7)) })
@@ -216,6 +226,8 @@ export function datePhrase({ date, precision }) {
 
 export function sincePhrase({ date, precision }) {
   const year = String(date).slice(0, 4)
+  const worded = wordedPhrase(precision, year)
+  if (worded) return worded
   const shown = shownPrecision(precision)
   if (shown === 'about') return t('depuis environ {year}', { year })
   if (shown === 'month') return t('depuis {date}', { date: formatLongDate(String(date).slice(0, 7)) })
@@ -224,6 +236,7 @@ export function sincePhrase({ date, precision }) {
 }
 
 const SPAN_SEPARATORS = /\s*[–—-]\s*|\s+(?:à|au|a|to|until|bis|al)\s+|\s*[至到]\s*/giu
+const SPAN_PREFIX = /^(?:de|du|dal|von|vom|from)\s+/iu
 
 function spanSplits(raw) {
   return [...raw.matchAll(SPAN_SEPARATORS)].map((m) => [raw.slice(0, m.index), raw.slice(m.index + m[0].length)])
@@ -244,7 +257,9 @@ export function parseDateSpan(text, { allowMonth = true, format = dateFormat } =
   }
   const single = bound(raw)
   if (single) return { status: 'ok', start: single, end: null }
-  for (const [left, right] of spanSplits(raw)) {
+  const unprefixed = raw.replace(SPAN_PREFIX, '')
+  const splits = unprefixed === raw ? spanSplits(raw) : spanSplits(unprefixed).filter(([left]) => left.trim())
+  for (const [left, right] of splits) {
     const end = bound(right)
     const start = left.trim() ? bound(left) : null
     if (!end || start === undefined) continue
@@ -257,4 +272,23 @@ export function dateSpanToText(start, end, format = dateFormat) {
   const text = (bound) => (bound?.date ? dateEntryToText(bound.date, shownPrecision(bound.precision), format) : '')
   const last = text(end)
   return last ? `${text(start)}–${last}` : text(start)
+}
+
+const storedDay = (value) => (/^\d{4}$/.test(String(value)) ? `${value}-01-01` : String(value).slice(0, 10))
+
+function sameBound(typed, stored) {
+  if (!typed || !stored?.date) return !typed && !stored?.date
+  return typed.date === storedDay(stored.date) && (typed.precision || null) === shownPrecision(stored.precision)
+}
+
+export function keepUnchangedBounds(span, start, end) {
+  if (span.status !== 'ok' && span.status !== 'empty') return null
+  const startKept = sameBound(span.start, start)
+  const endKept = sameBound(span.end, end)
+  return {
+    start: startKept ? (start?.date ? start : null) : span.start,
+    end: endKept ? (end?.date ? end : null) : span.end,
+    startChanged: !startKept,
+    endChanged: !endKept,
+  }
 }

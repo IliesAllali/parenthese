@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import MomentSheet from './MomentSheet.jsx'
+import DateSpanField from './DateSpanField.jsx'
+import { parseDateSpan } from '../utils/dateInput.js'
 
 vi.mock('react-dom', async (importOriginal) => ({ ...(await importOriginal()), createPortal: (node) => node }))
 vi.stubGlobal('document', { body: null })
@@ -82,6 +84,29 @@ describe('feuille du couple', () => {
     expect(html).toContain('>Séparation<')
     expect(html).not.toContain('>Divorce<')
     expect(render(unionEntry({ married: false, startDate: '1998-01-01', startDatePrecision: 'estimated' }))).toContain('En couple depuis environ 1998.')
+  })
+})
+
+describe('feuille du couple : ce qui ne se perd pas', () => {
+  it('une raison sans date de fin reste visible et choisie', () => {
+    const html = render(unionEntry({ startDate: '2002-01-01', endReason: 'divorce' }))
+    expect(html).toContain('Comment ça s’est fini ?')
+    expect(html).toMatch(/aria-pressed="true"[^>]*>Divorce</)
+  })
+
+  it('la relecture dit une précision que le champ écrit en année nue', () => {
+    const html = render(unionEntry({ startDate: '1900-01-01', startDatePrecision: 'before' }))
+    expect(html).toContain('value="1900"')
+    expect(html).toContain('Mariage avant 1900.')
+  })
+
+  it('le message d’une date illisible s’affiche dès qu’on tente d’enregistrer', () => {
+    const field = (text, showError) => renderToStaticMarkup(<DateSpanField id="w" label="Quand ?" text={text} span={parseDateSpan(text)} readback="" onChange={noop} showError={showError} />)
+    expect(field('2005–2002', true)).toContain('La fin est avant le début.')
+    expect(field('2005–2002', true)).toContain('aria-invalid="true"')
+    expect(field('bientôt', true)).toContain('Je n’ai pas compris cette date.')
+    expect(field('2005–2002', false)).not.toContain('La fin est avant le début.')
+    expect(field('2002', true)).not.toContain('aria-invalid')
   })
 })
 
