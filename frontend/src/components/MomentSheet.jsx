@@ -29,6 +29,11 @@ const SUGGESTIONS = [
   { label: t('Service militaire'), type: 'military' },
   { label: t('Retraite'), type: 'retirement' },
 ]
+const UNION_END_CHOICES = [
+  { reason: 'divorce', label: t('Divorce'), married: true },
+  { reason: 'separation', label: t('Séparation') },
+  { reason: 'death', label: t('Décès') },
+]
 const ACCEPTED_FILES = 'image/*,video/*,audio/*,application/pdf'
 const FILE_ICONS = { video: Play, audio: Mic, document: FileText }
 
@@ -78,7 +83,10 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
     year: yearOf(dated?.date), day: exactDay(dated?.date), place: dated?.place || '',
     approx: ['about', 'estimated', 'calculated', 'between'].includes(dated?.datePrecision),
   }))
-  const [endYear, setEndYear] = useState(() => yearOf(event?.dateEnd))
+  const [endYear, setEndYear] = useState(() => yearOf(union ? union.endDate : event?.dateEnd))
+  const [endDay, setEndDay] = useState(() => exactDay(union?.endDate))
+  const [endApprox, setEndApprox] = useState(() => ['about', 'estimated', 'calculated'].includes(union?.endDatePrecision))
+  const [endReason, setEndReason] = useState(() => union?.endReason || '')
   const [sources, setSources] = useState(event?.sources || '')
   const [notes, setNotes] = useState(event?.notes || '')
   const [linkedIds, setLinkedIds] = useState(() => (entry?.mediaIds || []).map(String))
@@ -100,7 +108,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
   const firstFieldRef = useRef(null)
   const created = useRef(null)
   const fileRef = useRef(null)
-  const hasDetails = Boolean(day || endYear || sources || notes)
+  const hasDetails = Boolean(day || endDay || (!union && endYear) || sources || notes)
   // Les champs « Quand ? » et « Où ? » : un moment à soi, un couple, une naissance ou un décès
   const withWhen = !milestone || Boolean(union) || Boolean(vital)
 
@@ -193,9 +201,13 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       }
       if (union) {
         const start = day || (year ? `${year}-01-01` : null)
+        const end = endDay || (endYear ? `${endYear}-01-01` : null)
         const unionType = married ? 'mariage' : 'union'
-        await updateUnion(treeId, union.id, { unionType, startDate: start, startDatePrecision: start && approx && !day ? 'about' : null, startPlace: place.trim() || null }, token)
-        onUnionSaved?.(union.id, { unionType, startYear: start ? Number(start.slice(0, 4)) : null })
+        await updateUnion(treeId, union.id, {
+          unionType, startDate: start, startDatePrecision: start && approx && !day ? 'about' : null, startPlace: place.trim() || null,
+          endDate: end, endDatePrecision: end && endApprox && !endDay ? 'about' : null, endReason: endReason || null,
+        }, token)
+        onUnionSaved?.(union.id, { unionType, startYear: start ? Number(start.slice(0, 4)) : null, endYear: end ? Number(end.slice(0, 4)) : null, endReason: endReason || null })
       }
       // Un couple sans mariage ni extras, une naissance ou un décès sans extras : leur date est sur le couple ou la fiche
       const extras = Boolean(sources.trim() || notes.trim() || linkedIds.length || files.length)
@@ -263,7 +275,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
         <form className="ms-form" onSubmit={(e) => { e.preventDefault(); save() }}>
           {union && (
             <label className="ms-check ms-married">
-              <input type="checkbox" checked={married} onChange={(e) => setMarried(e.target.checked)} />
+              <input type="checkbox" checked={married} onChange={(e) => { setMarried(e.target.checked); if (!e.target.checked && endReason === 'divorce') setEndReason('separation') }} />
               {t('C’était un mariage')}
             </label>
           )}
@@ -291,7 +303,7 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
                   <input id="ms-year" ref={union || entryVital ? firstFieldRef : undefined} inputMode="numeric" maxLength={4} value={year} onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!yearValid || undefined} disabled={Boolean(day)} />
                 </div>
                 <label className="ms-check">
-                  <input type="checkbox" checked={approx} onChange={(e) => setApprox(e.target.checked)} disabled={Boolean(day) && !endYear} />
+                  <input type="checkbox" checked={approx} onChange={(e) => setApprox(e.target.checked)} disabled={Boolean(day) && (Boolean(union) || !endYear)} />
                   {t('environ')}
                 </label>
               </div>
@@ -300,6 +312,24 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
                 <label htmlFor="ms-place">{t('Où ?')} <span className="ms-optional">{t('facultatif')}</span></label>
                 <input id="ms-place" value={place} maxLength={300} onChange={(e) => setPlace(e.target.value)} placeholder={t('Ville ou adresse')} />
               </div>
+
+              {union && (
+                <div className="pz-field">
+                  <label htmlFor="ms-end">{t('Fin de l’union')} <span className="ms-optional">{t('facultatif')}</span></label>
+                  <div className="ms-row">
+                    <input id="ms-end" className="ms-year" inputMode="numeric" maxLength={4} value={endYear} onChange={(e) => setEndYear(e.target.value.replace(/[^0-9]/g, ''))} placeholder={t('Année')} aria-invalid={!endValid || undefined} disabled={Boolean(endDay)} />
+                    <label className="ms-check">
+                      <input type="checkbox" checked={endApprox} onChange={(e) => setEndApprox(e.target.checked)} disabled={Boolean(endDay)} />
+                      {t('environ')}
+                    </label>
+                  </div>
+                  <div className="ms-chips" role="group" aria-label={t('Fin de l’union')}>
+                    {UNION_END_CHOICES.filter((choice) => married || !choice.married).map((choice) => (
+                      <button key={choice.reason} type="button" className={`ms-chip${endReason === choice.reason ? ' is-on' : ''}`} aria-pressed={endReason === choice.reason} onClick={() => setEndReason((current) => (current === choice.reason ? '' : choice.reason))}>{choice.label}</button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
 
@@ -370,6 +400,10 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
                     <label htmlFor="ms-day">{t('Date exacte')}</label>
                     <input id="ms-day" type="date" value={day} onChange={(e) => { setDay(e.target.value); if (e.target.value) setYear(e.target.value.slice(0, 4)) }} />
                   </div>
+                  {union && <div className="pz-field">
+                    <label htmlFor="ms-end-day">{t('Date exacte de fin')}</label>
+                    <input id="ms-end-day" type="date" value={endDay} onChange={(e) => { setEndDay(e.target.value); if (e.target.value) setEndYear(e.target.value.slice(0, 4)) }} />
+                  </div>}
                   {!union && !vital && <div className="pz-field ms-year">
                     <label htmlFor="ms-end">{t('Jusqu’en')}</label>
                     <input id="ms-end" inputMode="numeric" maxLength={4} value={endYear} onChange={(e) => setEndYear(e.target.value.replace(/\D/g, ''))} placeholder={t('Année')} aria-invalid={!endValid || undefined} />

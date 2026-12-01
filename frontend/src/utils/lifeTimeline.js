@@ -95,6 +95,24 @@ export function describeDate(date, end, precision) {
   }
 }
 
+export const UNION_END_REASONS = ['divorce', 'separation', 'death']
+
+export function unionPeriod({ startYear, endYear, endReason } = {}, stillTogether = false) {
+  if (startYear && endYear) return startYear === endYear ? String(startYear) : `${startYear}–${endYear}`
+  if (endYear) return t('jusqu’en {end}', { end: endYear })
+  if (!startYear) return ''
+  return stillTogether && !endReason ? t('depuis {year}', { year: startYear }) : String(startYear)
+}
+
+const isDeceased = (p) => Boolean(p && (p.isAlive === false || p.deathDate || p.deathYear))
+
+export const bothAlive = (person, partner) => Boolean(partner) && !isDeceased(person) && !isDeceased(partner)
+
+const UNION_END_LABELS = {
+  divorce: t('Divorce'),
+  separation: t('Séparation'),
+}
+
 // Âge à une date, au jour près quand les deux dates sont complètes (#198), sinon à l'année
 const ageAt = (birth, end) => {
   const age = ageInYears(birth, end || null)
@@ -158,18 +176,17 @@ export function buildLifeTimeline(person, family = {}, life = null) {
   for (const union of family.unions || []) {
     const detail = lifeUnions.get(String(union.id)) || {}
     const year = yearOf(detail.startDate) ?? union.startYear
+    const endYear = yearOf(detail.endDate) ?? union.endYear ?? null
+    const endReason = detail.endReason ?? union.endReason ?? null
     const partnerName = union.partner ? fullNameLabel(union.partner) : t('Conjoint inconnu')
     const place = formatPlace(detail.startPlace || '')
     const extra = sourcesOf('marriage', union.id)
-    // Union sans date : à sa place logique, juste avant le premier enfant du couple, sinon avant la fin de
-    // l'union ou le décès du conjoint. Aucune année n'est inventée, la colonne reste vide.
     const childIds = new Set((union.childIds || []).map(String))
     const childYears = (family.children || []).filter((c) => childIds.has(String(c.id))).map((c) => yearOf(c.birthDate) ?? c.birthYear).filter(within)
     const partnerDeath = union.partner ? yearOf(union.partner.deathDate) ?? union.partner.deathYear : null
-    const anchor = year ? null : (childYears.length ? Math.min(...childYears) : null) ?? union.endYear ?? (within(partnerDeath) ? partnerDeath : null)
-    // Un couple naît « mariage » par défaut dès qu'un enfant a deux parents : « Mariage » seulement quand c'est
-    // dit (une date, un lieu, des documents de mariage), sinon « En couple avec », qui vaut pour toutes les familles
+    const anchor = year ? null : (childYears.length ? Math.min(...childYears) : null) ?? endYear ?? (within(partnerDeath) ? partnerDeath : null)
     const married = union.unionType !== 'union' && Boolean(year || detail.startPlace || extra)
+    const period = endYear || (bothAlive(person, union.partner) && !endReason) ? unionPeriod({ startYear: year, endYear, endReason }, true) : ''
     out.push({
       key: `union-${union.id}`, year, sortYear: anchor, order: year ? 2 : 1, kind: 'mile',
       title: married ? t('Mariage avec {name}', { name: partnerName }) : t('En couple avec {name}', { name: partnerName }),
@@ -177,20 +194,24 @@ export function buildLifeTimeline(person, family = {}, life = null) {
       union: {
         id: union.id, married, startDate: detail.startDate || (year ? String(year) : ''),
         startDatePrecision: detail.startDatePrecision || null, startPlace: detail.startPlace || '',
+        endDate: detail.endDate || (endYear ? String(endYear) : ''), endDatePrecision: detail.endDatePrecision || null, endReason,
       },
       meta: year
-        ? joinMeta(place, detail.startDatePrecision ? describeDate(detail.startDate, null, detail.startDatePrecision) : '', ageAt(birthDate, detail.startDate || year))
-        : joinMeta(place, t('date inconnue')),
+        ? joinMeta(place, detail.startDatePrecision ? describeDate(detail.startDate, null, detail.startDatePrecision) : '', period, ageAt(birthDate, detail.startDate || year))
+        : joinMeta(place, period || t('date inconnue')),
       note: extra?.notes || '', sources: extra?.sources || '',
       ...milestoneFields(extra, { type: 'marriage', unionId: union.id }),
     })
     const hasEndEvent = events.some((e) => String(e.unionId) === String(union.id) && ['divorce', 'annulment'].includes(e.type))
-    if (union.endYear && !hasEndEvent) {
-      out.push({ key: `union-end-${union.id}`, year: union.endYear, order: 3, kind: 'minor', title: t('Fin de l’union avec {name}', { name: String(union.partner?.firstName ?? '').trim() || partnerName }), meta: ageAt(birthDate, union.endYear) })
+    const endedByPartnerDeath = endReason === 'death' && within(partnerDeath) && (!endYear || endYear === partnerDeath)
+    if (endYear && !hasEndEvent && !endedByPartnerDeath) {
+      const firstName = String(union.partner?.firstName ?? '').trim() || partnerName
+      const title = UNION_END_LABELS[endReason] ? `${UNION_END_LABELS[endReason]} (${firstName})` : t('Fin de l’union avec {name}', { name: firstName })
+      const endDate = detail.endDate || endYear
+      out.push({ key: `union-end-${union.id}`, year: endYear, order: 3, kind: 'minor', title, meta: joinMeta(detail.endDatePrecision ? describeDate(detail.endDate, null, detail.endDatePrecision) : dayMonth(detail.endDate), ageAt(birthDate, endDate)) })
     }
-    if (union.partner && within(yearOf(union.partner.deathDate) ?? union.partner.deathYear)) {
-      const year2 = yearOf(union.partner.deathDate) ?? union.partner.deathYear
-      out.push({ key: `partner-death-${union.id}`, year: year2, order: 4, kind: 'fam', title: t('Décès de {name}', { name: shortNameLabel(union.partner) }), link: linkTo(union.partner) })
+    if (union.partner && within(partnerDeath)) {
+      out.push({ key: `partner-death-${union.id}`, year: partnerDeath, order: 4, kind: 'fam', title: t('Décès de {name}', { name: shortNameLabel(union.partner) }), link: linkTo(union.partner) })
     }
   }
 

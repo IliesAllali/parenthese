@@ -480,4 +480,9 @@ export default {
   "La photo est supprimée. Elle était aussi sur la fiche de {names}.": "Das Foto ist gelöscht. Es war auch auf der Seite von {names}.",
   "Cette date est dans le futur": "Dieses Datum liegt in der Zukunft",
   "Le décès est avant la naissance": "Der Tod liegt vor der Geburt",
+  "Séparation": "Trennung",
+  "Fin de l’union": "Ende der Partnerschaft",
+  "Date exacte de fin": "Genaues Enddatum",
+  "divorce": "Scheidung",
+  "séparation": "Trennung",
 }

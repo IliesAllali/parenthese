@@ -488,4 +488,9 @@ export default {
   "La photo est supprimée. Elle était aussi sur la fiche de {names}.": "The photo is deleted. It was also on {names}’s page.",
   "Cette date est dans le futur": "This date is in the future",
   "Le décès est avant la naissance": "The death is before the birth",
+  "Séparation": "Separation",
+  "Fin de l’union": "End of the relationship",
+  "Date exacte de fin": "Exact end date",
+  "divorce": "divorce",
+  "séparation": "separation",
 }

@@ -478,4 +478,9 @@ export default {
   "La photo est supprimée. Elle était aussi sur la fiche de {names}.": 'La foto è stata eliminata. Era presente anche nella scheda di {names}.',
   "Cette date est dans le futur": 'Questa data è nel futuro',
   "Le décès est avant la naissance": 'Il decesso è precedente alla nascita',
+  "Séparation": "Separazione",
+  "Fin de l’union": "Fine dell’unione",
+  "Date exacte de fin": "Data esatta di fine",
+  "divorce": "divorzio",
+  "séparation": "separazione",
 }

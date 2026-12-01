@@ -487,5 +487,9 @@ export default {
   "La photo est supprimée. Elle était aussi sur la fiche de {names}.": "照片已删除。它之前也在{names}的档案中出现。",
   "Cette date est dans le futur": "这个日期在未来",
   "Le décès est avant la naissance": "死亡日期早于出生日期",
+  "Séparation": "分居",
+  "Fin de l’union": "关系结束",
+  "Date exacte de fin": "确切结束日期",
+  "divorce": "离婚",
+  "séparation": "分居",
 }
-
