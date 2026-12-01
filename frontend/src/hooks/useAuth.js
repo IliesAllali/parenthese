@@ -54,6 +54,11 @@ export function useAuth() {
   const authenticated = Boolean(userAuth.token)
   const provisional = authenticated && userAuth.user?.provisional === true
 
+  const clearAccountErrors = () => {
+    setAccountError('')
+    setProviderError('')
+  }
+
   const refreshAccountProfile = async (token) => {
     try {
       const response = await fetchAccountProfile(token)
@@ -102,8 +107,7 @@ export function useAuth() {
   const signIn = async (request, measure) => {
     const wasProvisional = loadUserProfile()?.provisional === true
     setAccountLoading(true)
-    setAccountError('')
-    setProviderError('')
+    clearAccountErrors()
 
     try {
       const result = await request()
@@ -125,8 +129,7 @@ export function useAuth() {
 
   const handleRegister = async (firstName, email, password, invitationToken) => {
     setAccountLoading(true)
-    setAccountError('')
-    setProviderError('')
+    clearAccountErrors()
 
     try {
       const result = await registerUser(firstName, email, password, invitationToken)
@@ -170,8 +173,7 @@ export function useAuth() {
 
   const handleKeep = async (email, password, keepReason = 'menu') => {
     setAccountLoading(true)
-    setAccountError('')
-    setProviderError('')
+    clearAccountErrors()
     try {
       const result = await keepProvisionalAccount(userAuth.token, email, password)
       await openSession(result.token, { ...(userAuth.user || {}), ...result.user }, { method: 'password', keepReason })
@@ -188,8 +190,7 @@ export function useAuth() {
   const handleLogout = async () => {
     const token = userAuth.token
     setAccountLoading(true)
-    setAccountError('')
-    setProviderError('')
+    clearAccountErrors()
 
     try {
       if (token) {
@@ -255,6 +256,7 @@ export function useAuth() {
     accountLoading, setAccountLoading,
     accountError, setAccountError,
     providerError, setProviderError,
+    clearAccountErrors,
     authenticated,
     provisional,
     loadAccountTrees,

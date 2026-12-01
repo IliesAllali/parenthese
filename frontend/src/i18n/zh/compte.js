@@ -48,7 +48,7 @@ export default {
   "Le fournisseur de connexion ne répond pas. Réessayez dans un moment.": "登录提供方没有响应。稍后再试。",
   "Le fournisseur de connexion": "登录提供方",
   "{name} a refusé la connexion. Votre compte n'a peut-être pas accès à cette instance.": "{name} 拒绝了登录。你的账户可能无权访问此实例。",
-  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant, le secret et l'adresse de retour du client.": "{name} 无法识别 Parenthèse。请托管此实例的人检查客户端 ID、密钥和回调地址。",
+  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} 无法识别 Parenthèse。请托管此实例的人检查客户端 ID 和密钥。",
   "La connexion n'a pas abouti. Réessayez.": "登录失败。请重试。",
   "Vos *arbres*": "你的*家谱树*",
   "Ouvrez un arbre, ou commencez celui d'une autre branche de la famille.": "打开一棵家谱树，或从家庭的另一分支开始创建。",

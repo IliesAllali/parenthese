@@ -159,7 +159,7 @@ export function getAccountErrorMessage(error, providerName = '') {
   }
 
   if (errorCode === 'oidc_client_rejected') {
-    return t("{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant, le secret et l'adresse de retour du client.", { name: providerName || t('Le fournisseur de connexion') })
+    return t("{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.", { name: providerName || t('Le fournisseur de connexion') })
   }
 
   if (errorCode === 'oidc_failed' || errorCode === 'invalid_handoff') {

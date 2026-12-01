@@ -45,7 +45,7 @@ export default {
   "Le fournisseur de connexion ne répond pas. Réessayez dans un moment.": 'Il fornitore di accesso non risponde. Riprova tra poco.',
   "Le fournisseur de connexion": "Il fornitore di accesso",
   "{name} a refusé la connexion. Votre compte n'a peut-être pas accès à cette instance.": "{name} ha rifiutato l'accesso. Forse il tuo account non ha accesso a questa istanza.",
-  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant, le secret et l'adresse de retour du client.": "{name} non riconosce Parenthèse. Chi ospita questa istanza deve controllare l'ID client, il secret e l'URI di reindirizzamento.",
+  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} non riconosce Parenthèse. Chi ospita questa istanza deve controllare l'ID client e il secret.",
   "La connexion n'a pas abouti. Réessayez.": 'Accesso non riuscito. Riprova.',
   "Vos *arbres*": 'I tuoi *alberi*',
   "Ouvrez un arbre, ou commencez celui d'une autre branche de la famille.": 'Apri un albero oppure crea quello di un altro ramo della famiglia.',

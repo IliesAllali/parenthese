@@ -48,7 +48,7 @@ export default {
   "Le fournisseur de connexion ne répond pas. Réessayez dans un moment.": "Der Anmeldedienst antwortet nicht. Versuch es gleich noch einmal.",
   "Le fournisseur de connexion": "Der Anmeldedienst",
   "{name} a refusé la connexion. Votre compte n'a peut-être pas accès à cette instance.": "{name} hat die Anmeldung abgelehnt. Dein Konto hat vielleicht keinen Zugang zu dieser Instanz.",
-  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant, le secret et l'adresse de retour du client.": "{name} erkennt Parenthèse nicht. Wer diese Instanz betreibt, muss Client-ID, Secret und Redirect-URI prüfen.",
+  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} erkennt Parenthèse nicht. Wer diese Instanz betreibt, muss Client-ID und Secret prüfen.",
   "La connexion n'a pas abouti. Réessayez.": "Die Anmeldung hat nicht geklappt. Versuch es noch einmal.",
   "Vos *arbres*": "Deine *Stammbäume*",
   "Ouvrez un arbre, ou commencez celui d'une autre branche de la famille.": "Öffne einen Stammbaum oder beginne einen für einen anderen Zweig der Familie.",

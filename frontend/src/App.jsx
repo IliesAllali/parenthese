@@ -2855,6 +2855,7 @@ function App() {
         if (!signedIn) await authOptionsReady
         if (!active) return
         if (!signedIn && auth.restoreUserProfile?.()?.provisional === true && auth.restoreUserToken()) {
+          auth.clearAccountErrors()
           pendingKeepRef.current = {
             reason: OIDC_KEEP_REASON || 'menu',
             error: getAccountErrorMessage({ payload: { error: OIDC_RETURN.error || 'oidc_failed' } }, providerName),
@@ -3096,7 +3097,7 @@ function App() {
   const handleUseDemo = () => {
     setTreeNotFound(false)
     tree.handleUseDemo()
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     setAccountPanelVisible(false)
     setTreeWizardVisible(false)
     media.resetMediaManager()
@@ -3208,7 +3209,7 @@ function App() {
     setPendingSharedTreeName(pendingSharedTreeRef.current?.treeName || '')
     setTreeNotFound(false)
     tree.setGateError('')
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     setAccountPanelVisible(false)
     const entryMode = mode === 'register' && registrationOpen ? 'register' : 'login'
     setAccountEntryMode(entryMode)
@@ -3221,7 +3222,7 @@ function App() {
   }
 
   const handleBackToTree = () => {
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     setAccountFromTree(false)
     tree.setBootState('ready')
   }
@@ -3229,7 +3230,7 @@ function App() {
   const handleBackToAccess = () => {
     setAccountFromTree(false)
     setTreeNotFound(false)
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     setAccountPanelVisible(false)
     setAccountEntryMode('login')
     tree.setGateError('')
@@ -3343,7 +3344,7 @@ function App() {
     }
 
     auth.setAccountLoading(true)
-    auth.setAccountError('')
+    auth.clearAccountErrors()
 
     try {
       const treeInfo = auth.accountTrees.find((candidate) => String(candidate.id) === String(treeId))
@@ -3359,7 +3360,7 @@ function App() {
   }
 
   const handleOpenTreeWizard = () => {
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     openTreeWizard(tree.bootState === 'account' ? 'account' : 'menu')
   }
 
@@ -3370,7 +3371,7 @@ function App() {
 
     setTreeWizardLoading(true)
     auth.setAccountLoading(true)
-    auth.setAccountError('')
+    auth.clearAccountErrors()
     const method = payload.gedcomFile ? 'gedcom' : 'manual'
     const start = auth.userAuth.token && !auth.provisional ? 'account' : 'provisional'
     const createFailed = (stage, error = null) => trackAppEvent('tree_create_failed', { method, start, stage, error: error ? toErrorCode(error) : stage })
@@ -3523,12 +3524,11 @@ function App() {
     handleOpenContributionPanel(from)
   }
 
-  // La session de compte remplace la session provisoire, que le serveur ferme : l'arbre ouvert prend le nouveau
-  // jeton, puis l'envoi reprend au rendu suivant, avec lui
   const shareAfterKeepRef = useRef(false)
   const handleKeepTree = async (email, password) => {
     const reason = keepSheet?.reason
     answerKeepPrompt('password')
+    setKeepSheet((current) => (current ? { ...current, error: '' } : current))
     const kept = await auth.handleKeep(email, password, reason)
     if (!kept) return
     const token = auth.restoreUserToken()
@@ -3552,6 +3552,7 @@ function App() {
   }
   const handleKeepWithProvider = async () => {
     answerKeepPrompt('oidc')
+    auth.clearAccountErrors()
     try {
       await startProviderKeepingTree(keepSheet?.reason || 'menu')
     } catch (error) {
@@ -3845,6 +3846,7 @@ function App() {
           onLogin={auth.handleLogin}
           onRegister={auth.handleRegister}
           onOidcLogin={providerAvailable ? () => { trackAppEvent('oidc_started', { purpose: 'invitation' }); window.location.assign(oidcStartUrl(`/invitation/${INVITATION_TOKEN}`)) } : undefined}
+          onClearProviderError={() => auth.setProviderError('')}
           onLogout={handleLogout}
           onOpenApp={() => window.location.assign('/')}
         />
@@ -4382,13 +4384,14 @@ function App() {
           lastVisitAt={keepSheet.lastVisitAt || null}
           inApp={isInAppBrowser()}
           loading={auth.accountLoading}
-          errorMessage={keepSheet.error || auth.accountError}
+          errorMessage={auth.accountError}
+          providerErrorMessage={keepSheet.error || ''}
           passwordLogin={authOptions.passwordLogin !== false}
           oidcName={authOptions.oidc?.name || ''}
           onOidc={providerAvailable ? handleKeepWithProvider : undefined}
           onSubmit={handleKeepTree}
           onLogin={() => { answerKeepPrompt('login'); pendingKeepReasonRef.current = keepSheet.reason; setKeepSheet(null); handleUseAccount('login', 'garder') }}
-          onClose={(how) => { answerKeepPrompt(keepSheet.reason === 'share' || keepSheet.reason === 'manager' ? 'cancel' : 'later', how); auth.setAccountError(''); setKeepSheet(null) }}
+          onClose={(how) => { answerKeepPrompt(keepSheet.reason === 'share' || keepSheet.reason === 'manager' ? 'cancel' : 'later', how); auth.clearAccountErrors(); setKeepSheet(null) }}
         />
       )}
     </div>

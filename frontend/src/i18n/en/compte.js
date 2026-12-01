@@ -48,7 +48,7 @@ export default {
   "Le fournisseur de connexion ne répond pas. Réessayez dans un moment.": "The sign-in provider isn't responding. Try again in a moment.",
   "Le fournisseur de connexion": "The sign-in provider",
   "{name} a refusé la connexion. Votre compte n'a peut-être pas accès à cette instance.": "{name} refused the sign-in. Your account may not have access to this instance.",
-  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant, le secret et l'adresse de retour du client.": "{name} doesn't recognize Parenthèse. Whoever hosts this instance needs to check the client ID, secret and redirect URI.",
+  "{name} ne reconnaît pas Parenthèse. La personne qui héberge l'instance doit vérifier l'identifiant et le secret du client.": "{name} doesn't recognize Parenthèse. Whoever hosts this instance needs to check the client ID and secret.",
   "La connexion n'a pas abouti. Réessayez.": "Signing in didn't work. Try again.",
   "Vos *arbres*": "Your *trees*",
   "Ouvrez un arbre, ou commencez celui d'une autre branche de la famille.": "Open a tree, or start one for another branch of the family.",

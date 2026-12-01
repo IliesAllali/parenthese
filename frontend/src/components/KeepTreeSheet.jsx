@@ -18,6 +18,7 @@ function KeepTreeSheet({
   inApp = false,
   loading = false,
   errorMessage = '',
+  providerErrorMessage = '',
   passwordLogin = true,
   oidcName = '',
   onOidc,
@@ -66,6 +67,7 @@ function KeepTreeSheet({
         </div>
 
         {onOidc && <ProviderButton name={oidcName} onClick={onOidc} disabled={loading} alone={!passwordLogin} />}
+        {providerErrorMessage && <div className="pz-error" role="alert">{providerErrorMessage}</div>}
         {onOidc && passwordLogin && <div className="pz-divider">{t('ou')}</div>}
 
         {passwordLogin && (
