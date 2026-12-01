@@ -39,7 +39,14 @@ export function personPrecisionResets(current: PersonDates | null, next: Partial
   return withTyped()
 }
 
-export function unionPrecisionResets(current: { startDate: Date | null } | null, next: { startDate?: Date | null }) {
-  if (!current || next.startDate === undefined || sameDay(current.startDate, next.startDate)) return {}
-  return { startDatePrecision: null }
+type UnionDates = { startDate: Date | null; endDate: Date | null }
+
+export function unionPrecisionResets(current: UnionDates | null, next: Partial<UnionDates>) {
+  const out: { startDatePrecision?: null; endDatePrecision?: null } = {}
+  if (!current) return out
+  if (next.startDate !== undefined && !sameDay(current.startDate, next.startDate)) out.startDatePrecision = null
+  if (next.endDate !== undefined && !sameDay(current.endDate, next.endDate)) out.endDatePrecision = null
+  return out
 }
+
+export const unionEndReasonSchema = z.enum(['divorce', 'separation', 'death']).optional().nullable()

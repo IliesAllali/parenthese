@@ -38,6 +38,8 @@ export type GraphPayload = {
     unionType: string | null
     startDate: string | null
     endDate: string | null
+    endDatePrecision: string | null
+    endReason: string | null
     displayOrder: number
   }>
   filiations: Array<{
@@ -135,6 +137,8 @@ export function buildGraphPayload(
         unionType: union.unionType,
         startDate: formatDate(union.startDate),
         endDate: formatDate(union.endDate),
+        endDatePrecision: union.endDatePrecision ?? null,
+        endReason: union.endReason ?? null,
         displayOrder: union.displayOrder,
       })),
     filiations: links.map((link) => ({

@@ -535,6 +535,11 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
       for (const event of unionEvents) {
         if (event.type !== 'marriage') pushLifeEvent(lines, event, FAMILY_EVENT_TAGS)
       }
+      if (union.endReason === 'divorce' && !unionEvents.some((event) => event.type === 'divorce')) {
+        const divorceDate = qualifiedGedcomDate(union.endDate, null, union.endDatePrecision)
+        lines.push(divorceDate ? '1 DIV' : '1 DIV Y')
+        if (divorceDate) lines.push(`2 DATE ${divorceDate}`)
+      }
     }
 
     for (const [familyId, parentIds] of syntheticParents) {
