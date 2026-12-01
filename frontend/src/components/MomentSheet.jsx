@@ -4,7 +4,7 @@ import { X, Paperclip, Images, FileText, Mic, Play, Check } from 'lucide-react'
 import { t } from '../i18n/index.js'
 import { shortNameLabel } from '../utils/personName.js'
 import { createLifeEvent, updateLifeEvent, deleteLifeEvent, updateUnion } from '../api/treeApi.js'
-import { DESCRIBED_TYPES, eventTitle, unionSentence } from '../utils/lifeTimeline.js'
+import { DESCRIBED_TYPES, eventTitle, foldWord, typeOfTitle, unionSentence } from '../utils/lifeTimeline.js'
 import { vitalChanges } from '../utils/lifeStatus.js'
 import { inferMediaTypeFromMimeType } from '../utils/mediaUpload.js'
 import { dateSpanToText, parseDateSpan } from '../utils/dateInput.js'
@@ -25,6 +25,7 @@ const SUGGESTIONS = [
   { label: t('Diplôme'), type: 'graduation' },
   { label: t('Service militaire'), type: 'military' },
   { label: t('Retraite'), type: 'retirement' },
+  { label: t('Inhumation'), type: 'burial' },
 ]
 const UNION_END_CHOICES = [
   { reason: 'divorce', label: t('Divorce'), married: true },
@@ -44,7 +45,6 @@ const UNION_LINKS = [
   { key: 'notes', label: t('Note') },
 ]
 
-const foldWord = (value) => String(value ?? '').trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 const DEATH_WORDS = new Set([foldWord(t('Décès')), 'deces'])
 
 const yearOf = (value) => String(value ?? '').match(/^(\d{4})/)?.[1] || ''
@@ -166,10 +166,10 @@ export default function MomentSheet({ person, entry = null, treeId, token, media
       }
     }
     const text = what.trim()
-    const suggestion = SUGGESTIONS.find((s) => s.label.toLowerCase() === text.toLowerCase())
-    const type = editing ? event.type : (suggestion?.type || 'custom')
+    const knownType = SUGGESTIONS.find((s) => foldWord(s.label) === foldWord(text))?.type || typeOfTitle(text)
+    const type = editing ? event.type : (knownType || 'custom')
     const textField = DESCRIBED_TYPES.includes(type) ? 'description' : 'label'
-    const textValue = !editing && suggestion ? null : text
+    const textValue = !editing && knownType ? null : text
     const start = day || year || null
     let datePrecision = null
     if (start && endYear) datePrecision = approx ? 'between' : 'from'
