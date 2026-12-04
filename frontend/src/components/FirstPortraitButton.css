@@ -12,7 +12,7 @@
   transform-origin: 50% var(--fp-half);
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--pz-radius-inner);
   background: none;
   color: var(--fp-ink);
   cursor: pointer;
@@ -41,12 +41,12 @@
 
 .first-portrait-name {
   top: var(--fp-name-y);
-  font: 400 13px/1 'Newsreader', Georgia, serif;
+  font: 400 var(--pz-text-meta)/1 'Newsreader', Georgia, serif;
 }
 
 .first-portrait-line {
   top: var(--fp-line-y);
-  font: 400 11px/1 'DM Sans', system-ui, sans-serif;
+  font: 400 var(--pz-text-badge)/1 'DM Sans', system-ui, sans-serif;
   color: var(--fp-muted);
 }
 
