@@ -27,7 +27,7 @@
 .media-viewer-card--audio,
 .media-viewer-card--document { width: min(100%, 560px); }
 
-.media-viewer-close {
+.pz-btn.media-viewer-close {
   position: absolute;
   top: 12px;
   right: 12px;

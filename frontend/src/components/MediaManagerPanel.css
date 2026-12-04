@@ -21,12 +21,12 @@
   display: grid;
   justify-items: center;
   gap: var(--pz-space-8);
-  padding: 12px var(--pz-space-8) var(--pz-space-12);
+  padding: 12px var(--pz-space-4) var(--pz-space-12);
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-r-m);
   background: var(--pz-surface);
   color: var(--pz-ink-2);
-  font: 500 var(--pz-text-meta) var(--pz-sans);
+  font: 500 var(--pz-text-badge) var(--pz-sans);
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 140ms var(--pz-ease);
 }
