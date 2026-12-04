@@ -6,7 +6,7 @@ The design system is the set of tokens in `tokens/`, the components in `frontend
 
 ## Two kinds of change
 
-**Using the system better** needs no proposal. Replacing a hard-coded value with its token, using a component where a screen rebuilt it by hand, fixing a contrast: open a pull request directly. Issues labelled [`design-system` and `good first issue`](https://github.com/IliesAllali/parenthese/issues?q=is%3Aopen+label%3Adesign-system+label%3A%22good+first+issue%22) are ready to take, one file each.
+**Using the system better** needs no proposal. Replacing a hard-coded value with its token, using a component where a screen rebuilt it by hand, fixing a contrast: open a pull request directly. Issues labelled [`design-system` and `good first issue`](https://github.com/IliesAllali/parenthese/issues?q=is%3Aopen+label%3Adesign-system+label%3A%22good+first+issue%22) are ready to take, one file each; [MIGRATION.md](MIGRATION.md) gives the order of the next ones.
 
 **Changing the system** starts with an issue, using the [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md) template: a new token, a new component or variant, a change of value, a new rule. Discuss it there before writing code, so a careful pull request isn't declined for a reason that could have been said earlier.
 
