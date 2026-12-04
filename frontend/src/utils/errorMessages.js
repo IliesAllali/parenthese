@@ -69,8 +69,18 @@ export function getAccountDeletionErrorMessage(error, confirmation = {}) {
 }
 
 // providerName : le nom du fournisseur OIDC de l'instance, pour les refus qui renvoient vers lui
+export const wrongPasswordMessage = () => t('Email ou mot de passe incorrect.')
+
 export function getAccountErrorMessage(error, providerName = '') {
   const errorCode = error?.payload?.error || error?.message || ''
+
+  if (errorCode === 'invalid_credentials') {
+    return wrongPasswordMessage()
+  }
+
+  if (errorCode === 'invalid_claim') {
+    return t('Cette confirmation a expiré. Reprenez la connexion avec {name}.', { name: providerName || t('votre fournisseur') })
+  }
 
   if (errorCode === 'image_too_large') {
     return t('Image trop volumineuse (maximum 5 Mo).')

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, X } from 'lucide-react'
 import logoUrl from '../assets/parenthese-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
@@ -7,6 +7,7 @@ import ProviderButton from './ProviderButton.jsx'
 import LanguageSwitch from './navbar/LanguageSwitch'
 import { t } from '../i18n/index.js'
 import { PRIVACY_URL } from '../utils/siteLinks.js'
+import { wrongPasswordMessage } from '../utils/errorMessages.js'
 import { richText } from '../utils/richText.jsx'
 import { visualOf } from '../utils/treeVisual.js'
 import TreeMark from './TreeMark.jsx'
@@ -22,6 +23,7 @@ const AccountDashboard = ({
   passwordLogin = true,
   oidcName = '',
   onOidcLogin,
+  contact = '',
   hasPassword = true,
   // Compte à mot de passe sur une instance OIDC : « Se connecter aussi avec … » relie le fournisseur, pour que le compte
   // reste accessible quand l'instance passe en connexion par le fournisseur seule. oidcLinked : déjà fait
@@ -44,6 +46,7 @@ const AccountDashboard = ({
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [forgotOpen, setForgotOpen] = useState(false)
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [deletePassword, setDeletePassword] = useState('')
   const [deleteError, setDeleteError] = useState('')
@@ -115,6 +118,44 @@ const AccountDashboard = ({
       <X size={20} aria-hidden="true" />
     </button>
   )
+
+  const canRecover = Boolean(onOidcLogin || contact)
+  const forgotLink = (className) => canRecover && (
+    <button type="button" className={className} onClick={() => setForgotOpen(true)} disabled={loading}>
+      {t('Mot de passe oublié ?')}
+    </button>
+  )
+  const contactNode = /^[^\s@]+@[^\s@]+$/.test(contact) ? <a href={`mailto:${contact}`}>{contact}</a> : contact
+
+  if (!authenticated && forgotOpen) {
+    return (
+      <div className="account-dashboard pz-screen">
+        {closeButton}
+        <div className="pz-screen-inner">
+          <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
+
+          <div key="forgot" className="pz-card pz-screen-card pz-auth">
+            <button type="button" className="pz-link account-forgot-back" onClick={() => setForgotOpen(false)}>
+              <ArrowLeft size={16} aria-hidden="true" />
+              {t('Retour à la connexion')}
+            </button>
+            <div className="pz-auth-head">
+              <h1 className="pz-title">{richText(t('Mot de passe *oublié*'))}</h1>
+              {onOidcLogin && <p className="pz-sub">{t("Si votre adresse a un compte {name}, {name} peut prouver qu'elle est à vous : vous entrerez sans mot de passe Parenthèse.", { name: oidcName })}</p>}
+            </div>
+
+            {onOidcLogin && <ProviderButton name={oidcName} onClick={onOidcLogin} disabled={loading} alone />}
+
+            {onOidcLogin && contact && <div className="pz-divider">{t('sinon')}</div>}
+
+            {contact && <p className="pz-small">{richText(t("Écrivez à {slot} depuis l'adresse de votre compte."), contactNode)}</p>}
+          </div>
+
+          <LanguageSwitch className="pz-lang--screen" />
+        </div>
+      </div>
+    )
+  }
 
   if (!authenticated) {
     return (
@@ -190,9 +231,14 @@ const AccountDashboard = ({
                     required
                   />
                   {isRegister && <p className="pz-hint">{t('8 caractères minimum.')}</p>}
+                  {!isRegister && canRecover && <p className="pz-hint">{forgotLink('pz-link')}</p>}
                 </div>
 
-                {errorMessage && <div className="account-error pz-error" role="alert">{errorMessage}</div>}
+                {errorMessage && (
+                  <div className="account-error pz-error" role="alert">
+                    <span>{errorMessage}{!isRegister && canRecover && errorMessage === wrongPasswordMessage() && <> {forgotLink('pz-link pz-inline-link')}</>}</span>
+                  </div>
+                )}
 
                 <button type="submit" className="pz-btn pz-btn--primary pz-btn--block" disabled={!canSubmitAuth}>
                   <PzBusy busy={loading} busyLabel={isRegister ? t('Création du compte') : t('Connexion')}>{isRegister ? t('Créer mon compte') : t('Se connecter')}</PzBusy>

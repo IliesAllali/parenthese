@@ -91,6 +91,7 @@ const envSchema = z.object({
   FRONTEND_INDEX_PATH: z.string().trim().default(''),
   // Nom du bouton « Se connecter avec … »
   OIDC_PROVIDER_NAME: z.string().trim().max(40).default('SSO'),
+  INSTANCE_CONTACT: z.string().trim().max(200).default(''),
   // Un compte n'est créé ou relié par son email que si le fournisseur le dit vérifié (email_verified). À false
   // seulement pour un fournisseur qui ne l'envoie pas et où personne ne choisit lui-même son adresse.
   OIDC_REQUIRE_VERIFIED_EMAIL: z.string().default('true').transform(parseBooleanFlag('OIDC_REQUIRE_VERIFIED_EMAIL')),

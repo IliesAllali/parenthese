@@ -19,6 +19,7 @@ import AdminPanel from './components/AdminPanel'
 import AccessGate from './components/AccessGate'
 import EntryChoice from './components/EntryChoice'
 import AccountDashboard from './components/AccountDashboard'
+import OidcClaimScreen from './components/OidcClaimScreen.jsx'
 import InvitationScreen from './components/InvitationScreen.jsx'
 import AccountPanel from './components/AccountPanel'
 import TreeCreationWizard from './components/TreeCreationWizard'
@@ -66,7 +67,7 @@ import {
   uploadPersonMedia,
 } from './api/treeApi'
 import { getImmichErrorMessage, unassignImmichPerson } from './api/immichApi.js'
-import { fetchAuthOptions, oidcLinkUrl, oidcStartUrl, requestOidcLinkTicket } from './api/authApi'
+import { fetchAuthOptions, oidcLinkUrl, oidcStartUrl, previewOidcClaim, requestOidcLinkTicket } from './api/authApi'
 import { isInAppBrowser, providerBlockedHere } from './utils/inAppBrowser'
 import { useAuth } from './hooks/useAuth'
 import { useTreeAccess, getTreeTokenStorageKey, getSlugFromPathname, readTreeAccessRole, TREE_ID_FROM_ENV } from './hooks/useTreeAccess'
@@ -519,9 +520,9 @@ function buildContribChangesList(draft = {}) {
 function readOidcReturn() {
   if (typeof window === 'undefined') return null
   const params = new URLSearchParams(window.location.hash.slice(1))
-  if (!params.has('oidc') && !params.has('oidc_error')) return null
+  if (!params.has('oidc') && !params.has('oidc_error') && !params.has('oidc_claim')) return null
   window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
-  return { code: params.get('oidc'), error: params.get('oidc_error') }
+  return { code: params.get('oidc'), error: params.get('oidc_error'), claim: params.get('oidc_claim') }
 }
 const OIDC_RETURN = readOidcReturn()
 // Lien de partage porteur du mot de passe (#cle=…, #247) : lu une fois, retiré de l'adresse
@@ -671,7 +672,8 @@ function App() {
   const [accountEntryMode, setAccountEntryMode] = useState('login')
   // Options de l'instance. Inscription fermée (ALLOW_REGISTRATION=false, #113) ou mot de passe désactivé
   // (PASSWORD_LOGIN=false, #115) : plus de « Créer un compte » nulle part. oidc : le bouton du fournisseur.
-  const [authOptions, setAuthOptions] = useState({ registration: true, passwordLogin: true, oidc: null, provisional: false, signupPrompts: false })
+  const [authOptions, setAuthOptions] = useState({ registration: true, passwordLogin: true, oidc: null, contact: null, provisional: false, signupPrompts: false })
+  const [oidcClaim, setOidcClaim] = useState(null)
   const registrationOpen = authOptions.registration !== false && authOptions.passwordLogin !== false
   // Invitations à créer son arbre (SIGNUP_PROMPTS, allumé sur l'instance hébergée) : « Faire le mien » pour la
   // famille, l'inscription au bout des messages de la démo, le message d'invitation de Noël
@@ -2851,6 +2853,19 @@ function App() {
 
       // Retour du fournisseur OIDC (lu une fois au chargement, voir OIDC_RETURN). Le jeton de passage ne sert qu'une
       // fois : un second passage du démarrage (React en développement) attend le même échange.
+      if (OIDC_RETURN?.claim) {
+        const [preview] = await Promise.allSettled([previewOidcClaim(OIDC_RETURN.claim), authOptionsReady])
+        if (!active) return
+        if (preview.status === 'fulfilled') {
+          setOidcClaim({ code: OIDC_RETURN.claim, email: preview.value.email, tree: preview.value.tree })
+        } else {
+          auth.setAccountError(getAccountErrorMessage(preview.reason, providerName))
+          setAccountEntryMode('login')
+        }
+        tree.setBootState('account')
+        return
+      }
+
       if (OIDC_RETURN) {
         if (!OIDC_RETURN.code && !oidcSignIn) trackAppEvent(OIDC_KEEP_REASON ? 'keep_failed' : 'sign_in_failed', { method: 'oidc', stage: 'provider', ...(OIDC_KEEP_REASON ? { reason: OIDC_KEEP_REASON } : {}), error: toErrorCode({ code: OIDC_RETURN.error || 'oidc_failed' }) })
         oidcSignIn ??= OIDC_RETURN.code ? auth.handleOidcExchange(OIDC_RETURN.code, OIDC_KEEP_REASON ? { keepReason: OIDC_KEEP_REASON } : { from: getSlugFromPathname() ? 'shared_tree' : 'account' }) : Promise.resolve(false)
@@ -3291,7 +3306,22 @@ function App() {
     if (!success) {
       return
     }
+    await openTreeAfterSignIn()
+  }
 
+  const handleConfirmOidcClaim = async () => {
+    if (!(await auth.handleOidcClaim(oidcClaim.code))) return
+    setOidcClaim(null)
+    await openTreeAfterSignIn()
+  }
+
+  const handleRejectOidcClaim = () => {
+    setOidcClaim(null)
+    auth.setAccountError('')
+    setAccountEntryMode('login')
+  }
+
+  const openTreeAfterSignIn = async () => {
     const token = auth.restoreUserToken()
     if (!token) {
       tree.setBootState('account')
@@ -3901,6 +3931,22 @@ function App() {
     )
   }
 
+  if (tree.bootState === 'account' && oidcClaim) {
+    return (
+      <div className="app">
+        <OidcClaimScreen
+          email={oidcClaim.email}
+          tree={oidcClaim.tree}
+          providerName={authOptions.oidc?.name || ''}
+          loading={auth.accountLoading}
+          errorMessage={auth.accountError}
+          onConfirm={handleConfirmOidcClaim}
+          onCancel={handleRejectOidcClaim}
+        />
+      </div>
+    )
+  }
+
   if (tree.bootState === 'account') {
     return (
       <div className="app">
@@ -3914,6 +3960,7 @@ function App() {
           canRegister={registrationOpen}
           passwordLogin={authOptions.passwordLogin !== false}
           oidcName={authOptions.oidc?.name || ''}
+          contact={authOptions.contact || ''}
           onOidcLogin={providerAvailable ? async () => {
             // « Se connecter » depuis un arbre provisoire : l'arbre suit, comme avec le mot de passe
             if (auth.provisional && auth.userAuth.token) {

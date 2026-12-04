@@ -44,7 +44,16 @@ export type OidcLinkJwtPayload = {
   jti: string
 }
 
-export type AnyJwtPayload = UserJwtPayload | TreeAccessJwtPayload | MediaJwtPayload | OidcHandoffJwtPayload | OidcLinkJwtPayload
+export type OidcClaimJwtPayload = {
+  kind: 'oidc_claim'
+  sub: string
+  issuer: string
+  subject: string
+  email: string
+  jti: string
+}
+
+export type AnyJwtPayload = UserJwtPayload | TreeAccessJwtPayload | MediaJwtPayload | OidcHandoffJwtPayload | OidcLinkJwtPayload | OidcClaimJwtPayload
 
 export type UserActor = {
   kind: 'user'

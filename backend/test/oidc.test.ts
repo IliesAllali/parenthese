@@ -114,7 +114,7 @@ function fragmentOf(location: string | undefined) {
 describe('départ et retour', () => {
   it("annonce le fournisseur à l'écran de connexion", async () => {
     const res = await app.inject({ method: 'GET', url: '/auth/options' })
-    expect(res.json()).toEqual({ registration: true, passwordLogin: true, oidc: { name: 'Authentik' }, provisional: true, signupPrompts: false })
+    expect(res.json()).toEqual({ registration: true, passwordLogin: true, oidc: { name: 'Authentik' }, contact: null, provisional: true, signupPrompts: false })
   })
 
   it('part chez le fournisseur avec un cookie signé, httpOnly, lax, sécurisé en https', async () => {
@@ -203,13 +203,23 @@ describe('compte relié, créé ou refusé', () => {
     expect(prismaMock.user.create).not.toHaveBeenCalled()
   })
 
-  it("email vérifié d'un compte à mot de passe : refusé, ni relié ni dupliqué (le compte a pu être créé par un tiers)", async () => {
-    prismaMock.user.findUnique.mockResolvedValue({ id: 'user-7', passwordHash: 'hash' })
+  it("email vérifié d'un compte à mot de passe : la question « C'est bien votre compte ? », rien n'est relié ni dupliqué avant la réponse", async () => {
+    prismaMock.user.findUnique.mockResolvedValue({ id: 'user-7', passwordHash: 'hash', identities: [] })
+    const { cookie } = await start()
+    const res = await callback(cookie)
+    const fragment = fragmentOf(res.headers.location)
+    expect(fragment.get('oidc')).toBeNull()
+    expect(app.jwt.decode<{ kind: string; sub: string }>(fragment.get('oidc_claim') as string)).toMatchObject({ kind: 'oidc_claim', sub: 'user-7' })
+    expect(prismaMock.userIdentity.create).not.toHaveBeenCalled()
+    expect(prismaMock.user.create).not.toHaveBeenCalled()
+  })
+
+  it('compte à mot de passe déjà relié à une autre identité : refusé', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({ id: 'user-7', passwordHash: 'hash', identities: [{ id: 'identity-1' }] })
+    oidcMock.finishAuthorization.mockResolvedValue({ ...identity, subject: 'sub-2' })
     const { cookie } = await start()
     const res = await callback(cookie)
     expect(fragmentOf(res.headers.location).get('oidc_error')).toBe('oidc_email_taken')
-    expect(prismaMock.userIdentity.create).not.toHaveBeenCalled()
-    expect(prismaMock.user.create).not.toHaveBeenCalled()
   })
 
   it('email vérifié qui a déjà un compte sans mot de passe : relie le compte, ne le duplique pas', async () => {
