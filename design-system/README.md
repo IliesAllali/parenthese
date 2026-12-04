@@ -10,7 +10,7 @@ design-system/
 │   ├── primitives.tokens.json   raw values: colour scales, sizes, font stacks, curves
 │   ├── semantic.tokens.json     roles: page background, text, border, accent, danger…
 │   └── components.tokens.json   a few component values: button, field, sheet
-├── build.mjs                    tokens → frontend/src/styles/tokens.css (Style Dictionary)
+├── build.mjs                    tokens → frontend/src/styles/tokens.css and tokens.js (Style Dictionary)
 ├── audit.mjs                    counts the values still written by hand in frontend/src
 ├── inventaire/                  the inventory board (index.html) and its data (audit.json)
 ├── fondations/                  the boards the scales were chosen on (build.mjs writes them)
@@ -27,7 +27,7 @@ The files follow the [W3C Design Tokens format 2025.10](https://www.w3.org/commu
 
 ## Using tokens
 
-In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`.
+In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`. The canvas, which cannot read CSS variables, imports the colours from `frontend/src/styles/tokens.js`: `import { pz } from '../../styles/tokens.js'`, then `ctx.fillStyle = pz.ink`.
 
 The same tokens are Tailwind theme values: the class is the Tailwind namespace followed by the variable name, `--pz-a700` gives `bg-pz-a700`, `text-pz-a700`, `border-pz-a700`. Text sizes, spacing, radii and easings drop their repeated prefix: `text-pz-meta`, `p-pz-16`, `rounded-pz-card`, `shadow-pz-ring-focus`, `ease-pz-drawer`. Fonts: `font-pz-serif`, `font-pz-sans`.
 
@@ -55,14 +55,14 @@ When the padding is larger than the outer radius, the inner element takes its ow
 1. Check that an existing token doesn't already do the job. The [inventory](inventaire/index.html) shows the values in use and the closest token for each.
 2. Add the raw value to `primitives.tokens.json` if it's new, then the role in `semantic.tokens.json` pointing to it (`"$value": "{color.terracotta.700}"`), with a `$description` that says when to use it.
 3. A new semantic token is named after its path: `color.border.strong` becomes `--pz-color-border-strong`. The tokens that existed before this system keep their historic names through `$extensions["io.parenthese"].var` (see [decisions/0002](decisions/0002-keep-pz-names.md)).
-4. Build, and commit the JSON together with the generated `tokens.css`:
+4. Build, and commit the JSON together with the generated `tokens.css` and `tokens.js`:
 
 ```bash
 npm --prefix design-system ci
 npm --prefix design-system run build
 ```
 
-The CI runs `npm --prefix design-system run check` and fails if `tokens.css` doesn't match the JSON. Never edit `tokens.css` by hand.
+The CI runs `npm --prefix design-system run check` and fails if `tokens.css` or `tokens.js` doesn't match the JSON. Never edit them by hand.
 
 If the change touches what users see, explain why in the pull request, and record a lasting choice in `decisions/`.
 

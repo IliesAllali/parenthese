@@ -35,7 +35,7 @@ Ensemble, elles font passer le compteur de 349 couleurs, 216 tailles de texte et
 
 ## Vague 2, la suivante
 
-Fichiers sous `frontend/src/`, dans cet ordre. Le nombre est celui des remplacements exacts en décembre 2026 ; recomptez avec `--replacements` avant d'ouvrir l'issue.
+Fichiers sous `frontend/src/`, dans cet ordre. En décembre 2026, toutes les autres valeurs de ces fichiers sont passées au token le plus proche ; il reste pour une issue les valeurs déjà égales à un token. Le nombre est leur compte après cette migration ; recomptez avec `--replacements` avant d'ouvrir l'issue.
 
 | Fichier | Valeurs |
 |---|---|
@@ -43,34 +43,38 @@ Fichiers sous `frontend/src/`, dans cet ordre. Le nombre est celui des remplacem
 | `index.css` | 2 |
 | `components/navbar/AvatarMenu.css` | 3 |
 | `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
+| `components/ImmichFacePanel.css` | 6 |
+| `components/navbar/NavMenu.css` | 9 |
 | `components/annotations/StickerPicker.css` | 10 |
-| `components/ImmichFacePanel.css` | 11 |
-| `components/MediaManagerPanel.css` | 12 |
-| `components/annotations/AnnotationToolbar.css` | 13 |
-| `components/navbar/NavMenu.css` | 14 |
-| `components/annotations/TextOptions.css` | 18 |
-| `components/MomentSheet.css` | 20 |
-| `components/FamilyOnboarding.css` | 21 |
-| `components/Galaxy.css` | 21 |
-| `components/AddPersonPanel.css` | 24 |
-| `components/MediaPeople.css` | 24 |
-| `components/navbar/ContextualNavbar.css` | 25 |
+| `components/MediaManagerPanel.css` | 11 |
+| `components/annotations/AnnotationToolbar.css` | 12 |
+| `components/FamilyOnboarding.css` | 15 |
+| `components/annotations/TextOptions.css` | 17 |
+| `components/AddPersonPanel.css` | 18 |
+| `components/MomentSheet.css` | 19 |
+| `components/Galaxy.css` | 19 |
+| `components/MediaPeople.css` | 22 |
+| `components/navbar/ContextualNavbar.css` | 24 |
 
 ## Vague 3, les gros fichiers
 
-Ils sont trop longs pour une issue de moins d'une heure. Découpez chacun par partie du fichier (un groupe de règles, un panneau), une douzaine de valeurs par issue.
+Trop longs pour une issue de moins d'une heure. Découpez chacun par section du fichier (un groupe de règles, un panneau), une douzaine de valeurs par issue. Comme pour la vague 2, il ne reste que les valeurs égales à un token.
 
 | Fichier | Valeurs |
 |---|---|
-| `components/SearchSourcesPanel.css` | 30 |
-| `components/ImmichAssetPicker.css` | 41 |
-| `components/MediaViewer.css` | 71 |
-| `components/SettingsPanels.css` | 119 |
+| `components/SearchSourcesPanel.css` | 28 |
+| `components/ImmichAssetPicker.css` | 29 |
+| `components/MediaViewer.css` | 66 |
+| `components/SettingsPanels.css` | 106 |
+
+## Déjà migré
+
+En décembre 2026, les valeurs qui n'étaient pas égales à un token sont passées au plus proche, en quatre pull requests (#335 à #338) : à 2 px ou moins d'un pas, ou une couleur de même teinte à ΔE 0,05 ou moins (Oklab). Les ombres portées ont laissé la place à une bordure de 1 px, les contours à `--pz-ring-*` ou à un `outline` de même largeur. Le compteur est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 183, 105, 114 et 12.
 
 ## Ce qui attend une décision
 
-Les autres valeurs en dur (environ 750 dans le CSS) n'ont pas de token de valeur exactement égale. `--replacements` dit pour elles « closest token » ou « no token of this hue yet ». Les remplacer change l'écran, un peu ou plus, ce ne sont donc pas des premières issues : chaque groupe demande d'abord une décision de direction artistique, dans une [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
+Quelques valeurs sont plus loin de tout token : une trentaine de couleurs (les verts et bleus des lieux et des trajets sur l'arbre, des gris venus de Tailwind) et quelques longueurs. Les remplacer change l'écran : chaque groupe attend d'abord une décision de direction artistique, dans une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Les positions (un décalage sous une barre, 50 % pour centrer) restent telles quelles.
 
-## Hors du champ
+## Le canevas
 
-L'arbre dessiné sur un canvas (`components/galaxy/renderers.js`) et les autres couleurs posées en JavaScript sont comptés par le cliquet mais n'entrent pas dans ces issues : un canvas ne lit pas directement les variables CSS, et ses couleurs font partie du dessin de l'arbre.
+L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Ses couleurs avec transparence, et la palette dans laquelle on dessine, restent écrites en JavaScript.
