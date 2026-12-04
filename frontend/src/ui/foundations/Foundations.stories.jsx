@@ -3,6 +3,8 @@ import './foundations.css'
 
 const paper = hexOf('color.background.page')
 const surface = hexOf('color.background.surface')
+const ink = hexOf('color.text.default')
+const isSurface = (t) => ['background', 'border'].includes(t.path[1]) || t.path.join('.') === 'color.accent.50' || t.path.join('.').endsWith('.background')
 
 const textGroups = ['color.text.', 'color.accent.700', 'color.accent.800', 'color.danger.default', 'color.danger.strong', 'color.success.default', 'color.link', 'color.tree.birthday', 'color.memory.']
 const isText = (t) => textGroups.some((p) => t.path.join('.').startsWith(p)) && !t.path.join('.').startsWith('color.text.faint')
@@ -11,7 +13,7 @@ function Ratio({ fg, bg, alpha, text }) {
   if (alpha < 1) return <span className="fd-ratio fd-ratio--na">translucide</span>
   const r = contrast(fg, bg)
   const min = text ? 4.5 : 3
-  return <span className={`fd-ratio ${r >= min ? 'fd-ratio--ok' : 'fd-ratio--low'}`}>{r.toFixed(2)}{r >= min ? '' : ' · décor'}</span>
+  return <span className={`fd-ratio ${r >= min ? 'fd-ratio--ok' : 'fd-ratio--low'}`}>{r.toFixed(2)}{r >= min ? '' : ` < ${String(min).replace('.', ',')}`}</span>
 }
 
 function Palette() {
@@ -19,7 +21,7 @@ function Palette() {
   const groups = [...new Set(list.map((t) => t.path[1]))]
   return (
     <div className="fd">
-      <p className="fd-lead">{list.length} couleurs, lues dans <code>design-system/tokens/semantic.tokens.json</code>. Le contraste est calculé sur le papier et sur la surface blanche : 4,5 pour un texte, 3 pour un trait.</p>
+      <p className="fd-lead">{list.length} couleurs, lues dans <code>design-system/tokens/semantic.tokens.json</code>. Contraste WCAG calculé depuis ces valeurs : une couleur de texte ou de trait sur le papier et sur la surface (4,5 pour un texte, 3 pour un trait), un fond avec le texte posé dessus.</p>
       {groups.map((g) => (
         <section key={g} className="fd-group">
           <h2 className="fd-h">{g}</h2>
@@ -30,7 +32,12 @@ function Palette() {
                 <div className="fd-meta">
                   <code className="fd-name">{t.name}</code>
                   <span className="fd-value">{t.hex}{t.alpha < 1 ? ` · ${Math.round(t.alpha * 100)} %` : ''}{t.alias ? ` · ${t.alias}` : ''}</span>
-                  <span className="fd-ratios">papier <Ratio fg={t.hex} bg={paper} alpha={t.alpha} text={isText(t)} /> surface <Ratio fg={t.hex} bg={surface} alpha={t.alpha} text={isText(t)} /></span>
+                  {isSurface(t)
+                    ? <span className="fd-ratios"><span>texte <code>--pz-ink</code> dessus</span><Ratio fg={ink} bg={t.hex} alpha={t.alpha} text /></span>
+                    : <>
+                        <span className="fd-ratios"><span>sur le papier</span><Ratio fg={t.hex} bg={paper} alpha={t.alpha} text={isText(t)} /></span>
+                        <span className="fd-ratios"><span>sur la surface</span><Ratio fg={t.hex} bg={surface} alpha={t.alpha} text={isText(t)} /></span>
+                      </>}
                   {t.description && <p className="fd-desc">{t.description}</p>}
                 </div>
               </article>

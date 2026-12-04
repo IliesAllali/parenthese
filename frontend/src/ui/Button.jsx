@@ -13,6 +13,7 @@ import PzBusy from '../components/PzBusy.jsx'
  * @param {boolean} [props.disabled=false] The action is not available yet.
  * @param {'button' | 'submit' | 'reset'} [props.type='button'] The HTML type.
  * @param {import('react').ReactNode} props.children The label, and an icon before it if needed.
+ * @param {object} [props.rest] Any other prop (onClick, form, aria-label…) goes to the button element.
  */
 export default function Button({ variant = 'primary', size = 'default', block = false, iconOnly = false, loading = false, loadingLabel, disabled = false, type = 'button', className = '', children, ...rest }) {
   const classes = ['pz-btn', `pz-btn--${variant}`, size === 'small' && 'pz-btn--sm', block && 'pz-btn--block', iconOnly && 'pz-btn--icon', className].filter(Boolean).join(' ')

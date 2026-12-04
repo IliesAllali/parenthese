@@ -8,12 +8,13 @@
 .fd-chip { height: var(--pz-space-64); border-bottom: 1px solid var(--pz-line); }
 .fd-meta { display: grid; gap: var(--pz-space-4); align-content: start; padding: var(--pz-space-12); }
 .fd-value { font-size: var(--pz-text-meta); color: var(--pz-muted); }
-.fd-ratios { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pz-space-4); font-size: var(--pz-text-meta); color: var(--pz-muted); }
+.fd-ratios { display: flex; justify-content: space-between; align-items: center; gap: var(--pz-space-8); font-size: var(--pz-text-meta); color: var(--pz-muted); }
 .fd-ratio { font-variant-numeric: tabular-nums; font-weight: 500; padding: 0 var(--pz-space-4); border-radius: var(--pz-radius-inner); }
 .fd-ratio--ok { color: var(--pz-success); background: var(--pz-success-bg); }
 .fd-ratio--low { color: var(--pz-ink-2); background: var(--pz-sunken); }
 .fd-ratio--na { color: var(--pz-muted); }
-.fd-desc { margin: 0; font-size: var(--pz-text-meta); color: var(--pz-ink-2); line-height: 1.45; }
+.fd-ratios code { font-size: var(--pz-text-meta); }
+.fd-desc { margin: var(--pz-space-4) 0 0; font-size: var(--pz-text-meta); color: var(--pz-ink-2); line-height: 1.45; }
 .fd-row { display: grid; gap: var(--pz-space-4); padding-bottom: var(--pz-space-16); border-bottom: 1px solid var(--pz-line); }
 .fd-row-meta { display: flex; flex-wrap: wrap; gap: var(--pz-space-12); align-items: baseline; }
 .fd-specimen { margin: 0; line-height: 1.25; }

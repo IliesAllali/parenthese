@@ -11,6 +11,7 @@ import { useId } from 'react'
  * @param {boolean} [props.disabled=false] The field can be read but not changed.
  * @param {string} [props.id] The id of the input; one is made up when it is missing.
  * @param {string} [props.className] Extra classes on the wrapper.
+ * @param {object} [props.rest] Any other prop (value, onChange, type, name, required, rows…) goes to the input or textarea.
  */
 export default function Field({ label, hint, error, multiline = false, disabled = false, id, className = '', ...rest }) {
   const autoId = useId()

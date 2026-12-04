@@ -133,6 +133,7 @@ p, li, blockquote, figcaption, dd, .pz-sub, .pz-small, .pz-hint, .pz-error, .pz-
   animation: pz-rise 220ms var(--pz-ease) both;
 }
 .pz-modal--wide { width: min(100%, 680px); }
+.pz-modal[tabindex="-1"]:focus { outline: none; }
 /* Les enfants d'une grille ne débordent pas (textes longs, liens) */
 .pz-modal > *, .pz-screen-card > * { min-width: 0; }
 .pz-modal-head { display: grid; gap: var(--pz-space-8); padding-right: var(--pz-space-40); }

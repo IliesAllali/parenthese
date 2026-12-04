@@ -51,6 +51,57 @@ jobs:
       - name: Build
         run: npm run build
 
+  storybook:
+    name: Storybook (tests visuels et accessibilité)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Dépendances
+        run: npm ci --no-audit --no-fund
+
+      - name: Build du Storybook
+        run: npm run build-storybook
+
+      # Les captures de référence sont faites dans ce conteneur : une story sans référence en reçoit une, à committer.
+      - name: Captures et axe sur chaque story
+        run: |
+          mkdir -p tests/storybook/__screenshots__/linux
+          ls tests/storybook/__screenshots__/linux > /tmp/avant.txt
+          npm run test:stories -- --update-snapshots=missing
+          ls tests/storybook/__screenshots__/linux > /tmp/apres.txt
+          if ! diff -q /tmp/avant.txt /tmp/apres.txt > /dev/null; then
+            echo "::error::Nouvelles captures de référence : téléchargez l'artefact storybook-captures et committez-les dans frontend/tests/storybook/__screenshots__/linux."
+            diff /tmp/avant.txt /tmp/apres.txt || true
+            exit 1
+          fi
+
+      - name: Artefact des captures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook-captures
+          path: |
+            frontend/tests/storybook/__screenshots__/linux
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: ignore
+
   design-system:
     name: Design system
     runs-on: ubuntu-latest
