@@ -15,7 +15,7 @@ import { mediaPeopleSchema, normalizeMediaPeople, replaceMediaPeople } from '../
 import type { Actor, MembershipRole } from '../types/auth.js'
 import { findParentChildValidationError, findUnionValidationError } from '../utils/relationship-guards.js'
 import { nextSiblingOrder } from '../lib/sibling-order.js'
-import { personPrecisionResets, typedDatePrecisionSchema, unionPrecisionResets } from '../lib/date-precision.js'
+import { personPrecisionResets, typedDatePrecisionSchema, unionDatePrecisionSchema, unionEndReasonSchema, unionPrecisionResets } from '../lib/date-precision.js'
 import { sexOrNull, sexSchema } from '../lib/person-sex.js'
 
 const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/
@@ -126,6 +126,8 @@ const unionCreateSchema = z.object({
   unionType: z.string().max(50).optional().nullable(),
   startDate: z.string().regex(isoDateRegex).optional().nullable(),
   endDate: z.string().regex(isoDateRegex).optional().nullable(),
+  endDatePrecision: unionDatePrecisionSchema,
+  endReason: unionEndReasonSchema,
   displayOrder: z.number().int().positive().optional(),
 })
 
@@ -136,6 +138,8 @@ const unionUpdateSchema = z
     unionType: z.string().max(50).optional().nullable(),
     startDate: z.string().regex(isoDateRegex).optional().nullable(),
     endDate: z.string().regex(isoDateRegex).optional().nullable(),
+    endDatePrecision: unionDatePrecisionSchema,
+    endReason: unionEndReasonSchema,
     displayOrder: z.number().int().positive().optional(),
   })
   .refine((value) => Object.keys(value).length > 0, {
@@ -557,6 +561,8 @@ async function applyContributionChange(
           unionType: parsed.data.unionType ?? null,
           startDate: toDateOrNull(parsed.data.startDate),
           endDate: toDateOrNull(parsed.data.endDate),
+          endDatePrecision: parsed.data.endDatePrecision ?? null,
+          endReason: parsed.data.endReason ?? null,
           displayOrder: parsed.data.displayOrder ?? 1,
         },
         select: {
@@ -600,6 +606,7 @@ async function applyContributionChange(
           partner1PersonId: true,
           partner2PersonId: true,
           startDate: true,
+          endDate: true,
         },
       })
       if (!existingUnion) {
@@ -628,7 +635,10 @@ async function applyContributionChange(
         data: {
           ...unionPrecisionResets(existingUnion, {
             startDate: parsed.data.startDate !== undefined ? toDateOrNull(parsed.data.startDate) : undefined,
+            endDate: parsed.data.endDate !== undefined ? toDateOrNull(parsed.data.endDate) : undefined,
           }),
+          ...(parsed.data.endDatePrecision !== undefined ? { endDatePrecision: parsed.data.endDatePrecision } : {}),
+          endReason: parsed.data.endReason,
           partner1PersonId: parsed.data.partner1PersonId,
           partner2PersonId: parsed.data.partner2PersonId,
           unionType: parsed.data.unionType,
@@ -911,7 +921,7 @@ async function snapshotEntity(
   if (entityType === 'union') {
     const current = await tx.union.findFirst({
       where: { id: entityId, treeId, deletedAt: null },
-      select: { partner1PersonId: true, partner2PersonId: true, unionType: true, startDate: true, endDate: true, displayOrder: true },
+      select: { partner1PersonId: true, partner2PersonId: true, unionType: true, startDate: true, endDate: true, endDatePrecision: true, endReason: true, displayOrder: true },
     })
     if (!current) return null
     return {

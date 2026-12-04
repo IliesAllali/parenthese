@@ -214,6 +214,7 @@ export function loadGraphData(graph, options = {}) {
       unionType: union.unionType || null,
       startYear: parseYearFromDate(union.startDate),
       endYear: parseYearFromDate(union.endDate),
+      endReason: union.endReason || null,
       displayOrder: Number.isFinite(union.displayOrder) ? union.displayOrder : index + 1,
     }))
     .filter((union) => (
