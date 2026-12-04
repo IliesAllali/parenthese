@@ -10,11 +10,11 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 14px;
+  padding: 12px var(--pz-space-16);
   border: 1px solid var(--pz-a300);
   border-radius: var(--pz-r-m);
   background: var(--pz-a50);
-  font: 500 13px var(--pz-sans);
+  font: 500 var(--pz-text-meta) var(--pz-sans);
   color: var(--pz-ink-2);
 }
 
@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: var(--pz-space-12) 12px;
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-r-m);
   background: var(--pz-surface);
@@ -32,30 +32,30 @@
   flex: 1;
   border: none;
   background: transparent;
-  font: 500 13.5px var(--pz-sans);
+  font: 500 var(--pz-text-meta) var(--pz-sans);
   color: var(--pz-ink);
   outline: none;
 }
 
 .immich-list {
   display: grid;
-  gap: 6px;
+  gap: var(--pz-space-8);
   max-height: 220px;
   overflow-y: auto;
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-r-m);
-  padding: 6px;
+  padding: var(--pz-space-8);
 }
 .immich-person {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 10px;
+  gap: var(--pz-space-12);
+  padding: var(--pz-space-8) var(--pz-space-12);
   border: 1px solid transparent;
-  border-radius: calc(var(--pz-r-m) - 3px);
+  border-radius: calc(var(--pz-r-m) - var(--pz-radius-inner));
   background: var(--pz-surface);
   color: var(--pz-ink-2);
-  font: 500 13px var(--pz-sans);
+  font: 500 var(--pz-text-meta) var(--pz-sans);
   text-align: left;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
@@ -75,28 +75,28 @@
 
 /* Aperçu du visage choisi : même photo que les fiches (carré arrondi), n'apparaît qu'après un choix. */
 .immich-preview {
-  display: flex; align-items: center; gap: 14px; padding: 12px 14px;
+  display: flex; align-items: center; gap: var(--pz-space-16); padding: 12px var(--pz-space-16);
   border-radius: var(--pz-r-m); background: var(--pz-a50);
 }
 .immich-face--preview {
   width: 64px; height: 64px; border-radius: 24%; border: 0;
   background: var(--pz-a100); color: var(--pz-a700);
-  box-shadow: 0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow);
+  outline: 1px solid color-mix(in srgb, var(--pz-ink) 6%, transparent);
 }
 .immich-preview-name { font: 500 14px var(--pz-sans); color: var(--pz-ink-2); }
 
-.immich-empty { font: 500 13px var(--pz-sans); color: var(--pz-faint); text-align: center; padding: 12px 0; }
+.immich-empty { font: 500 var(--pz-text-meta) var(--pz-sans); color: var(--pz-faint); text-align: center; padding: 12px 0; }
 .immich-error { margin: 0; }
 
 /* Demande de confirmation avant de remplacer un portrait déjà en place. */
 .immich-confirm {
   margin: 0;
-  padding: 12px 14px;
+  padding: 12px var(--pz-space-16);
   border: 1px solid var(--pz-danger);
   border-radius: var(--pz-r-m);
   background: var(--pz-danger-bg);
   color: var(--pz-danger);
-  font: 500 13px/1.5 var(--pz-sans);
+  font: 500 var(--pz-text-meta)/1.5 var(--pz-sans);
 }
 .immich-spin { animation: immich-rotate 900ms linear infinite; }
 @keyframes immich-rotate { to { transform: rotate(360deg); } }

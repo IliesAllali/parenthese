@@ -1,32 +1,32 @@
 {
   "date": "2026-12-04",
-  "commit": "247bd1d",
+  "commit": "cd092c1",
   "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)",
   "summary": {
     "files": 272,
     "cssFiles": 46,
-    "cssLines": 4933,
+    "cssLines": 4923,
     "tokens": 97,
-    "tokenUses": 2016,
+    "tokenUses": 2245,
     "total": {
-      "color": 279,
-      "fontSize": 198,
-      "radius": 136,
-      "spacing": 662,
-      "shadow": 40
+      "color": 243,
+      "fontSize": 146,
+      "radius": 125,
+      "spacing": 478,
+      "shadow": 20
     },
     "distinct": {
-      "color": 106,
-      "fontSize": 23,
-      "radius": 18,
-      "spacing": 56,
-      "shadow": 29
+      "color": 88,
+      "fontSize": 22,
+      "radius": 17,
+      "spacing": 48,
+      "shadow": 18
     },
-    "colorsInCss": 145,
+    "colorsInCss": 109,
     "colorsInJs": 134,
-    "distinctColorsInCss": 56,
-    "colorGroups": 58,
-    "colorsMatchingToken": 37
+    "distinctColorsInCss": 32,
+    "colorGroups": 53,
+    "colorsMatchingToken": 31
   },
   "tokens": [
     {
@@ -660,29 +660,32 @@
       }
     },
     {
+      "lead": "#93402a",
+      "translucent": false,
+      "count": 26,
+      "members": [
+        {
+          "value": "#93402a",
+          "count": 26,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-a700",
+        "value": "#93402a",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#fbfaf700",
       "translucent": true,
-      "count": 28,
+      "count": 18,
       "members": [
         {
           "value": "#fbfaf700",
           "count": 2,
           "distance": 0
-        },
-        {
-          "value": "#ffffff0a",
-          "count": 2,
-          "distance": 0.0006
-        },
-        {
-          "value": "#ffffffd9",
-          "count": 2,
-          "distance": 0.0132
-        },
-        {
-          "value": "#ffffffeb",
-          "count": 2,
-          "distance": 0.0143
         },
         {
           "value": "#ebe6df40",
@@ -740,34 +743,9 @@
           "distance": 0.0012
         },
         {
-          "value": "#ffffff40",
-          "count": 1,
-          "distance": 0.0039
-        },
-        {
-          "value": "#ffffff59",
-          "count": 1,
-          "distance": 0.0054
-        },
-        {
-          "value": "#ffffffad",
-          "count": 1,
-          "distance": 0.0106
-        },
-        {
           "value": "#ffffffb3",
           "count": 1,
           "distance": 0.0109
-        },
-        {
-          "value": "#ffffffb8",
-          "count": 1,
-          "distance": 0.0112
-        },
-        {
-          "value": "#ffffffbd",
-          "count": 1,
-          "distance": 0.0115
         },
         {
           "value": "#ffffffbf",
@@ -775,9 +753,14 @@
           "distance": 0.0116
         },
         {
-          "value": "#ffffffe6",
+          "value": "#ffffffd9",
           "count": 1,
-          "distance": 0.014
+          "distance": 0.0132
+        },
+        {
+          "value": "#ffffffeb",
+          "count": 1,
+          "distance": 0.0143
         },
         {
           "value": "#fffffff5",
@@ -788,72 +771,6 @@
       "token": {
         "name": "--pz-bg",
         "value": "#fbfaf7",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#93402a",
-      "translucent": false,
-      "count": 26,
-      "members": [
-        {
-          "value": "#93402a",
-          "count": 26,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a700",
-        "value": "#93402a",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#ebe6df",
-      "translucent": false,
-      "count": 15,
-      "members": [
-        {
-          "value": "#ebe6df",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#f8e4db",
-          "count": 4,
-          "distance": 0.0177
-        },
-        {
-          "value": "#e6e1da",
-          "count": 2,
-          "distance": 0.0152
-        },
-        {
-          "value": "#f2efea",
-          "count": 2,
-          "distance": 0.0264
-        },
-        {
-          "value": "#dfeddf",
-          "count": 1,
-          "distance": 0.0229
-        },
-        {
-          "value": "#e5e7eb",
-          "count": 1,
-          "distance": 0.0166
-        },
-        {
-          "value": "#efe9e1",
-          "count": 1,
-          "distance": 0.0097
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
         "distance": 0,
         "match": true
       }
@@ -877,30 +794,50 @@
       }
     },
     {
-      "lead": "#2a26220f",
-      "translucent": true,
-      "count": 11,
+      "lead": "#ebe6df",
+      "translucent": false,
+      "count": 13,
       "members": [
         {
-          "value": "#2a26220f",
-          "count": 5,
+          "value": "#ebe6df",
+          "count": 4,
           "distance": 0
         },
         {
-          "value": "#2a262214",
-          "count": 5,
-          "distance": 0.0128
+          "value": "#f8e4db",
+          "count": 4,
+          "distance": 0.0177
         },
         {
-          "value": "#2a26220d",
+          "value": "#dfeddf",
           "count": 1,
-          "distance": 0.0064
+          "distance": 0.0229
+        },
+        {
+          "value": "#e5e7eb",
+          "count": 1,
+          "distance": 0.0166
+        },
+        {
+          "value": "#e6e1da",
+          "count": 1,
+          "distance": 0.0152
+        },
+        {
+          "value": "#efe9e1",
+          "count": 1,
+          "distance": 0.0097
+        },
+        {
+          "value": "#f2efea",
+          "count": 1,
+          "distance": 0.0264
         }
       ],
       "token": {
-        "name": "--pz-sunken",
-        "value": "#f2eee8",
-        "distance": 0.0061,
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0,
         "match": true
       }
     },
@@ -920,44 +857,6 @@
         "value": "#2a2622",
         "distance": 0.2717,
         "match": false
-      }
-    },
-    {
-      "lead": "#2a26222e",
-      "translucent": true,
-      "count": 8,
-      "members": [
-        {
-          "value": "#2a26222e",
-          "count": 3,
-          "distance": 0
-        },
-        {
-          "value": "#2a262224",
-          "count": 2,
-          "distance": 0.0259
-        },
-        {
-          "value": "#2a262226",
-          "count": 1,
-          "distance": 0.0195
-        },
-        {
-          "value": "#2a262233",
-          "count": 1,
-          "distance": 0.013
-        },
-        {
-          "value": "#2a262238",
-          "count": 1,
-          "distance": 0.0261
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0197,
-        "match": true
       }
     },
     {
@@ -985,6 +884,34 @@
         "name": "--pz-a50",
         "value": "#fcf3ef",
         "distance": 0,
+        "match": true
+      }
+    },
+    {
+      "lead": "#2a262214",
+      "translucent": true,
+      "count": 6,
+      "members": [
+        {
+          "value": "#2a262214",
+          "count": 3,
+          "distance": 0
+        },
+        {
+          "value": "#2a26220f",
+          "count": 2,
+          "distance": 0.0128
+        },
+        {
+          "value": "#2a26220d",
+          "count": 1,
+          "distance": 0.0191
+        }
+      ],
+      "token": {
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0099,
         "match": true
       }
     },
@@ -1022,70 +949,6 @@
         "value": "#3d3731",
         "distance": 0,
         "match": true
-      }
-    },
-    {
-      "lead": "#2a26229e",
-      "translucent": true,
-      "count": 4,
-      "members": [
-        {
-          "value": "#2a26229e",
-          "count": 3,
-          "distance": 0
-        },
-        {
-          "value": "#2a262299",
-          "count": 1,
-          "distance": 0.0144
-        }
-      ],
-      "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.0621,
-        "match": false
-      }
-    },
-    {
-      "lead": "#2a26223d",
-      "translucent": true,
-      "count": 4,
-      "members": [
-        {
-          "value": "#2a26223d",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#2a262240",
-          "count": 2,
-          "distance": 0.0066
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0274,
-        "match": true
-      }
-    },
-    {
-      "lead": "#2a26228c",
-      "translucent": true,
-      "count": 3,
-      "members": [
-        {
-          "value": "#2a26228c",
-          "count": 3,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0507,
-        "match": false
       }
     },
     {
@@ -1148,20 +1011,38 @@
       }
     },
     {
-      "lead": "#2a26224d",
+      "lead": "#2a26228c",
       "translucent": true,
       "count": 2,
       "members": [
         {
-          "value": "#2a26224d",
+          "value": "#2a26228c",
           "count": 2,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0652,
+        "name": "--pz-faint",
+        "value": "#9a948d",
+        "distance": 0.0507,
+        "match": false
+      }
+    },
+    {
+      "lead": "#2a26229e",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#2a26229e",
+          "count": 2,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-muted",
+        "value": "#6b645d",
+        "distance": 0.0621,
         "match": false
       }
     },
@@ -1364,6 +1245,29 @@
       }
     },
     {
+      "lead": "#2a262226",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#2a262226",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#2a26222e",
+          "count": 1,
+          "distance": 0.0195
+        }
+      ],
+      "token": {
+        "name": "--pz-a200",
+        "value": "#f4d6c9",
+        "distance": 0.0357,
+        "match": false
+      }
+    },
+    {
       "lead": "#2f6b4e",
       "translucent": false,
       "count": 2,
@@ -1479,29 +1383,6 @@
       }
     },
     {
-      "lead": "#f8e4dbb3",
-      "translucent": true,
-      "count": 2,
-      "members": [
-        {
-          "value": "#f8e4dbb3",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#f8e4dbd6",
-          "count": 1,
-          "distance": 0.008
-        }
-      ],
-      "token": {
-        "name": "--pz-danger-bg",
-        "value": "#fbeae8",
-        "distance": 0.0077,
-        "match": true
-      }
-    },
-    {
       "lead": "#191817",
       "translucent": false,
       "count": 1,
@@ -1538,57 +1419,21 @@
       }
     },
     {
-      "lead": "#2a26221f",
+      "lead": "#2a26224d",
       "translucent": true,
       "count": 1,
       "members": [
         {
-          "value": "#2a26221f",
+          "value": "#2a26224d",
           "count": 1,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0194,
-        "match": true
-      }
-    },
-    {
-      "lead": "#2a262273",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2a262273",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0207,
-        "match": true
-      }
-    },
-    {
-      "lead": "#2a2622bf",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2a2622bf",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-media-badge-bg",
-        "value": "#2a2622bf",
-        "distance": 0,
-        "match": true
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0652,
+        "match": false
       }
     },
     {
@@ -1772,24 +1617,6 @@
       }
     },
     {
-      "lead": "#d2694a59",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#d2694a59",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-danger-border",
-        "value": "#f1c9c4",
-        "distance": 0.0145,
-        "match": true
-      }
-    },
-    {
       "lead": "#d6cec3",
       "translucent": false,
       "count": 1,
@@ -1880,6 +1707,24 @@
       }
     },
     {
+      "lead": "#f8e4dbb3",
+      "translucent": true,
+      "count": 1,
+      "members": [
+        {
+          "value": "#f8e4dbb3",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-danger-bg",
+        "value": "#fbeae8",
+        "distance": 0.0077,
+        "match": true
+      }
+    },
+    {
       "lead": "#fbbc05",
       "translucent": false,
       "count": 1,
@@ -1938,51 +1783,31 @@
     },
     {
       "value": "12.5px",
-      "count": 31,
+      "count": 12,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/ContributionSessionModal.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 2,
-        "frontend/src/components/MediaManagerPanel.css": 3,
-        "frontend/src/components/MediaPeople.css": 3,
-        "frontend/src/components/MediaViewer.css": 2,
-        "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 6,
         "frontend/src/components/SettingsPanels.css": 6,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "13px",
-      "count": 33,
+      "count": 18,
       "files": {
         "frontend/src/App.css": 2,
-        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/ImmichFacePanel.css": 4,
-        "frontend/src/components/MediaManagerPanel.css": 1,
-        "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/MediaViewer.css": 3,
-        "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 12,
         "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "13.5px",
-      "count": 12,
+      "count": 6,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/MomentSheet.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/SettingsPanels.css": 4
       }
@@ -2027,18 +1852,15 @@
     },
     {
       "value": "14.5px",
-      "count": 5,
+      "count": 3,
       "files": {
-        "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/SettingsPanels.css": 3
       }
     },
     {
       "value": "15px",
-      "count": 7,
+      "count": 5,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/MediaPeople.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/SettingsPanels.css": 3
@@ -2060,11 +1882,10 @@
     },
     {
       "value": "17px",
-      "count": 3,
+      "count": 2,
       "files": {
         "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 1
+        "frontend/src/components/search/SearchResultsDropdown.css": 1
       }
     },
     {
@@ -2097,9 +1918,8 @@
     },
     {
       "value": "22px",
-      "count": 6,
+      "count": 3,
       "files": {
-        "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/SettingsPanels.css": 3
       }
     },
@@ -2115,15 +1935,6 @@
       "count": 1,
       "files": {
         "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "26px",
-      "count": 4,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/MediaViewer.css": 2,
-        "frontend/src/components/MomentSheet.css": 1
       }
     },
     {
@@ -2160,18 +1971,16 @@
     },
     {
       "value": "2px",
-      "count": 4,
+      "count": 3,
       "files": {
         "frontend/src/components/annotations/SizeOptions.css": 1,
-        "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2
       }
     },
     {
       "value": "3px",
-      "count": 6,
+      "count": 5,
       "files": {
-        "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/PortraitCropModal.css": 3,
         "frontend/src/components/ZoomControl.css": 2
       }
@@ -2197,10 +2006,8 @@
     },
     {
       "value": "8px",
-      "count": 5,
+      "count": 1,
       "files": {
-        "frontend/src/components/MediaViewer.css": 2,
-        "frontend/src/components/MomentSheet.css": 2,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
@@ -2228,9 +2035,8 @@
     },
     {
       "value": "12px",
-      "count": 6,
+      "count": 5,
       "files": {
-        "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 3,
         "frontend/src/components/TreeCreationWizard.css": 1
@@ -2280,14 +2086,6 @@
       "files": {
         "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1
-      }
-    },
-    {
-      "value": "26px",
-      "count": 4,
-      "files": {
-        "frontend/src/components/AddPersonPanel.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 2
       }
     },
     {
@@ -2360,13 +2158,6 @@
       }
     },
     {
-      "value": "-17px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/MediaPeople.css": 2
-      }
-    },
-    {
       "value": "-12px",
       "count": 1,
       "files": {
@@ -2382,18 +2173,16 @@
     },
     {
       "value": "-8px",
-      "count": 3,
+      "count": 2,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "-6px",
-      "count": 5,
+      "count": 1,
       "files": {
-        "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 4
+        "frontend/src/App.css": 1
       }
     },
     {
@@ -2404,34 +2193,23 @@
       }
     },
     {
-      "value": "-2px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MomentSheet.css": 1
-      }
-    },
-    {
       "value": "1px",
-      "count": 5,
+      "count": 4,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "2px",
-      "count": 35,
+      "count": 30,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/TextOptions.css": 2,
         "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 3,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
@@ -2444,20 +2222,17 @@
     },
     {
       "value": "3px",
-      "count": 9,
+      "count": 2,
       "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/MediaPeople.css": 3,
-        "frontend/src/components/SearchSourcesPanel.css": 3,
         "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "4px",
-      "count": 64,
+      "count": 60,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 3,
+        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/AnnotationToolbar.css": 2,
         "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/annotations/TextOptions.css": 1,
@@ -2465,10 +2240,10 @@
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 2,
         "frontend/src/components/Galaxy.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 2,
+        "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 2,
-        "frontend/src/components/MediaPeople.css": 7,
-        "frontend/src/components/MediaViewer.css": 2,
+        "frontend/src/components/MediaPeople.css": 6,
+        "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
@@ -2483,53 +2258,39 @@
     },
     {
       "value": "5px",
-      "count": 15,
+      "count": 7,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/EditModeOverlay.css": 3,
-        "frontend/src/components/ImmichAssetPicker.css": 5,
-        "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "6px",
-      "count": 64,
+      "count": 30,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 8,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 4,
-        "frontend/src/components/ImmichAssetPicker.css": 5,
-        "frontend/src/components/ImmichFacePanel.css": 2,
-        "frontend/src/components/MediaManagerPanel.css": 9,
-        "frontend/src/components/MediaPeople.css": 2,
-        "frontend/src/components/MediaViewer.css": 2,
-        "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 3,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 3,
-        "frontend/src/components/SearchSourcesPanel.css": 3,
         "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "7px",
-      "count": 9,
+      "count": 2,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 5,
-        "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
       }
     },
     {
       "value": "8px",
-      "count": 85,
+      "count": 82,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 3,
+        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/annotations/StickerPicker.css": 2,
@@ -2540,7 +2301,7 @@
         "frontend/src/components/ImmichAssetPicker.css": 6,
         "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/MediaPeople.css": 6,
-        "frontend/src/components/MediaViewer.css": 9,
+        "frontend/src/components/MediaViewer.css": 7,
         "frontend/src/components/MomentSheet.css": 6,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
@@ -2564,61 +2325,50 @@
     },
     {
       "value": "9px",
-      "count": 6,
+      "count": 1,
       "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 2,
-        "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
       "value": "10px",
-      "count": 55,
+      "count": 25,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 4,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 4,
-        "frontend/src/components/ImmichFacePanel.css": 3,
-        "frontend/src/components/MediaManagerPanel.css": 3,
-        "frontend/src/components/MediaViewer.css": 8,
-        "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 7,
         "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "11px",
-      "count": 5,
+      "count": 4,
       "files": {
-        "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "12px",
-      "count": 89,
+      "count": 78,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 4,
+        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/DrawingOptions.css": 1,
         "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/annotations/TextOptions.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 2,
-        "frontend/src/components/ImmichAssetPicker.css": 7,
-        "frontend/src/components/ImmichFacePanel.css": 6,
-        "frontend/src/components/MediaManagerPanel.css": 4,
-        "frontend/src/components/MediaPeople.css": 2,
-        "frontend/src/components/MediaViewer.css": 10,
+        "frontend/src/components/ImmichAssetPicker.css": 6,
+        "frontend/src/components/ImmichFacePanel.css": 2,
+        "frontend/src/components/MediaManagerPanel.css": 3,
+        "frontend/src/components/MediaPeople.css": 1,
+        "frontend/src/components/MediaViewer.css": 9,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/navbar/NavMenu.css": 2,
@@ -2627,7 +2377,7 @@
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 3,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 7,
+        "frontend/src/components/SearchSourcesPanel.css": 6,
         "frontend/src/components/SettingsPanels.css": 18,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 4,
@@ -2635,29 +2385,16 @@
       }
     },
     {
-      "value": "13px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/AddPersonPanel.css": 2
-      }
-    },
-    {
       "value": "14px",
-      "count": 45,
+      "count": 27,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
-        "frontend/src/components/ImmichAssetPicker.css": 7,
-        "frontend/src/components/ImmichFacePanel.css": 4,
-        "frontend/src/components/MediaManagerPanel.css": 2,
-        "frontend/src/components/MomentSheet.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 2,
@@ -2694,33 +2431,26 @@
     },
     {
       "value": "18px",
-      "count": 23,
+      "count": 11,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 6,
-        "frontend/src/components/MediaManagerPanel.css": 1,
-        "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 2,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "20px",
-      "count": 19,
+      "count": 12,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/Galaxy.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 7,
+        "frontend/src/components/ImmichAssetPicker.css": 2,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/search/ExpandableSearch.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 1,
         "frontend/src/components/ZoomControl.css": 2
@@ -2735,23 +2465,18 @@
     },
     {
       "value": "22px",
-      "count": 12,
+      "count": 3,
       "files": {
-        "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 4,
-        "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
       }
     },
     {
       "value": "24px",
-      "count": 8,
+      "count": 7,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 3,
-        "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 3,
         "frontend/src/components/SettingsPanels.css": 1
       }
@@ -2761,13 +2486,6 @@
       "count": 1,
       "files": {
         "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "28px",
-      "count": 7,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 7
       }
     },
     {
@@ -2793,21 +2511,7 @@
       }
     },
     {
-      "value": "38px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/AddPersonPanel.css": 1
-      }
-    },
-    {
       "value": "2.5rem",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "44px",
       "count": 1,
       "files": {
         "frontend/src/components/MediaViewer.css": 1
@@ -2853,24 +2557,10 @@
       }
     },
     {
-      "value": "54px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1
-      }
-    },
-    {
       "value": "62px",
       "count": 1,
       "files": {
         "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "64px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1
       }
     },
     {
@@ -2951,38 +2641,9 @@
   "shadows": [
     {
       "value": "0 0 0 3px var(--pz-a100)",
-      "count": 5,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/MediaManagerPanel.css": 1,
-        "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/SettingsPanels.css": 2
-      }
-    },
-    {
-      "value": "0 0 0 1px var(--pz-line)",
-      "count": 3,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 2px var(--pz-a500)",
-      "count": 3,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/PortraitCropModal.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
       "count": 2,
       "files": {
-        "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/search/SearchResultsDropdown.css": 1
+        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
@@ -2993,13 +2654,6 @@
       }
     },
     {
-      "value": "0 3px 18px rgba(42, 38, 34, 0.24)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 2
-      }
-    },
-    {
       "value": "0 0 0 1px #efcdbf",
       "count": 1,
       "files": {
@@ -3007,35 +2661,21 @@
       }
     },
     {
-      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
+      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
       "count": 1,
       "files": {
-        "frontend/src/components/ImmichFacePanel.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px rgba(42, 38, 34, .18)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaPeople.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px rgba(42, 38, 34, .25), 0 0 0 4px rgba(255, 255, 255, .25)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaPeople.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px var(--pz-a300), var(--pz-shadow)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1
+        "frontend/src/components/search/SearchResultsDropdown.css": 1
       }
     },
     {
       "value": "0 0 0 1px var(--pz-danger-border)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SettingsPanels.css": 1
+      }
+    },
+    {
+      "value": "0 0 0 1px var(--pz-line)",
       "count": 1,
       "files": {
         "frontend/src/components/SettingsPanels.css": 1
@@ -3063,17 +2703,10 @@
       }
     },
     {
-      "value": "0 0 0 3px rgba(210, 105, 74, .35), 0 2px 8px rgba(42, 38, 34, .25)",
+      "value": "0 0 0 2px var(--pz-a500)",
       "count": 1,
       "files": {
-        "frontend/src/components/MediaPeople.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 3px var(--pz-danger-bg) !important",
-      "count": 1,
-      "files": {
-        "frontend/src/components/AddPersonPanel.css": 1
+        "frontend/src/components/PortraitCropModal.css": 1
       }
     },
     {
@@ -3112,38 +2745,10 @@
       }
     },
     {
-      "value": "0 2px 12px rgba(42, 38, 34, 0.08), 0 0 0 1px rgba(42, 38, 34, 0.06)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "0 4px 30px rgba(42, 38, 34, 0.3), inset 0 0 40px rgba(42, 38, 34, 0.2)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
       "value": "inset 0 0 0 1px var(--pz-a100)",
       "count": 1,
       "files": {
         "frontend/src/components/PhotoStartPanel.css": 1
-      }
-    },
-    {
-      "value": "inset 0 0 0 1px var(--pz-a300)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SearchSourcesPanel.css": 1
       }
     },
     {
@@ -3172,24 +2777,6 @@
       "total": 246
     },
     {
-      "file": "frontend/src/components/MediaViewer.css",
-      "color": 41,
-      "fontSize": 22,
-      "radius": 18,
-      "spacing": 47,
-      "shadow": 5,
-      "total": 133
-    },
-    {
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "color": 0,
-      "fontSize": 10,
-      "radius": 7,
-      "spacing": 79,
-      "shadow": 4,
-      "total": 100
-    },
-    {
       "file": "frontend/src/components/galaxy/renderers.js",
       "color": 87,
       "fontSize": 0,
@@ -3199,40 +2786,13 @@
       "total": 87
     },
     {
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "color": 0,
-      "fontSize": 17,
-      "radius": 3,
-      "spacing": 45,
-      "shadow": 1,
-      "total": 66
-    },
-    {
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "color": 0,
+      "file": "frontend/src/components/MediaViewer.css",
+      "color": 15,
       "fontSize": 11,
-      "radius": 6,
-      "spacing": 46,
-      "shadow": 1,
-      "total": 64
-    },
-    {
-      "file": "frontend/src/components/MediaPeople.css",
-      "color": 8,
-      "fontSize": 9,
-      "radius": 5,
-      "spacing": 26,
-      "shadow": 4,
-      "total": 52
-    },
-    {
-      "file": "frontend/src/components/MomentSheet.css",
-      "color": 2,
-      "fontSize": 6,
-      "radius": 6,
-      "spacing": 23,
-      "shadow": 3,
-      "total": 40
+      "radius": 15,
+      "spacing": 28,
+      "shadow": 0,
+      "total": 69
     },
     {
       "file": "frontend/src/components/Galaxy.css",
@@ -3244,22 +2804,22 @@
       "total": 35
     },
     {
-      "file": "frontend/src/components/MediaManagerPanel.css",
+      "file": "frontend/src/components/ImmichAssetPicker.css",
       "color": 0,
-      "fontSize": 7,
-      "radius": 2,
-      "spacing": 24,
-      "shadow": 1,
-      "total": 34
+      "fontSize": 6,
+      "radius": 7,
+      "spacing": 20,
+      "shadow": 0,
+      "total": 33
     },
     {
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "color": 1,
-      "fontSize": 6,
-      "radius": 3,
-      "spacing": 18,
-      "shadow": 1,
-      "total": 29
+      "file": "frontend/src/components/SearchSourcesPanel.css",
+      "color": 0,
+      "fontSize": 8,
+      "radius": 1,
+      "spacing": 23,
+      "shadow": 0,
+      "total": 32
     },
     {
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
@@ -3307,6 +2867,15 @@
       "total": 25
     },
     {
+      "file": "frontend/src/components/MediaPeople.css",
+      "color": 2,
+      "fontSize": 1,
+      "radius": 5,
+      "spacing": 16,
+      "shadow": 0,
+      "total": 24
+    },
+    {
       "file": "frontend/src/components/ZoomControl.css",
       "color": 6,
       "fontSize": 0,
@@ -3316,6 +2885,15 @@
       "total": 22
     },
     {
+      "file": "frontend/src/components/AddPersonPanel.css",
+      "color": 0,
+      "fontSize": 5,
+      "radius": 4,
+      "spacing": 12,
+      "shadow": 0,
+      "total": 21
+    },
+    {
       "file": "frontend/src/components/TreeCreationWizard.css",
       "color": 0,
       "fontSize": 4,
@@ -3323,6 +2901,15 @@
       "spacing": 14,
       "shadow": 0,
       "total": 20
+    },
+    {
+      "file": "frontend/src/components/MomentSheet.css",
+      "color": 1,
+      "fontSize": 1,
+      "radius": 4,
+      "spacing": 13,
+      "shadow": 0,
+      "total": 19
     },
     {
       "file": "frontend/src/components/ProvisionalNotice.css",
@@ -3415,6 +3002,15 @@
       "total": 12
     },
     {
+      "file": "frontend/src/components/MediaManagerPanel.css",
+      "color": 0,
+      "fontSize": 3,
+      "radius": 1,
+      "spacing": 8,
+      "shadow": 0,
+      "total": 12
+    },
+    {
       "file": "frontend/src/components/ProposalCard.css",
       "color": 0,
       "fontSize": 2,
@@ -3478,6 +3074,15 @@
       "total": 8
     },
     {
+      "file": "frontend/src/components/ImmichFacePanel.css",
+      "color": 0,
+      "fontSize": 1,
+      "radius": 2,
+      "spacing": 4,
+      "shadow": 0,
+      "total": 7
+    },
+    {
       "file": "frontend/src/components/annotations/DrawingOptions.css",
       "color": 3,
       "fontSize": 1,
@@ -3485,15 +3090,6 @@
       "spacing": 1,
       "shadow": 0,
       "total": 6
-    },
-    {
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "color": 2,
-      "fontSize": 2,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 4
     },
     {
       "file": "frontend/src/components/ProviderButton.jsx",
@@ -3573,6 +3169,15 @@
       "fontSize": 0,
       "radius": 0,
       "spacing": 2,
+      "shadow": 0,
+      "total": 2
+    },
+    {
+      "file": "frontend/src/components/GeoMediaThumbnail.css",
+      "color": 0,
+      "fontSize": 2,
+      "radius": 0,
+      "spacing": 0,
       "shadow": 0,
       "total": 2
     },
@@ -3726,430 +3331,129 @@
     },
     {
       "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 16
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 34
+      "line": 33
     },
     {
       "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
+      "raw": "16px",
+      "value": "16px",
       "file": "frontend/src/components/AddPersonPanel.css",
       "line": 37
     },
     {
       "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 40
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-danger-bg) !important",
-      "value": "0 0 0 3px var(--pz-danger-bg) !important",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 41
-    },
-    {
-      "kind": "spacing",
-      "raw": "-8px",
-      "value": "-8px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 42
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 42
+      "line": 39
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 44
+      "line": 43
     },
     {
       "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 44
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 45
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 45
+      "line": 43
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 47
-    },
-    {
-      "kind": "spacing",
-      "raw": "38px",
-      "value": "38px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 51
+      "line": 46
     },
     {
       "kind": "spacing",
       "raw": "36px",
       "value": "36px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 51
-    },
-    {
-      "kind": "spacing",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 63
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 72
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 72
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 72
+      "line": 50
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 72
+      "line": 70
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 74
+      "line": 72
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 74
+      "line": 72
     },
     {
       "kind": "fontSize",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 76
+      "line": 74
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 80
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
+      "line": 76
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 81
+      "line": 79
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 82
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 83
+      "line": 80
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 86
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 86
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 96
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 96
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 111
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 111
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 111
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 115
+      "line": 84
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 122
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 122
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 125
+      "line": 120
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 125
+      "line": 123
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 126
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 126
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/AddPersonPanel.css",
-      "line": 127
+      "line": 124
     },
     {
       "kind": "spacing",
@@ -6266,25 +5570,11 @@
       "line": 1210
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.55)",
-      "value": "#2a26228c",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 19
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/GeoMediaThumbnail.css",
       "line": 20
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.75)",
-      "value": "#2a2622bf",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 26
     },
     {
       "kind": "fontSize",
@@ -6294,137 +5584,11 @@
       "line": 27
     },
     {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "64px",
-      "value": "64px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 5
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 6
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 6
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 8
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 8
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 9
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 11
     },
     {
       "kind": "fontSize",
@@ -6439,13 +5603,6 @@
       "value": "8px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 15
     },
     {
       "kind": "spacing",
@@ -6476,44 +5633,9 @@
       "line": 18
     },
     {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 18
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 18
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 18
     },
@@ -6526,45 +5648,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 23
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 23
-    },
-    {
-      "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 24
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-line)",
-      "value": "0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 25
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 2px var(--pz-a500)",
-      "value": "0 0 0 2px var(--pz-a500)",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 26
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 31
     },
     {
       "kind": "fontSize",
@@ -6572,20 +5659,6 @@
       "value": "12px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 31
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 33
     },
     {
       "kind": "radius",
@@ -6609,27 +5682,6 @@
       "line": 34
     },
     {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 34
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 34
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 34
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
@@ -6642,48 +5694,6 @@
       "value": "12px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 34
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 35
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 36
     },
     {
       "kind": "radius",
@@ -6729,66 +5739,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 50
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 50
-    },
-    {
-      "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 51
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 51
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 51
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 54
     },
     {
       "kind": "spacing",
@@ -6819,95 +5773,11 @@
       "line": 60
     },
     {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 60
-    },
-    {
       "kind": "fontSize",
       "raw": "20px",
       "value": "20px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 61
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-a300), var(--pz-shadow)",
-      "value": "0 0 0 1px var(--pz-a300), var(--pz-shadow)",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 69
-    },
-    {
-      "kind": "spacing",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 72
-    },
-    {
-      "kind": "spacing",
-      "raw": "54px",
-      "value": "54px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 72
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 72
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 72
-    },
-    {
-      "kind": "fontSize",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 73
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 74
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 74
     },
     {
       "kind": "spacing",
@@ -6925,34 +5795,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 79
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 81
-    },
-    {
-      "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
@@ -6967,31 +5809,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 88
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/ImmichAssetPicker.css",
       "line": 91
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 92
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/ImmichAssetPicker.css",
-      "line": 92
     },
     {
       "kind": "spacing",
@@ -7009,101 +5830,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 13
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/ImmichFacePanel.css",
       "line": 24
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 25
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 25
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 35
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 42
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 47
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 53
-    },
-    {
-      "kind": "radius",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 55
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 58
     },
     {
       "kind": "radius",
@@ -7113,46 +5843,11 @@
       "line": 72
     },
     {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 78
-    },
-    {
       "kind": "radius",
       "raw": "24%",
       "value": "24%",
       "file": "frontend/src/components/ImmichFacePanel.css",
       "line": 82
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 84
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 84
     },
     {
       "kind": "fontSize",
@@ -7162,39 +5857,11 @@
       "line": 86
     },
     {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 88
-    },
-    {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/ImmichFacePanel.css",
       "line": 88
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 94
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 94
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/ImmichFacePanel.css",
-      "line": 99
     },
     {
       "kind": "spacing",
@@ -7212,13 +5879,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 9
-    },
-    {
-      "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/MediaManagerPanel.css",
@@ -7226,94 +5886,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 23
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 24
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 24
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 24
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 29
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 34
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/MediaManagerPanel.css",
       "line": 41
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 42
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 54
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 55
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 56
     },
     {
       "kind": "spacing",
@@ -7330,27 +5906,6 @@
       "line": 58
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 61
-    },
-    {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
@@ -7359,43 +5914,8 @@
     },
     {
       "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 63
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
       "file": "frontend/src/components/MediaManagerPanel.css",
       "line": 64
     },
@@ -7428,13 +5948,6 @@
       "line": 80
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaManagerPanel.css",
-      "line": 81
-    },
-    {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
@@ -7449,46 +5962,11 @@
       "line": 4
     },
     {
-      "kind": "spacing",
-      "raw": "-17px",
-      "value": "-17px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "-17px",
-      "value": "-17px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 13
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, .9)",
-      "value": "#ffffffe6",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 15
-    },
-    {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaPeople.css",
       "line": 16
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .18)",
-      "value": "#2a26222e",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 18
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .18)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .18)",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 18
     },
     {
       "kind": "color",
@@ -7498,67 +5976,11 @@
       "line": 26
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .25)",
-      "value": "#2a262240",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 26
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, .25)",
-      "value": "#ffffff40",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 26
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .25), 0 0 0 4px rgba(255, 255, 255, .25)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .25), 0 0 0 4px rgba(255, 255, 255, .25)",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 26
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(210, 105, 74, .35)",
-      "value": "#d2694a59",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 27
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .25)",
-      "value": "#2a262240",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 27
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px rgba(210, 105, 74, .35), 0 2px 8px rgba(42, 38, 34, .25)",
-      "value": "0 0 0 3px rgba(210, 105, 74, .35), 0 2px 8px rgba(42, 38, 34, .25)",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 27
-    },
-    {
       "kind": "spacing",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaPeople.css",
       "line": 32
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 34
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 34
     },
     {
       "kind": "radius",
@@ -7575,27 +5997,6 @@
       "line": 37
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 52
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 53
-    },
-    {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
@@ -7603,53 +6004,11 @@
       "line": 53
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 57
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 59
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/MediaPeople.css",
       "line": 61
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 64
     },
     {
       "kind": "spacing",
@@ -7694,23 +6053,9 @@
       "line": 82
     },
     {
-      "kind": "fontSize",
-      "raw": "14.5px",
-      "value": "14.5px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 87
-    },
-    {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 94
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
       "file": "frontend/src/components/MediaPeople.css",
       "line": 94
     },
@@ -7734,20 +6079,6 @@
       "value": "999px",
       "file": "frontend/src/components/MediaPeople.css",
       "line": 104
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 108
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 109
     },
     {
       "kind": "spacing",
@@ -7785,27 +6116,6 @@
       "line": 118
     },
     {
-      "kind": "fontSize",
-      "raw": "14.5px",
-      "value": "14.5px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 123
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaPeople.css",
-      "line": 130
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .62)",
-      "value": "#2a26229e",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 7
-    },
-    {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
@@ -7820,13 +6130,6 @@
       "line": 33
     },
     {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, .92)",
-      "value": "#ffffffeb",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 35
-    },
-    {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
@@ -7839,41 +6142,6 @@
       "value": "12px",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 40
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 40
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 40
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 40
-    },
-    {
-      "kind": "fontSize",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 41
     },
     {
       "kind": "spacing",
@@ -7912,24 +6180,10 @@
     },
     {
       "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 45
-    },
-    {
-      "kind": "fontSize",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 46
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 48
     },
     {
       "kind": "spacing",
@@ -7939,39 +6193,11 @@
       "line": 49
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 50
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 51
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 52
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 53
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 54
     },
     {
       "kind": "radius",
@@ -7986,13 +6212,6 @@
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 79
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 80
     },
     {
       "kind": "spacing",
@@ -8016,13 +6235,6 @@
       "line": 86
     },
     {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.35)",
-      "value": "#ffffff59",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 93
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
@@ -8044,697 +6256,347 @@
       "line": 103
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.24)",
-      "value": "#2a26223d",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 104
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 3px 18px rgba(42, 38, 34, 0.24)",
-      "value": "0 3px 18px rgba(42, 38, 34, 0.24)",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 104
-    },
-    {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 116
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.24)",
-      "value": "#2a26223d",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 117
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 3px 18px rgba(42, 38, 34, 0.24)",
-      "value": "0 3px 18px rgba(42, 38, 34, 0.24)",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 117
+      "line": 115
     },
     {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 122
+      "line": 120
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 123
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.3)",
-      "value": "#2a26224d",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 132
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 133
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 4px 30px rgba(42, 38, 34, 0.3), inset 0 0 40px rgba(42, 38, 34, 0.2)",
-      "value": "0 4px 30px rgba(42, 38, 34, 0.3), inset 0 0 40px rgba(42, 38, 34, 0.2)",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 131
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 138
+      "line": 121
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 139
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.04)",
-      "value": "#ffffff0a",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 144
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.04)",
-      "value": "#ffffff0a",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 144
+      "line": 134
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 152
+      "line": 147
     },
     {
       "kind": "color",
       "raw": "#2a2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 153
+      "line": 148
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 163
+      "line": 158
     },
     {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 164
+      "line": 159
     },
     {
       "kind": "color",
       "raw": "#6B645D",
       "value": "#6b645d",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 169
+      "line": 164
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 170
+      "line": 165
     },
     {
       "kind": "spacing",
       "raw": "1rem",
       "value": "1rem",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 171
+      "line": 166
     },
     {
       "kind": "spacing",
       "raw": "36px",
       "value": "36px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 176
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 177
+      "line": 171
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 178
+      "line": 173
     },
     {
       "kind": "color",
       "raw": "#FCF3EF",
       "value": "#fcf3ef",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 188
-    },
-    {
-      "kind": "radius",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 189
+      "line": 183
     },
     {
       "kind": "spacing",
       "raw": "2rem",
       "value": "2rem",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 190
+      "line": 185
     },
     {
       "kind": "spacing",
       "raw": "1.5rem",
       "value": "1.5rem",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 190
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.08)",
-      "value": "#2a262214",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 194
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 195
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 2px 12px rgba(42, 38, 34, 0.08), 0 0 0 1px rgba(42, 38, 34, 0.06)",
-      "value": "0 2px 12px rgba(42, 38, 34, 0.08), 0 0 0 1px rgba(42, 38, 34, 0.06)",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 193
-    },
-    {
-      "kind": "color",
-      "raw": "#E6E1DA",
-      "value": "#e6e1da",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 204
-    },
-    {
-      "kind": "color",
-      "raw": "#F2EFEA",
-      "value": "#f2efea",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 214
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 220
+      "line": 185
     },
     {
       "kind": "spacing",
       "raw": "0.5rem",
       "value": "0.5rem",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 221
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.08)",
-      "value": "#2a262214",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 226
+      "line": 214
     },
     {
       "kind": "radius",
       "raw": "1px",
       "value": "1px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 227
+      "line": 220
     },
     {
       "kind": "color",
       "raw": "#6B645D",
       "value": "#6b645d",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 236
+      "line": 229
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 237
+      "line": 230
     },
     {
       "kind": "spacing",
       "raw": "1.25rem",
       "value": "1.25rem",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 238
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 244
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.18)",
-      "value": "#2a26222e",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 250
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 251
+      "line": 231
     },
     {
       "kind": "color",
       "raw": "#fff",
       "value": "#ffffff",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 252
+      "line": 245
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 258
+      "line": 251
     },
     {
       "kind": "color",
       "raw": "#2a2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 262
+      "line": 255
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 263
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.45)",
-      "value": "#2a262273",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 266
+      "line": 256
     },
     {
       "kind": "color",
       "raw": "#2a2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 270
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.6)",
-      "value": "#2a262299",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 271
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 277
+      "line": 263
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 283
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.14)",
-      "value": "#2a262224",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 285
+      "line": 276
     },
     {
       "kind": "color",
       "raw": "#f8e4db",
       "value": "#f8e4db",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 286
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.12)",
-      "value": "#2a26221f",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 313
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.74)",
-      "value": "#ffffffbd",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 318
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(248, 228, 219, 0.84)",
-      "value": "#f8e4dbd6",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 322
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.85)",
-      "value": "#ffffffd9",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 335
+      "line": 279
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 346
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.68)",
-      "value": "#ffffffad",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 350
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.14)",
-      "value": "#2a262224",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 351
+      "line": 339
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 352
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 353
+      "line": 345
     },
     {
       "kind": "color",
       "raw": "#2a2622",
       "value": "#2a2622",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 354
+      "line": 347
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 355
+      "line": 348
     },
     {
       "kind": "color",
       "raw": "#6b645d",
       "value": "#6b645d",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 359
+      "line": 352
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 360
+      "line": 353
     },
     {
       "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 362
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.72)",
-      "value": "#ffffffb8",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 363
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.22)",
-      "value": "#2a262238",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 364
+      "line": 355
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 365
+      "line": 358
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 372
+      "line": 365
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 377
-    },
-    {
-      "kind": "spacing",
-      "raw": "44px",
-      "value": "44px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 390
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 391
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 391
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 391
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 391
-    },
-    {
-      "kind": "fontSize",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 397
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 408
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 409
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 414
+      "line": 370
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 422
+      "line": 415
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 425
+      "line": 418
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 441
+      "line": 434
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 442
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 443
+      "line": 435
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 449
+      "line": 442
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 449
+      "line": 442
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 451
+      "line": 444
     },
     {
       "kind": "color",
       "raw": "#fff",
       "value": "#ffffff",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 452
+      "line": 445
     },
     {
       "kind": "fontSize",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 454
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 456
+      "line": 447
     },
     {
       "kind": "fontSize",
       "raw": "18px",
       "value": "18px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 457
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 458
+      "line": 450
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/MediaViewer.css",
-      "line": 459
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 478
-    },
-    {
-      "kind": "fontSize",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 4
+      "line": 452
     },
     {
       "kind": "spacing",
@@ -8751,39 +6613,11 @@
       "line": 6
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 8
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/MomentSheet.css",
       "line": 10
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 11
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 11
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 11
     },
     {
       "kind": "spacing",
@@ -8808,62 +6642,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "-2px",
-      "value": "-2px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 25
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 25
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 26
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 27
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 29
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 30
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .06)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 30
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/MomentSheet.css",
@@ -8877,13 +6655,6 @@
       "line": 36
     },
     {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 36
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
@@ -8891,46 +6662,11 @@
       "line": 37
     },
     {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 38
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 47
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/MomentSheet.css",
       "line": 47
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 48
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-line)",
-      "value": "0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 48
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 2px var(--pz-a500)",
-      "value": "0 0 0 2px var(--pz-a500)",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 50
     },
     {
       "kind": "spacing",
@@ -8968,25 +6704,11 @@
       "line": 55
     },
     {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 56
-    },
-    {
       "kind": "radius",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/MomentSheet.css",
       "line": 57
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/MomentSheet.css",
-      "line": 58
     },
     {
       "kind": "spacing",
@@ -10194,36 +7916,8 @@
     },
     {
       "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
+      "raw": "4px",
+      "value": "4px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
       "line": 25
     },
@@ -10236,402 +7930,192 @@
     },
     {
       "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 27
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 29
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 29
-    },
-    {
-      "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 30
+      "line": 29
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 31
+      "line": 30
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 32
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 32
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 33
+      "line": 31
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 34
+      "line": 32
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 36
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 37
+      "line": 35
     },
     {
       "kind": "fontSize",
-      "raw": "17px",
-      "value": "17px",
+      "raw": "12px",
+      "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
       "line": 38
     },
     {
       "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 39
-    },
-    {
-      "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 42
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 42
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 42
+      "line": 41
     },
     {
       "kind": "fontSize",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 44
+      "line": 43
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 46
+      "line": 45
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 48
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 50
+      "line": 47
     },
     {
       "kind": "fontSize",
       "raw": "16px",
       "value": "16px",
+      "file": "frontend/src/components/SearchSourcesPanel.css",
+      "line": 51
+    },
+    {
+      "kind": "spacing",
+      "raw": "2px",
+      "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
       "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 53
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 53
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 54
+      "line": 52
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 54
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 56
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 56
+      "line": 53
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 57
+      "line": 56
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 57
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 57
+      "line": 56
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 58
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 58
+      "line": 57
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 59
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 61
+      "line": 58
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 61
+      "line": 60
     },
     {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 62
+      "line": 61
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 65
+      "line": 64
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 65
+      "line": 64
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 65
+      "line": 64
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 66
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1px var(--pz-a300)",
-      "value": "inset 0 0 0 1px var(--pz-a300)",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 69
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 70
+      "line": 65
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 70
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 73
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 75
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 75
+      "line": 69
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 77
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 77
+      "line": 76
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 79
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 80
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 81
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 94
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 94
+      "line": 78
     },
     {
       "kind": "spacing",
