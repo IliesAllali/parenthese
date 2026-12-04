@@ -111,8 +111,6 @@ export default {
   "Oui, tout accepter": "Ja, alles annehmen",
   "Ce panneau est réservé à l'administration de l'arbre.": "Dieser Bereich ist der Verwaltung des Stammbaums vorbehalten.",
   // ─── Envoi d'une contribution ───
-  "Envoyer vos {em}": "Schick deine {em}",
-  "modifications": "Änderungen",
   "Votre contribution": "Dein Beitrag",
   "La personne qui gère l'arbre les relit, puis elles apparaissent pour toute la famille.": "Die Person, die den Stammbaum verwaltet, prüft sie, dann erscheinen sie für die ganze Familie.",
   "{n} ajout": "{n} Hinzufügung",
@@ -128,8 +126,9 @@ export default {
   "Envoyer mes contributions": "Meine Beiträge senden",
   "Soumission non autorisée.": "Senden nicht erlaubt.",
   // ─── Accueil de la famille ───
-  "Bienvenue dans {name}": "Willkommen bei {name}",
-  "l'arbre de la famille": "eurem Familienstammbaum",
+  "Envoyer vos <em>modifications</em>": "Schick deine <em>Änderungen</em>",
+  "{name} vous souhaite la bienvenue": "Willkommen bei {name}",
+  "Bienvenue dans <em>l'arbre de la famille</em>": "Willkommen in <em>eurem Familienstammbaum</em>",
   "Ajouter un souvenir": "Erinnerung hinzufügen",
   "Pour {who} ?": "Für {who}?",
   "qui": "wen",

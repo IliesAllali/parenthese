@@ -118,8 +118,6 @@ export default {
   "Ce panneau est réservé à l'administration de l'arbre.": 'This panel is only for managing the tree.',
 
   // ─── Envoi d'une contribution ───
-  'Envoyer vos {em}': 'Send your {em}',
-  'modifications': 'changes',
   'Votre contribution': 'Your contribution',
   "La personne qui gère l'arbre les relit, puis elles apparaissent pour toute la famille.":
     'The person who manages the tree reviews them, then they appear for the whole family.',
@@ -137,8 +135,9 @@ export default {
   'Soumission non autorisée.': 'Submission not allowed.',
 
   // ─── Accueil de la famille ───
-  'Bienvenue dans {name}': 'Welcome to {name}',
-  "l'arbre de la famille": 'the family tree',
+  "Envoyer vos <em>modifications</em>": "Send your <em>changes</em>",
+  "{name} vous souhaite la bienvenue": "Welcome to {name}",
+  "Bienvenue dans <em>l'arbre de la famille</em>": "Welcome to <em>the family tree</em>",
   'Ajouter un souvenir': 'Add a memory',
   'Pour {who} ?': '{who} is it for?',
   'qui': 'Who',
