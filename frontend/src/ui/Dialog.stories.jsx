@@ -30,4 +30,4 @@ export const Danger = {
   },
 }
 export const Saving = { args: { actions: <><Button variant="ghost" disabled>Annuler</Button><Button loading loadingLabel="Enregistrement">Enregistrer</Button></> } }
-export const Phone = { globals: { viewport: { value: 'mobile1', isRotated: false } } }
+export const Phone = { tags: ['phone'], globals: { viewport: { value: 'mobile1', isRotated: false } } }

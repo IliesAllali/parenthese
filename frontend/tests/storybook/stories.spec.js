@@ -8,6 +8,7 @@ const blocking = new Set(['serious', 'critical'])
 
 for (const story of stories) {
   test(story.id, async ({ page }) => {
+    if (story.tags?.includes('phone')) await page.setViewportSize({ width: 375, height: 812 })
     await page.goto(`/iframe.html?id=${story.id}&viewMode=story`)
     await page.locator('#storybook-root > *, [role="dialog"]').first().waitFor()
     await page.evaluate(() => document.fonts.ready)
