@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { join, relative, extname, dirname } from 'node:path'
+import { join, relative, extname, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { execSync } from 'node:child_process'
 import { renderBoard } from './inventaire/render.mjs'
@@ -341,7 +341,7 @@ function nearest(steps, px) {
 
 const vars = (names) => names.map((n) => `var(${n})`).join(' or ')
 
-function hint(report, kind, value) {
+export function hint(report, kind, value) {
   if (kind === 'color') {
     const c = parseColor(value)
     const lab = seen(c)
@@ -376,8 +376,11 @@ function hint(report, kind, value) {
   if (kind === 'spacing') {
     const steps = scale(report, /^--pz-space-\d+$/)
     if (!steps.length) return ''
-    const [px, names] = nearest(steps, toPx(value))
-    return `${px === toPx(value) ? 'use' : `${px}px,`} ${vars(names)}`
+    const want = toPx(value)
+    const [px, names] = nearest(steps, Math.abs(want))
+    const sign = want < 0 ? -1 : 1
+    const refs = sign < 0 ? names.map((n) => `calc(-1 * var(${n}))`).join(' or ') : vars(names)
+    return `${px * sign === want ? 'use' : `${px * sign}px,`} ${refs}`
   }
   const layers = value.split(/,(?![^(]*\))/).map((l) => l.trim())
   if (layers.every((l) => /^(inset\s+)?0(px)?\s+0(px)?\s+0(px)?\s+-?\d*\.?\d+px\s/.test(l))) return 'an outline, not a shadow: keep the box-shadow, with a colour token (a --pz-*-border token or var(--pz-line)), or use var(--pz-ring-focus) / var(--pz-ring-selected)'
@@ -451,30 +454,34 @@ function writeBaseline(report) {
   console.log(`design-system/baseline.json written: ${RATCHET.map((k) => `${LABEL[k]} ${c.total[k]}`).join(', ')}`)
 }
 
-const report = audit()
-report.summary.colorGroups = report.colorGroups.length
-report.summary.colorsMatchingToken = report.colorGroups.filter((g) => g.token?.match).length
+function main() {
+  const report = audit()
+  report.summary.colorGroups = report.colorGroups.length
+  report.summary.colorsMatchingToken = report.colorGroups.filter((g) => g.token?.match).length
 
-if (args.has('--check')) process.exit(check(report))
-if (args.has('--replacements')) {
-  replacements(report, process.argv.slice(2).find((a) => !a.startsWith('--')))
-  process.exit(0)
-}
-if (args.has('--baseline')) {
-  writeBaseline(report)
-  process.exit(0)
+  if (args.has('--check')) process.exit(check(report))
+  if (args.has('--replacements')) {
+    replacements(report, process.argv.slice(2).find((a) => !a.startsWith('--')))
+    process.exit(0)
+  }
+  if (args.has('--baseline')) {
+    writeBaseline(report)
+    process.exit(0)
+  }
+
+  if (args.has('--json')) {
+    process.stdout.write(JSON.stringify(report, null, 2) + '\n')
+  } else {
+    console.log(summaryText(report))
+  }
+
+  if (args.has('--write')) {
+    const out = join(here, 'inventaire')
+    mkdirSync(out, { recursive: true })
+    writeFileSync(join(out, 'audit.json'), JSON.stringify(report, null, 2) + '\n')
+    writeFileSync(join(out, 'index.html'), renderBoard(report))
+    if (!args.has('--json')) console.log(`\nWritten: design-system/inventaire/audit.json, design-system/inventaire/index.html`)
+  }
 }
 
-if (args.has('--json')) {
-  process.stdout.write(JSON.stringify(report, null, 2) + '\n')
-} else {
-  console.log(summaryText(report))
-}
-
-if (args.has('--write')) {
-  const out = join(here, 'inventaire')
-  mkdirSync(out, { recursive: true })
-  writeFileSync(join(out, 'audit.json'), JSON.stringify(report, null, 2) + '\n')
-  writeFileSync(join(out, 'index.html'), renderBoard(report))
-  if (!args.has('--json')) console.log(`\nWritten: design-system/inventaire/audit.json, design-system/inventaire/index.html`)
-}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()

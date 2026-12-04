@@ -130,6 +130,9 @@ jobs:
       - name: Inventaire des valeurs en dur
         run: npm run audit
 
+      - name: Tests de l'audit
+        run: npm test
+
   backend:
     name: Backend
     runs-on: ubuntu-latest
