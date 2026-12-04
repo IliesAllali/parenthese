@@ -6,7 +6,7 @@ const surface = hexOf('color.background.surface')
 const ink = hexOf('color.text.default')
 const isSurface = (t) => ['background', 'border'].includes(t.path[1]) || t.path.join('.') === 'color.accent.50' || t.path.join('.').endsWith('.background')
 
-const textGroups = ['color.text.', 'color.accent.700', 'color.accent.800', 'color.danger.default', 'color.danger.strong', 'color.success.default', 'color.warning.default', 'color.link', 'color.tree.birthday', 'color.memory.place', 'color.memory.route', 'color.memory.route-strong']
+const textGroups = ['color.text.', 'color.accent.700', 'color.accent.800', 'color.danger.default', 'color.danger.strong', 'color.success.default', 'color.warning.default', 'color.link', 'color.tree.birthday']
 const isText = (t) => textGroups.some((p) => t.path.join('.') === p || (p.endsWith('.') && t.path.join('.').startsWith(p))) && !t.path.join('.').startsWith('color.text.faint')
 const ownBackground = (t, list) => t.path[2] === 'default' && list.find((o) => o.path[1] === t.path[1] && o.path[2] === 'background')
 

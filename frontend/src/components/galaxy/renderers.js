@@ -4,7 +4,7 @@ import { getPersonById, getPersonMedias } from '../../data/mockData'
 import { cropShape, cropViewport, isLandscapeRect, resolveFrameKind } from '../../utils/portraitCrop.js'
 // Tracés Lucide dessinés sur le canvas : données publiques de @lucide/icons (Map renommé, il masquerait
 // le Map global utilisé plus bas)
-import { Map as mapIcon, MapPin as mapPinIcon, Route as routeIcon, UserRound as userRoundIcon } from '@lucide/icons'
+import { MapPin as mapPinIcon, Route as routeIcon, UserRound as userRoundIcon } from '@lucide/icons'
 import {
   PERSON_R, UNKNOWN_R, UNION_W, UNION_H, COMPACT_R, COMPACT_SCALE, LINE_SCALE, LINE_ALPHA,
   MAX_ORBIT_MEDIAS, ORBIT_MEDIA_SIZE,
@@ -812,90 +812,17 @@ function drawLucideIcon(ctx, iconNode, x, y, size, color, lineWidth = 1.9, alpha
   ctx.restore()
 }
 
-function drawMapThumbnailBase(ctx, ms, palette) {
-  const size = ms * 2
-  const tileStep = Math.max(4, ms * 0.5)
-
-  ctx.save()
+function drawGeoTile(ctx, ms, icon) {
+  ctx.fillStyle = pz.a50
   ctx.beginPath()
-  ctx.roundRect(-ms, -ms, size, size, 2)
-  ctx.clip()
-
-  const bg = ctx.createLinearGradient(-ms, -ms, ms, ms)
-  bg.addColorStop(0, palette.bgA)
-  bg.addColorStop(1, palette.bgB)
-  ctx.fillStyle = bg
-  ctx.fillRect(-ms, -ms, size, size)
-
-  const vignette = ctx.createRadialGradient(0, 0, ms * 0.2, 0, 0, ms * 1.2)
-  vignette.addColorStop(0, 'rgba(255, 255, 255, 0)')
-  vignette.addColorStop(1, palette.vignette || 'rgba(42, 38, 34, 0.06)')
-  ctx.fillStyle = vignette
-  ctx.fillRect(-ms, -ms, size, size)
-
-  ctx.strokeStyle = palette.grid
-  ctx.lineWidth = 0.5
-  for (let x = -ms; x <= ms; x += tileStep) {
-    ctx.beginPath()
-    ctx.moveTo(x, -ms)
-    ctx.lineTo(x, ms)
-    ctx.stroke()
-  }
-  for (let y = -ms; y <= ms; y += tileStep) {
-    ctx.beginPath()
-    ctx.moveTo(-ms, y)
-    ctx.lineTo(ms, y)
-    ctx.stroke()
-  }
-
-  if (palette.fold) {
-    const foldSize = ms * 0.34
-    ctx.fillStyle = palette.fold
-    ctx.beginPath()
-    ctx.moveTo(ms - foldSize, -ms)
-    ctx.lineTo(ms, -ms)
-    ctx.lineTo(ms, -ms + foldSize)
-    ctx.closePath()
-    ctx.fill()
-  }
-
-  ctx.restore()
-
-  ctx.strokeStyle = palette.border
-  ctx.lineWidth = 0.9
+  ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
+  ctx.fill()
+  ctx.fillStyle = pz.a100
   ctx.beginPath()
-  ctx.roundRect(-ms, -ms, size, size, 2)
-  ctx.stroke()
-}
-
-function drawGeoJsonThumbnail(ctx, ms) {
-  drawMapThumbnailBase(ctx, ms, {
-    bgA: '#EEF7EE',
-    bgB: '#DFEDDF',
-    grid: 'rgba(72, 115, 90, 0.13)',
-    border: 'rgba(72, 115, 90, 0.52)',
-    fold: 'rgba(72, 115, 90, 0.13)',
-    vignette: 'rgba(46, 80, 60, 0.08)',
-  })
-
-  drawLucideIcon(ctx, mapIcon.node, 0, 0, ms * 1.45, 'rgba(61, 110, 84, 0.52)', 1.85, 1)
-  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, 'rgba(255, 255, 255, 0.92)', 2.2, 1)
-  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, pz.place, 1.65, 1)
-}
-
-function drawGpxThumbnail(ctx, ms) {
-  drawMapThumbnailBase(ctx, ms, {
-    bgA: '#EEF5FC',
-    bgB: '#DEEAF8',
-    grid: 'rgba(56, 103, 145, 0.13)',
-    border: 'rgba(56, 103, 145, 0.52)',
-    fold: 'rgba(56, 103, 145, 0.13)',
-    vignette: 'rgba(32, 70, 104, 0.08)',
-  })
-
-  drawLucideIcon(ctx, mapIcon.node, 0, 0, ms * 1.45, 'rgba(58, 103, 143, 0.45)', 1.75, 0.95)
-  drawLucideIcon(ctx, routeIcon.node, 0, 0, ms * 1.02, 'rgba(255, 255, 255, 0.96)', 2.2, 1)
-  drawLucideIcon(ctx, routeIcon.node, 0, 0, ms * 1.02, '#3A678F', 1.35, 1)
+  ctx.arc(0, 0, ms * 0.76, 0, Math.PI * 2)
+  ctx.fill()
+  const size = ms * 0.84
+  drawLucideIcon(ctx, icon.node, 0, 0, size, pz.a700, size / 12)
 }
 
 export function drawMediaContent(ctx, media, ms, imageCache) {
@@ -994,9 +921,9 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
       ctx.fillRect(-ms + 4, ly, lw, 1.5)
     }
   } else if (media.type === 'geojson') {
-    drawGeoJsonThumbnail(ctx, ms)
+    drawGeoTile(ctx, ms, mapPinIcon)
   } else if (media.type === 'gpx') {
-    drawGpxThumbnail(ctx, ms)
+    drawGeoTile(ctx, ms, routeIcon)
   } else if (media.type === 'citation') {
     ctx.fillStyle = pz.a100
     ctx.beginPath()

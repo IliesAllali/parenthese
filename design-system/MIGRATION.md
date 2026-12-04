@@ -39,7 +39,6 @@ Files under `frontend/src/`, in this order. In December 2026 every other value o
 
 | File | Values |
 |---|---|
-| `components/GeoMediaThumbnail.css` | 1 |
 | `index.css` | 2 |
 | `components/navbar/AvatarMenu.css` | 3 |
 | `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
@@ -64,7 +63,7 @@ These are too long for one issue of under an hour. Split each by section of the 
 |---|---|
 | `components/SearchSourcesPanel.css` | 28 |
 | `components/ImmichAssetPicker.css` | 29 |
-| `components/MediaViewer.css` | 66 |
+| `components/MediaViewer.css` | 61 |
 | `components/SettingsPanels.css` | 106 |
 
 ## Already migrated
@@ -73,7 +72,7 @@ In December 2026 the values that were not equal to a token moved to the closest 
 
 ## What waits for a decision
 
-A few values are further than that from any token: about thirty colours (the greens and blues of places and routes on the tree, some greys from Tailwind) and a handful of lengths. Replacing them changes the screen, so each group needs an art direction decision first, in a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Positions (an offset under a bar, 50 % to centre) stay as they are.
+A few values are further than that from any token: about fifteen colours (greys from Tailwind, a few reds and browns) and a handful of lengths. Replacing them changes the screen, so each group needs an art direction decision first, in a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Positions (an offset under a bar, 50 % to centre) stay as they are.
 
 ## The canvas
 

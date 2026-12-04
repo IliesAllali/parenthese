@@ -58,19 +58,6 @@
       "knot": { "$value": "{color.terracotta.500}", "$description": "The dot where a couple meets.", "$extensions": {"io.parenthese": {"var": "--pz-tree-knot"} } },
       "portrait-empty": { "$value": "{color.neutral.200}", "$description": "A portrait without a photo.", "$extensions": {"io.parenthese": {"var": "--pz-tree-empty"} } },
       "birthday": { "$value": "{color.terracotta.600}", "$description": "Birthday text.", "$extensions": {"io.parenthese": {"var": "--pz-birthday"} } }
-    },
-    "memory": {
-      "place": { "$value": "{color.pine.700}", "$description": "Places on memories and on the map.", "$extensions": {"io.parenthese": {"var": "--pz-place"} } },
-      "route": { "$value": "{color.blue.700}", "$description": "Routes and lines on the map; a link to open a map. Text on the surface or the paper (AA).", "$extensions": {"io.parenthese": {"var": "--pz-route"} } },
-      "place-line": { "$value": "{color.pine.650}", "$description": "The line of a place or an area drawn on a map preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-line"} } },
-      "place-strong": { "$value": "{color.pine.800}", "$description": "The point of a place on a map preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-strong"} } },
-      "place-soft": { "$value": "{color.pine.600}", "$description": "A place point in the map viewer, and the grid of a place preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-soft"} } },
-      "place-wash": { "$value": "{color.pine.50}", "$description": "Background of a map preview showing a place, at its centre.", "$extensions": {"io.parenthese": {"var": "--pz-place-wash"} } },
-      "place-wash-edge": { "$value": "{color.pine.100}", "$description": "Background of a map preview showing a place, at its edge.", "$extensions": {"io.parenthese": {"var": "--pz-place-wash-edge"} } },
-      "route-strong": { "$value": "{color.blue.800}", "$description": "The point of a route on a map preview; a route link, hovered.", "$extensions": {"io.parenthese": {"var": "--pz-route-strong"} } },
-      "route-soft": { "$value": "{color.blue.500}", "$description": "A route traced in the map viewer.", "$extensions": {"io.parenthese": {"var": "--pz-route-soft"} } },
-      "route-wash": { "$value": "{color.blue.50}", "$description": "Background of a map preview showing a route, at its centre.", "$extensions": {"io.parenthese": {"var": "--pz-route-wash"} } },
-      "route-wash-edge": { "$value": "{color.blue.100}", "$description": "Background of a map preview showing a route, at its edge.", "$extensions": {"io.parenthese": {"var": "--pz-route-wash-edge"} } }
     }
   },
   "font": {
