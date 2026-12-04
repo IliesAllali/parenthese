@@ -163,16 +163,11 @@ export default {
   'Ouvrir le fichier': '打开文件',
   'Carte OpenStreetMap': 'OpenStreetMap地图',
   'Aperçu cartographique du média': '媒体地图预览',
-  '{n} trace(s)': '{n}条轨迹',
-  '{n} point(s)': '{n}个地点',
-  '{n} coordonnee(s)': '{n}个坐标',
-  'Centre : {coords}': '中心：{coords}',
   'Ouvrir dans OpenStreetMap': '在OpenStreetMap中打开',
   'Ouvrir le fichier source': '打开源文件',
   'Citation sans texte': '无文字的引文',
   'Souvenir': '回忆',
   'Fermer le souvenir': '关闭回忆',
-  'Miniature cartographique': '地图缩略图',
 
   // Ajout d'une personne (AddPersonButton, AddPersonPanel, InlinePersonForm)
   'Ajouter une personne': '添加人物',

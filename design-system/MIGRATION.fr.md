@@ -39,7 +39,6 @@ Fichiers sous `frontend/src/`, dans cet ordre. En décembre 2026, toutes les aut
 
 | Fichier | Valeurs |
 |---|---|
-| `components/GeoMediaThumbnail.css` | 1 |
 | `index.css` | 2 |
 | `components/navbar/AvatarMenu.css` | 3 |
 | `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
@@ -64,7 +63,7 @@ Trop longs pour une issue de moins d'une heure. Découpez chacun par section du 
 |---|---|
 | `components/SearchSourcesPanel.css` | 28 |
 | `components/ImmichAssetPicker.css` | 29 |
-| `components/MediaViewer.css` | 66 |
+| `components/MediaViewer.css` | 61 |
 | `components/SettingsPanels.css` | 106 |
 
 ## Déjà migré
@@ -73,7 +72,7 @@ En décembre 2026, les valeurs qui n'étaient pas égales à un token sont pass�
 
 ## Ce qui attend une décision
 
-Quelques valeurs sont plus loin de tout token : une trentaine de couleurs (les verts et bleus des lieux et des trajets sur l'arbre, des gris venus de Tailwind) et quelques longueurs. Les remplacer change l'écran : chaque groupe attend d'abord une décision de direction artistique, dans une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Les positions (un décalage sous une barre, 50 % pour centrer) restent telles quelles.
+Quelques valeurs sont plus loin de tout token : une quinzaine de couleurs (des gris venus de Tailwind, quelques rouges et bruns) et quelques longueurs. Les remplacer change l'écran : chaque groupe attend d'abord une décision de direction artistique, dans une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Les positions (un décalage sous une barre, 50 % pour centrer) restent telles quelles.
 
 ## Le canevas
 

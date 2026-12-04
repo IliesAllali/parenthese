@@ -1,8 +1,8 @@
 {
   "total": {
-    "color": 183,
-    "fontSize": 105,
-    "radius": 114,
+    "color": 162,
+    "fontSize": 102,
+    "radius": 113,
     "shadow": 12
   },
   "files": {
@@ -117,12 +117,6 @@
         "40px": 1
       }
     },
-    "frontend/src/components/GeoMediaThumbnail.css": {
-      "fontSize": {
-        "12px": 1,
-        "14px": 1
-      }
-    },
     "frontend/src/components/ImmichAssetPicker.css": {
       "fontSize": {
         "12px": 2,
@@ -168,14 +162,13 @@
     "frontend/src/components/MediaViewer.css": {
       "color": {
         "#191817": 1,
-        "#2a2622": 7,
+        "#2a2622": 6,
         "#6b645d": 3,
-        "#f8e4db": 1,
         "#fcf3ef": 1,
         "#ffffff": 2
       },
       "fontSize": {
-        "14px": 8,
+        "14px": 7,
         "16px": 2,
         "18px": 1
       },
@@ -184,7 +177,7 @@
         "14px": 1,
         "1px": 1,
         "50%": 5,
-        "999px": 3
+        "999px": 2
       }
     },
     "frontend/src/components/MomentSheet.css": {
@@ -458,33 +451,19 @@
     },
     "frontend/src/components/galaxy/renderers.js": {
       "color": {
-        "#20466814": 1,
-        "#2a26220f": 1,
         "#2a262214": 3,
         "#2a262226": 1,
         "#2a26222e": 1,
         "#2a26229e": 1,
-        "#2e503c14": 1,
-        "#38679121": 2,
-        "#38679185": 1,
-        "#3a678f": 1,
-        "#3a678f73": 1,
         "#3d6e54": 1,
-        "#3d6e5485": 1,
-        "#48735a21": 2,
-        "#48735a85": 1,
         "#93402a00": 2,
         "#93402a1f": 1,
         "#93402a66": 1,
         "#d2694a00": 2,
         "#d2694a40": 1,
-        "#deeaf8": 1,
-        "#dfeddf": 1,
         "#e0a84f": 1,
         "#e6e1da": 1,
         "#ebe6df40": 1,
-        "#eef5fc": 1,
-        "#eef7ee": 1,
         "#f8e4dbb3": 1,
         "#fbfaf700": 2,
         "#fbfaf733": 1,
@@ -492,11 +471,8 @@
         "#fbfaf78c": 1,
         "#fbfaf7d1": 1,
         "#fbfaf7fa": 1,
-        "#ffffff00": 1,
         "#ffffff14": 1,
-        "#ffffffb3": 1,
-        "#ffffffeb": 1,
-        "#fffffff5": 1
+        "#ffffffb3": 1
       }
     },
     "frontend/src/components/navbar/AvatarMenu.css": {

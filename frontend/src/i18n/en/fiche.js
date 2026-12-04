@@ -164,16 +164,11 @@ export default {
   'Ouvrir le fichier': 'Open file',
   'Carte OpenStreetMap': 'OpenStreetMap map',
   'Aperçu cartographique du média': 'Map preview',
-  '{n} trace(s)': '{n} track(s)',
-  '{n} point(s)': '{n} point(s)',
-  '{n} coordonnee(s)': '{n} coordinate(s)',
-  'Centre : {coords}': 'Center: {coords}',
   'Ouvrir dans OpenStreetMap': 'Open in OpenStreetMap',
   'Ouvrir le fichier source': 'Open the source file',
   'Citation sans texte': 'Quote without text',
   'Souvenir': 'Memory',
   'Fermer le souvenir': 'Close memory',
-  'Miniature cartographique': 'Map thumbnail',
 
   // Ajout d'une personne (AddPersonButton, AddPersonPanel, InlinePersonForm)
   'Ajouter une personne': 'Add a person',
