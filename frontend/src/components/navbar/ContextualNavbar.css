@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: var(--pz-space-8);
+  padding: var(--pz-space-4);
   background: var(--pz-surface);
   border-radius: 999px;
   border: 1px solid var(--pz-line);
