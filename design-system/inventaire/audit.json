@@ -1,32 +1,32 @@
 {
   "date": "2026-12-04",
-  "commit": "f2237af",
+  "commit": "247bd1d",
   "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)",
   "summary": {
-    "files": 270,
+    "files": 272,
     "cssFiles": 46,
-    "cssLines": 4924,
+    "cssLines": 4933,
     "tokens": 97,
-    "tokenUses": 1817,
+    "tokenUses": 2016,
     "total": {
-      "color": 349,
-      "fontSize": 216,
-      "radius": 154,
-      "spacing": 730,
-      "shadow": 62
+      "color": 279,
+      "fontSize": 198,
+      "radius": 136,
+      "spacing": 662,
+      "shadow": 40
     },
     "distinct": {
-      "color": 127,
-      "fontSize": 25,
-      "radius": 20,
-      "spacing": 58,
-      "shadow": 45
+      "color": 106,
+      "fontSize": 23,
+      "radius": 18,
+      "spacing": 56,
+      "shadow": 29
     },
-    "colorsInCss": 215,
+    "colorsInCss": 145,
     "colorsInJs": 134,
-    "distinctColorsInCss": 81,
-    "colorGroups": 65,
-    "colorsMatchingToken": 40
+    "distinctColorsInCss": 56,
+    "colorGroups": 58,
+    "colorsMatchingToken": 37
   },
   "tokens": [
     {
@@ -660,135 +660,135 @@
       }
     },
     {
-      "lead": "#fffffff5",
+      "lead": "#fbfaf700",
       "translucent": true,
-      "count": 31,
+      "count": 28,
       "members": [
-        {
-          "value": "#fffffff5",
-          "count": 3,
-          "distance": 0
-        },
         {
           "value": "#fbfaf700",
           "count": 2,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#ffffff0a",
           "count": 2,
-          "distance": 0.0143
+          "distance": 0.0006
         },
         {
           "value": "#ffffffd9",
           "count": 2,
-          "distance": 0.0017
+          "distance": 0.0132
         },
         {
           "value": "#ffffffeb",
           "count": 2,
-          "distance": 0.0006
+          "distance": 0.0143
         },
         {
-          "value": "#fffffff2",
-          "count": 2,
-          "distance": 0.0002
+          "value": "#ebe6df40",
+          "count": 1,
+          "distance": 0.0146
         },
         {
           "value": "#fbfaf71a",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf733",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf757",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf78c",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf7a6",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf7cc",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf7d1",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#fbfaf7fa",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#ffffff00",
           "count": 1,
-          "distance": 0.0149
+          "distance": 0
         },
         {
           "value": "#ffffff14",
           "count": 1,
-          "distance": 0.0137
+          "distance": 0.0012
         },
         {
           "value": "#ffffff40",
           "count": 1,
-          "distance": 0.011
+          "distance": 0.0039
         },
         {
           "value": "#ffffff59",
           "count": 1,
-          "distance": 0.0095
+          "distance": 0.0054
         },
         {
           "value": "#ffffffad",
           "count": 1,
-          "distance": 0.0043
+          "distance": 0.0106
         },
         {
           "value": "#ffffffb3",
           "count": 1,
-          "distance": 0.004
+          "distance": 0.0109
         },
         {
           "value": "#ffffffb8",
           "count": 1,
-          "distance": 0.0037
+          "distance": 0.0112
         },
         {
           "value": "#ffffffbd",
           "count": 1,
-          "distance": 0.0034
+          "distance": 0.0115
         },
         {
           "value": "#ffffffbf",
           "count": 1,
-          "distance": 0.0033
+          "distance": 0.0116
         },
         {
           "value": "#ffffffe6",
           "count": 1,
-          "distance": 0.0009
+          "distance": 0.014
+        },
+        {
+          "value": "#fffffff5",
+          "count": 1,
+          "distance": 0.0149
         }
       ],
       "token": {
-        "name": "--pz-surface",
-        "value": "#ffffff",
-        "distance": 0.0006,
+        "name": "--pz-bg",
+        "value": "#fbfaf7",
+        "distance": 0,
         "match": true
       }
     },
@@ -811,85 +811,9 @@
       }
     },
     {
-      "lead": "#2a262214",
-      "translucent": true,
-      "count": 21,
-      "members": [
-        {
-          "value": "#2a262214",
-          "count": 7,
-          "distance": 0
-        },
-        {
-          "value": "#2a26220f",
-          "count": 6,
-          "distance": 0.0128
-        },
-        {
-          "value": "#2a26221a",
-          "count": 3,
-          "distance": 0.0128
-        },
-        {
-          "value": "#2a26221f",
-          "count": 3,
-          "distance": 0.0257
-        },
-        {
-          "value": "#2a26220d",
-          "count": 2,
-          "distance": 0.0191
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0099,
-        "match": true
-      }
-    },
-    {
-      "lead": "#2a262233",
-      "translucent": true,
-      "count": 17,
-      "members": [
-        {
-          "value": "#2a262233",
-          "count": 8,
-          "distance": 0
-        },
-        {
-          "value": "#2a26222e",
-          "count": 4,
-          "distance": 0.013
-        },
-        {
-          "value": "#2a262238",
-          "count": 2,
-          "distance": 0.0131
-        },
-        {
-          "value": "#2a26223d",
-          "count": 2,
-          "distance": 0.0262
-        },
-        {
-          "value": "#2a262229",
-          "count": 1,
-          "distance": 0.026
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0129,
-        "match": true
-      }
-    },
-    {
       "lead": "#ebe6df",
       "translucent": false,
-      "count": 16,
+      "count": 15,
       "members": [
         {
           "value": "#ebe6df",
@@ -920,11 +844,6 @@
           "value": "#e5e7eb",
           "count": 1,
           "distance": 0.0166
-        },
-        {
-          "value": "#e9e3da",
-          "count": 1,
-          "distance": 0.0093
         },
         {
           "value": "#efe9e1",
@@ -958,63 +877,30 @@
       }
     },
     {
-      "lead": "#93402a33",
+      "lead": "#2a26220f",
       "translucent": true,
-      "count": 12,
+      "count": 11,
       "members": [
         {
-          "value": "#93402a33",
-          "count": 6,
+          "value": "#2a26220f",
+          "count": 5,
           "distance": 0
         },
         {
-          "value": "#93402a26",
-          "count": 3,
-          "distance": 0.0257
+          "value": "#2a262214",
+          "count": 5,
+          "distance": 0.0128
         },
         {
-          "value": "#93402a2e",
-          "count": 3,
-          "distance": 0.0103
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.021,
-        "match": true
-      }
-    },
-    {
-      "lead": "#93402a1a",
-      "translucent": true,
-      "count": 10,
-      "members": [
-        {
-          "value": "#93402a1a",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#93402a14",
-          "count": 3,
-          "distance": 0.0102
-        },
-        {
-          "value": "#93402a1f",
-          "count": 2,
-          "distance": 0.0102
-        },
-        {
-          "value": "#93402a0f",
+          "value": "#2a26220d",
           "count": 1,
-          "distance": 0.0204
+          "distance": 0.0064
         }
       ],
       "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0097,
+        "name": "--pz-sunken",
+        "value": "#f2eee8",
+        "distance": 0.0061,
         "match": true
       }
     },
@@ -1037,104 +923,40 @@
       }
     },
     {
-      "lead": "#c0392b",
-      "translucent": false,
+      "lead": "#2a26222e",
+      "translucent": true,
       "count": 8,
       "members": [
         {
-          "value": "#c0392b",
-          "count": 8,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-danger",
-        "value": "#b3261e",
-        "distance": 0.0424,
-        "match": false
-      }
-    },
-    {
-      "lead": "#2a262226",
-      "translucent": true,
-      "count": 7,
-      "members": [
-        {
-          "value": "#2a262226",
-          "count": 4,
+          "value": "#2a26222e",
+          "count": 3,
           "distance": 0
         },
         {
           "value": "#2a262224",
-          "count": 3,
-          "distance": 0.0065
+          "count": 2,
+          "distance": 0.0259
+        },
+        {
+          "value": "#2a262226",
+          "count": 1,
+          "distance": 0.0195
+        },
+        {
+          "value": "#2a262233",
+          "count": 1,
+          "distance": 0.013
+        },
+        {
+          "value": "#2a262238",
+          "count": 1,
+          "distance": 0.0261
         }
       ],
       "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0357,
-        "match": false
-      }
-    },
-    {
-      "lead": "#c0392b1a",
-      "translucent": true,
-      "count": 7,
-      "members": [
-        {
-          "value": "#c0392b1a",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#c0392b1f",
-          "count": 2,
-          "distance": 0.01
-        },
-        {
-          "value": "#c0392b0d",
-          "count": 1,
-          "distance": 0.025
-        },
-        {
-          "value": "#c0392b0f",
-          "count": 1,
-          "distance": 0.02
-        },
-        {
-          "value": "#c0392b24",
-          "count": 1,
-          "distance": 0.02
-        }
-      ],
-      "token": {
-        "name": "--pz-a100",
-        "value": "#f8e4db",
-        "distance": 0.0103,
-        "match": true
-      }
-    },
-    {
-      "lead": "#3d3731",
-      "translucent": false,
-      "count": 6,
-      "members": [
-        {
-          "value": "#3d3731",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#3a3530",
-          "count": 2,
-          "distance": 0.0088
-        }
-      ],
-      "token": {
-        "name": "--pz-ink-hover",
-        "value": "#3d3731",
-        "distance": 0,
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0197,
         "match": true
       }
     },
@@ -1185,6 +1007,24 @@
       }
     },
     {
+      "lead": "#3d3731",
+      "translucent": false,
+      "count": 4,
+      "members": [
+        {
+          "value": "#3d3731",
+          "count": 4,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-ink-hover",
+        "value": "#3d3731",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#2a26229e",
       "translucent": true,
       "count": 4,
@@ -1208,6 +1048,29 @@
       }
     },
     {
+      "lead": "#2a26223d",
+      "translucent": true,
+      "count": 4,
+      "members": [
+        {
+          "value": "#2a26223d",
+          "count": 2,
+          "distance": 0
+        },
+        {
+          "value": "#2a262240",
+          "count": 2,
+          "distance": 0.0066
+        }
+      ],
+      "token": {
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0274,
+        "match": true
+      }
+    },
+    {
       "lead": "#2a26228c",
       "translucent": true,
       "count": 3,
@@ -1223,24 +1086,6 @@
         "value": "#9a948d",
         "distance": 0.0507,
         "match": false
-      }
-    },
-    {
-      "lead": "#93402a4d",
-      "translucent": true,
-      "count": 3,
-      "members": [
-        {
-          "value": "#93402a4d",
-          "count": 3,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0292,
-        "match": true
       }
     },
     {
@@ -1299,24 +1144,6 @@
         "name": "--pz-route-soft",
         "value": "#4076aa",
         "distance": 0.0333,
-        "match": false
-      }
-    },
-    {
-      "lead": "#2a262240",
-      "translucent": true,
-      "count": 2,
-      "members": [
-        {
-          "value": "#2a262240",
-          "count": 2,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0.0334,
         "match": false
       }
     },
@@ -1426,6 +1253,42 @@
         "value": "#fbfaf7",
         "distance": 0,
         "match": true
+      }
+    },
+    {
+      "lead": "#93402a33",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#93402a33",
+          "count": 2,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-a200",
+        "value": "#f4d6c9",
+        "distance": 0.021,
+        "match": true
+      }
+    },
+    {
+      "lead": "#c0392b",
+      "translucent": false,
+      "count": 2,
+      "members": [
+        {
+          "value": "#c0392b",
+          "count": 2,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-danger",
+        "value": "#b3261e",
+        "distance": 0.0424,
+        "match": false
       }
     },
     {
@@ -1593,52 +1456,6 @@
       }
     },
     {
-      "lead": "#d6cec3",
-      "translucent": false,
-      "count": 2,
-      "members": [
-        {
-          "value": "#d6cec3",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#d9cfc6",
-          "count": 1,
-          "distance": 0.0063
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#ebe6df40",
-      "translucent": true,
-      "count": 2,
-      "members": [
-        {
-          "value": "#ebe6df40",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#f8e4dbb3",
-          "count": 1,
-          "distance": 0.0265
-        }
-      ],
-      "token": {
-        "name": "--pz-a50",
-        "value": "#fcf3ef",
-        "distance": 0.0076,
-        "match": true
-      }
-    },
-    {
       "lead": "#efc7b8",
       "translucent": false,
       "count": 2,
@@ -1658,6 +1475,29 @@
         "name": "--pz-danger-border",
         "value": "#f1c9c4",
         "distance": 0.0159,
+        "match": true
+      }
+    },
+    {
+      "lead": "#f8e4dbb3",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#f8e4dbb3",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#f8e4dbd6",
+          "count": 1,
+          "distance": 0.008
+        }
+      ],
+      "token": {
+        "name": "--pz-danger-bg",
+        "value": "#fbeae8",
+        "distance": 0.0077,
         "match": true
       }
     },
@@ -1698,20 +1538,20 @@
       }
     },
     {
-      "lead": "#2a262266",
+      "lead": "#2a26221f",
       "translucent": true,
       "count": 1,
       "members": [
         {
-          "value": "#2a262266",
+          "value": "#2a26221f",
           "count": 1,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-scrim",
-        "value": "#2a262266",
-        "distance": 0,
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0194,
         "match": true
       }
     },
@@ -1749,24 +1589,6 @@
         "value": "#2a2622bf",
         "distance": 0,
         "match": true
-      }
-    },
-    {
-      "lead": "#2a2622e0",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2a2622e0",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-ink-hover",
-        "value": "#3d3731",
-        "distance": 0.0311,
-        "match": false
       }
     },
     {
@@ -1878,6 +1700,24 @@
       }
     },
     {
+      "lead": "#93402a1f",
+      "translucent": true,
+      "count": 1,
+      "members": [
+        {
+          "value": "#93402a1f",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.007,
+        "match": true
+      }
+    },
+    {
       "lead": "#9a6a5f",
       "translucent": false,
       "count": 1,
@@ -1914,42 +1754,6 @@
       }
     },
     {
-      "lead": "#c0392b29",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#c0392b29",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.018,
-        "match": true
-      }
-    },
-    {
-      "lead": "#c9553d",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#c9553d",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-birthday",
-        "value": "#b4532f",
-        "distance": 0.0439,
-        "match": false
-      }
-    },
-    {
       "lead": "#d2694a40",
       "translucent": true,
       "count": 1,
@@ -1982,6 +1786,24 @@
         "name": "--pz-danger-border",
         "value": "#f1c9c4",
         "distance": 0.0145,
+        "match": true
+      }
+    },
+    {
+      "lead": "#d6cec3",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#d6cec3",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0,
         "match": true
       }
     },
@@ -2058,24 +1880,6 @@
       }
     },
     {
-      "lead": "#f8e4dbd6",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#f8e4dbd6",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a100",
-        "value": "#f8e4db",
-        "distance": 0.0091,
-        "match": true
-      }
-    },
-    {
       "lead": "#fbbc05",
       "translucent": false,
       "count": 1,
@@ -2096,18 +1900,9 @@
   ],
   "fontSizes": [
     {
-      "value": "10.5px",
+      "value": "11px",
       "count": 1,
       "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
-      }
-    },
-    {
-      "value": "11px",
-      "count": 3,
-      "files": {
-        "frontend/src/components/FirstPortraitButton.css": 1,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
@@ -2143,7 +1938,7 @@
     },
     {
       "value": "12.5px",
-      "count": 33,
+      "count": 31,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/ContributionSessionModal.css": 1,
@@ -2152,8 +1947,6 @@
         "frontend/src/components/MediaPeople.css": 3,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 6,
@@ -2163,14 +1956,12 @@
     },
     {
       "value": "13px",
-      "count": 35,
+      "count": 33,
       "files": {
         "frontend/src/App.css": 2,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/FirstPortraitButton.css": 1,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/ImmichFacePanel.css": 4,
         "frontend/src/components/MediaManagerPanel.css": 1,
@@ -2244,23 +2035,13 @@
     },
     {
       "value": "15px",
-      "count": 10,
+      "count": 7,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/SettingsPanels.css": 3
-      }
-    },
-    {
-      "value": "15.5px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1
       }
     },
     {
@@ -2279,10 +2060,8 @@
     },
     {
       "value": "17px",
-      "count": 6,
+      "count": 3,
       "files": {
-        "frontend/src/components/FamilyOnboarding.css": 2,
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 1
@@ -2302,10 +2081,8 @@
     },
     {
       "value": "19px",
-      "count": 5,
+      "count": 3,
       "files": {
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/SettingsPanels.css": 3
       }
     },
@@ -2320,9 +2097,8 @@
     },
     {
       "value": "22px",
-      "count": 7,
+      "count": 6,
       "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/SettingsPanels.css": 3
       }
@@ -2352,9 +2128,8 @@
     },
     {
       "value": "28px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
@@ -2385,11 +2160,10 @@
     },
     {
       "value": "2px",
-      "count": 5,
+      "count": 4,
       "files": {
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2
       }
     },
@@ -2413,10 +2187,9 @@
     },
     {
       "value": "6px",
-      "count": 7,
+      "count": 6,
       "files": {
         "frontend/src/components/ErrorBoundary.jsx": 3,
-        "frontend/src/components/FirstPortraitButton.css": 1,
         "frontend/src/components/PortraitCropModal.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
@@ -2424,15 +2197,10 @@
     },
     {
       "value": "8px",
-      "count": 12,
+      "count": 5,
       "files": {
-        "frontend/src/components/annotations/DrawingOptions.css": 2,
-        "frontend/src/components/annotations/StickerPicker.css": 1,
-        "frontend/src/components/annotations/TextInputOverlay.css": 1,
-        "frontend/src/components/annotations/TextOptions.css": 2,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 2,
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
@@ -2459,20 +2227,10 @@
       }
     },
     {
-      "value": "11px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/NavMenu.css": 1
-      }
-    },
-    {
       "value": "12px",
-      "count": 9,
+      "count": 6,
       "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 1,
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 3,
         "frontend/src/components/TreeCreationWizard.css": 1
@@ -2488,10 +2246,8 @@
     },
     {
       "value": "16px",
-      "count": 4,
+      "count": 2,
       "files": {
-        "frontend/src/components/annotations/AnnotationToolbar.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/SettingsPanels.css": 2
       }
     },
@@ -2505,10 +2261,9 @@
     },
     {
       "value": "20px",
-      "count": 3,
+      "count": 2,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1
       }
     },
@@ -2525,13 +2280,6 @@
       "files": {
         "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1
-      }
-    },
-    {
-      "value": "24px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/navbar/NavMenu.css": 2
       }
     },
     {
@@ -2642,12 +2390,10 @@
     },
     {
       "value": "-6px",
-      "count": 7,
+      "count": 5,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AddPersonPanel.css": 4,
-        "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
+        "frontend/src/components/AddPersonPanel.css": 4
       }
     },
     {
@@ -2655,13 +2401,6 @@
       "count": 1,
       "files": {
         "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "-3px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 2
       }
     },
     {
@@ -2705,27 +2444,26 @@
     },
     {
       "value": "3px",
-      "count": 12,
+      "count": 9,
       "files": {
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/MediaPeople.css": 3,
-        "frontend/src/components/navbar/ContextualNavbar.css": 3,
         "frontend/src/components/SearchSourcesPanel.css": 3,
         "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "4px",
-      "count": 67,
+      "count": 64,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 3,
         "frontend/src/components/annotations/AnnotationToolbar.css": 2,
         "frontend/src/components/annotations/StickerPicker.css": 1,
-        "frontend/src/components/annotations/TextOptions.css": 2,
+        "frontend/src/components/annotations/TextOptions.css": 1,
         "frontend/src/components/ContributionSessionModal.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/FamilyOnboarding.css": 3,
+        "frontend/src/components/FamilyOnboarding.css": 2,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 2,
@@ -2733,7 +2471,7 @@
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 2,
+        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProposalCard.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
@@ -2745,38 +2483,28 @@
     },
     {
       "value": "5px",
-      "count": 16,
+      "count": 15,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/EditModeOverlay.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "6px",
-      "count": 80,
+      "count": 64,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 8,
-        "frontend/src/components/annotations/AnnotationToolbar.css": 1,
-        "frontend/src/components/annotations/DrawingOptions.css": 3,
-        "frontend/src/components/annotations/StickerPicker.css": 1,
-        "frontend/src/components/annotations/TextInputOverlay.css": 1,
-        "frontend/src/components/annotations/TextOptions.css": 3,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 4,
-        "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/ImmichFacePanel.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 9,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 3,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 3,
         "frontend/src/components/search/ExpandableSearch.css": 1,
@@ -2788,36 +2516,34 @@
     },
     {
       "value": "7px",
-      "count": 13,
+      "count": 9,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
       }
     },
     {
       "value": "8px",
-      "count": 93,
+      "count": 85,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 3,
-        "frontend/src/components/annotations/AnnotationToolbar.css": 2,
+        "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/annotations/StickerPicker.css": 2,
         "frontend/src/components/annotations/TextOptions.css": 1,
         "frontend/src/components/EditConfirmModal.css": 1,
-        "frontend/src/components/FamilyOnboarding.css": 5,
-        "frontend/src/components/Galaxy.css": 2,
+        "frontend/src/components/FamilyOnboarding.css": 2,
+        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 6,
         "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/MediaPeople.css": 6,
         "frontend/src/components/MediaViewer.css": 9,
         "frontend/src/components/MomentSheet.css": 6,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 4,
+        "frontend/src/components/navbar/NavMenu.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/PortraitCropModal.css": 1,
         "frontend/src/components/ProposalCard.css": 3,
@@ -2848,23 +2574,18 @@
     },
     {
       "value": "10px",
-      "count": 67,
+      "count": 55,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 4,
-        "frontend/src/components/annotations/TextInputOverlay.css": 1,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/FamilyOnboarding.css": 2,
-        "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 4,
         "frontend/src/components/ImmichFacePanel.css": 3,
         "frontend/src/components/MediaManagerPanel.css": 3,
         "frontend/src/components/MediaViewer.css": 8,
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/navbar/AvatarMenu.css": 1,
-        "frontend/src/components/navbar/NavMenu.css": 5,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 2,
@@ -2876,16 +2597,15 @@
     },
     {
       "value": "11px",
-      "count": 6,
+      "count": 5,
       "files": {
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "12px",
-      "count": 91,
+      "count": 89,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 4,
@@ -2894,7 +2614,6 @@
         "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/annotations/TextOptions.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 2,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
         "frontend/src/components/ImmichFacePanel.css": 6,
         "frontend/src/components/MediaManagerPanel.css": 4,
@@ -2902,7 +2621,7 @@
         "frontend/src/components/MediaViewer.css": 10,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
-        "frontend/src/components/navbar/NavMenu.css": 3,
+        "frontend/src/components/navbar/NavMenu.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
@@ -2924,18 +2643,15 @@
     },
     {
       "value": "14px",
-      "count": 52,
+      "count": 45,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
-        "frontend/src/components/FamilyOnboarding.css": 4,
-        "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
         "frontend/src/components/ImmichFacePanel.css": 4,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MomentSheet.css": 2,
-        "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2,
         "frontend/src/components/ProposalCard.css": 1,
@@ -2978,16 +2694,14 @@
     },
     {
       "value": "18px",
-      "count": 26,
+      "count": 23,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 6,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
@@ -2998,14 +2712,13 @@
     },
     {
       "value": "20px",
-      "count": 22,
+      "count": 19,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
-        "frontend/src/components/FamilyOnboarding.css": 2,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
-        "frontend/src/components/navbar/ContextualNavbar.css": 3,
+        "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/search/ExpandableSearch.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
@@ -3031,13 +2744,6 @@
         "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
-      }
-    },
-    {
-      "value": "23px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
       }
     },
     {
@@ -3245,9 +2951,8 @@
   "shadows": [
     {
       "value": "0 0 0 3px var(--pz-a100)",
-      "count": 6,
+      "count": 5,
       "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
@@ -3281,30 +2986,6 @@
       }
     },
     {
-      "value": "0 0 0 2px rgba(42, 38, 34, 0.2)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/annotations/DrawingOptions.css": 1,
-        "frontend/src/components/annotations/TextOptions.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 3px rgba(192, 57, 43, 0.12)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/annotations/AnnotationToolbar.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 4px var(--pz-a100)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
-      }
-    },
-    {
       "value": "0 1px 4px rgba(147, 64, 42, 0.4)",
       "count": 2,
       "files": {
@@ -3316,20 +2997,6 @@
       "count": 2,
       "files": {
         "frontend/src/components/MediaViewer.css": 2
-      }
-    },
-    {
-      "value": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/annotations/StickerPicker.css": 2
-      }
-    },
-    {
-      "value": "0 8px 32px rgba(42, 38, 34, 0.15)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/annotations/AnnotationToolbar.css": 2
       }
     },
     {
@@ -3403,13 +3070,6 @@
       }
     },
     {
-      "value": "0 0 0 3px var(--pz-a300)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
-      }
-    },
-    {
       "value": "0 0 0 3px var(--pz-danger-bg) !important",
       "count": 1,
       "files": {
@@ -3417,17 +3077,17 @@
       }
     },
     {
+      "value": "0 0 0 4px var(--pz-a100)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/EditModeOverlay.css": 1
+      }
+    },
+    {
       "value": "0 0 0 4px var(--pz-a100), var(--pz-shadow)",
       "count": 1,
       "files": {
         "frontend/src/components/search/ExpandableSearch.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 4px var(--pz-a500)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
       }
     },
     {
@@ -3445,34 +3105,6 @@
       }
     },
     {
-      "value": "0 14px 28px rgba(42, 38, 34, 0.22), 0 4px 8px rgba(42, 38, 34, 0.1)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/StickerPicker.css": 1
-      }
-    },
-    {
-      "value": "0 1px 2px rgba(42, 38, 34, 0.05), 0 10px 30px rgba(42, 38, 34, 0.12)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
-      }
-    },
-    {
-      "value": "0 1px 2px rgba(42, 38, 34, 0.08)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/StickerPicker.css": 1
-      }
-    },
-    {
-      "value": "0 1px 3px rgba(42, 38, 34, 0.15)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/TextOptions.css": 1
-      }
-    },
-    {
       "value": "0 1px 4px rgba(42, 38, 34, 0.3)",
       "count": 1,
       "files": {
@@ -3487,27 +3119,6 @@
       }
     },
     {
-      "value": "0 2px 8px rgba(147, 64, 42, 0.3)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/AnnotationToolbar.css": 1
-      }
-    },
-    {
-      "value": "0 3px 8px rgba(42, 38, 34, 0.12)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/StickerPicker.css": 1
-      }
-    },
-    {
-      "value": "0 40px 0 var(--pz-surface), 0 -12px 40px rgba(42, 38, 34, 0.16)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/NavMenu.css": 1
-      }
-    },
-    {
       "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
       "count": 1,
       "files": {
@@ -3515,31 +3126,10 @@
       }
     },
     {
-      "value": "0 4px 16px rgba(42, 38, 34, 0.2)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/TextInputOverlay.css": 1
-      }
-    },
-    {
-      "value": "0 4px 16px rgba(42, 38, 34, 0.2), 0 0 0 3px rgba(147, 64, 42, 0.12)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/annotations/TextInputOverlay.css": 1
-      }
-    },
-    {
       "value": "0 4px 30px rgba(42, 38, 34, 0.3), inset 0 0 40px rgba(42, 38, 34, 0.2)",
       "count": 1,
       "files": {
         "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "0 8px 40px rgba(42, 38, 34, 0.18), 0 2px 8px rgba(42, 38, 34, 0.06)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1
       }
     },
     {
@@ -3609,15 +3199,6 @@
       "total": 87
     },
     {
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "color": 28,
-      "fontSize": 5,
-      "radius": 11,
-      "spacing": 23,
-      "shadow": 6,
-      "total": 73
-    },
-    {
       "file": "frontend/src/components/SearchSourcesPanel.css",
       "color": 0,
       "fontSize": 17,
@@ -3634,15 +3215,6 @@
       "spacing": 46,
       "shadow": 1,
       "total": 64
-    },
-    {
-      "file": "frontend/src/components/Galaxy.css",
-      "color": 22,
-      "fontSize": 5,
-      "radius": 2,
-      "spacing": 25,
-      "shadow": 0,
-      "total": 54
     },
     {
       "file": "frontend/src/components/MediaPeople.css",
@@ -3663,22 +3235,13 @@
       "total": 40
     },
     {
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "color": 0,
-      "fontSize": 9,
-      "radius": 2,
-      "spacing": 25,
-      "shadow": 1,
-      "total": 37
-    },
-    {
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "color": 21,
-      "fontSize": 0,
-      "radius": 3,
-      "spacing": 8,
-      "shadow": 4,
-      "total": 36
+      "file": "frontend/src/components/Galaxy.css",
+      "color": 19,
+      "fontSize": 2,
+      "radius": 1,
+      "spacing": 13,
+      "shadow": 0,
+      "total": 35
     },
     {
       "file": "frontend/src/components/MediaManagerPanel.css",
@@ -3690,33 +3253,6 @@
       "total": 34
     },
     {
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "color": 3,
-      "fontSize": 4,
-      "radius": 7,
-      "spacing": 18,
-      "shadow": 1,
-      "total": 33
-    },
-    {
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "color": 15,
-      "fontSize": 4,
-      "radius": 2,
-      "spacing": 5,
-      "shadow": 5,
-      "total": 31
-    },
-    {
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "color": 13,
-      "fontSize": 3,
-      "radius": 4,
-      "spacing": 9,
-      "shadow": 2,
-      "total": 31
-    },
-    {
       "file": "frontend/src/components/ImmichFacePanel.css",
       "color": 1,
       "fontSize": 6,
@@ -3724,6 +3260,15 @@
       "spacing": 18,
       "shadow": 1,
       "total": 29
+    },
+    {
+      "file": "frontend/src/components/navbar/ContextualNavbar.css",
+      "color": 7,
+      "fontSize": 2,
+      "radius": 9,
+      "spacing": 8,
+      "shadow": 0,
+      "total": 26
     },
     {
       "file": "frontend/src/components/PhotoStartPanel.css",
@@ -3798,12 +3343,21 @@
       "total": 18
     },
     {
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
+      "file": "frontend/src/components/annotations/TextOptions.css",
       "color": 7,
-      "fontSize": 1,
-      "radius": 3,
-      "spacing": 4,
-      "shadow": 1,
+      "fontSize": 3,
+      "radius": 2,
+      "spacing": 5,
+      "shadow": 0,
+      "total": 17
+    },
+    {
+      "file": "frontend/src/components/FamilyOnboarding.css",
+      "color": 0,
+      "fontSize": 5,
+      "radius": 1,
+      "spacing": 10,
+      "shadow": 0,
       "total": 16
     },
     {
@@ -3843,13 +3397,13 @@
       "total": 14
     },
     {
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "color": 6,
-      "fontSize": 1,
-      "radius": 1,
-      "spacing": 2,
-      "shadow": 2,
-      "total": 12
+      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
+      "color": 5,
+      "fontSize": 0,
+      "radius": 2,
+      "spacing": 6,
+      "shadow": 0,
+      "total": 13
     },
     {
       "file": "frontend/src/components/galaxy/constants.js",
@@ -3870,13 +3424,22 @@
       "total": 12
     },
     {
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "color": 0,
-      "fontSize": 5,
+      "file": "frontend/src/components/navbar/NavMenu.css",
+      "color": 1,
+      "fontSize": 2,
       "radius": 3,
-      "spacing": 1,
+      "spacing": 5,
       "shadow": 0,
-      "total": 9
+      "total": 11
+    },
+    {
+      "file": "frontend/src/components/annotations/StickerPicker.css",
+      "color": 2,
+      "fontSize": 3,
+      "radius": 1,
+      "spacing": 4,
+      "shadow": 0,
+      "total": 10
     },
     {
       "file": "frontend/src/components/Skeleton.css",
@@ -3915,13 +3478,13 @@
       "total": 8
     },
     {
-      "file": "frontend/src/components/FirstPortraitButton.css",
-      "color": 0,
-      "fontSize": 2,
+      "file": "frontend/src/components/annotations/DrawingOptions.css",
+      "color": 3,
+      "fontSize": 1,
       "radius": 1,
-      "spacing": 2,
+      "spacing": 1,
       "shadow": 0,
-      "total": 5
+      "total": 6
     },
     {
       "file": "frontend/src/components/GeoMediaThumbnail.css",
@@ -3960,6 +3523,15 @@
       "total": 4
     },
     {
+      "file": "frontend/src/components/navbar/AvatarMenu.css",
+      "color": 0,
+      "fontSize": 2,
+      "radius": 1,
+      "spacing": 0,
+      "shadow": 0,
+      "total": 3
+    },
+    {
       "file": "frontend/src/hooks/useAnnotations.js",
       "color": 1,
       "fontSize": 2,
@@ -3978,11 +3550,29 @@
       "total": 3
     },
     {
+      "file": "frontend/src/components/annotations/TextInputOverlay.css",
+      "color": 1,
+      "fontSize": 1,
+      "radius": 0,
+      "spacing": 0,
+      "shadow": 0,
+      "total": 2
+    },
+    {
       "file": "frontend/src/components/annotations/TextInputOverlay.jsx",
       "color": 2,
       "fontSize": 0,
       "radius": 0,
       "spacing": 0,
+      "shadow": 0,
+      "total": 2
+    },
+    {
+      "file": "frontend/src/components/FirstPortraitButton.css",
+      "color": 0,
+      "fontSize": 0,
+      "radius": 0,
+      "spacing": 2,
       "shadow": 0,
       "total": 2
     },
@@ -4590,228 +4180,67 @@
       "line": 22
     },
     {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 23
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 23
-    },
-    {
-      "kind": "radius",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 24
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.95)",
-      "value": "#fffffff2",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 25
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.18)",
-      "value": "#93402a2e",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 28
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.15)",
-      "value": "#2a262226",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 29
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 8px 32px rgba(42, 38, 34, 0.15)",
-      "value": "0 8px 32px rgba(42, 38, 34, 0.15)",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 29
-    },
-    {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 39
+      "line": 38
     },
     {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 43
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.1)",
-      "value": "#93402a1a",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 47
+      "line": 42
     },
     {
       "kind": "color",
       "raw": "#2a2622",
       "value": "#2a2622",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 51
+      "line": 50
     },
     {
       "kind": "color",
       "raw": "#ffffff",
       "value": "#ffffff",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 52
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.3)",
-      "value": "#93402a4d",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 53
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 2px 8px rgba(147, 64, 42, 0.3)",
-      "value": "0 2px 8px rgba(147, 64, 42, 0.3)",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 53
+      "line": 51
     },
     {
       "kind": "color",
       "raw": "#93402a",
       "value": "#93402a",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 57
+      "line": 55
     },
     {
       "kind": "color",
       "raw": "#3d3731",
       "value": "#3d3731",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 57
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.1)",
-      "value": "#c0392b1a",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 66
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 67
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 79
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.05)",
-      "value": "#c0392b0d",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 80
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.14)",
-      "value": "#c0392b24",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 87
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 88
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.12)",
-      "value": "#c0392b1f",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 90
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px rgba(192, 57, 43, 0.12)",
-      "value": "0 0 0 3px rgba(192, 57, 43, 0.12)",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 90
+      "line": 55
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 97
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.2)",
-      "value": "#93402a33",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 98
+      "line": 95
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 103
+      "line": 101
     },
     {
       "kind": "radius",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 104
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.96)",
-      "value": "#fffffff5",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 105
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.18)",
-      "value": "#93402a2e",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 108
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.15)",
-      "value": "#2a262226",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 109
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 8px 32px rgba(42, 38, 34, 0.15)",
-      "value": "0 8px 32px rgba(42, 38, 34, 0.15)",
-      "file": "frontend/src/components/annotations/AnnotationToolbar.css",
-      "line": 109
+      "line": 102
     },
     {
       "kind": "spacing",
@@ -4819,13 +4248,6 @@
       "value": "12px",
       "file": "frontend/src/components/annotations/DrawingOptions.css",
       "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 10
     },
     {
       "kind": "fontSize",
@@ -4842,20 +4264,6 @@
       "line": 16
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 24
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 30
-    },
-    {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
@@ -4864,59 +4272,10 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 42
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 2px rgba(42, 38, 34, 0.2)",
-      "value": "0 0 0 2px rgba(42, 38, 34, 0.2)",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 42
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 47
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 56
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.2)",
-      "value": "#93402a33",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 57
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.08)",
-      "value": "#93402a14",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 64
-    },
-    {
-      "kind": "color",
       "raw": "#93402A",
       "value": "#93402a",
       "file": "frontend/src/components/annotations/DrawingOptions.css",
       "line": 68
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.1)",
-      "value": "#93402a1a",
-      "file": "frontend/src/components/annotations/DrawingOptions.css",
-      "line": 69
     },
     {
       "kind": "radius",
@@ -5108,13 +4467,6 @@
       "line": 70
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 4
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
@@ -5136,13 +4488,6 @@
       "line": 18
     },
     {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 28
-    },
-    {
       "kind": "fontSize",
       "raw": "20px",
       "value": "20px",
@@ -5150,207 +4495,46 @@
       "line": 30
     },
     {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.06)",
-      "value": "#93402a0f",
+      "kind": "spacing",
+      "raw": "8px",
+      "value": "8px",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 36
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.12)",
-      "value": "#2a26221f",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 38
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 3px 8px rgba(42, 38, 34, 0.12)",
-      "value": "0 3px 8px rgba(42, 38, 34, 0.12)",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 38
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.3)",
-      "value": "#93402a4d",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 42
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.95)",
-      "value": "#fffffff2",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 43
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 46
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.1)",
-      "value": "#2a26221a",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 47
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
-      "value": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 45
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.08)",
-      "value": "#2a262214",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 54
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 1px 2px rgba(42, 38, 34, 0.08)",
-      "value": "0 1px 2px rgba(42, 38, 34, 0.08)",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 54
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.22)",
-      "value": "#2a262238",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 59
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.1)",
-      "value": "#2a26221a",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 60
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 14px 28px rgba(42, 38, 34, 0.22), 0 4px 8px rgba(42, 38, 34, 0.1)",
-      "value": "0 14px 28px rgba(42, 38, 34, 0.22), 0 4px 8px rgba(42, 38, 34, 0.1)",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 58
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 65
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.1)",
-      "value": "#2a26221a",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 66
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
-      "value": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 64
+      "line": 62
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 73
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 74
+      "line": 63
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 74
+      "line": 63
     },
     {
       "kind": "radius",
       "raw": "10px",
       "value": "10px",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 75
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.08)",
-      "value": "#93402a14",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 76
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.15)",
-      "value": "#93402a26",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 77
-    },
-    {
-      "kind": "fontSize",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 93
+      "line": 64
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 105
+      "line": 94
     },
     {
       "kind": "color",
       "raw": "#6B645D",
       "value": "#6b645d",
       "file": "frontend/src/components/annotations/StickerPicker.css",
-      "line": 106
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 10
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 10
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.3)",
-      "value": "#93402a4d",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 11
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 12
+      "line": 95
     },
     {
       "kind": "fontSize",
@@ -5361,52 +4545,10 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 16
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 4px 16px rgba(42, 38, 34, 0.2)",
-      "value": "0 4px 16px rgba(42, 38, 34, 0.2)",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 16
-    },
-    {
-      "kind": "color",
       "raw": "#93402A",
       "value": "#93402a",
       "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 21
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 22
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.12)",
-      "value": "#93402a1f",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 22
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 4px 16px rgba(42, 38, 34, 0.2), 0 0 0 3px rgba(147, 64, 42, 0.12)",
-      "value": "0 4px 16px rgba(42, 38, 34, 0.2), 0 0 0 3px rgba(147, 64, 42, 0.12)",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 22
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.4)",
-      "value": "#2a262266",
-      "file": "frontend/src/components/annotations/TextInputOverlay.css",
-      "line": 26
+      "line": 20
     },
     {
       "kind": "color",
@@ -5430,13 +4572,6 @@
       "line": 4
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 10
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
@@ -5451,20 +4586,6 @@
       "line": 16
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 24
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 30
-    },
-    {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
@@ -5472,53 +4593,11 @@
       "line": 41
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 42
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 2px rgba(42, 38, 34, 0.2)",
-      "value": "0 0 0 2px rgba(42, 38, 34, 0.2)",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 42
-    },
-    {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/annotations/TextOptions.css",
       "line": 47
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 52
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 53
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.2)",
-      "value": "#93402a33",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 54
     },
     {
       "kind": "color",
@@ -5536,24 +4615,10 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.08)",
-      "value": "#93402a14",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 64
-    },
-    {
-      "kind": "color",
       "raw": "#93402A",
       "value": "#93402a",
       "file": "frontend/src/components/annotations/TextOptions.css",
       "line": 68
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.1)",
-      "value": "#93402a1a",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 69
     },
     {
       "kind": "color",
@@ -5575,13 +4640,6 @@
       "value": "999px",
       "file": "frontend/src/components/annotations/TextOptions.css",
       "line": 92
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.2)",
-      "value": "#93402a33",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 93
     },
     {
       "kind": "color",
@@ -5612,32 +4670,18 @@
       "line": 107
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.15)",
-      "value": "#2a262226",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 109
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 1px 3px rgba(42, 38, 34, 0.15)",
-      "value": "0 1px 3px rgba(42, 38, 34, 0.15)",
-      "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 109
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 118
+      "line": 117
     },
     {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/components/annotations/TextOptions.css",
-      "line": 120
+      "line": 119
     },
     {
       "kind": "color",
@@ -6152,24 +5196,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 3
-    },
-    {
-      "kind": "spacing",
       "raw": "32px",
       "value": "32px",
       "file": "frontend/src/components/FamilyOnboarding.css",
       "line": 3
-    },
-    {
-      "kind": "fontSize",
-      "raw": "17px",
-      "value": "17px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 5
     },
     {
       "kind": "spacing",
@@ -6194,59 +5224,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 19
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 19
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 19
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 26
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 27
-    },
-    {
-      "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/FamilyOnboarding.css",
       "line": 29
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 33
     },
     {
       "kind": "spacing",
@@ -6263,13 +5244,6 @@
       "line": 38
     },
     {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 41
-    },
-    {
       "kind": "fontSize",
       "raw": "18px",
       "value": "18px",
@@ -6277,74 +5251,11 @@
       "line": 48
     },
     {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 52
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/FamilyOnboarding.css",
       "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 54
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 61
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 79
     },
     {
       "kind": "fontSize",
@@ -6359,13 +5270,6 @@
       "value": "2px",
       "file": "frontend/src/components/FamilyOnboarding.css",
       "line": 85
-    },
-    {
-      "kind": "fontSize",
-      "raw": "17px",
-      "value": "17px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 86
     },
     {
       "kind": "fontSize",
@@ -6403,13 +5307,6 @@
       "line": 96
     },
     {
-      "kind": "fontSize",
-      "raw": "15.5px",
-      "value": "15.5px",
-      "file": "frontend/src/components/FamilyOnboarding.css",
-      "line": 100
-    },
-    {
       "kind": "spacing",
       "raw": "50%",
       "value": "50%",
@@ -6422,27 +5319,6 @@
       "value": "50%",
       "file": "frontend/src/components/FirstPortraitButton.css",
       "line": 6
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/FirstPortraitButton.css",
-      "line": 15
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/FirstPortraitButton.css",
-      "line": 44
-    },
-    {
-      "kind": "fontSize",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/FirstPortraitButton.css",
-      "line": 49
     },
     {
       "kind": "color",
@@ -7153,13 +6029,6 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.88)",
-      "value": "#2a2622e0",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 24
-    },
-    {
-      "kind": "color",
       "raw": "#FFFFFF",
       "value": "#ffffff",
       "file": "frontend/src/components/Galaxy.css",
@@ -7187,25 +6056,11 @@
       "line": 31
     },
     {
-      "kind": "radius",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 32
-    },
-    {
       "kind": "spacing",
       "raw": "76px",
       "value": "76px",
       "file": "frontend/src/components/Galaxy.css",
       "line": 46
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 47
     },
     {
       "kind": "spacing",
@@ -7220,13 +6075,6 @@
       "value": "16px",
       "file": "frontend/src/components/Galaxy.css",
       "line": 58
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 61
     },
     {
       "kind": "spacing",
@@ -7292,34 +6140,6 @@
       "line": 71
     },
     {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 77
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 78
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
@@ -7348,27 +6168,6 @@
       "line": 82
     },
     {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 84
-    },
-    {
-      "kind": "color",
-      "raw": "#D9CFC6",
-      "value": "#d9cfc6",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 89
-    },
-    {
-      "kind": "color",
-      "raw": "#C9553D",
-      "value": "#c9553d",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 90
-    },
-    {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
@@ -7388,13 +6187,6 @@
       "value": "#ffffff",
       "file": "frontend/src/components/Galaxy.css",
       "line": 91
-    },
-    {
-      "kind": "fontSize",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 94
     },
     {
       "kind": "color",
@@ -7419,27 +6211,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 113
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 113
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 116
-    },
-    {
-      "kind": "spacing",
       "raw": "124px",
       "value": "124px",
       "file": "frontend/src/components/Galaxy.css",
@@ -7458,34 +6229,6 @@
       "value": "14px",
       "file": "frontend/src/components/Galaxy.css",
       "line": 120
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 120
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 120
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 120
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/Galaxy.css",
-      "line": 125
     },
     {
       "kind": "spacing",
@@ -10267,32 +9010,11 @@
       "line": 61
     },
     {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 4
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 5
-    },
-    {
       "kind": "fontSize",
       "raw": "18px",
       "value": "18px",
       "file": "frontend/src/components/navbar/AvatarMenu.css",
       "line": 9
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 16
     },
     {
       "kind": "radius",
@@ -10303,31 +9025,10 @@
     },
     {
       "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 31
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 42
-    },
-    {
-      "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/navbar/AvatarMenu.css",
       "line": 45
-    },
-    {
-      "kind": "fontSize",
-      "raw": "17px",
-      "value": "17px",
-      "file": "frontend/src/components/navbar/AvatarMenu.css",
-      "line": 54
     },
     {
       "kind": "spacing",
@@ -10351,39 +9052,11 @@
       "line": 25
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 26
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
       "line": 28
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.05)",
-      "value": "#2a26220d",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 29
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.12)",
-      "value": "#2a26221f",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 29
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 1px 2px rgba(42, 38, 34, 0.05), 0 10px 30px rgba(42, 38, 34, 0.12)",
-      "value": "0 1px 2px rgba(42, 38, 34, 0.05), 0 10px 30px rgba(42, 38, 34, 0.12)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 29
     },
     {
       "kind": "spacing",
@@ -10414,41 +9087,6 @@
       "line": 46
     },
     {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 52
-    },
-    {
-      "kind": "color",
-      "raw": "#3a3530",
-      "value": "#3a3530",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 55
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 4px var(--pz-a100)",
-      "value": "0 0 0 4px var(--pz-a100)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 57
-    },
-    {
-      "kind": "color",
-      "raw": "#e9e3da",
-      "value": "#e9e3da",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 60
-    },
-    {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
@@ -10461,48 +9099,6 @@
       "value": "50%",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
       "line": 82
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a300)",
-      "value": "0 0 0 3px var(--pz-a300)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 85
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 4px var(--pz-a500)",
-      "value": "0 0 0 4px var(--pz-a500)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 86
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 90
-    },
-    {
-      "kind": "spacing",
-      "raw": "-3px",
-      "value": "-3px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 107
-    },
-    {
-      "kind": "spacing",
-      "raw": "-3px",
-      "value": "-3px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 108
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 112
     },
     {
       "kind": "color",
@@ -10526,13 +9122,6 @@
       "line": 116
     },
     {
-      "kind": "fontSize",
-      "raw": "10.5px",
-      "value": "10.5px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 117
-    },
-    {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
@@ -10545,34 +9134,6 @@
       "value": "12px",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
       "line": 122
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 135
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 136
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.15)",
-      "value": "#93402a26",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 137
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 189
     },
     {
       "kind": "radius",
@@ -10583,38 +9144,10 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.08)",
-      "value": "#2a262214",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 195
-    },
-    {
-      "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
       "line": 196
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 197
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.14)",
-      "value": "#2a262224",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 206
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.18)",
-      "value": "#93402a2e",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 217
     },
     {
       "kind": "spacing",
@@ -10646,31 +9179,10 @@
     },
     {
       "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.1)",
-      "value": "#93402a1a",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 241
-    },
-    {
-      "kind": "color",
       "raw": "#ffffff",
       "value": "#ffffff",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
       "line": 252
-    },
-    {
-      "kind": "color",
-      "raw": "#3a3530",
-      "value": "#3a3530",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 256
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 263
     },
     {
       "kind": "spacing",
@@ -10694,172 +9206,11 @@
       "line": 269
     },
     {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.1)",
-      "value": "#c0392b1a",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 286
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 287
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 291
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.06)",
-      "value": "#c0392b0f",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 292
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.16)",
-      "value": "#c0392b29",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 296
-    },
-    {
-      "kind": "color",
-      "raw": "#C0392B",
-      "value": "#c0392b",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 297
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(192, 57, 43, 0.12)",
-      "value": "#c0392b1f",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 299
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px rgba(192, 57, 43, 0.12)",
-      "value": "0 0 0 3px rgba(192, 57, 43, 0.12)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 299
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 308
-    },
-    {
-      "kind": "radius",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 309
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.96)",
-      "value": "#fffffff5",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 310
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(147, 64, 42, 0.15)",
-      "value": "#93402a26",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 313
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.18)",
-      "value": "#2a26222e",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 315
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 316
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 8px 40px rgba(42, 38, 34, 0.18), 0 2px 8px rgba(42, 38, 34, 0.06)",
-      "value": "0 8px 40px rgba(42, 38, 34, 0.18), 0 2px 8px rgba(42, 38, 34, 0.06)",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 314
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 342
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 342
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 347
-    },
-    {
-      "kind": "spacing",
-      "raw": "23px",
-      "value": "23px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 356
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 357
-    },
-    {
-      "kind": "radius",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/navbar/ContextualNavbar.css",
-      "line": 361
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 9
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 9
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 9
+      "line": 344
     },
     {
       "kind": "radius",
@@ -10869,207 +9220,74 @@
       "line": 11
     },
     {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.2)",
-      "value": "#2a262233",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 28
-    },
-    {
-      "kind": "radius",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 43
-    },
-    {
-      "kind": "radius",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 43
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0.16)",
-      "value": "#2a262229",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 45
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 40px 0 var(--pz-surface), 0 -12px 40px rgba(42, 38, 34, 0.16)",
-      "value": "0 40px 0 var(--pz-surface), 0 -12px 40px rgba(42, 38, 34, 0.16)",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 45
-    },
-    {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 61
+      "line": 60
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
+      "file": "frontend/src/components/navbar/NavMenu.css",
+      "line": 71
+    },
+    {
+      "kind": "radius",
+      "raw": "4px",
+      "value": "4px",
       "file": "frontend/src/components/navbar/NavMenu.css",
       "line": 72
-    },
-    {
-      "kind": "radius",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 73
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 79
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 79
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 79
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 80
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 83
+      "line": 79
     },
     {
       "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 88
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 91
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 91
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 93
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 96
+      "line": 87
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 110
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 112
-    },
-    {
-      "kind": "radius",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 122
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 134
+      "line": 109
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 135
+      "line": 134
     },
     {
       "kind": "color",
       "raw": "#fff",
       "value": "#ffffff",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 137
+      "line": 136
     },
     {
       "kind": "fontSize",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 138
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 144
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 144
+      "line": 137
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 152
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/navbar/NavMenu.css",
-      "line": 154
+      "line": 151
     },
     {
       "kind": "spacing",

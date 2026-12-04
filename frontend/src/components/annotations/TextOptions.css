@@ -7,7 +7,7 @@
 .text-options__section {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--pz-space-8);
 }
 
 .text-options__label {
@@ -21,13 +21,13 @@
 .text-options__colors {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: var(--pz-space-8);
 }
 
 .text-options__color-btn {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--pz-radius-control);
   border: 2px solid transparent;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -39,7 +39,7 @@
 
 .text-options__color-btn--active {
   border-color: #2A2622;
-  box-shadow: 0 0 0 2px rgba(42, 38, 34, 0.2);
+  outline: 2px solid color-mix(in srgb, var(--pz-ink) 20%, transparent);
 }
 
 .text-options__sizes {
@@ -49,9 +49,9 @@
 
 .text-options__size-btn {
   flex: 1;
-  padding: 6px 4px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(147, 64, 42, 0.2);
+  padding: var(--pz-space-8) 4px;
+  border-radius: var(--pz-radius-control);
+  border: 1.5px solid color-mix(in srgb, var(--pz-a700) 20%, transparent);
   background: transparent;
   color: #2A2622;
   font-size: 14px;
@@ -61,12 +61,12 @@
 }
 
 .text-options__size-btn:hover {
-  background: rgba(147, 64, 42, 0.08);
+  background: color-mix(in srgb, var(--pz-a700) 8%, transparent);
 }
 
 .text-options__size-btn--active {
   border-color: #93402A;
-  background: rgba(147, 64, 42, 0.1);
+  background: color-mix(in srgb, var(--pz-a700) 10%, transparent);
   color: #93402A;
 }
 
@@ -90,7 +90,7 @@
   width: 36px;
   height: 20px;
   border-radius: 999px;
-  background: rgba(147, 64, 42, 0.2);
+  background: color-mix(in srgb, var(--pz-a700) 20%, transparent);
   transition: background 0.2s ease;
 }
 
@@ -106,7 +106,6 @@
   height: 16px;
   border-radius: 50%;
   background: white;
-  box-shadow: 0 1px 3px rgba(42, 38, 34, 0.15);
   transition: transform 0.2s ease;
 }
 
