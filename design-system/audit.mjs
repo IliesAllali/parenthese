@@ -221,7 +221,7 @@ function audit() {
   const perFile = {}
   for (const file of files) {
     const rel = relative(repo, file).replaceAll('\\', '/')
-    if (rel.endsWith('styles/tokens.css')) continue
+    if (rel.endsWith('styles/tokens.css') || rel.endsWith('styles/tokens.js')) continue
     const isCss = extname(file) === '.css'
     const text = stripComments(readFileSync(file, 'utf8'), isCss)
     const found = isCss ? scanCss(text) : scanJs(text)
@@ -251,7 +251,7 @@ function audit() {
   return {
     date: new Date().toISOString().slice(0, 10),
     commit,
-    scope: 'frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)',
+    scope: 'frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css and tokens.js excluded)',
     summary: {
       files: files.length,
       cssFiles: cssFiles.length,

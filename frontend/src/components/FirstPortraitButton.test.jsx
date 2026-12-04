@@ -4,6 +4,7 @@ import FirstPortraitButton from './FirstPortraitButton.jsx'
 import { translate } from '../i18n/index.js'
 import { INIT_MAX_SCALE, NODE_LABEL_LINE, NODE_LABEL_Y, PERSON_R } from './galaxy/constants'
 import { drawFirstPortrait, FIRST_PORTRAIT_HALF } from './galaxy/renderers'
+import { pz } from '../styles/tokens.js'
 
 // Arbre vide (Patch, 23/11) : un premier portrait à la place de la carte « Ajouter une personne »
 const recorder = () => {
@@ -42,7 +43,7 @@ describe('le premier portrait d’un arbre vide', () => {
     const disc = calls.find((c) => c[0] === 'arc' && c[3] === 9)
     expect(disc[1]).toBeCloseTo(d)
     expect(disc[2]).toBeCloseTo(-d)
-    expect(calls).toContainEqual(['=fillStyle', '#D2694A'])
+    expect(calls).toContainEqual(['=fillStyle', pz.a500])
     expect(d + 11).toBeLessThanOrEqual(FIRST_PORTRAIT_HALF)
     expect(s + 3).toBeLessThanOrEqual(FIRST_PORTRAIT_HALF)
   })
