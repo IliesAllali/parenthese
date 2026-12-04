@@ -1,29 +1,29 @@
 {
   "date": "2026-12-04",
-  "commit": "cd092c1",
+  "commit": "f0b7c4f",
   "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)",
   "summary": {
     "files": 272,
     "cssFiles": 46,
-    "cssLines": 4923,
+    "cssLines": 4922,
     "tokens": 97,
-    "tokenUses": 2245,
+    "tokenUses": 2380,
     "total": {
-      "color": 243,
-      "fontSize": 146,
-      "radius": 125,
-      "spacing": 478,
-      "shadow": 20
+      "color": 236,
+      "fontSize": 105,
+      "radius": 114,
+      "spacing": 399,
+      "shadow": 12
     },
     "distinct": {
-      "color": 88,
-      "fontSize": 22,
-      "radius": 17,
-      "spacing": 48,
-      "shadow": 18
+      "color": 87,
+      "fontSize": 14,
+      "radius": 14,
+      "spacing": 40,
+      "shadow": 11
     },
     "colorsInCss": 109,
-    "colorsInJs": 134,
+    "colorsInJs": 127,
     "distinctColorsInCss": 32,
     "colorGroups": 53,
     "colorsMatchingToken": 31
@@ -616,7 +616,7 @@
     {
       "lead": "#ffffff",
       "translucent": false,
-      "count": 42,
+      "count": 41,
       "members": [
         {
           "value": "#ffffff",
@@ -627,11 +627,6 @@
           "value": "#fbfaf7",
           "count": 9,
           "distance": 0.0155
-        },
-        {
-          "value": "#f7f5f4",
-          "count": 1,
-          "distance": 0.0287
         }
       ],
       "token": {
@@ -644,11 +639,11 @@
     {
       "lead": "#2a2622",
       "translucent": false,
-      "count": 35,
+      "count": 32,
       "members": [
         {
           "value": "#2a2622",
-          "count": 35,
+          "count": 32,
           "distance": 0
         }
       ],
@@ -778,11 +773,11 @@
     {
       "lead": "#6b645d",
       "translucent": false,
-      "count": 14,
+      "count": 12,
       "members": [
         {
           "value": "#6b645d",
-          "count": 14,
+          "count": 12,
           "distance": 0
         }
       ],
@@ -796,7 +791,7 @@
     {
       "lead": "#ebe6df",
       "translucent": false,
-      "count": 13,
+      "count": 12,
       "members": [
         {
           "value": "#ebe6df",
@@ -805,7 +800,7 @@
         },
         {
           "value": "#f8e4db",
-          "count": 4,
+          "count": 3,
           "distance": 0.0177
         },
         {
@@ -1745,18 +1740,10 @@
   ],
   "fontSizes": [
     {
-      "value": "11px",
+      "value": "11.5px",
       "count": 1,
       "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "11.5px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1
+        "frontend/src/components/search/SearchResultsDropdown.css": 1
       }
     },
     {
@@ -1775,41 +1762,31 @@
       }
     },
     {
-      "value": "0.75rem",
-      "count": 1,
-      "files": {
-        "frontend/src/components/ErrorBoundary.jsx": 1
-      }
-    },
-    {
       "value": "12.5px",
-      "count": 12,
+      "count": 6,
       "files": {
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
-        "frontend/src/components/SettingsPanels.css": 6,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "13px",
-      "count": 18,
+      "count": 6,
       "files": {
         "frontend/src/App.css": 2,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/SettingsPanels.css": 12,
         "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "13.5px",
-      "count": 6,
+      "count": 2,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/ProvisionalNotice.css": 1,
-        "frontend/src/components/SettingsPanels.css": 4
+        "frontend/src/components/ProvisionalNotice.css": 1
       }
     },
     {
@@ -1844,26 +1821,11 @@
       }
     },
     {
-      "value": "0.9rem",
+      "value": "15px",
       "count": 2,
       "files": {
-        "frontend/src/components/ErrorBoundary.jsx": 2
-      }
-    },
-    {
-      "value": "14.5px",
-      "count": 3,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 3
-      }
-    },
-    {
-      "value": "15px",
-      "count": 5,
-      "files": {
         "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/search/ExpandableSearch.css": 1,
-        "frontend/src/components/SettingsPanels.css": 3
+        "frontend/src/components/search/ExpandableSearch.css": 1
       }
     },
     {
@@ -1901,13 +1863,6 @@
       }
     },
     {
-      "value": "19px",
-      "count": 3,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 3
-      }
-    },
-    {
       "value": "20px",
       "count": 4,
       "files": {
@@ -1917,28 +1872,7 @@
       }
     },
     {
-      "value": "22px",
-      "count": 3,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 3
-      }
-    },
-    {
-      "value": "1.5rem",
-      "count": 1,
-      "files": {
-        "frontend/src/components/ErrorBoundary.jsx": 1
-      }
-    },
-    {
       "value": "24px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "28px",
       "count": 1,
       "files": {
         "frontend/src/components/SettingsPanels.css": 1
@@ -1996,26 +1930,10 @@
     },
     {
       "value": "6px",
-      "count": 6,
+      "count": 2,
       "files": {
-        "frontend/src/components/ErrorBoundary.jsx": 3,
         "frontend/src/components/PortraitCropModal.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
-      }
-    },
-    {
-      "value": "8px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "9px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2035,10 +1953,9 @@
     },
     {
       "value": "12px",
-      "count": 5,
+      "count": 2,
       "files": {
         "frontend/src/components/ProposalCard.css": 1,
-        "frontend/src/components/SettingsPanels.css": 3,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
@@ -2048,13 +1965,6 @@
       "files": {
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "16px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
@@ -2151,31 +2061,10 @@
       }
     },
     {
-      "value": "-24px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "-12px",
       "count": 1,
       "files": {
         "frontend/src/components/ZoomControl.css": 1
-      }
-    },
-    {
-      "value": "-9px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "-8px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
@@ -2186,19 +2075,11 @@
       }
     },
     {
-      "value": "-4px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "1px",
-      "count": 4,
+      "count": 2,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/SettingsPanels.css": 2
+        "frontend/src/components/PhotoStartPanel.css": 1
       }
     },
     {
@@ -2221,15 +2102,8 @@
       }
     },
     {
-      "value": "3px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 2
-      }
-    },
-    {
       "value": "4px",
-      "count": 60,
+      "count": 58,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
@@ -2251,22 +2125,21 @@
         "frontend/src/components/ProposalCard.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 4,
-        "frontend/src/components/SettingsPanels.css": 19,
+        "frontend/src/components/SettingsPanels.css": 17,
         "frontend/src/components/Skeleton.css": 2,
         "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "5px",
-      "count": 7,
+      "count": 3,
       "files": {
-        "frontend/src/components/EditModeOverlay.css": 3,
-        "frontend/src/components/SettingsPanels.css": 4
+        "frontend/src/components/EditModeOverlay.css": 3
       }
     },
     {
       "value": "6px",
-      "count": 30,
+      "count": 16,
       "files": {
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 4,
@@ -2274,21 +2147,19 @@
         "frontend/src/components/ProvisionalNotice.css": 3,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 3,
-        "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "7px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
       }
     },
     {
       "value": "8px",
-      "count": 82,
+      "count": 80,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
@@ -2311,7 +2182,7 @@
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 4,
-        "frontend/src/components/SettingsPanels.css": 28,
+        "frontend/src/components/SettingsPanels.css": 26,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/ZoomControl.css": 1
       }
@@ -2324,15 +2195,8 @@
       }
     },
     {
-      "value": "9px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "10px",
-      "count": 25,
+      "count": 11,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/ContributionSessionModal.css": 1,
@@ -2342,20 +2206,12 @@
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
-        "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
-      "value": "11px",
-      "count": 4,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 4
-      }
-    },
-    {
       "value": "12px",
-      "count": 78,
+      "count": 75,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
@@ -2378,7 +2234,7 @@
         "frontend/src/components/search/ExpandableSearch.css": 3,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 6,
-        "frontend/src/components/SettingsPanels.css": 18,
+        "frontend/src/components/SettingsPanels.css": 15,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 4,
         "frontend/src/components/ZoomControl.css": 3
@@ -2386,7 +2242,7 @@
     },
     {
       "value": "14px",
-      "count": 27,
+      "count": 13,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 2,
@@ -2395,7 +2251,6 @@
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 2,
         "frontend/src/components/ZoomControl.css": 1
@@ -2403,7 +2258,7 @@
     },
     {
       "value": "16px",
-      "count": 40,
+      "count": 35,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/ContributionSessionModal.css": 1,
@@ -2419,7 +2274,7 @@
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 1,
-        "frontend/src/components/SettingsPanels.css": 19
+        "frontend/src/components/SettingsPanels.css": 14
       }
     },
     {
@@ -2431,27 +2286,25 @@
     },
     {
       "value": "18px",
-      "count": 11,
+      "count": 9,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 2,
         "frontend/src/components/EditModeOverlay.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SettingsPanels.css": 2,
         "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "20px",
-      "count": 12,
+      "count": 11,
       "files": {
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 2,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/search/ExpandableSearch.css": 2,
-        "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 1,
         "frontend/src/components/ZoomControl.css": 2
       }
@@ -2465,10 +2318,9 @@
     },
     {
       "value": "22px",
-      "count": 3,
+      "count": 2,
       "files": {
         "frontend/src/components/PhotoStartPanel.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
       }
     },
@@ -2557,20 +2409,12 @@
       }
     },
     {
-      "value": "62px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "68px",
-      "count": 4,
+      "count": 3,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
-        "frontend/src/components/ProvisionalNotice.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1
+        "frontend/src/components/ProvisionalNotice.css": 1
       }
     },
     {
@@ -2640,24 +2484,10 @@
   ],
   "shadows": [
     {
-      "value": "0 0 0 3px var(--pz-a100)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 2
-      }
-    },
-    {
       "value": "0 1px 4px rgba(147, 64, 42, 0.4)",
       "count": 2,
       "files": {
         "frontend/src/components/annotations/SizeOptions.css": 2
-      }
-    },
-    {
-      "value": "0 0 0 1px #efcdbf",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2668,38 +2498,10 @@
       }
     },
     {
-      "value": "0 0 0 1px var(--pz-danger-border)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px var(--pz-line)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "0 0 0 1px var(--pz-line), var(--pz-shadow)",
       "count": 1,
       "files": {
         "frontend/src/components/PhotoStartPanel.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px var(--pz-success-border-soft)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px var(--pz-warning-border)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2752,13 +2554,6 @@
       }
     },
     {
-      "value": "inset 0 0 0 1px var(--pz-line)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "inset 0 0 0 2px var(--pz-a500)",
       "count": 1,
       "files": {
@@ -2770,11 +2565,11 @@
     {
       "file": "frontend/src/components/SettingsPanels.css",
       "color": 7,
-      "fontSize": 48,
-      "radius": 18,
-      "spacing": 165,
-      "shadow": 8,
-      "total": 246
+      "fontSize": 11,
+      "radius": 10,
+      "spacing": 86,
+      "shadow": 0,
+      "total": 114
     },
     {
       "file": "frontend/src/components/galaxy/renderers.js",
@@ -2954,15 +2749,6 @@
       "radius": 2,
       "spacing": 9,
       "shadow": 2,
-      "total": 15
-    },
-    {
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "color": 8,
-      "fontSize": 4,
-      "radius": 3,
-      "spacing": 0,
-      "shadow": 0,
       "total": 15
     },
     {
@@ -3196,6 +2982,15 @@
       "fontSize": 0,
       "radius": 0,
       "spacing": 1,
+      "shadow": 0,
+      "total": 1
+    },
+    {
+      "file": "frontend/src/components/ErrorBoundary.jsx",
+      "color": 1,
+      "fontSize": 0,
+      "radius": 0,
+      "spacing": 0,
       "shadow": 0,
       "total": 1
     },
@@ -4395,108 +4190,10 @@
     },
     {
       "kind": "color",
-      "raw": "#2a2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 32
-    },
-    {
-      "kind": "color",
-      "raw": "#f7f5f4",
-      "value": "#f7f5f4",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 33
-    },
-    {
-      "kind": "color",
-      "raw": "#6b645d",
-      "value": "#6b645d",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 40
-    },
-    {
-      "kind": "color",
       "raw": "#bab6b2",
       "value": "#bab6b2",
       "file": "frontend/src/components/ErrorBoundary.jsx",
       "line": 50
-    },
-    {
-      "kind": "color",
-      "raw": "#2a2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 52
-    },
-    {
-      "kind": "color",
-      "raw": "#2a2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 66
-    },
-    {
-      "kind": "color",
-      "raw": "#f8e4db",
-      "value": "#f8e4db",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 79
-    },
-    {
-      "kind": "color",
-      "raw": "#6b645d",
-      "value": "#6b645d",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 82
-    },
-    {
-      "kind": "fontSize",
-      "raw": "1.5rem",
-      "value": "1.5rem",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 37
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 49
-    },
-    {
-      "kind": "fontSize",
-      "raw": "0.9rem",
-      "value": "0.9rem",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 54
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 64
-    },
-    {
-      "kind": "fontSize",
-      "raw": "0.9rem",
-      "value": "0.9rem",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 69
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 80
-    },
-    {
-      "kind": "fontSize",
-      "raw": "0.75rem",
-      "value": "0.75rem",
-      "file": "frontend/src/components/ErrorBoundary.jsx",
-      "line": 81
     },
     {
       "kind": "spacing",
@@ -8119,13 +7816,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
       "raw": "24px",
       "value": "24px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8147,27 +7837,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8182,48 +7851,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 20
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 26
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 27
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 28
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14.5px",
-      "value": "14.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 29
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 30
-    },
-    {
-      "kind": "spacing",
       "raw": "16px",
       "value": "16px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8235,32 +7862,11 @@
       "value": "16px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 32
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 35
     },
     {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 36
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 36
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 36
     },
@@ -8293,20 +7899,6 @@
       "line": 38
     },
     {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 40
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 40
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
@@ -8319,20 +7911,6 @@
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 45
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14.5px",
-      "value": "14.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 46
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 49
     },
     {
       "kind": "spacing",
@@ -8357,31 +7935,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 60
-    },
-    {
-      "kind": "radius",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 63
-    },
-    {
-      "kind": "fontSize",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 63
     },
     {
       "kind": "fontSize",
@@ -8389,20 +7946,6 @@
       "value": "30px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 65
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 68
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 69
     },
     {
       "kind": "spacing",
@@ -8427,13 +7970,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8447,90 +7983,6 @@
       "line": 78
     },
     {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 79
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 79
-    },
-    {
-      "kind": "radius",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 82
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 82
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 84
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 85
-    },
-    {
-      "kind": "radius",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 85
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 87
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 87
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 88
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 97
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 97
-    },
-    {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
@@ -8538,53 +7990,11 @@
       "line": 98
     },
     {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 98
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 101
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 101
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 102
-    },
-    {
       "kind": "radius",
       "raw": "50%",
       "value": "50%",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 104
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 104
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 106
     },
     {
       "kind": "spacing",
@@ -8595,13 +8005,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 113
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8616,20 +8019,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 115
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14.5px",
-      "value": "14.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 116
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8641,27 +8030,6 @@
       "value": "16px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 117
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 118
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 119
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 121
     },
     {
       "kind": "spacing",
@@ -8755,44 +8123,9 @@
       "line": 143
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 144
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 145
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 145
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 145
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 145
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 145
     },
@@ -8802,13 +8135,6 @@
       "value": "999px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 145
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 146
     },
     {
       "kind": "spacing",
@@ -8825,46 +8151,11 @@
       "line": 147
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 147
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 156
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 158
-    },
-    {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 160
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 162
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1px var(--pz-line)",
-      "value": "inset 0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 167
     },
     {
       "kind": "color",
@@ -8882,48 +8173,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 174
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 174
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 174
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 175
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 175
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 175
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -8951,27 +8200,6 @@
       "line": 179
     },
     {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 179
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 180
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 181
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
@@ -8984,27 +8212,6 @@
       "value": "999px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 182
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 182
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 184
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 184
     },
     {
       "kind": "fontSize",
@@ -9021,34 +8228,6 @@
       "line": 186
     },
     {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 189
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 189
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 189
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 192
-    },
-    {
       "kind": "fontSize",
       "raw": "18px",
       "value": "18px",
@@ -9063,27 +8242,6 @@
       "line": 194
     },
     {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 195
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 198
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 198
-    },
-    {
       "kind": "spacing",
       "raw": "2px",
       "value": "2px",
@@ -9162,41 +8320,6 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 207
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 207
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 207
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 208
-    },
-    {
-      "kind": "fontSize",
-      "raw": "11.5px",
-      "value": "11.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 209
-    },
-    {
-      "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
@@ -9213,34 +8336,6 @@
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 211
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 211
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 211
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 211
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 211
     },
@@ -9253,59 +8348,10 @@
     },
     {
       "kind": "spacing",
-      "raw": "-9px",
-      "value": "-9px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "spacing",
       "raw": "12px",
       "value": "12px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 217
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "fontSize",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-line)",
-      "value": "0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 217
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-success-border-soft)",
-      "value": "0 0 0 1px var(--pz-success-border-soft)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 218
     },
     {
       "kind": "color",
@@ -9313,27 +8359,6 @@
       "value": "#efcdbf",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 219
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px #efcdbf",
-      "value": "0 0 0 1px #efcdbf",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 219
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-danger-border)",
-      "value": "0 0 0 1px var(--pz-danger-border)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 220
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px var(--pz-warning-border)",
-      "value": "0 0 0 1px var(--pz-warning-border)",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 221
     },
     {
       "kind": "fontSize",
@@ -9379,66 +8404,17 @@
     },
     {
       "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 245
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 245
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 247
-    },
-    {
-      "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 252
     },
     {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 253
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 254
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 255
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 255
-    },
-    {
-      "kind": "radius",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 256
     },
     {
       "kind": "spacing",
@@ -9456,29 +8432,8 @@
     },
     {
       "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 258
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 258
-    },
-    {
-      "kind": "spacing",
       "raw": "2px",
       "value": "2px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 258
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 258
     },
@@ -9495,13 +8450,6 @@
       "value": "10px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 262
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 263
     },
     {
       "kind": "spacing",
@@ -9523,13 +8471,6 @@
       "value": "16px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 265
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 266
     },
     {
       "kind": "spacing",
@@ -9553,32 +8494,11 @@
       "line": 276
     },
     {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 277
-    },
-    {
       "kind": "color",
       "raw": "#3d3731",
       "value": "#3d3731",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 283
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 284
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 284
     },
     {
       "kind": "spacing",
@@ -9595,20 +8515,6 @@
       "line": 293
     },
     {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 297
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 297
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
@@ -9617,134 +8523,57 @@
     },
     {
       "kind": "spacing",
-      "raw": "68px",
-      "value": "68px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 308
-    },
-    {
-      "kind": "spacing",
       "raw": "72px",
       "value": "72px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 309
+      "line": 308
     },
     {
       "kind": "spacing",
       "raw": "124px",
       "value": "124px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 310
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 313
+      "line": 309
     },
     {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 313
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 316
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 316
+      "line": 312
     },
     {
       "kind": "radius",
       "raw": "999px",
       "value": "999px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 318
+      "line": 317
     },
     {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 321
-    },
-    {
-      "kind": "spacing",
-      "raw": "-8px",
-      "value": "-8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 325
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 331
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 331
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 331
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 331
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 331
-    },
-    {
-      "kind": "spacing",
-      "raw": "62px",
-      "value": "62px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 332
+      "line": 320
     },
     {
       "kind": "spacing",
       "raw": "120px",
       "value": "120px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 333
+      "line": 332
     },
     {
       "kind": "spacing",
       "raw": "172px",
       "value": "172px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 334
+      "line": 333
     },
     {
       "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
+      "raw": "8px",
+      "value": "8px",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 345
     },
@@ -9757,87 +8586,31 @@
     },
     {
       "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 347
-    },
-    {
-      "kind": "spacing",
       "raw": "-28px",
       "value": "-28px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "-8px",
-      "value": "-8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "-4px",
-      "value": "-4px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
+      "line": 352
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 353
-    },
-    {
-      "kind": "spacing",
-      "raw": "-24px",
-      "value": "-24px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 354
+      "line": 357
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 358
+      "line": 357
     },
     {
       "kind": "spacing",
       "raw": "4px",
       "value": "4px",
       "file": "frontend/src/components/SettingsPanels.css",
-      "line": 358
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 358
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 358
+      "line": 357
     },
     {
       "kind": "spacing",

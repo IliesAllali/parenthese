@@ -73,10 +73,10 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 243 |
-| Tailles de texte | 146 |
-| Rayons | 125 |
-| Ombres | 20 |
+| Couleurs | 236 |
+| Tailles de texte | 105 |
+| Rayons | 114 |
+| Ombres | 12 |
 <!-- counter:end -->
 
 `design-system/baseline.json` garde le compte par fichier et par catégorie (couleurs, tailles de texte, rayons, ombres). `npm --prefix frontend run lint` lance ESLint puis `node design-system/audit.mjs --check`, qui échoue dès qu'un fichier a plus de valeurs en dur que dans la référence, et donne à chaque nouvelle valeur son remplaçant sur les échelles. Un fichier neuf part de zéro. Rien n'échoue à cause des valeurs déjà là.
