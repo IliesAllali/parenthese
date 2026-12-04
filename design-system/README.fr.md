@@ -107,6 +107,10 @@ node design-system/audit.mjs --write    # met à jour inventaire/index.html et a
 
 Les couleurs sont comparées en OKLab : deux couleurs à moins de 0,03 l'une de l'autre sont regroupées, et chaque groupe reçoit le token `--pz-*` le plus proche. Les couleurs translucides sont comparées telles qu'elles apparaissent sur le fond de page.
 
+## Contribuer
+
+Pour proposer un token, un composant ou une règle, ou pour prendre une issue de migration toute prête, lisez [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
+
 ## Décisions
 
 - [0001, format DTCG et Style Dictionary](decisions/0001-dtcg-format.fr.md)

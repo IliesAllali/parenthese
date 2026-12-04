@@ -28,7 +28,7 @@ npm --prefix design-system run check
 
 ## Design system
 
-Read [design-system/README.md](design-system/README.md) once. The short version:
+Read [design-system/README.md](design-system/README.md) once; a new token or component needs a proposal first ([design-system/CONTRIBUTING.md](design-system/CONTRIBUTING.md)). The short version:
 
 - **Tokens only.** Colours, font sizes, spacing, radii, rings and easings come from `var(--pz-*)`. Never write a hex value, a px font size or a px radius in a style. `node design-system/audit.mjs --replacements <path>` lists every hard-coded value under a path with the token that replaces it.
 - **Colours by role.** Page `--pz-bg`, surfaces `--pz-surface`, recessed areas `--pz-sunken`. Text `--pz-ink`, `--pz-ink-2` (labels, subtitles), `--pz-muted` (hints, dates). Borders `--pz-line`, `--pz-line-soft`, `--pz-line-strong`. Accent `--pz-a50` to `--pz-a800` (`--pz-a700` for accent text and links, `--pz-a500` never for text). States `--pz-danger`, `--pz-danger-bg`, `--pz-success`, `--pz-success-bg`. The role of each one is its `$description` in `design-system/tokens/semantic.tokens.json`.
