@@ -22,12 +22,14 @@ export function signUserSession(app: FastifyInstance, user: { id: string; email:
   )
 }
 
-// Une session de compte encore valable : ni fermée, ni antérieure à SESSIONS_NOT_BEFORE, ni d'un compte supprimé.
+// Une session de compte encore valable : ni fermée, ni antérieure à SESSIONS_NOT_BEFORE ou au sessionsValidAfter du
+// compte, ni d'un compte supprimé.
 // Le jeton vient de l'en-tête (app.ts) ou du cookie d'un compte provisoire (routes/auth.ts, /provisional/resume).
 export async function isUserSessionValid(app: FastifyInstance, payload: UserJwtPayload): Promise<boolean> {
   if (isUserTokenRevoked(payload.jti)) return false
   if (typeof payload.iat !== 'number' || payload.iat * 1000 < env.SESSIONS_NOT_BEFORE.getTime()) return false
-  return (await app.prisma.user.count({ where: { id: payload.userId } })) > 0
+  const issuedAt = new Date(payload.iat * 1000)
+  return (await app.prisma.user.count({ where: { id: payload.userId, OR: [{ sessionsValidAfter: null }, { sessionsValidAfter: { lte: issuedAt } }] } })) > 0
 }
 
 // Le double de la session provisoire, hors de portée du JavaScript de la page. Même origine que l'app en

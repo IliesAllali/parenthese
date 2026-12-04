@@ -88,3 +88,9 @@
 /* « Continuer avec Google » (ProviderButton) et « Gardez votre arbre » (KeepTreeSheet, #251) */
 .pz-provider-mark { width: 18px; height: 18px; flex: none; }
 .keep-tree-login { text-align: center; }
+
+.account-forgot-back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; }
+.claim-tree { cursor: default; }
+.claim-tree-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.claim-note { display: flex; gap: 10px; align-items: flex-start; }
+.claim-note svg { flex: none; margin-top: 2px; color: var(--pz-a700); }

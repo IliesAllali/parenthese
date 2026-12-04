@@ -102,6 +102,20 @@ export async function exchangeOidcCode(code) {
   })
 }
 
+export async function previewOidcClaim(code) {
+  return apiRequest('/auth/oidc/claim/preview', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  })
+}
+
+export async function confirmOidcClaim(code) {
+  return apiRequest('/auth/oidc/claim', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  })
+}
+
 // « Créer mon arbre » sans compte : un compte provisoire, effacé au bout de 30 jours s'il n'est pas gardé (#251)
 // credentials : le serveur double la session d'un cookie (voir resumeProvisionalSession), y compris quand l'API
 // n'est pas à l'adresse de l'app (développement, auto-hébergement sur deux domaines)

@@ -98,6 +98,7 @@ model User {
   lastOpenedAt                  DateTime?
   // Dernière visite d'un compte provisoire : ses 30 jours partent de là, pas de la création (lib/provisional-account.ts)
   lastSeenAt                    DateTime?
+  sessionsValidAfter            DateTime?
   createdAt                     DateTime              @default(now())
   ownedTrees                    Tree[]                @relation("TreeOwner")
   memberships                   TreeMembership[]

@@ -131,6 +131,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         registration,
         passwordLogin: env.PASSWORD_LOGIN,
         oidc: isOidcEnabled() ? { name: env.OIDC_PROVIDER_NAME } : null,
+        contact: env.INSTANCE_CONTACT || null,
         // L'arbre avant le compte (#251) : seulement là où n'importe qui peut ouvrir un compte
         provisional: env.ALLOW_REGISTRATION,
         // Rien à proposer quand l'instance ne crée plus de compte

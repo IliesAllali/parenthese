@@ -18,6 +18,7 @@ import { adoptProvisionalAccount } from '../lib/provisional-account.js'
 import { createAccountIfAllowed } from '../lib/registration.js'
 import { claimInvitationsForVerifiedEmail, hasPendingInvitationForEmail } from '../lib/tree-invitations.js'
 import { clearProvisionalCookie, signUserSession } from '../lib/user-session.js'
+import type { OidcClaimJwtPayload } from '../types/auth.js'
 
 // Parcours : /auth/oidc/start pose un cookie signé (state, nonce, vérificateur PKCE) et part chez le fournisseur ;
 // /auth/oidc/callback vérifie tout, trouve ou crée le compte, et renvoie vers l'app avec un jeton de passage dans le
@@ -30,17 +31,17 @@ const HANDOFF_TTL_S = 60
 
 type HandoffPayload = { kind: 'oidc_handoff'; sub: string; jti: string; exp?: number }
 
-// Jetons de passage déjà échangés, jusqu'à leur expiration (une seule instance de l'API, comme les sessions révoquées)
-const usedHandoffs = new Map<string, number>()
-function consumeHandoff(jti: string, expSeconds: number): boolean {
+// Jetons à usage unique déjà servis, jusqu'à leur expiration (une seule instance de l'API, comme les sessions révoquées)
+function consumeOnce(used: Map<string, number>, jti: string, expSeconds: number): boolean {
   const now = Date.now()
-  for (const [key, expiresAt] of usedHandoffs) {
-    if (expiresAt < now) usedHandoffs.delete(key)
+  for (const [key, expiresAt] of used) {
+    if (expiresAt < now) used.delete(key)
   }
-  if (usedHandoffs.has(jti)) return false
-  usedHandoffs.set(jti, expSeconds * 1000)
+  if (used.has(jti)) return false
+  used.set(jti, expSeconds * 1000)
   return true
 }
+const usedHandoffs = new Map<string, number>()
 
 const pendingSchema = z.object({
   state: z.string().min(1),
@@ -58,15 +59,10 @@ const pendingSchema = z.object({
 const LINK_TICKET_TTL_S = 120
 type LinkTicketPayload = { kind: 'oidc_link'; sub: string; jti: string; exp?: number }
 const usedLinkTickets = new Map<string, number>()
-function consumeLinkTicket(jti: string, expSeconds: number): boolean {
-  const now = Date.now()
-  for (const [key, expiresAt] of usedLinkTickets) {
-    if (expiresAt < now) usedLinkTickets.delete(key)
-  }
-  if (usedLinkTickets.has(jti)) return false
-  usedLinkTickets.set(jti, expSeconds * 1000)
-  return true
-}
+
+const CLAIM_TTL_S = 10 * 60
+type ClaimPayload = OidcClaimJwtPayload & { exp?: number }
+const usedClaims = new Map<string, number>()
 
 type LinkResult = { userId: string } | { error: 'oidc_identity_taken' | 'oidc_failed' }
 
@@ -87,7 +83,7 @@ const exchangeSchema = z.object({
   code: z.string().min(1).max(4096),
 })
 
-type AccountResult = { userId: string } | { error: 'registration_closed' | 'oidc_email_missing' | 'oidc_email_unverified' | 'oidc_email_taken' }
+type AccountResult = { userId: string } | { claimUserId: string } | { error: 'registration_closed' | 'oidc_email_missing' | 'oidc_email_unverified' | 'oidc_email_taken' }
 
 // Compte relié à cette identité ; sinon le compte qui a cet email, si le fournisseur le garantit ; sinon un compte
 // neuf, seulement si l'instance en accepte (ALLOW_REGISTRATION, ou instance encore vide).
@@ -95,7 +91,8 @@ type AccountResult = { userId: string } | { error: 'registration_closed' | 'oidc
 // le compte provisoire devient le compte, avec l'email et le prénom du fournisseur, sans rien d'autre.
 async function resolveAccount(app: FastifyInstance, identity: OidcIdentity, provisionalUserId?: string): Promise<AccountResult> {
   const found = await findAccount(app, identity)
-  if (found && provisionalUserId && !('error' in found)) {
+  if (found && provisionalUserId && 'claimUserId' in found) return { error: 'oidc_email_taken' }
+  if (found && provisionalUserId && 'userId' in found) {
     await adoptProvisionalAccount(app.prisma, provisionalUserId, found.userId)
   }
   if (found) return found
@@ -148,9 +145,9 @@ async function findAccount(app: FastifyInstance, identity: OidcIdentity): Promis
     // Relier un compte existant demande toujours un email vérifié, même avec OIDC_REQUIRE_VERIFIED_EMAIL=false :
     // sinon quiconque déclare l'adresse d'un autre chez le fournisseur prendrait son compte
     if (!identity.emailVerified) return { error: 'oidc_email_unverified' }
-    // Jamais vers un compte à mot de passe : l'inscription ne vérifie pas l'adresse, un tiers aurait pu créer ce
-    // compte avec l'email de la victime, et sa connexion par le fournisseur y serait reliée, lisible par le tiers
-    if (existing.passwordHash) return { error: 'oidc_email_taken' }
+    // Un compte à mot de passe n'est relié qu'après « C'est bien votre compte ? » (/claim), qui retire le mot de passe :
+    // l'inscription ne vérifie pas l'adresse, un tiers a pu créer ce compte avec l'email de la victime
+    if (existing.passwordHash) return existing.identities?.length ? { error: 'oidc_email_taken' } : { claimUserId: existing.id }
     // Un compte déjà relié à une autre identité (un autre sujet) n'est jamais repris par un nouveau sujet qui
     // présente le même email : le fournisseur a pu réattribuer l'adresse. Le compte reste à celui qui l'a relié.
     if (existing.identities?.length) return { error: 'oidc_email_taken' }
@@ -162,6 +159,25 @@ async function findAccount(app: FastifyInstance, identity: OidcIdentity): Promis
   }
 
   return null
+}
+
+function readClaim(app: FastifyInstance, code: string): ClaimPayload | null {
+  let payload: ClaimPayload
+  try {
+    payload = app.jwt.verify<ClaimPayload>(code)
+  } catch {
+    return null
+  }
+  return payload.kind === 'oidc_claim' && typeof payload.exp === 'number' ? payload : null
+}
+
+async function claimableAccount(app: FastifyInstance, claim: ClaimPayload) {
+  const user = await app.prisma.user.findUnique({
+    where: { id: claim.sub },
+    select: { id: true, email: true, firstName: true, passwordHash: true, lastOpenedTreeId: true, identities: { select: { id: true }, take: 1 } },
+  })
+  if (!user?.passwordHash || user.email !== claim.email || user.identities.length) return null
+  return user
 }
 
 function redirectToApp(reply: FastifyReply, returnTo: string, fragment: string) {
@@ -184,7 +200,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       if (typeof query.link === 'string') {
         let ticket: LinkTicketPayload | null = null
         try { ticket = app.jwt.verify<LinkTicketPayload>(query.link) } catch { ticket = null }
-        if (!ticket || ticket.kind !== 'oidc_link' || typeof ticket.exp !== 'number' || !consumeLinkTicket(ticket.jti, ticket.exp)) {
+        if (!ticket || ticket.kind !== 'oidc_link' || typeof ticket.exp !== 'number' || !consumeOnce(usedLinkTickets, ticket.jti, ticket.exp)) {
           return redirectToApp(reply, '/', 'oidc_error=oidc_link_expired')
         }
         linkUserId = ticket.sub
@@ -266,6 +282,13 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       if ('error' in result) {
         return redirectToApp(reply, returnTo, `oidc_error=${result.error}`)
       }
+      if ('claimUserId' in result) {
+        const claim = app.jwt.sign(
+          { kind: 'oidc_claim', sub: result.claimUserId, issuer: identity.issuer, subject: identity.subject, email: identity.email as string, jti: randomUUID() },
+          { expiresIn: `${CLAIM_TTL_S}s` },
+        )
+        return redirectToApp(reply, returnTo, `oidc_claim=${encodeURIComponent(claim)}`)
+      }
       // Invitations à co-gérer un arbre : acceptées sans le lien, l'adresse étant garantie par le fournisseur (et
       // devant être celle du compte, voir claimInvitationsForVerifiedEmail)
       if (identity.email && identity.emailVerified) {
@@ -315,7 +338,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       } catch {
         return reply.code(401).send({ error: 'invalid_handoff' })
       }
-      if (payload.kind !== 'oidc_handoff' || typeof payload.exp !== 'number' || !consumeHandoff(payload.jti, payload.exp)) {
+      if (payload.kind !== 'oidc_handoff' || typeof payload.exp !== 'number' || !consumeOnce(usedHandoffs, payload.jti, payload.exp)) {
         return reply.code(401).send({ error: 'invalid_handoff' })
       }
 
@@ -330,6 +353,62 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       return reply.send({
         token: signUserSession(app, user),
         user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: confirmsWithPassword(user.passwordHash) },
+      })
+    },
+  )
+
+  app.post(
+    '/claim/preview',
+    { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } },
+    async (request, reply) => {
+      const parsed = exchangeSchema.safeParse(request.body)
+      const claim = parsed.success ? readClaim(app, parsed.data.code) : null
+      const user = claim && !usedClaims.has(claim.jti) ? await claimableAccount(app, claim) : null
+      if (!user) return reply.code(401).send({ error: 'invalid_claim' })
+
+      const trees = await app.prisma.tree.findMany({
+        where: { ownerUserId: user.id, deletedAt: null },
+        orderBy: { updatedAt: 'desc' },
+        select: { id: true, name: true, icon: true, _count: { select: { persons: { where: { deletedAt: null } } } } },
+      })
+      const tree = trees.find((entry) => entry.id === user.lastOpenedTreeId) ?? trees[0]
+      return reply.send({
+        email: user.email,
+        tree: tree ? { name: tree.name, icon: tree.icon, people: tree._count.persons } : null,
+      })
+    },
+  )
+
+  app.post(
+    '/claim',
+    { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } },
+    async (request, reply) => {
+      const parsed = exchangeSchema.safeParse(request.body)
+      const claim = parsed.success ? readClaim(app, parsed.data.code) : null
+      if (!claim || !consumeOnce(usedClaims, claim.jti, claim.exp as number)) {
+        return reply.code(401).send({ error: 'invalid_claim' })
+      }
+      const user = await claimableAccount(app, claim)
+      if (!user) return reply.code(401).send({ error: 'invalid_claim' })
+
+      // Les jetons portent un iat en secondes : la session ouverte ici, signée dans la même seconde, reste valable
+      const sessionsValidAfter = new Date(Math.floor(Date.now() / 1000) * 1000)
+      try {
+        await app.prisma.$transaction([
+          app.prisma.userIdentity.create({ data: { userId: user.id, issuer: claim.issuer, subject: claim.subject } }),
+          app.prisma.user.update({ where: { id: user.id }, data: { passwordHash: null, sessionsValidAfter } }),
+        ])
+      } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+          return reply.code(409).send({ error: 'oidc_identity_taken' })
+        }
+        throw error
+      }
+      await claimInvitationsForVerifiedEmail(app.prisma, user.id, claim.email)
+
+      return reply.send({
+        token: signUserSession(app, user),
+        user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: false },
       })
     },
   )
