@@ -22,7 +22,7 @@ npm --prefix design-system run check
 ## Code rules
 
 - No comments in code, except a one-line why that nobody could guess.
-- Every visible text goes through `t()` from `frontend/src/i18n/index.js`, French text as the key, with its English entry in `frontend/src/i18n/en/`. Components take their labels as props; the screen passes `t('…')`.
+- Every visible text goes through `t()` (`import { t } from '../i18n'` from `frontend/src/components/`), French text as the key, with its English entry in `frontend/src/i18n/en/`. Components take their labels as props; the screen passes `t('…')`.
 - The French interface says "vous".
 - Repository docs are written in English with a French version next to them (`README.fr.md`).
 
@@ -35,7 +35,9 @@ Read [design-system/README.md](design-system/README.md) once. The short version:
 - **Scales.** Text: `--pz-text-badge|meta|label|body|button|name|heading|title-compact|title`; text people read is 14 px or more. Spacing: `--pz-space-2|4|8|12|16|20|24|32|40|48|64`. Radii by nesting: `--pz-radius-sheet` (22) > `card` (14) > `control` (10) > `inner` (4), plus `pill`, `round`, `portrait`.
 - **Concentric corners.** An element in the corner of another takes the outer radius minus the padding between them: `calc(var(--pz-radius-card) - var(--pz-space-4))`.
 - **No drop shadows.** A surface stands apart by its 1 px `--pz-line` border; a window by `--pz-scrim`. Focus and selection are rings: `--pz-ring-focus`, `--pz-ring-selected`.
-- **Components first.** Build screens from `frontend/src/ui/` (`import { Button, Field, Dialog, Card, Badge, Tabs, Portrait } from '../ui'`). Reach for a `pz-*` class only when no component fits (`pz-sub` for a secondary line, `pz-eyebrow`, `pz-title`, `pz-hint`, `pz-divider`: see `frontend/src/styles/pz.css`), and for new CSS only when no class fits. Rings are `box-shadow: var(--pz-ring-focus)`. There is no radio group or segmented control yet: write one with tokens and say so in the PR.
+- **Which component.** A window: `Dialog` (a bottom sheet on a phone). A text input: `Field`, which passes `value`, `onChange`, `type`, `name`, `required` to its input. One choice among a few: `RadioGroup` (`variant="cards"` when each option needs a description); more than five options: a `select` inside `.pz-field`. An action: `Button`, which passes `onClick`, `form`, `aria-label` to its button; the primary action comes last. A state in a list: `Badge` with `tone` `success` (done, accepted), `warning` (waiting, conflict), `danger` (refused, deleted). A person: `Portrait`. Sections of a panel: `Tabs`, with one `role="tabpanel"` per tab.
+- **Layout.** Stack the fields of a form in a grid with `gap: var(--pz-space-16)`, and the sections of a window with `var(--pz-space-24)`. A secondary line under a title takes the `pz-sub` class; a small uppercase line above it, `pz-eyebrow`.
+- **Components first.** Build screens from `frontend/src/ui/` (`import { Badge, Button, Card, Dialog, Field, Portrait, RadioGroup, Tabs } from '../ui'`). Reach for a `pz-*` class only when no component fits (`pz-sub` for a secondary line, `pz-eyebrow`, `pz-title`, `pz-hint`, `pz-divider`: see `frontend/src/styles/pz.css`), and for new CSS only when no class fits. Rings are `box-shadow: var(--pz-ring-focus)`. When a component is missing, write it in `frontend/src/ui/` with a story per state rather than inline in a screen.
 
 ## Querying the Storybook MCP server
 
