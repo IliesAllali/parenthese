@@ -1,6 +1,6 @@
 {
   "total": {
-    "color": 383,
+    "color": 349,
     "fontSize": 216,
     "radius": 154,
     "shadow": 62
@@ -163,21 +163,7 @@
     "frontend/src/components/GeoMediaThumbnail.css": {
       "color": {
         "#2a26228c": 1,
-        "#2a2622bf": 1,
-        "#2f5a46": 1,
-        "#2f5a7e": 1,
-        "#37668f": 1,
-        "#37668f29": 1,
-        "#37668f3d": 1,
-        "#3f6d55": 1,
-        "#3f6d5538": 1,
-        "#50765f29": 1,
-        "#dbe9dc": 1,
-        "#dbe9f8": 1,
-        "#edf5fc": 1,
-        "#edf8ee": 1,
-        "#f8e4db": 1,
-        "#ffffffeb": 2
+        "#2a2622bf": 1
       },
       "fontSize": {
         "12px": 1,
@@ -282,17 +268,8 @@
         "#2a262273": 1,
         "#2a262299": 1,
         "#2a26229e": 1,
-        "#2f5a7e": 1,
-        "#2f5a7ea6": 1,
-        "#37668f": 1,
-        "#37668f73": 1,
-        "#4076aa": 1,
-        "#4f7660": 1,
-        "#4f766033": 1,
         "#6b645d": 3,
         "#e6e1da": 1,
-        "#edf5fc": 1,
-        "#eef7ef": 1,
         "#f2efea": 1,
         "#f8e4db": 1,
         "#f8e4dbd6": 1,
@@ -426,10 +403,6 @@
       }
     },
     "frontend/src/components/SearchSourcesPanel.css": {
-      "color": {
-        "#7fae74": 1,
-        "#e0b25a": 1
-      },
       "fontSize": {
         "12.5px": 6,
         "12px": 4,
@@ -449,13 +422,7 @@
     "frontend/src/components/SettingsPanels.css": {
       "color": {
         "#3d3731": 2,
-        "#7a5600": 1,
-        "#b9d8b2": 1,
-        "#cfe3cb": 1,
-        "#ecd29a": 1,
         "#efcdbf": 1,
-        "#f1c9c4": 3,
-        "#fff1d6": 1,
         "#ffffff": 4
       },
       "fontSize": {
@@ -487,11 +454,11 @@
         "9px": 1
       },
       "shadow": {
-        "0 0 0 1px #cfe3cb": 1,
-        "0 0 0 1px #ecd29a": 1,
         "0 0 0 1px #efcdbf": 1,
-        "0 0 0 1px #f1c9c4": 1,
+        "0 0 0 1px var(--pz-danger-border)": 1,
         "0 0 0 1px var(--pz-line)": 1,
+        "0 0 0 1px var(--pz-success-border-soft)": 1,
+        "0 0 0 1px var(--pz-warning-border)": 1,
         "0 0 0 3px var(--pz-a100)": 2,
         "inset 0 0 0 1px var(--pz-line)": 1
       }

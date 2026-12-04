@@ -37,6 +37,7 @@ Les mêmes tokens sont des valeurs du thème Tailwind : la classe est l'espace d
 - **Espacement** : base 4, `--pz-space-2` à `--pz-space-64`, le nombre étant la taille en pixels.
 - **Rayons** : nommés par niveau d'emboîtement, `--pz-radius-sheet` (22), `--pz-radius-card` (14), `--pz-radius-control` (10), `--pz-radius-inner` (4), plus `pill`, `round` et `portrait`. Voir [decisions/0005](decisions/0005-concentric-radii.fr.md).
 - **Ombres** : aucune. Un filet détache une surface, `--pz-scrim` une fenêtre ; `--pz-ring-focus` et `--pz-ring-selected` sont des contours. Voir [decisions/0004](decisions/0004-shadows.fr.md).
+- **Autres teintes** : cartes, lieux et alertes ont leurs propres tokens (`--pz-place-*`, `--pz-route-*`, `--pz-warning*`), aux valeurs déjà à l'écran. Une variante transparente s'écrit à partir de son token avec `color-mix()`. Voir [decisions/0007](decisions/0007-map-and-status-colours.fr.md).
 
 ### Coins concentriques
 
@@ -72,7 +73,7 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 383 |
+| Couleurs | 349 |
 | Tailles de texte | 216 |
 | Rayons | 154 |
 | Ombres | 62 |
@@ -114,3 +115,4 @@ Les couleurs sont comparées en OKLab : deux couleurs à moins de 0,03 l'une de 
 - [0004, pas d'ombres portées](decisions/0004-shadows.fr.md)
 - [0005, rayons par niveau d'emboîtement, et coins concentriques](decisions/0005-concentric-radii.fr.md)
 - [0006, échelles de texte et d'espacement](decisions/0006-type-and-spacing-scales.fr.md)
+- [0007, couleurs des cartes, des lieux et des alertes](decisions/0007-map-and-status-colours.fr.md)

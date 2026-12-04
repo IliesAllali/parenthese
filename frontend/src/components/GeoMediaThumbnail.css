@@ -6,7 +6,7 @@
   display: grid;
   place-items: center;
   position: relative;
-  background: #f8e4db;
+  background: var(--pz-a100);
 }
 
 .geo-media-thumb__svg {
@@ -31,35 +31,35 @@
 
 .geo-media-thumb.geojson .geo-media-thumb__grid {
   fill: none;
-  stroke: rgba(80, 118, 95, 0.16);
+  stroke: color-mix(in srgb, var(--pz-place-soft) 16%, transparent);
   stroke-width: 1;
 }
 
 .geo-media-thumb.gpx .geo-media-thumb__grid {
   fill: none;
-  stroke: rgba(55, 102, 143, 0.16);
+  stroke: color-mix(in srgb, var(--pz-route) 16%, transparent);
   stroke-width: 1;
 }
 
 .geo-media-thumb.geojson .geo-media-thumb__bg-center {
-  stop-color: #edf8ee;
+  stop-color: var(--pz-place-wash);
 }
 
 .geo-media-thumb.geojson .geo-media-thumb__bg-edge {
-  stop-color: #dbe9dc;
+  stop-color: var(--pz-place-wash-edge);
 }
 
 .geo-media-thumb.gpx .geo-media-thumb__bg-center {
-  stop-color: #edf5fc;
+  stop-color: var(--pz-route-wash);
 }
 
 .geo-media-thumb.gpx .geo-media-thumb__bg-edge {
-  stop-color: #dbe9f8;
+  stop-color: var(--pz-route-wash-edge);
 }
 
 .geo-media-thumb.geojson .geo-media-thumb__path {
   fill: none;
-  stroke: #3f6d55;
+  stroke: var(--pz-place-line);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -67,7 +67,7 @@
 
 .geo-media-thumb.gpx .geo-media-thumb__path {
   fill: none;
-  stroke: #37668f;
+  stroke: var(--pz-route);
   stroke-width: 2.3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -75,21 +75,21 @@
 }
 
 .geo-media-thumb.geojson .geo-media-thumb__point-ring {
-  fill: rgba(63, 109, 85, 0.22);
+  fill: color-mix(in srgb, var(--pz-place-line) 22%, transparent);
 }
 
 .geo-media-thumb.geojson .geo-media-thumb__point-core {
-  fill: #2f5a46;
-  stroke: rgba(255, 255, 255, 0.92);
+  fill: var(--pz-place-strong);
+  stroke: var(--pz-glass);
   stroke-width: 1.2;
 }
 
 .geo-media-thumb.gpx .geo-media-thumb__point-ring {
-  fill: rgba(55, 102, 143, 0.24);
+  fill: color-mix(in srgb, var(--pz-route) 24%, transparent);
 }
 
 .geo-media-thumb.gpx .geo-media-thumb__point-core {
-  fill: #2f5a7e;
-  stroke: rgba(255, 255, 255, 0.92);
+  fill: var(--pz-route-strong);
+  stroke: var(--pz-glass);
   stroke-width: 1.2;
 }

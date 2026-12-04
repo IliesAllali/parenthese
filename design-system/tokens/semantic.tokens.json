@@ -32,11 +32,21 @@
     "danger": {
       "default": { "$value": "{color.red.700}", "$description": "Errors and destructive actions.", "$extensions": {"io.parenthese": {"var": "--pz-danger"} } },
       "background": { "$value": "{color.red.50}", "$description": "Behind an error message.", "$extensions": {"io.parenthese": {"var": "--pz-danger-bg"} } },
-      "strong": { "$value": "{color.red.800}", "$description": "A destructive button, hovered.", "$extensions": {"io.parenthese": {"var": "--pz-danger-strong"} } }
+      "strong": { "$value": "{color.red.800}", "$description": "A destructive button, hovered.", "$extensions": {"io.parenthese": {"var": "--pz-danger-strong"} } },
+      "border": { "$value": "{color.red.200}", "$description": "Border of a card or badge that was rejected or will be deleted.", "$extensions": {"io.parenthese": {"var": "--pz-danger-border"} } }
     },
     "success": {
       "default": { "$value": "{color.green.700}", "$description": "Confirmations.", "$extensions": {"io.parenthese": {"var": "--pz-success"} } },
-      "background": { "$value": "{color.green.50}", "$description": "Behind a confirmation message.", "$extensions": {"io.parenthese": {"var": "--pz-success-bg"} } }
+      "background": { "$value": "{color.green.50}", "$description": "Behind a confirmation message.", "$extensions": {"io.parenthese": {"var": "--pz-success-bg"} } },
+      "border": { "$value": "{color.green.300}", "$description": "Border of a card that was approved.", "$extensions": {"io.parenthese": {"var": "--pz-success-border"} } },
+      "border-soft": { "$value": "{color.green.200}", "$description": "Outline of a small badge on success.background.", "$extensions": {"io.parenthese": {"var": "--pz-success-border-soft"} } },
+      "mark": { "$value": "{color.green.400}", "$description": "A dot that says a result is good. Never text: it sits next to a word that says the same.", "$extensions": {"io.parenthese": {"var": "--pz-success-mark"} } }
+    },
+    "warning": {
+      "default": { "$value": "{color.amber.800}", "$description": "Text of a warning, on warning.background: a conflict to settle.", "$extensions": {"io.parenthese": {"var": "--pz-warning"} } },
+      "background": { "$value": "{color.amber.50}", "$description": "Behind a warning.", "$extensions": {"io.parenthese": {"var": "--pz-warning-bg"} } },
+      "border": { "$value": "{color.amber.200}", "$description": "Outline of a warning badge.", "$extensions": {"io.parenthese": {"var": "--pz-warning-border"} } },
+      "mark": { "$value": "{color.amber.400}", "$description": "A dot that says a result needs checking. Never text: it sits next to a word that says the same.", "$extensions": {"io.parenthese": {"var": "--pz-warning-mark"} } }
     },
     "overlay": {
       "media-badge": { "$value": {"colorSpace": "srgb", "components": [0.1647,0.149,0.1333], "alpha": 0.75, "hex": "#2a2622"}, "$description": "Ink at 75 %, behind the badges laid on a photo or a video.", "$extensions": {"io.parenthese": {"var": "--pz-media-badge-bg"} } }
@@ -51,7 +61,16 @@
     },
     "memory": {
       "place": { "$value": "{color.pine.700}", "$description": "Places on memories and on the map.", "$extensions": {"io.parenthese": {"var": "--pz-place"} } },
-      "route": { "$value": "{color.blue.700}", "$description": "Routes and lines on the map.", "$extensions": {"io.parenthese": {"var": "--pz-route"} } }
+      "route": { "$value": "{color.blue.700}", "$description": "Routes and lines on the map; a link to open a map. Text on the surface or the paper (AA).", "$extensions": {"io.parenthese": {"var": "--pz-route"} } },
+      "place-line": { "$value": "{color.pine.650}", "$description": "The line of a place or an area drawn on a map preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-line"} } },
+      "place-strong": { "$value": "{color.pine.800}", "$description": "The point of a place on a map preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-strong"} } },
+      "place-soft": { "$value": "{color.pine.600}", "$description": "A place point in the map viewer, and the grid of a place preview.", "$extensions": {"io.parenthese": {"var": "--pz-place-soft"} } },
+      "place-wash": { "$value": "{color.pine.50}", "$description": "Background of a map preview showing a place, at its centre.", "$extensions": {"io.parenthese": {"var": "--pz-place-wash"} } },
+      "place-wash-edge": { "$value": "{color.pine.100}", "$description": "Background of a map preview showing a place, at its edge.", "$extensions": {"io.parenthese": {"var": "--pz-place-wash-edge"} } },
+      "route-strong": { "$value": "{color.blue.800}", "$description": "The point of a route on a map preview; a route link, hovered.", "$extensions": {"io.parenthese": {"var": "--pz-route-strong"} } },
+      "route-soft": { "$value": "{color.blue.500}", "$description": "A route traced in the map viewer.", "$extensions": {"io.parenthese": {"var": "--pz-route-soft"} } },
+      "route-wash": { "$value": "{color.blue.50}", "$description": "Background of a map preview showing a route, at its centre.", "$extensions": {"io.parenthese": {"var": "--pz-route-wash"} } },
+      "route-wash-edge": { "$value": "{color.blue.100}", "$description": "Background of a map preview showing a route, at its edge.", "$extensions": {"io.parenthese": {"var": "--pz-route-wash-edge"} } }
     }
   },
   "font": {

@@ -59,8 +59,8 @@
 .sp-result-applied { margin: 8px 0 0; font: 500 12.5px var(--pz-sans); color: var(--pz-success); }
 
 .sp-match { display: inline-flex; align-items: center; gap: 6px; font: 400 12px var(--pz-sans); color: var(--pz-ink-2); }
-.sp-match::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0b25a; }
-.sp-match--good::before { background: #7fae74; }
+.sp-match::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pz-warning-mark); }
+.sp-match--good::before { background: var(--pz-success-mark); }
 
 .sp-picker { display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--pz-line-soft); }
 .sp-picker-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
