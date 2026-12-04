@@ -39,3 +39,10 @@ id_*
 _bmad/
 _bmad-output/
 memory/
+
+# Storybook et tests visuels
+frontend/storybook-static/
+frontend/test-results/
+frontend/playwright-report/
+frontend/tests/storybook/__screenshots__/win32/
+frontend/tests/storybook/__screenshots__/darwin/
