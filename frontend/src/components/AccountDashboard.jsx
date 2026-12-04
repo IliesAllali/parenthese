@@ -15,6 +15,7 @@ const AccountDashboard = ({
   authenticated,
   loading,
   errorMessage,
+  providerErrorMessage = '',
   trees,
   activeTreeId,
   defaultMode = 'login',
@@ -139,11 +140,9 @@ const AccountDashboard = ({
               </p>
             )}
 
-            {/* Fournisseur d'identité de l'instance (OIDC, #115) : il connecte, et crée le compte si l'instance en accepte */}
             {onOidcLogin && <ProviderButton name={oidcName} onClick={onOidcLogin} disabled={loading} alone={!passwordLogin} />}
 
-            {/* Sans formulaire à mot de passe, le refus du fournisseur s'affiche ici */}
-            {!passwordLogin && errorMessage && <div className="account-error pz-error" role="alert">{errorMessage}</div>}
+            {(providerErrorMessage || (!passwordLogin && errorMessage)) && <div className="account-error pz-error" role="alert">{providerErrorMessage || errorMessage}</div>}
 
             {onOidcLogin && passwordLogin && <div className="pz-divider">{t('ou')}</div>}
 
