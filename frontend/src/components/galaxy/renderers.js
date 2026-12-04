@@ -1,3 +1,4 @@
+import { pz } from '../../styles/tokens.js'
 import { t } from '../../i18n/index.js'
 import { getPersonById, getPersonMedias } from '../../data/mockData'
 import { cropShape, cropViewport, isLandscapeRect, resolveFrameKind } from '../../utils/portraitCrop.js'
@@ -47,9 +48,9 @@ function pointInView(view, cx, cy) {
 export function drawBackground(ctx, canvas) {
   ctx.clearRect(0, 0, canvas.width, canvas.height)
   const baseGradient = ctx.createLinearGradient(0, 0, 0, canvas.height)
-  baseGradient.addColorStop(0, '#FBFAF7')
-  baseGradient.addColorStop(0.6, '#FBFAF7')
-  baseGradient.addColorStop(1, '#FBFAF7')
+  baseGradient.addColorStop(0, pz.bg)
+  baseGradient.addColorStop(0.6, pz.bg)
+  baseGradient.addColorStop(1, pz.bg)
   ctx.fillStyle = baseGradient
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -101,9 +102,9 @@ function computeCouplePoints(p1Pos, p2Pos, unionPos, p1R, p2R, nodeRandomData, s
 // commune à la fratrie, chaque enfant s'en détache par une courbe.
 // Coins arrondis de rayon fixe (accolade franche, forme A).
 // ============================================================
-export const FIL = { color: '#E3A590', width: 1.1, dot: '#D2694A', dotR: 2.6 }
+export const FIL = { color: pz.treeThread, width: 1.1, dot: pz.treeKnot, dotR: 2.6 }
 // Proposé, pas encore relu (utils/ghosts.js) : pointillés terracotta, portrait délavé, étiquette au-dessus
-const GHOST = { color: '#D2694A', dash: [5, 4], wash: 'rgba(251, 250, 247, 0.55)', annotationAlpha: 0.45 }
+const GHOST = { color: pz.a500, dash: [5, 4], wash: 'rgba(251, 250, 247, 0.55)', annotationAlpha: 0.45 }
 const GHOST_LABELS = { draft: () => t('Brouillon'), sent: () => t('En attente'), pending: () => t('Proposé') }
 // Ligne de la fratrie : sous les prénoms et années des parents, au-dessus des enfants
 const BUS_DY = 100
@@ -257,14 +258,14 @@ function drawPillShape(ctx, text, cx, cy, alpha) {
   const h = 20
   ctx.globalAlpha = alpha
   ctx.setLineDash([])
-  ctx.fillStyle = '#FCF3EF'
-  ctx.strokeStyle = '#EDB6A4'
+  ctx.fillStyle = pz.a50
+  ctx.strokeStyle = pz.a300
   ctx.lineWidth = 0.75
   ctx.beginPath()
   ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2)
   ctx.fill()
   ctx.stroke()
-  ctx.fillStyle = '#93402A'
+  ctx.fillStyle = pz.a700
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(text, cx, cy + 0.5)
@@ -567,7 +568,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     }
 
     const pad = 2
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.roundRect(-ms - pad, -ms - pad, (ms + pad) * 2, (ms + pad) * 2 + 4, 2)
     ctx.fill()
@@ -879,7 +880,7 @@ function drawGeoJsonThumbnail(ctx, ms) {
 
   drawLucideIcon(ctx, mapIcon.node, 0, 0, ms * 1.45, 'rgba(61, 110, 84, 0.52)', 1.85, 1)
   drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, 'rgba(255, 255, 255, 0.92)', 2.2, 1)
-  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, '#2F6B4E', 1.65, 1)
+  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, pz.place, 1.65, 1)
 }
 
 function drawGpxThumbnail(ctx, ms) {
@@ -921,7 +922,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.beginPath()
     ctx.arc(0, 0, 8.5, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.moveTo(-3, -5)
     ctx.lineTo(-3, 5)
@@ -929,18 +930,18 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.closePath()
     ctx.fill()
   } else if (media.type === 'video') {
-    ctx.fillStyle = '#3D3731'
+    ctx.fillStyle = pz.inkHover
     ctx.beginPath()
     ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
     ctx.fill()
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     for (let p = 0; p < 4; p++) {
       const py = -ms + 4 + p * (ms * 2 - 6) / 3
       ctx.fillRect(-ms + 1.5, py, 3, 3)
       ctx.fillRect(ms - 4.5, py, 3, 3)
     }
     const innerPad = 5
-    ctx.fillStyle = '#2A2622'
+    ctx.fillStyle = pz.ink
     ctx.fillRect(-ms + innerPad, -ms + 2, (ms - innerPad) * 2, ms * 2 - 4)
     ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'
     ctx.beginPath()
@@ -950,7 +951,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.closePath()
     ctx.fill()
   } else if (media.type === 'audio') {
-    ctx.fillStyle = '#2A2622'
+    ctx.fillStyle = pz.ink
     ctx.beginPath()
     ctx.arc(0, 0, ms, 0, Math.PI * 2)
     ctx.fill()
@@ -961,16 +962,16 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
       ctx.arc(0, 0, r, 0, Math.PI * 2)
       ctx.stroke()
     }
-    ctx.fillStyle = '#93402A'
+    ctx.fillStyle = pz.a700
     ctx.beginPath()
     ctx.arc(0, 0, 6, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#2A2622'
+    ctx.fillStyle = pz.ink
     ctx.beginPath()
     ctx.arc(0, 0, 1.5, 0, Math.PI * 2)
     ctx.fill()
   } else if (media.type === 'document') {
-    ctx.fillStyle = '#FCF3EF'
+    ctx.fillStyle = pz.a50
     ctx.beginPath()
     ctx.moveTo(-ms, -ms)
     ctx.lineTo(ms - 5, -ms)
@@ -997,19 +998,19 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
   } else if (media.type === 'gpx') {
     drawGpxThumbnail(ctx, ms)
   } else if (media.type === 'citation') {
-    ctx.fillStyle = '#F8E4DB'
+    ctx.fillStyle = pz.a100
     ctx.beginPath()
     ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
     ctx.fill()
     ctx.fillStyle = 'rgba(147, 64, 42, 0.12)'
     ctx.fillRect(-6, -ms, 12, 3)
-    ctx.fillStyle = '#93402A'
+    ctx.fillStyle = pz.a700
     ctx.font = `400 ${ms * 1.1}px "Newsreader", Georgia, serif`
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText('„', 0, -ms * 0.4)
   } else {
-    ctx.fillStyle = '#EBE6DF'
+    ctx.fillStyle = pz.line
     ctx.beginPath()
     ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
     ctx.fill()
@@ -1041,7 +1042,7 @@ export function drawPortrait(ctx, frameType, person, img, withMark) {
 // ============================================================
 // Anniversaire du jour : chapeau, âge et confettis
 // ============================================================
-const BIRTHDAY_TEXT = '#B4532F'
+const BIRTHDAY_TEXT = pz.birthday
 // Date lue une fois par image dessinée (drawNodes), pas pour chaque personne
 let frameNow = new Date()
 
@@ -1075,7 +1076,7 @@ function drawBirthdayHat(ctx, top) {
 // d'animations. Dessinés après toutes les personnes, pour passer devant.
 const CONFETTI_MS = 1600
 const CONFETTI_COUNT = 22
-const CONFETTI_COLORS = ['#D2694A', '#93402A', '#3D6E54', '#E0A84F']
+const CONFETTI_COLORS = [pz.a500, pz.a700, '#3D6E54', '#E0A84F']
 const CONFETTI_STORE = 'pz-confettis'
 const confettiBursts = new Map() // id → { start, cx, cy, scale }
 const confettiQueue = []
@@ -1152,15 +1153,15 @@ function drawToVerifyMark(ctx) {
   // À cheval sur le coin, à moitié dehors : la marque ne cache plus le visage (Patch, 25/10)
   const x = PERSON_R * 0.92, y = -PERSON_R * 0.92
   ctx.shadowColor = 'transparent'
-  ctx.fillStyle = '#FFFFFF'
+  ctx.fillStyle = pz.surface
   ctx.beginPath()
   ctx.arc(x, y, r + 1.5, 0, Math.PI * 2)
   ctx.fill()
-  ctx.fillStyle = '#D2694A'
+  ctx.fillStyle = pz.a500
   ctx.beginPath()
   ctx.arc(x, y, r, 0, Math.PI * 2)
   ctx.fill()
-  ctx.fillStyle = '#FFFFFF'
+  ctx.fillStyle = pz.surface
   ctx.font = '600 12px "DM Sans", system-ui, sans-serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
@@ -1173,7 +1174,7 @@ function drawFrame(ctx, frameType, person, img) {
     const ph = PERSON_R + 4
     const padSide = 4
     const padBottom = 10
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.roundRect(-pw - padSide, -ph - padSide, (pw + padSide) * 2, (ph + padSide) + ph + padBottom, 3)
     ctx.fill()
@@ -1189,7 +1190,7 @@ function drawFrame(ctx, frameType, person, img) {
   } else if (frameType === 'square') {
     const s = PERSON_R + 4
     const pad = 3
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.roundRect(-s - pad, -s - pad, (s + pad) * 2, (s + pad) * 2, 4)
     ctx.fill()
@@ -1211,7 +1212,7 @@ function drawFrame(ctx, frameType, person, img) {
     const rw = isLandscape ? PERSON_R + 12 : PERSON_R + 2
     const rh = isLandscape ? PERSON_R - 8 : PERSON_R + 6
     const pad = 3
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.roundRect(-rw - pad, -rh - pad, (rw + pad) * 2, (rh + pad) * 2, 5)
     ctx.fill()
@@ -1225,7 +1226,7 @@ function drawFrame(ctx, frameType, person, img) {
     ctx.clip()
     drawPersonImage(ctx, img, person, -rw, -rh, rw * 2, rh * 2)
   } else {
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = pz.surface
     ctx.beginPath()
     ctx.arc(0, 0, PERSON_R + 3, 0, Math.PI * 2)
     ctx.fill()
@@ -1386,7 +1387,7 @@ function drawPatchMark(ctx, node, pos, progress, patch) {
   const y = pos.cy + Math.sin(angle) * (r + 2)
   ctx.save()
   ctx.globalAlpha = progress
-  ctx.fillStyle = '#FBFAF7'
+  ctx.fillStyle = pz.bg
   ctx.beginPath()
   ctx.arc(x, y, 8, 0, Math.PI * 2)
   ctx.fill()
@@ -1395,7 +1396,7 @@ function drawPatchMark(ctx, node, pos, progress, patch) {
   ctx.arc(x, y, 5.5, 0, Math.PI * 2)
   ctx.fill()
   if (patch?.deleted) {
-    ctx.strokeStyle = '#FBFAF7'
+    ctx.strokeStyle = pz.bg
     ctx.lineWidth = 1.6
     ctx.beginPath()
     ctx.moveTo(x - 2.6, y)
@@ -1420,7 +1421,7 @@ export function drawFirstPortrait(ctx) {
   const x = Math.cos(angle) * ADD_BADGE.dist
   const y = Math.sin(angle) * ADD_BADGE.dist
   ctx.save()
-  ctx.fillStyle = '#FBFAF7'
+  ctx.fillStyle = pz.bg
   ctx.beginPath()
   ctx.arc(x, y, ADD_BADGE.ring, 0, Math.PI * 2)
   ctx.fill()
@@ -1428,7 +1429,7 @@ export function drawFirstPortrait(ctx) {
   ctx.beginPath()
   ctx.arc(x, y, ADD_BADGE.disc, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = '#FFFFFF'
+  ctx.strokeStyle = pz.surface
   ctx.lineWidth = ADD_BADGE.plusWidth
   ctx.lineCap = 'round'
   ctx.beginPath()
@@ -1444,7 +1445,7 @@ function drawGhostTag(ctx, text, cx, cy) {
   ctx.font = '500 10px "DM Sans", system-ui, sans-serif'
   const w = ctx.measureText(text).width + 12
   const h = 16
-  ctx.fillStyle = '#FBFAF7'
+  ctx.fillStyle = pz.bg
   ctx.strokeStyle = GHOST.color
   ctx.lineWidth = 1
   ctx.beginPath()
@@ -1473,7 +1474,7 @@ function drawDrawingAnnotation(ctx, ann) {
   for (const path of paths) {
     if (!path.points || path.points.length < 2) continue
     ctx.save()
-    ctx.strokeStyle = path.color || ann.style?.color || '#93402A'
+    ctx.strokeStyle = path.color || ann.style?.color || pz.a700
     ctx.lineWidth = path.width || ann.style?.brushWidth || 3
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
@@ -1502,7 +1503,7 @@ function drawStickerAnnotation(ctx, ann) {
 
 function drawTextAnnotation(ctx, ann) {
   const fontSize = ann.style?.fontSize || 18
-  const color = ann.style?.color || '#2A2622'
+  const color = ann.style?.color || pz.ink
   const stabilo = ann.style?.stabilo || false
 
   ctx.save()
@@ -1612,7 +1613,7 @@ function drawSelectionBorder(ctx, ann) {
   }
 
   ctx.save()
-  ctx.strokeStyle = '#93402A'
+  ctx.strokeStyle = pz.a700
   ctx.lineWidth = 1.5
   ctx.setLineDash([5, 3])
   ctx.strokeRect(-w / 2, -h / 2, w, h)
@@ -1729,7 +1730,7 @@ function drawStickerPreview(ctx, preview) {
 function drawActiveDrawingPath(ctx, pathData) {
   if (!pathData.points || pathData.points.length < 2) return
   ctx.save()
-  ctx.strokeStyle = pathData.color || '#93402A'
+  ctx.strokeStyle = pathData.color || pz.a700
   ctx.lineWidth = pathData.width || 3
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'

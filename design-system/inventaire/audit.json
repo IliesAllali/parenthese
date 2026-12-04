@@ -1,32 +1,32 @@
 {
   "date": "2026-12-04",
-  "commit": "f0b7c4f",
-  "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)",
+  "commit": "a280a87",
+  "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css and tokens.js excluded)",
   "summary": {
-    "files": 272,
+    "files": 273,
     "cssFiles": 46,
     "cssLines": 4922,
     "tokens": 97,
     "tokenUses": 2380,
     "total": {
-      "color": 236,
+      "color": 183,
       "fontSize": 105,
       "radius": 114,
       "spacing": 399,
       "shadow": 12
     },
     "distinct": {
-      "color": 87,
+      "color": 84,
       "fontSize": 14,
       "radius": 14,
       "spacing": 40,
       "shadow": 11
     },
     "colorsInCss": 109,
-    "colorsInJs": 127,
+    "colorsInJs": 74,
     "distinctColorsInCss": 32,
-    "colorGroups": 53,
-    "colorsMatchingToken": 31
+    "colorGroups": 52,
+    "colorsMatchingToken": 30
   },
   "tokens": [
     {
@@ -614,36 +614,13 @@
   ],
   "colorGroups": [
     {
-      "lead": "#ffffff",
-      "translucent": false,
-      "count": 41,
-      "members": [
-        {
-          "value": "#ffffff",
-          "count": 32,
-          "distance": 0
-        },
-        {
-          "value": "#fbfaf7",
-          "count": 9,
-          "distance": 0.0155
-        }
-      ],
-      "token": {
-        "name": "--pz-surface",
-        "value": "#ffffff",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
       "lead": "#2a2622",
       "translucent": false,
-      "count": 32,
+      "count": 26,
       "members": [
         {
           "value": "#2a2622",
-          "count": 32,
+          "count": 26,
           "distance": 0
         }
       ],
@@ -655,19 +632,24 @@
       }
     },
     {
-      "lead": "#93402a",
+      "lead": "#ffffff",
       "translucent": false,
-      "count": 26,
+      "count": 24,
       "members": [
         {
-          "value": "#93402a",
-          "count": 26,
+          "value": "#ffffff",
+          "count": 22,
           "distance": 0
+        },
+        {
+          "value": "#fbfaf7",
+          "count": 2,
+          "distance": 0.0155
         }
       ],
       "token": {
-        "name": "--pz-a700",
-        "value": "#93402a",
+        "name": "--pz-surface",
+        "value": "#ffffff",
         "distance": 0,
         "match": true
       }
@@ -771,67 +753,37 @@
       }
     },
     {
+      "lead": "#93402a",
+      "translucent": false,
+      "count": 17,
+      "members": [
+        {
+          "value": "#93402a",
+          "count": 17,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-a700",
+        "value": "#93402a",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#6b645d",
       "translucent": false,
-      "count": 12,
+      "count": 9,
       "members": [
         {
           "value": "#6b645d",
-          "count": 12,
+          "count": 9,
           "distance": 0
         }
       ],
       "token": {
         "name": "--pz-muted",
         "value": "#6b645d",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#ebe6df",
-      "translucent": false,
-      "count": 12,
-      "members": [
-        {
-          "value": "#ebe6df",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#f8e4db",
-          "count": 3,
-          "distance": 0.0177
-        },
-        {
-          "value": "#dfeddf",
-          "count": 1,
-          "distance": 0.0229
-        },
-        {
-          "value": "#e5e7eb",
-          "count": 1,
-          "distance": 0.0166
-        },
-        {
-          "value": "#e6e1da",
-          "count": 1,
-          "distance": 0.0152
-        },
-        {
-          "value": "#efe9e1",
-          "count": 1,
-          "distance": 0.0097
-        },
-        {
-          "value": "#f2efea",
-          "count": 1,
-          "distance": 0.0264
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
         "distance": 0,
         "match": true
       }
@@ -852,34 +804,6 @@
         "value": "#2a2622",
         "distance": 0.2717,
         "match": false
-      }
-    },
-    {
-      "lead": "#fcf3ef",
-      "translucent": false,
-      "count": 6,
-      "members": [
-        {
-          "value": "#fcf3ef",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#eef5fc",
-          "count": 1,
-          "distance": 0.0229
-        },
-        {
-          "value": "#eef7ee",
-          "count": 1,
-          "distance": 0.0205
-        }
-      ],
-      "token": {
-        "name": "--pz-a50",
-        "value": "#fcf3ef",
-        "distance": 0,
-        "match": true
       }
     },
     {
@@ -911,31 +835,46 @@
       }
     },
     {
-      "lead": "#d2694a",
+      "lead": "#eef5fc",
       "translucent": false,
-      "count": 5,
+      "count": 4,
       "members": [
         {
-          "value": "#d2694a",
-          "count": 5,
+          "value": "#eef5fc",
+          "count": 1,
           "distance": 0
+        },
+        {
+          "value": "#eef7ee",
+          "count": 1,
+          "distance": 0.0213
+        },
+        {
+          "value": "#f2efea",
+          "count": 1,
+          "distance": 0.0237
+        },
+        {
+          "value": "#fcf3ef",
+          "count": 1,
+          "distance": 0.0229
         }
       ],
       "token": {
-        "name": "--pz-a500",
-        "value": "#d2694a",
-        "distance": 0,
+        "name": "--pz-route-wash",
+        "value": "#edf5fc",
+        "distance": 0.0013,
         "match": true
       }
     },
     {
       "lead": "#3d3731",
       "translucent": false,
-      "count": 4,
+      "count": 3,
       "members": [
         {
           "value": "#3d3731",
-          "count": 4,
+          "count": 3,
           "distance": 0
         }
       ],
@@ -985,6 +924,34 @@
         "value": "#7fae74",
         "distance": 0.0798,
         "match": false
+      }
+    },
+    {
+      "lead": "#dfeddf",
+      "translucent": false,
+      "count": 3,
+      "members": [
+        {
+          "value": "#dfeddf",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#ebe6df",
+          "count": 1,
+          "distance": 0.0229
+        },
+        {
+          "value": "#efe9e1",
+          "count": 1,
+          "distance": 0.0233
+        }
+      ],
+      "token": {
+        "name": "--pz-place-wash-edge",
+        "value": "#dbe9dc",
+        "distance": 0.0119,
+        "match": true
       }
     },
     {
@@ -1186,42 +1153,6 @@
       }
     },
     {
-      "lead": "#e3a590",
-      "translucent": false,
-      "count": 2,
-      "members": [
-        {
-          "value": "#e3a590",
-          "count": 2,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-tree-thread",
-        "value": "#e3a590",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#edb6a4",
-      "translucent": false,
-      "count": 2,
-      "members": [
-        {
-          "value": "#edb6a4",
-          "count": 2,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
       "lead": "#f39c12",
       "translucent": false,
       "count": 2,
@@ -1260,29 +1191,6 @@
         "value": "#f4d6c9",
         "distance": 0.0357,
         "match": false
-      }
-    },
-    {
-      "lead": "#2f6b4e",
-      "translucent": false,
-      "count": 2,
-      "members": [
-        {
-          "value": "#2f6b4e",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#3d6e54",
-          "count": 1,
-          "distance": 0.0195
-        }
-      ],
-      "token": {
-        "name": "--pz-place",
-        "value": "#2f6b4e",
-        "distance": 0,
-        "match": true
       }
     },
     {
@@ -1352,6 +1260,52 @@
         "value": "#2a262266",
         "distance": 0.055,
         "match": false
+      }
+    },
+    {
+      "lead": "#deeaf8",
+      "translucent": false,
+      "count": 2,
+      "members": [
+        {
+          "value": "#deeaf8",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#e5e7eb",
+          "count": 1,
+          "distance": 0.0179
+        }
+      ],
+      "token": {
+        "name": "--pz-route-wash-edge",
+        "value": "#dbe9f8",
+        "distance": 0.0049,
+        "match": true
+      }
+    },
+    {
+      "lead": "#e6e1da",
+      "translucent": false,
+      "count": 2,
+      "members": [
+        {
+          "value": "#e6e1da",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#f8e4db",
+          "count": 1,
+          "distance": 0.0267
+        }
+      ],
+      "token": {
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0152,
+        "match": true
       }
     },
     {
@@ -1504,6 +1458,24 @@
       }
     },
     {
+      "lead": "#3d6e54",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#3d6e54",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-place-line",
+        "value": "#3f6d55",
+        "distance": 0.0044,
+        "match": true
+      }
+    },
+    {
       "lead": "#4285f4",
       "translucent": false,
       "count": 1,
@@ -1576,19 +1548,19 @@
       }
     },
     {
-      "lead": "#b4532f",
+      "lead": "#d2694a",
       "translucent": false,
       "count": 1,
       "members": [
         {
-          "value": "#b4532f",
+          "value": "#d2694a",
           "count": 1,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-birthday",
-        "value": "#b4532f",
+        "name": "--pz-a500",
+        "value": "#d2694a",
         "distance": 0,
         "match": true
       }
@@ -1612,42 +1584,6 @@
       }
     },
     {
-      "lead": "#d6cec3",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#d6cec3",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-line-strong",
-        "value": "#d6cec3",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#deeaf8",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#deeaf8",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-route-wash-edge",
-        "value": "#dbe9f8",
-        "distance": 0.0049,
-        "match": true
-      }
-    },
-    {
       "lead": "#e0a84f",
       "translucent": false,
       "count": 1,
@@ -1662,6 +1598,24 @@
         "name": "--pz-warning-mark",
         "value": "#e0b25a",
         "distance": 0.0241,
+        "match": true
+      }
+    },
+    {
+      "lead": "#e3a590",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#e3a590",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-tree-thread",
+        "value": "#e3a590",
+        "distance": 0,
         "match": true
       }
     },
@@ -1681,6 +1635,24 @@
         "value": "#d2694a",
         "distance": 0.071,
         "match": false
+      }
+    },
+    {
+      "lead": "#edb6a4",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#edb6a4",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-a300",
+        "value": "#edb6a4",
+        "distance": 0,
+        "match": true
       }
     },
     {
@@ -2572,15 +2544,6 @@
       "total": 114
     },
     {
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "color": 87,
-      "fontSize": 0,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 87
-    },
-    {
       "file": "frontend/src/components/MediaViewer.css",
       "color": 15,
       "fontSize": 11,
@@ -2588,6 +2551,15 @@
       "spacing": 28,
       "shadow": 0,
       "total": 69
+    },
+    {
+      "file": "frontend/src/components/galaxy/renderers.js",
+      "color": 46,
+      "fontSize": 0,
+      "radius": 0,
+      "spacing": 0,
+      "shadow": 0,
+      "total": 46
     },
     {
       "file": "frontend/src/components/Galaxy.css",
@@ -2779,15 +2751,6 @@
       "total": 13
     },
     {
-      "file": "frontend/src/components/galaxy/constants.js",
-      "color": 12,
-      "fontSize": 0,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 12
-    },
-    {
       "file": "frontend/src/components/MediaManagerPanel.css",
       "color": 0,
       "fontSize": 3,
@@ -2905,6 +2868,15 @@
       "total": 4
     },
     {
+      "file": "frontend/src/components/galaxy/constants.js",
+      "color": 3,
+      "fontSize": 0,
+      "radius": 0,
+      "spacing": 0,
+      "shadow": 0,
+      "total": 3
+    },
+    {
       "file": "frontend/src/components/navbar/AvatarMenu.css",
       "color": 0,
       "fontSize": 2,
@@ -2917,15 +2889,6 @@
       "file": "frontend/src/hooks/useAnnotations.js",
       "color": 1,
       "fontSize": 2,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 3
-    },
-    {
-      "file": "frontend/src/utils/favicon.js",
-      "color": 3,
-      "fontSize": 0,
       "radius": 0,
       "spacing": 0,
       "shadow": 0,
@@ -4326,313 +4289,173 @@
       "raw": "#F2EFEA",
       "value": "#f2efea",
       "file": "frontend/src/components/galaxy/constants.js",
-      "line": 72
-    },
-    {
-      "kind": "color",
-      "raw": "#EBE6DF",
-      "value": "#ebe6df",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 73
-    },
-    {
-      "kind": "color",
-      "raw": "#D6CEC3",
-      "value": "#d6cec3",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 75
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 76
-    },
-    {
-      "kind": "color",
-      "raw": "#6B645D",
-      "value": "#6b645d",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 77
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 78
-    },
-    {
-      "kind": "color",
-      "raw": "#6B645D",
-      "value": "#6b645d",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 79
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 80
-    },
-    {
-      "kind": "color",
-      "raw": "#6B645D",
-      "value": "#6b645d",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 81
+      "line": 74
     },
     {
       "kind": "color",
       "raw": "#C0BEBB",
       "value": "#c0bebb",
       "file": "frontend/src/components/galaxy/constants.js",
-      "line": 82
+      "line": 84
     },
     {
       "kind": "color",
       "raw": "#A2A09D",
       "value": "#a2a09d",
       "file": "frontend/src/components/galaxy/constants.js",
-      "line": 83
-    },
-    {
-      "kind": "color",
-      "raw": "#EBE6DF",
-      "value": "#ebe6df",
-      "file": "frontend/src/components/galaxy/constants.js",
-      "line": 84
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 50
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 51
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 52
+      "line": 85
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0.2)",
       "value": "#fbfaf733",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 60
+      "line": 61
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0)",
       "value": "#fbfaf700",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 61
-    },
-    {
-      "kind": "color",
-      "raw": "#E3A590",
-      "value": "#e3a590",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 104
-    },
-    {
-      "kind": "color",
-      "raw": "#D2694A",
-      "value": "#d2694a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 104
-    },
-    {
-      "kind": "color",
-      "raw": "#D2694A",
-      "value": "#d2694a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 106
+      "line": 62
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0.55)",
       "value": "#fbfaf78c",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 106
-    },
-    {
-      "kind": "color",
-      "raw": "#FCF3EF",
-      "value": "#fcf3ef",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 260
-    },
-    {
-      "kind": "color",
-      "raw": "#EDB6A4",
-      "value": "#edb6a4",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 261
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 267
+      "line": 107
     },
     {
       "kind": "color",
       "raw": "rgba(147, 64, 42, 0)",
       "value": "#93402a00",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 472
+      "line": 473
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.18)",
       "value": "#2a26222e",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 564
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 570
+      "line": 565
     },
     {
       "kind": "color",
       "raw": "rgba(210, 105, 74, 0)",
       "value": "#d2694a00",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 603
+      "line": 604
     },
     {
       "kind": "color",
       "raw": "rgba(210, 105, 74, 0)",
       "value": "#d2694a00",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 618
+      "line": 619
     },
     {
       "kind": "color",
       "raw": "rgba(147, 64, 42, 0)",
       "value": "#93402a00",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 632
+      "line": 633
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0.98)",
       "value": "#fbfaf7fa",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 698
+      "line": 699
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0.82)",
       "value": "#fbfaf7d1",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 699
+      "line": 700
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0.34)",
       "value": "#fbfaf757",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 700
+      "line": 701
     },
     {
       "kind": "color",
       "raw": "rgba(251, 250, 247, 0)",
       "value": "#fbfaf700",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 701
+      "line": 702
     },
     {
       "kind": "color",
       "raw": "rgba(255, 255, 255, 0)",
       "value": "#ffffff00",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 830
+      "line": 831
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.06)",
       "value": "#2a26220f",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 831
+      "line": 832
     },
     {
       "kind": "color",
       "raw": "#EEF7EE",
       "value": "#eef7ee",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 872
+      "line": 873
     },
     {
       "kind": "color",
       "raw": "#DFEDDF",
       "value": "#dfeddf",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 873
+      "line": 874
     },
     {
       "kind": "color",
       "raw": "rgba(72, 115, 90, 0.13)",
       "value": "#48735a21",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 874
+      "line": 875
     },
     {
       "kind": "color",
       "raw": "rgba(72, 115, 90, 0.52)",
       "value": "#48735a85",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 875
+      "line": 876
     },
     {
       "kind": "color",
       "raw": "rgba(72, 115, 90, 0.13)",
       "value": "#48735a21",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 876
+      "line": 877
     },
     {
       "kind": "color",
       "raw": "rgba(46, 80, 60, 0.08)",
       "value": "#2e503c14",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 877
+      "line": 878
     },
     {
       "kind": "color",
       "raw": "rgba(61, 110, 84, 0.52)",
       "value": "#3d6e5485",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 880
+      "line": 881
     },
     {
       "kind": "color",
       "raw": "rgba(255, 255, 255, 0.92)",
       "value": "#ffffffeb",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 881
-    },
-    {
-      "kind": "color",
-      "raw": "#2F6B4E",
-      "value": "#2f6b4e",
       "file": "frontend/src/components/galaxy/renderers.js",
       "line": 882
     },
@@ -4641,378 +4464,168 @@
       "raw": "#EEF5FC",
       "value": "#eef5fc",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 887
+      "line": 888
     },
     {
       "kind": "color",
       "raw": "#DEEAF8",
       "value": "#deeaf8",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 888
+      "line": 889
     },
     {
       "kind": "color",
       "raw": "rgba(56, 103, 145, 0.13)",
       "value": "#38679121",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 889
+      "line": 890
     },
     {
       "kind": "color",
       "raw": "rgba(56, 103, 145, 0.52)",
       "value": "#38679185",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 890
+      "line": 891
     },
     {
       "kind": "color",
       "raw": "rgba(56, 103, 145, 0.13)",
       "value": "#38679121",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 891
+      "line": 892
     },
     {
       "kind": "color",
       "raw": "rgba(32, 70, 104, 0.08)",
       "value": "#20466814",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 892
+      "line": 893
     },
     {
       "kind": "color",
       "raw": "rgba(58, 103, 143, 0.45)",
       "value": "#3a678f73",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 895
+      "line": 896
     },
     {
       "kind": "color",
       "raw": "rgba(255, 255, 255, 0.96)",
       "value": "#fffffff5",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 896
+      "line": 897
     },
     {
       "kind": "color",
       "raw": "#3A678F",
       "value": "#3a678f",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 897
+      "line": 898
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.62)",
       "value": "#2a26229e",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 920
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 924
-    },
-    {
-      "kind": "color",
-      "raw": "#3D3731",
-      "value": "#3d3731",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 932
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 936
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 943
+      "line": 921
     },
     {
       "kind": "color",
       "raw": "rgba(255, 255, 255, 0.7)",
       "value": "#ffffffb3",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 945
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 953
+      "line": 946
     },
     {
       "kind": "color",
       "raw": "rgba(255, 255, 255, 0.08)",
       "value": "#ffffff14",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 957
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 964
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 968
-    },
-    {
-      "kind": "color",
-      "raw": "#FCF3EF",
-      "value": "#fcf3ef",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 973
+      "line": 958
     },
     {
       "kind": "color",
       "raw": "#E6E1DA",
       "value": "#e6e1da",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 982
+      "line": 983
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.15)",
       "value": "#2a262226",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 989
-    },
-    {
-      "kind": "color",
-      "raw": "#F8E4DB",
-      "value": "#f8e4db",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1000
+      "line": 990
     },
     {
       "kind": "color",
       "raw": "rgba(147, 64, 42, 0.12)",
       "value": "#93402a1f",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1004
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1006
-    },
-    {
-      "kind": "color",
-      "raw": "#EBE6DF",
-      "value": "#ebe6df",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1012
-    },
-    {
-      "kind": "color",
-      "raw": "#B4532F",
-      "value": "#b4532f",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1044
-    },
-    {
-      "kind": "color",
-      "raw": "#D2694A",
-      "value": "#d2694a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1078
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1078
+      "line": 1005
     },
     {
       "kind": "color",
       "raw": "#3D6E54",
       "value": "#3d6e54",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1078
+      "line": 1079
     },
     {
       "kind": "color",
       "raw": "#E0A84F",
       "value": "#e0a84f",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1078
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1155
-    },
-    {
-      "kind": "color",
-      "raw": "#D2694A",
-      "value": "#d2694a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1159
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1163
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1176
+      "line": 1079
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.08)",
       "value": "#2a262214",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1182
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1192
+      "line": 1183
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.08)",
       "value": "#2a262214",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1198
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1214
+      "line": 1199
     },
     {
       "kind": "color",
       "raw": "rgba(42, 38, 34, 0.08)",
       "value": "#2a262214",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1220
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1228
+      "line": 1221
     },
     {
       "kind": "color",
       "raw": "rgba(235, 230, 223, 0.25)",
       "value": "#ebe6df40",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1254
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1389
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1398
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1423
-    },
-    {
-      "kind": "color",
-      "raw": "#FFFFFF",
-      "value": "#ffffff",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1431
-    },
-    {
-      "kind": "color",
-      "raw": "#FBFAF7",
-      "value": "#fbfaf7",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1447
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1476
-    },
-    {
-      "kind": "color",
-      "raw": "#2A2622",
-      "value": "#2a2622",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1505
+      "line": 1255
     },
     {
       "kind": "color",
       "raw": "rgba(248, 228, 219, 0.7)",
       "value": "#f8e4dbb3",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1518
+      "line": 1519
     },
     {
       "kind": "color",
       "raw": "rgba(210, 105, 74, 0.25)",
       "value": "#d2694a40",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1566
+      "line": 1567
     },
     {
       "kind": "color",
       "raw": "rgba(147, 64, 42, 0.4)",
       "value": "#93402a66",
       "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1567
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1615
-    },
-    {
-      "kind": "color",
-      "raw": "#93402A",
-      "value": "#93402a",
-      "file": "frontend/src/components/galaxy/renderers.js",
-      "line": 1732
+      "line": 1568
     },
     {
       "kind": "spacing",
@@ -9045,27 +8658,6 @@
       "value": "#2a2622",
       "file": "frontend/src/index.css",
       "line": 29
-    },
-    {
-      "kind": "color",
-      "raw": "#f8e4db",
-      "value": "#f8e4db",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 11
-    },
-    {
-      "kind": "color",
-      "raw": "#93402a",
-      "value": "#93402a",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 12
-    },
-    {
-      "kind": "color",
-      "raw": "#fcf3ef",
-      "value": "#fcf3ef",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 13
     }
   ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, existsSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import StyleDictionary from 'style-dictionary'
 
@@ -82,6 +82,11 @@ const sd = new StyleDictionary({
         const theme = tokens.filter(themeName).map((t) => `  ${themeName(t)}: var(${t.name});`)
         return `${HEADER}\n\n:root {\n${root.join('\n')}\n}\n\n@theme inline {\n${theme.join('\n')}\n}\n`
       },
+      'pz/tokens-js': ({ dictionary }) => {
+        const key = (name) => name.replace(/^--pz-/, '').replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
+        const colors = dictionary.allTokens.filter((t) => t.$type === 'color').map((t) => `  ${key(t.name)}: '${t.$value}',`)
+        return `${HEADER}\n\nexport const pz = {\n${colors.join('\n')}\n}\n`
+      },
     },
   },
   platforms: {
@@ -92,19 +97,27 @@ const sd = new StyleDictionary({
         destination: 'tokens.css',
         format: 'pz/tokens-css',
         filter: (token) => !token.filePath.includes('primitives'),
+      }, {
+        destination: 'tokens.js',
+        format: 'pz/tokens-js',
+        filter: (token) => !token.filePath.includes('primitives'),
       }],
     },
   },
 })
 
 if (check) {
-  const [file] = await sd.formatPlatform('css')
-  const current = existsSync(output) ? readFileSync(output, 'utf8').replace(/\r\n/g, '\n') : ''
-  if (file.output !== current) {
-    console.error('frontend/src/styles/tokens.css is out of date with design-system/tokens. Run: npm --prefix design-system run build')
-    process.exit(1)
+  const files = await sd.formatPlatform('css')
+  for (const file of files) {
+    const name = basename(file.destination)
+    const path = join(dirname(output), name)
+    const current = existsSync(path) ? readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : ''
+    if (file.output !== current) {
+      console.error(`frontend/src/styles/${name} is out of date with design-system/tokens. Run: npm --prefix design-system run build`)
+      process.exit(1)
+    }
   }
-  console.log('frontend/src/styles/tokens.css is up to date.')
+  console.log('frontend/src/styles/tokens.css and tokens.js are up to date.')
 } else {
   await sd.buildAllPlatforms()
 }

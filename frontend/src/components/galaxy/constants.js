@@ -1,3 +1,5 @@
+import { pz } from '../../styles/tokens.js'
+
 // Identifiant des couples « séparés » créés par le placement (deux parents sans union enregistrée)
 export const SEPARATED_PAIR_PREFIX = 'pair:'
 
@@ -70,16 +72,16 @@ export const NODE_LABEL_LINE = 15
 
 export const COLORS = {
   nodeAlive: '#F2EFEA',
-  nodeDead: '#EBE6DF',
+  nodeDead: pz.line,
   // Silhouette d'une personne sans photo (#244) : un ton à peine plus foncé que le cadre
-  noPhotoIcon: '#D6CEC3',
-  borderAlive: '#93402A',
-  borderDead: '#6B645D',
-  text: '#2A2622',
-  textLight: '#6B645D',
-  link: '#2A2622',
-  linkUnknown: '#6B645D',
+  noPhotoIcon: pz.treeEmpty,
+  borderAlive: pz.a700,
+  borderDead: pz.muted,
+  text: pz.ink,
+  textLight: pz.muted,
+  link: pz.ink,
+  linkUnknown: pz.muted,
   placeholder: '#C0BEBB',
   placeholderBorder: '#A2A09D',
-  placeholderFill: '#EBE6DF',
+  placeholderFill: pz.line,
 }
