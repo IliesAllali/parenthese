@@ -11,6 +11,7 @@ export default {
     { name: '@storybook/addon-mcp', options: { toolsets: { dev: true, docs: true } } },
   ],
   framework: '@storybook/react-vite',
+  staticDirs: [{ from: '../src/assets', to: '/brand' }, { from: '../src/styles/tokens.css', to: '/brand/tokens.css' }],
   features: { componentsManifest: true, experimentalDocgenServer: true },
   core: { disableTelemetry: true },
   viteFinal: (config) => ({ ...config, server: { ...config.server, fs: { ...config.server?.fs, allow: [...(config.server?.fs?.allow ?? []), repo] } } }),
