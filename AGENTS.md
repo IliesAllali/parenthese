@@ -14,7 +14,7 @@ Instructions for coding agents working on Parenthèse, a family tree app people 
 ```bash
 npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix frontend run build
 npm --prefix frontend run build-storybook && npm --prefix frontend run test:stories
-npm --prefix design-system run check
+npm --prefix design-system run check && npm --prefix design-system test
 ```
 
 `lint` also runs `design-system/audit.mjs --check`: it fails when a file gains a hard-coded colour, size, radius or shadow, and names the token to use instead.
