@@ -27,7 +27,7 @@ Les fichiers suivent le [format W3C Design Tokens 2025.10](https://www.w3.org/co
 
 ## Utiliser les tokens
 
-En CSS, par les variables : `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. La liste complète, avec le rôle de chacun, est dans `tokens/semantic.tokens.json` ; les valeurs générées dans `frontend/src/styles/tokens.css`. Le canevas, qui ne lit pas les variables CSS, importe les couleurs de `frontend/src/styles/tokens.js` : `import { pz } from '../../styles/tokens.js'`, puis `ctx.fillStyle = pz.ink`.
+En CSS, par les variables : `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. La liste complète, avec le rôle de chacun, est dans `tokens/semantic.tokens.json` ; les valeurs générées dans `frontend/src/styles/tokens.css`. Le canevas, qui ne lit pas les variables CSS, importe les couleurs de `frontend/src/styles/tokens.js` : `import { pz } from '../../styles/tokens.js'`, puis `ctx.fillStyle = pz.ink` ; avec de la transparence, `withAlpha(pz.ink, 0.08)`.
 
 Les mêmes tokens sont des valeurs du thème Tailwind : la classe est l'espace de noms Tailwind suivi du nom de la variable, `--pz-a700` donne `bg-pz-a700`, `text-pz-a700`, `border-pz-a700`. Tailles de texte, espacements, rayons et courbes perdent leur préfixe répété : `text-pz-meta`, `p-pz-16`, `rounded-pz-card`, `shadow-pz-ring-focus`, `ease-pz-drawer`. Polices : `font-pz-serif`, `font-pz-sans`.
 
@@ -73,9 +73,9 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 162 |
+| Couleurs | 125 |
 | Tailles de texte | 102 |
-| Rayons | 113 |
+| Rayons | 112 |
 | Ombres | 12 |
 <!-- counter:end -->
 

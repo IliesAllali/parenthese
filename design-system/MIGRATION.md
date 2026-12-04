@@ -68,12 +68,12 @@ These are too long for one issue of under an hour. Split each by section of the 
 
 ## Already migrated
 
-In December 2026 the values that were not equal to a token moved to the closest one, by four pull requests (#335 to #338): within 2 px of a step, or a colour of the same hue within ΔE 0.05 (Oklab). Drop shadows gave way to a 1 px border, contours to `--pz-ring-*` or an outline of the same width. The counter went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 183, 105, 114 and 12.
+In December 2026 the values that were not equal to a token moved to the closest one, by four pull requests (#335 to #338): within 2 px of a step, or a colour of the same hue within ΔE 0.05 (Oklab). Drop shadows gave way to a 1 px border, contours to `--pz-ring-*` or an outline of the same width. Then the values further from any token were decided on a design board: places and routes became a terracotta pastille (#339, see [decisions/0007](decisions/0007-map-and-status-colours.md)), the other colours, transparencies and lengths took the token the board proposed (#340). The counter went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 125, 102, 112 and 12.
 
-## What waits for a decision
+## Decided, in the files of open issues
 
-A few values are further than that from any token: about fifteen colours (greys from Tailwind, a few reds and browns) and a handful of lengths. Replacing them changes the screen, so each group needs an art direction decision first, in a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Positions (an offset under a bar, 50 % to centre) stay as they are.
+The board also decided values in the files of the wave 1 issues (#315, #319, #320, #321, #326, #328, #329). Those files are left to whoever takes the issue: each of these issues has an "Also decided" table with the extra lines. Positions (an offset under a bar, 50 % to centre), the colours people draw with and the logo of a sign-in provider stay as they are. A new value far from every token needs a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
 ## The canvas
 
-The tree drawn on a canvas cannot read CSS variables. It imports the colours from `frontend/src/styles/tokens.js`, generated with `tokens.css`: `ctx.fillStyle = pz.ink`. Its colours with transparency, and the colour palette people draw with, stay written in JavaScript.
+The tree drawn on a canvas cannot read CSS variables. It imports the colours from `frontend/src/styles/tokens.js`, generated with `tokens.css`: `ctx.fillStyle = pz.ink`. A colour with transparency is written from its token with `withAlpha`, from the same file: `withAlpha(pz.ink, 0.08)`. The colour palette people draw with stays written in JavaScript.

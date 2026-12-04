@@ -1,8 +1,8 @@
 {
   "total": {
-    "color": 162,
+    "color": 125,
     "fontSize": 102,
-    "radius": 113,
+    "radius": 112,
     "shadow": 12
   },
   "files": {
@@ -76,11 +76,6 @@
       "shadow": {
         "0 0 0 4px var(--pz-a100)": 1,
         "inset 0 0 0 2px var(--pz-a500)": 1
-      }
-    },
-    "frontend/src/components/ErrorBoundary.jsx": {
-      "color": {
-        "#bab6b2": 1
       }
     },
     "frontend/src/components/FamilyOnboarding.css": {
@@ -161,7 +156,6 @@
     },
     "frontend/src/components/MediaViewer.css": {
       "color": {
-        "#191817": 1,
         "#2a2622": 6,
         "#6b645d": 3,
         "#fcf3ef": 1,
@@ -275,7 +269,6 @@
     "frontend/src/components/SettingsPanels.css": {
       "color": {
         "#3d3731": 2,
-        "#efcdbf": 1,
         "#ffffff": 4
       },
       "fontSize": {
@@ -410,12 +403,6 @@
         "16px": 1
       }
     },
-    "frontend/src/components/annotations/TextInputOverlay.jsx": {
-      "color": {
-        "#edb6a480": 1,
-        "#ffffffd9": 1
-      }
-    },
     "frontend/src/components/annotations/TextOptions.css": {
       "color": {
         "#2a2622": 3,
@@ -440,39 +427,6 @@
         "#93402a": 1,
         "#c0392b": 1,
         "#f39c12": 1
-      }
-    },
-    "frontend/src/components/galaxy/constants.js": {
-      "color": {
-        "#a2a09d": 1,
-        "#c0bebb": 1,
-        "#f2efea": 1
-      }
-    },
-    "frontend/src/components/galaxy/renderers.js": {
-      "color": {
-        "#2a262214": 3,
-        "#2a262226": 1,
-        "#2a26222e": 1,
-        "#2a26229e": 1,
-        "#3d6e54": 1,
-        "#93402a00": 2,
-        "#93402a1f": 1,
-        "#93402a66": 1,
-        "#d2694a00": 2,
-        "#d2694a40": 1,
-        "#e0a84f": 1,
-        "#e6e1da": 1,
-        "#ebe6df40": 1,
-        "#f8e4dbb3": 1,
-        "#fbfaf700": 2,
-        "#fbfaf733": 1,
-        "#fbfaf757": 1,
-        "#fbfaf78c": 1,
-        "#fbfaf7d1": 1,
-        "#fbfaf7fa": 1,
-        "#ffffff14": 1,
-        "#ffffffb3": 1
       }
     },
     "frontend/src/components/navbar/AvatarMenu.css": {
@@ -508,7 +462,6 @@
         "14px": 1
       },
       "radius": {
-        "18px": 1,
         "4px": 1,
         "999px": 1
       }
@@ -557,8 +510,6 @@
     "frontend/src/index.css": {
       "color": {
         "#2a2622": 1,
-        "#9ca3af": 1,
-        "#e5e7eb": 1,
         "#fbfaf7": 1
       }
     }

@@ -27,7 +27,7 @@ The files follow the [W3C Design Tokens format 2025.10](https://www.w3.org/commu
 
 ## Using tokens
 
-In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`. The canvas, which cannot read CSS variables, imports the colours from `frontend/src/styles/tokens.js`: `import { pz } from '../../styles/tokens.js'`, then `ctx.fillStyle = pz.ink`.
+In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`. The canvas, which cannot read CSS variables, imports the colours from `frontend/src/styles/tokens.js`: `import { pz } from '../../styles/tokens.js'`, then `ctx.fillStyle = pz.ink`; with transparency, `withAlpha(pz.ink, 0.08)`.
 
 The same tokens are Tailwind theme values: the class is the Tailwind namespace followed by the variable name, `--pz-a700` gives `bg-pz-a700`, `text-pz-a700`, `border-pz-a700`. Text sizes, spacing, radii and easings drop their repeated prefix: `text-pz-meta`, `p-pz-16`, `rounded-pz-card`, `shadow-pz-ring-focus`, `ease-pz-drawer`. Fonts: `font-pz-serif`, `font-pz-sans`.
 
@@ -73,9 +73,9 @@ The front end still has values written by hand from before the tokens. They are 
 <!-- counter:start -->
 | Category | Hard-coded values left |
 |---|---|
-| Colours | 162 |
+| Colours | 125 |
 | Font sizes | 102 |
-| Radii | 113 |
+| Radii | 112 |
 | Shadows | 12 |
 <!-- counter:end -->
 

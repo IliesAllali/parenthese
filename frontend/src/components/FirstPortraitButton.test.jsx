@@ -38,7 +38,7 @@ describe('le premier portrait d’un arbre vide', () => {
     drawFirstPortrait(ctx)
     const s = PERSON_R + 4
     expect(calls).toContainEqual(['roundRect', -s - 3, -s - 3, (s + 3) * 2, (s + 3) * 2, 4])
-    expect(calls).toContainEqual(['=fillStyle', '#F2EFEA'])
+    expect(calls).toContainEqual(['=fillStyle', pz.sunken])
     const d = (PERSON_R + 6) * Math.SQRT1_2
     const disc = calls.find((c) => c[0] === 'arc' && c[3] === 9)
     expect(disc[1]).toBeCloseTo(d)

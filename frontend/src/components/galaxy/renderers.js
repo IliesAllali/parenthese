@@ -1,4 +1,4 @@
-import { pz } from '../../styles/tokens.js'
+import { pz, withAlpha } from '../../styles/tokens.js'
 import { t } from '../../i18n/index.js'
 import { getPersonById, getPersonMedias } from '../../data/mockData'
 import { cropShape, cropViewport, isLandscapeRect, resolveFrameKind } from '../../utils/portraitCrop.js'
@@ -58,8 +58,8 @@ export function drawBackground(ctx, canvas) {
     canvas.width * 0.14, canvas.height * 0.08, 50,
     canvas.width * 0.14, canvas.height * 0.08, canvas.width * 0.65
   )
-  glowGradient.addColorStop(0, 'rgba(251, 250, 247, 0.2)')
-  glowGradient.addColorStop(1, 'rgba(251, 250, 247, 0)')
+  glowGradient.addColorStop(0, withAlpha(pz.bg, 0.2))
+  glowGradient.addColorStop(1, withAlpha(pz.bg, 0))
   ctx.fillStyle = glowGradient
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 }
@@ -104,7 +104,7 @@ function computeCouplePoints(p1Pos, p2Pos, unionPos, p1R, p2R, nodeRandomData, s
 // ============================================================
 export const FIL = { color: pz.treeThread, width: 1.1, dot: pz.treeKnot, dotR: 2.6 }
 // Proposé, pas encore relu (utils/ghosts.js) : pointillés terracotta, portrait délavé, étiquette au-dessus
-const GHOST = { color: pz.a500, dash: [5, 4], wash: 'rgba(251, 250, 247, 0.55)', annotationAlpha: 0.45 }
+const GHOST = { color: pz.a500, dash: [5, 4], wash: withAlpha(pz.bg, 0.55), annotationAlpha: 0.45 }
 const GHOST_LABELS = { draft: () => t('Brouillon'), sent: () => t('En attente'), pending: () => t('Proposé') }
 // Ligne de la fratrie : sous les prénoms et années des parents, au-dessus des enfants
 const BUS_DY = 100
@@ -424,7 +424,7 @@ export function drawPathHighlight(ctx, {
       p1PosKeyed, p2PosKeyed, unionPos, p1R, p2R, nodeRandomData, nodeMap.get(elkId)?._compact
     )
 
-    ctx.strokeStyle = `rgba(147, 64, 42, ${0.55 + 0.25 * hp})`
+    ctx.strokeStyle = withAlpha(pz.a700, 0.55 + 0.25 * hp)
     ctx.lineWidth = 1.5 + 1.5 * hp
     ctx.setLineDash([])
     ctx.lineCap = 'round'
@@ -446,7 +446,7 @@ export function drawPathHighlight(ctx, {
 
       const targetNode = nodeMap.get(edge.targets[0])
       const childR = nodeRadius(targetNode)
-      ctx.strokeStyle = `rgba(147, 64, 42, ${0.55 + 0.25 * hp})`
+      ctx.strokeStyle = withAlpha(pz.a700, 0.55 + 0.25 * hp)
       ctx.lineWidth = 1.5 + 1.5 * hp
       ctx.setLineDash([])
       ctx.lineCap = 'round'
@@ -469,8 +469,8 @@ export function drawPathHighlight(ctx, {
     const r = nodeRadius(nodeMap.get(nodeId))
     const pathGlowR = r + 10
     const pathGlow = ctx.createRadialGradient(pos.cx, pos.cy, r * 0.7, pos.cx, pos.cy, pathGlowR)
-    pathGlow.addColorStop(0, `rgba(147, 64, 42, ${0.12 * hp})`)
-    pathGlow.addColorStop(1, 'rgba(147, 64, 42, 0)')
+    pathGlow.addColorStop(0, withAlpha(pz.a700, 0.12 * hp))
+    pathGlow.addColorStop(1, withAlpha(pz.a700, 0))
     ctx.fillStyle = pathGlow
     ctx.beginPath()
     ctx.arc(pos.cx, pos.cy, pathGlowR, 0, Math.PI * 2)
@@ -562,7 +562,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     ctx.rotate(slot.rot)
 
     if (withShadow) {
-      ctx.shadowColor = 'rgba(42, 38, 34, 0.18)'
+      ctx.shadowColor = withAlpha(pz.ink, 0.18)
       ctx.shadowBlur = 4
       ctx.shadowOffsetY = 1
     }
@@ -599,9 +599,9 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     const selGlowR = R + (24 + sg * 14) * k
     const selAlpha = sg * 0.38 * nodeProgress
     const selGlow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, selGlowR)
-    selGlow.addColorStop(0, `rgba(210, 105, 74, ${selAlpha})`)
-    selGlow.addColorStop(0.5, `rgba(210, 105, 74, ${selAlpha * 0.45})`)
-    selGlow.addColorStop(1, 'rgba(210, 105, 74, 0)')
+    selGlow.addColorStop(0, withAlpha(pz.a500, selAlpha))
+    selGlow.addColorStop(0.5, withAlpha(pz.a500, selAlpha * 0.45))
+    selGlow.addColorStop(1, withAlpha(pz.a500, 0))
     ctx.fillStyle = selGlow
     ctx.beginPath()
     ctx.arc(cx, cy, selGlowR, 0, Math.PI * 2)
@@ -614,9 +614,9 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     const searchGlowR = R + (28 + srch * 18) * k
     const searchAlpha = srch * 0.55 * nodeProgress
     const searchGlow = ctx.createRadialGradient(cx, cy, R * 0.25, cx, cy, searchGlowR)
-    searchGlow.addColorStop(0, `rgba(210, 105, 74, ${searchAlpha})`)
-    searchGlow.addColorStop(0.5, `rgba(210, 105, 74, ${searchAlpha * 0.55})`)
-    searchGlow.addColorStop(1, 'rgba(210, 105, 74, 0)')
+    searchGlow.addColorStop(0, withAlpha(pz.a500, searchAlpha))
+    searchGlow.addColorStop(0.5, withAlpha(pz.a500, searchAlpha * 0.55))
+    searchGlow.addColorStop(1, withAlpha(pz.a500, 0))
     ctx.fillStyle = searchGlow
     ctx.beginPath()
     ctx.arc(cx, cy, searchGlowR, 0, Math.PI * 2)
@@ -629,8 +629,8 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     const glowR = R + (12 + hs * 6) * k
     const glowAlpha = (person.isAlive ? 0.15 + hs * 0.1 : 0.08 + hs * 0.06) * nodeProgress * dim
     const glow = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, glowR)
-    glow.addColorStop(0, `rgba(147, 64, 42, ${glowAlpha})`)
-    glow.addColorStop(1, 'rgba(147, 64, 42, 0)')
+    glow.addColorStop(0, withAlpha(pz.a700, glowAlpha))
+    glow.addColorStop(1, withAlpha(pz.a700, 0))
     ctx.fillStyle = glow
     ctx.beginPath()
     ctx.arc(cx, cy, glowR, 0, Math.PI * 2)
@@ -648,7 +648,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     const shadowBlur = 10 + hs * 14 + lift * 16
     const shadowY = 3 + hs * 4 + lift * 9
     const shadowAlpha = 0.15 + hs * 0.1 + lift * 0.06
-    ctx.shadowColor = `rgba(42, 38, 34, ${shadowAlpha})`
+    ctx.shadowColor = withAlpha(pz.ink, shadowAlpha)
     ctx.shadowBlur = shadowBlur
     ctx.shadowOffsetX = 0
     ctx.shadowOffsetY = shadowY
@@ -696,10 +696,10 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
       const labelGlowRx = Math.max(26, Math.round(labelW * 0.62))
       const labelGlowRy = Math.max(16, Math.round(nameBlockH * 1.15))
       const labelGlow = ctx.createRadialGradient(0, labelGlowY, 0, 0, labelGlowY, labelGlowRx)
-      labelGlow.addColorStop(0, 'rgba(251, 250, 247, 0.98)')
-      labelGlow.addColorStop(0.38, 'rgba(251, 250, 247, 0.82)')
-      labelGlow.addColorStop(0.72, 'rgba(251, 250, 247, 0.34)')
-      labelGlow.addColorStop(1, 'rgba(251, 250, 247, 0)')
+      labelGlow.addColorStop(0, withAlpha(pz.bg, 0.98))
+      labelGlow.addColorStop(0.38, withAlpha(pz.bg, 0.82))
+      labelGlow.addColorStop(0.72, withAlpha(pz.bg, 0.34))
+      labelGlow.addColorStop(1, withAlpha(pz.bg, 0))
 
       ctx.save()
       ctx.fillStyle = labelGlow
@@ -845,7 +845,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.clip()
     drawImageCover(ctx, imageCache.get(media.thumbUrl), -ms, -ms, ms * 2, ms * 2)
     ctx.restore()
-    ctx.fillStyle = 'rgba(42, 38, 34, 0.62)'
+    ctx.fillStyle = withAlpha(pz.ink, 0.62)
     ctx.beginPath()
     ctx.arc(0, 0, 8.5, 0, Math.PI * 2)
     ctx.fill()
@@ -870,7 +870,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     const innerPad = 5
     ctx.fillStyle = pz.ink
     ctx.fillRect(-ms + innerPad, -ms + 2, (ms - innerPad) * 2, ms * 2 - 4)
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'
+    ctx.fillStyle = withAlpha(pz.surface, 0.7)
     ctx.beginPath()
     ctx.moveTo(-4, -5)
     ctx.lineTo(-4, 5)
@@ -882,7 +882,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.beginPath()
     ctx.arc(0, 0, ms, 0, Math.PI * 2)
     ctx.fill()
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'
+    ctx.strokeStyle = withAlpha(pz.surface, 0.08)
     ctx.lineWidth = 0.5
     for (let r = 5; r < ms; r += 3) {
       ctx.beginPath()
@@ -907,14 +907,14 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.lineTo(-ms, ms)
     ctx.closePath()
     ctx.fill()
-    ctx.fillStyle = '#E6E1DA'
+    ctx.fillStyle = pz.line
     ctx.beginPath()
     ctx.moveTo(ms - 5, -ms)
     ctx.lineTo(ms - 5, -ms + 5)
     ctx.lineTo(ms, -ms + 5)
     ctx.closePath()
     ctx.fill()
-    ctx.fillStyle = 'rgba(42, 38, 34, 0.15)'
+    ctx.fillStyle = withAlpha(pz.ink, 0.15)
     for (let l = 0; l < 5; l++) {
       const ly = -ms + 8 + l * 6
       const lw = l === 4 ? ms * 0.6 : ms * 1.4
@@ -929,7 +929,7 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.beginPath()
     ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
     ctx.fill()
-    ctx.fillStyle = 'rgba(147, 64, 42, 0.12)'
+    ctx.fillStyle = withAlpha(pz.a700, 0.12)
     ctx.fillRect(-6, -ms, 12, 3)
     ctx.fillStyle = pz.a700
     ctx.font = `400 ${ms * 1.1}px "Newsreader", Georgia, serif`
@@ -1003,7 +1003,7 @@ function drawBirthdayHat(ctx, top) {
 // d'animations. Dessinés après toutes les personnes, pour passer devant.
 const CONFETTI_MS = 1600
 const CONFETTI_COUNT = 22
-const CONFETTI_COLORS = [pz.a500, pz.a700, '#3D6E54', '#E0A84F']
+const CONFETTI_COLORS = [pz.a500, pz.a700, pz.success, pz.warningMark]
 const CONFETTI_STORE = 'pz-confettis'
 const confettiBursts = new Map() // id → { start, cx, cy, scale }
 const confettiQueue = []
@@ -1107,7 +1107,7 @@ function drawFrame(ctx, frameType, person, img) {
     ctx.fill()
     ctx.shadowColor = 'transparent'
     ctx.shadowBlur = 0
-    ctx.strokeStyle = 'rgba(42, 38, 34, 0.08)'
+    ctx.strokeStyle = withAlpha(pz.ink, 0.08)
     ctx.lineWidth = 0.5
     ctx.stroke()
     ctx.beginPath()
@@ -1123,7 +1123,7 @@ function drawFrame(ctx, frameType, person, img) {
     ctx.fill()
     ctx.shadowColor = 'transparent'
     ctx.shadowBlur = 0
-    ctx.strokeStyle = 'rgba(42, 38, 34, 0.08)'
+    ctx.strokeStyle = withAlpha(pz.ink, 0.08)
     ctx.lineWidth = 0.5
     ctx.stroke()
     ctx.beginPath()
@@ -1145,7 +1145,7 @@ function drawFrame(ctx, frameType, person, img) {
     ctx.fill()
     ctx.shadowColor = 'transparent'
     ctx.shadowBlur = 0
-    ctx.strokeStyle = 'rgba(42, 38, 34, 0.08)'
+    ctx.strokeStyle = withAlpha(pz.ink, 0.08)
     ctx.lineWidth = 0.5
     ctx.stroke()
     ctx.beginPath()
@@ -1179,7 +1179,7 @@ function drawPersonImage(ctx, img, person, x, y, w, h) {
   if (img || placeholder) {
     drawImageCover(ctx, img || placeholder, x, y, w, h, person.avatarCrop)
     if (!person.isAlive) {
-      ctx.fillStyle = 'rgba(235, 230, 223, 0.25)'
+      ctx.fillStyle = withAlpha(pz.line, 0.25)
       ctx.fillRect(x, y, w, h)
     }
   } else {
@@ -1443,7 +1443,7 @@ function drawTextAnnotation(ctx, ann) {
     const metrics = ctx.measureText(ann.content)
     const padX = 6
     const padY = 4
-    ctx.fillStyle = 'rgba(248, 228, 219, 0.7)'
+    ctx.fillStyle = withAlpha(pz.a100, 0.7)
     ctx.fillRect(
       -metrics.width / 2 - padX,
       -fontSize / 2 - padY,
@@ -1491,8 +1491,8 @@ function drawPhotoAnnotation(ctx, ann, imageCache) {
     }
     // Placeholder while loading
     ctx.save()
-    ctx.fillStyle = 'rgba(210, 105, 74, 0.25)'
-    ctx.strokeStyle = 'rgba(147, 64, 42, 0.4)'
+    ctx.fillStyle = withAlpha(pz.a500, 0.25)
+    ctx.strokeStyle = withAlpha(pz.a700, 0.4)
     ctx.lineWidth = 1.5
     ctx.beginPath()
     ctx.roundRect(-drawW / 2, -drawH / 2, drawW, drawH, 6)
@@ -1586,7 +1586,7 @@ export function drawAnnotations(
       ctx.translate(0, -4 * lift)
       const s = 1 + 0.15 * lift
       ctx.scale(s, s)
-      ctx.shadowColor = `rgba(42, 38, 34, ${0.4 * lift})`
+      ctx.shadowColor = withAlpha(pz.ink, 0.4 * lift)
       ctx.shadowBlur = 28 * lift
       ctx.shadowOffsetX = 0
       ctx.shadowOffsetY = 12 * lift

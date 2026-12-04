@@ -85,7 +85,8 @@ const sd = new StyleDictionary({
       'pz/tokens-js': ({ dictionary }) => {
         const key = (name) => name.replace(/^--pz-/, '').replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())
         const colors = dictionary.allTokens.filter((t) => t.$type === 'color').map((t) => `  ${key(t.name)}: '${t.$value}',`)
-        return `${HEADER}\n\nexport const pz = {\n${colors.join('\n')}\n}\n`
+        const helper = 'export function withAlpha(hex, alpha) {\n  const n = parseInt(hex.slice(1), 16)\n  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`\n}\n'
+        return `${HEADER}\n\nexport const pz = {\n${colors.join('\n')}\n}\n\n${helper}`
       },
     },
   },

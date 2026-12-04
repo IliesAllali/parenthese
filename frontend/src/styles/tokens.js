@@ -42,3 +42,8 @@ export const pz = {
   treeEmpty: '#d6cec3',
   birthday: '#b4532f',
 }
+
+export function withAlpha(hex, alpha) {
+  const n = parseInt(hex.slice(1), 16)
+  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`
+}

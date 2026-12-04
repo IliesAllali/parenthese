@@ -47,7 +47,7 @@ class ErrorBoundary extends Component {
               style={{
                 padding: 'var(--pz-space-8) var(--pz-space-20)',
                 borderRadius: 'var(--pz-radius-inner)',
-                border: '1px solid #bab6b2',
+                border: '1px solid var(--pz-line-strong)',
                 background: 'var(--pz-surface)',
                 color: 'var(--pz-ink)',
                 cursor: 'pointer',
