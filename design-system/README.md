@@ -107,6 +107,10 @@ node design-system/audit.mjs --write    # refreshes inventaire/index.html and au
 
 Colours are compared in OKLab: two colours less than 0.03 apart are grouped, and each group gets the closest `--pz-*` token. Translucent colours are compared as they look over the page background.
 
+## Contributing
+
+To propose a token, a component or a rule, or to take a ready-made migration issue, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Decisions
 
 - [0001, DTCG format and Style Dictionary](decisions/0001-dtcg-format.md)
