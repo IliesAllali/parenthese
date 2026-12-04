@@ -1,6 +1,6 @@
 {
   "total": {
-    "color": 186,
+    "color": 183,
     "fontSize": 105,
     "radius": 114,
     "shadow": 12
@@ -584,13 +584,6 @@
         "#9ca3af": 1,
         "#e5e7eb": 1,
         "#fbfaf7": 1
-      }
-    },
-    "frontend/src/utils/favicon.js": {
-      "color": {
-        "#93402a": 1,
-        "#f8e4db": 1,
-        "#fcf3ef": 1
       }
     }
   }

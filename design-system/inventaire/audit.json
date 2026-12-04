@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "commit": "bd36646",
+  "commit": "50c77c5",
   "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css and tokens.js excluded)",
   "summary": {
     "files": 273,
@@ -9,7 +9,7 @@
     "tokens": 97,
     "tokenUses": 2380,
     "total": {
-      "color": 186,
+      "color": 183,
       "fontSize": 105,
       "radius": 114,
       "spacing": 399,
@@ -23,7 +23,7 @@
       "shadow": 11
     },
     "colorsInCss": 109,
-    "colorsInJs": 77,
+    "colorsInJs": 74,
     "distinctColorsInCss": 32,
     "colorGroups": 52,
     "colorsMatchingToken": 30
@@ -655,24 +655,6 @@
       }
     },
     {
-      "lead": "#93402a",
-      "translucent": false,
-      "count": 18,
-      "members": [
-        {
-          "value": "#93402a",
-          "count": 18,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a700",
-        "value": "#93402a",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
       "lead": "#fbfaf700",
       "translucent": true,
       "count": 18,
@@ -771,6 +753,24 @@
       }
     },
     {
+      "lead": "#93402a",
+      "translucent": false,
+      "count": 17,
+      "members": [
+        {
+          "value": "#93402a",
+          "count": 17,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-a700",
+        "value": "#93402a",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#6b645d",
       "translucent": false,
       "count": 9,
@@ -835,68 +835,35 @@
       }
     },
     {
-      "lead": "#f8e4db",
-      "translucent": false,
-      "count": 6,
-      "members": [
-        {
-          "value": "#f8e4db",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#e6e1da",
-          "count": 1,
-          "distance": 0.0267
-        },
-        {
-          "value": "#ebe6df",
-          "count": 1,
-          "distance": 0.0177
-        },
-        {
-          "value": "#efe9e1",
-          "count": 1,
-          "distance": 0.016
-        },
-        {
-          "value": "#f2efea",
-          "count": 1,
-          "distance": 0.0283
-        }
-      ],
-      "token": {
-        "name": "--pz-a100",
-        "value": "#f8e4db",
-        "distance": 0,
-        "match": true
-      }
-    },
-    {
-      "lead": "#fcf3ef",
+      "lead": "#eef5fc",
       "translucent": false,
       "count": 4,
       "members": [
         {
-          "value": "#fcf3ef",
-          "count": 2,
-          "distance": 0
-        },
-        {
           "value": "#eef5fc",
           "count": 1,
-          "distance": 0.0229
+          "distance": 0
         },
         {
           "value": "#eef7ee",
           "count": 1,
-          "distance": 0.0205
+          "distance": 0.0213
+        },
+        {
+          "value": "#f2efea",
+          "count": 1,
+          "distance": 0.0237
+        },
+        {
+          "value": "#fcf3ef",
+          "count": 1,
+          "distance": 0.0229
         }
       ],
       "token": {
-        "name": "--pz-a50",
-        "value": "#fcf3ef",
-        "distance": 0,
+        "name": "--pz-route-wash",
+        "value": "#edf5fc",
+        "distance": 0.0013,
         "match": true
       }
     },
@@ -957,6 +924,34 @@
         "value": "#7fae74",
         "distance": 0.0798,
         "match": false
+      }
+    },
+    {
+      "lead": "#dfeddf",
+      "translucent": false,
+      "count": 3,
+      "members": [
+        {
+          "value": "#dfeddf",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#ebe6df",
+          "count": 1,
+          "distance": 0.0229
+        },
+        {
+          "value": "#efe9e1",
+          "count": 1,
+          "distance": 0.0233
+        }
+      ],
+      "token": {
+        "name": "--pz-place-wash-edge",
+        "value": "#dbe9dc",
+        "distance": 0.0119,
+        "match": true
       }
     },
     {
@@ -1291,6 +1286,29 @@
       }
     },
     {
+      "lead": "#e6e1da",
+      "translucent": false,
+      "count": 2,
+      "members": [
+        {
+          "value": "#e6e1da",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#f8e4db",
+          "count": 1,
+          "distance": 0.0267
+        }
+      ],
+      "token": {
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0152,
+        "match": true
+      }
+    },
+    {
       "lead": "#efc7b8",
       "translucent": false,
       "count": 2,
@@ -1562,24 +1580,6 @@
         "name": "--pz-a200",
         "value": "#f4d6c9",
         "distance": 0.0059,
-        "match": true
-      }
-    },
-    {
-      "lead": "#dfeddf",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#dfeddf",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-place-wash-edge",
-        "value": "#dbe9dc",
-        "distance": 0.0119,
         "match": true
       }
     },
@@ -2889,15 +2889,6 @@
       "file": "frontend/src/hooks/useAnnotations.js",
       "color": 1,
       "fontSize": 2,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 3
-    },
-    {
-      "file": "frontend/src/utils/favicon.js",
-      "color": 3,
-      "fontSize": 0,
       "radius": 0,
       "spacing": 0,
       "shadow": 0,
@@ -8667,27 +8658,6 @@
       "value": "#2a2622",
       "file": "frontend/src/index.css",
       "line": 29
-    },
-    {
-      "kind": "color",
-      "raw": "#f8e4db",
-      "value": "#f8e4db",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 11
-    },
-    {
-      "kind": "color",
-      "raw": "#93402a",
-      "value": "#93402a",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 12
-    },
-    {
-      "kind": "color",
-      "raw": "#fcf3ef",
-      "value": "#fcf3ef",
-      "file": "frontend/src/utils/favicon.js",
-      "line": 13
     }
   ]
 }

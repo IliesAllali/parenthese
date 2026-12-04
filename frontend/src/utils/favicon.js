@@ -2,15 +2,15 @@ import logoUrl from '../assets/Parenthese logo.svg?url'
 import { initialOf } from './initial.js'
 import { cropViewport } from './portraitCrop.js'
 import { treeImageSrc } from './treeVisual.js'
+import { pz } from '../styles/tokens.js'
 
 // Icône de l'onglet et de l'écran d'accueil : le logo de Parenthèse, ou le visuel de l'arbre ouvert.
 // « Ajouter à l'écran d'accueil » reprend l'icône du moment : la famille retrouve l'arbre à son visuel.
 
 const SIZE = 180
-// Couleurs de la pastille de la lettre (--pz-a100, --pz-a700, --pz-a50 de pz.css)
-const LETTER_BG = '#f8e4db'
-const LETTER_INK = '#93402a'
-const EMOJI_BG = '#fcf3ef'
+const LETTER_BG = pz.a100
+const LETTER_INK = pz.a700
+const EMOJI_BG = pz.a50
 
 export function applyFavicon(href) {
   if (typeof document === 'undefined') return
