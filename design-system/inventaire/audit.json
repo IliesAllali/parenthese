@@ -1,212 +1,614 @@
 {
   "date": "2026-12-04",
-  "commit": "d173bde",
+  "commit": "f2237af",
   "scope": "frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)",
   "summary": {
-    "files": 251,
-    "cssFiles": 45,
-    "cssLines": 4912,
-    "tokens": 30,
-    "tokenUses": 1246,
+    "files": 270,
+    "cssFiles": 46,
+    "cssLines": 4924,
+    "tokens": 97,
+    "tokenUses": 1817,
     "total": {
-      "color": 398,
-      "fontSize": 292,
-      "radius": 201,
-      "spacing": 951,
-      "shadow": 76
+      "color": 349,
+      "fontSize": 216,
+      "radius": 154,
+      "spacing": 730,
+      "shadow": 62
     },
     "distinct": {
-      "color": 157,
-      "fontSize": 26,
-      "radius": 24,
-      "spacing": 65,
-      "shadow": 49
+      "color": 127,
+      "fontSize": 25,
+      "radius": 20,
+      "spacing": 58,
+      "shadow": 45
     },
-    "colorsInCss": 264,
+    "colorsInCss": 215,
     "colorsInJs": 134,
-    "distinctColorsInCss": 112,
-    "colorGroups": 81,
-    "colorsMatchingToken": 28
+    "distinctColorsInCss": 81,
+    "colorGroups": 65,
+    "colorsMatchingToken": 40
   },
   "tokens": [
     {
       "name": "--pz-bg",
       "value": "#fbfaf7",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#fbfaf7"
     },
     {
       "name": "--pz-surface",
       "value": "#ffffff",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#ffffff"
+    },
+    {
+      "name": "--pz-sunken",
+      "value": "#f2eee8",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#f2eee8"
+    },
+    {
+      "name": "--pz-glass",
+      "value": "rgba(255, 255, 255, .92)",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#ffffffeb"
+    },
+    {
+      "name": "--pz-scrim",
+      "value": "rgba(42, 38, 34, .4)",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#2a262266"
     },
     {
       "name": "--pz-ink",
       "value": "#2a2622",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#2a2622"
     },
     {
       "name": "--pz-ink-2",
       "value": "#4f4841",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#4f4841"
     },
     {
       "name": "--pz-muted",
       "value": "#6b645d",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#6b645d"
     },
     {
       "name": "--pz-faint",
       "value": "#9a948d",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#9a948d"
+    },
+    {
+      "name": "--pz-ink-hover",
+      "value": "#3d3731",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#3d3731"
     },
     {
       "name": "--pz-line",
       "value": "#ebe6df",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#ebe6df"
     },
     {
       "name": "--pz-line-soft",
       "value": "#f2eee8",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#f2eee8"
+    },
+    {
+      "name": "--pz-line-strong",
+      "value": "#d6cec3",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#d6cec3"
     },
     {
       "name": "--pz-a50",
       "value": "#fcf3ef",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#fcf3ef"
     },
     {
       "name": "--pz-a100",
       "value": "#f8e4db",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#f8e4db"
     },
     {
       "name": "--pz-a200",
       "value": "#f4d6c9",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#f4d6c9"
     },
     {
       "name": "--pz-a300",
       "value": "#edb6a4",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#edb6a4"
     },
     {
       "name": "--pz-a500",
       "value": "#d2694a",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#d2694a"
     },
     {
       "name": "--pz-a700",
       "value": "#93402a",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#93402a"
     },
     {
       "name": "--pz-a800",
       "value": "#7a3421",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#7a3421"
     },
     {
       "name": "--pz-danger",
       "value": "#b3261e",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#b3261e"
     },
     {
       "name": "--pz-danger-bg",
       "value": "#fbeae8",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#fbeae8"
+    },
+    {
+      "name": "--pz-danger-strong",
+      "value": "#93201a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#93201a"
+    },
+    {
+      "name": "--pz-danger-border",
+      "value": "#f1c9c4",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#f1c9c4"
     },
     {
       "name": "--pz-success",
       "value": "#2f6e3a",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#2f6e3a"
     },
     {
       "name": "--pz-success-bg",
       "value": "#e6f2e4",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#e6f2e4"
     },
     {
-      "name": "--pz-shadow",
-      "value": "0 1px 2px rgba(42, 38, 34, .05), 0 8px 24px rgba(42, 38, 34, .07)",
-      "file": "frontend/src/styles/pz.css",
-      "color": null
+      "name": "--pz-success-border",
+      "value": "#b9d8b2",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#b9d8b2"
     },
     {
-      "name": "--pz-shadow-lg",
-      "value": "0 30px 80px rgba(42, 38, 34, .22), 0 2px 6px rgba(42, 38, 34, .06)",
-      "file": "frontend/src/styles/pz.css",
-      "color": null
+      "name": "--pz-success-border-soft",
+      "value": "#cfe3cb",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#cfe3cb"
+    },
+    {
+      "name": "--pz-success-mark",
+      "value": "#7fae74",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#7fae74"
+    },
+    {
+      "name": "--pz-warning",
+      "value": "#7a5600",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#7a5600"
+    },
+    {
+      "name": "--pz-warning-bg",
+      "value": "#fff1d6",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#fff1d6"
+    },
+    {
+      "name": "--pz-warning-border",
+      "value": "#ecd29a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#ecd29a"
+    },
+    {
+      "name": "--pz-warning-mark",
+      "value": "#e0b25a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#e0b25a"
     },
     {
       "name": "--pz-media-badge-bg",
       "value": "rgba(42, 38, 34, .75)",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": "#2a2622bf"
     },
     {
-      "name": "--pz-z-modal-nested",
-      "value": "2400",
-      "file": "frontend/src/styles/pz.css",
-      "color": null
+      "name": "--pz-link",
+      "value": "#93402a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#93402a"
+    },
+    {
+      "name": "--pz-focus",
+      "value": "#d2694a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#d2694a"
+    },
+    {
+      "name": "--pz-tree-thread",
+      "value": "#e3a590",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#e3a590"
+    },
+    {
+      "name": "--pz-tree-knot",
+      "value": "#d2694a",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#d2694a"
+    },
+    {
+      "name": "--pz-tree-empty",
+      "value": "#d6cec3",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#d6cec3"
+    },
+    {
+      "name": "--pz-birthday",
+      "value": "#b4532f",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#b4532f"
+    },
+    {
+      "name": "--pz-place",
+      "value": "#2f6b4e",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#2f6b4e"
+    },
+    {
+      "name": "--pz-route",
+      "value": "#37668f",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#37668f"
+    },
+    {
+      "name": "--pz-place-line",
+      "value": "#3f6d55",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#3f6d55"
+    },
+    {
+      "name": "--pz-place-strong",
+      "value": "#2f5a46",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#2f5a46"
+    },
+    {
+      "name": "--pz-place-soft",
+      "value": "#4f7660",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#4f7660"
+    },
+    {
+      "name": "--pz-place-wash",
+      "value": "#edf8ee",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#edf8ee"
+    },
+    {
+      "name": "--pz-place-wash-edge",
+      "value": "#dbe9dc",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#dbe9dc"
+    },
+    {
+      "name": "--pz-route-strong",
+      "value": "#2f5a7e",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#2f5a7e"
+    },
+    {
+      "name": "--pz-route-soft",
+      "value": "#4076aa",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#4076aa"
+    },
+    {
+      "name": "--pz-route-wash",
+      "value": "#edf5fc",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#edf5fc"
+    },
+    {
+      "name": "--pz-route-wash-edge",
+      "value": "#dbe9f8",
+      "file": "frontend/src/styles/tokens.css",
+      "color": "#dbe9f8"
     },
     {
       "name": "--pz-serif",
-      "value": "'Newsreader', Georgia, 'Times New Roman', serif",
-      "file": "frontend/src/styles/pz.css",
+      "value": "'Newsreader', 'Georgia', 'Times New Roman', serif",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-sans",
       "value": "'DM Sans', system-ui, -apple-system, sans-serif",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-ease",
       "value": "cubic-bezier(.23, 1, .32, 1)",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-ease-drawer",
       "value": "cubic-bezier(.32, .72, 0, 1)",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-badge",
+      "value": ".75rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-meta",
+      "value": ".875rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-label",
+      "value": ".875rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-body",
+      "value": "1rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-button",
+      "value": "1rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-name",
+      "value": "1.125rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-heading",
+      "value": "1.25rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-title-compact",
+      "value": "1.5rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-text-title",
+      "value": "1.875rem",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-2",
+      "value": "2px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-4",
+      "value": "4px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-8",
+      "value": "8px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-12",
+      "value": "12px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-16",
+      "value": "16px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-20",
+      "value": "20px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-24",
+      "value": "24px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-32",
+      "value": "32px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-40",
+      "value": "40px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-48",
+      "value": "48px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-space-64",
+      "value": "64px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-sheet",
+      "value": "22px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-card",
+      "value": "14px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-control",
+      "value": "10px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-inner",
+      "value": "4px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-pill",
+      "value": "999px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-round",
+      "value": "50%",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-radius-portrait",
+      "value": "24%",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-r-s",
       "value": "10px",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-r-m",
       "value": "14px",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     },
     {
       "name": "--pz-r-l",
       "value": "22px",
-      "file": "frontend/src/styles/pz.css",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-ring-focus",
+      "value": "0 0 0 3px #f8e4db",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-ring-selected",
+      "value": "0 0 0 2px #edb6a4",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-shadow",
+      "value": "0 1px 2px rgba(42, 38, 34, .05), 0 8px 24px rgba(42, 38, 34, .07)",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-shadow-lg",
+      "value": "0 30px 80px rgba(42, 38, 34, .22), 0 2px 6px rgba(42, 38, 34, .06)",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-z-modal-nested",
+      "value": "2400",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-button-height",
+      "value": "46px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-button-height-small",
+      "value": "36px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-button-radius",
+      "value": "999px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-field-height",
+      "value": "46px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-field-radius",
+      "value": "10px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-sheet-radius-docked",
+      "value": "26px",
+      "file": "frontend/src/styles/tokens.css",
+      "color": null
+    },
+    {
+      "name": "--pz-sheet-underlay",
+      "value": "0 40px 0 #ffffff",
+      "file": "frontend/src/styles/tokens.css",
       "color": null
     }
   ],
@@ -214,11 +616,11 @@
     {
       "lead": "#ffffff",
       "translucent": false,
-      "count": 47,
+      "count": 42,
       "members": [
         {
           "value": "#ffffff",
-          "count": 37,
+          "count": 32,
           "distance": 0
         },
         {
@@ -258,135 +660,135 @@
       }
     },
     {
-      "lead": "#ffffffeb",
+      "lead": "#fffffff5",
       "translucent": true,
-      "count": 33,
+      "count": 31,
       "members": [
-        {
-          "value": "#ffffffeb",
-          "count": 4,
-          "distance": 0
-        },
         {
           "value": "#fffffff5",
           "count": 3,
-          "distance": 0.0006
+          "distance": 0
         },
         {
           "value": "#fbfaf700",
           "count": 2,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#ffffff0a",
           "count": 2,
-          "distance": 0.0137
+          "distance": 0.0143
         },
         {
           "value": "#ffffffd9",
           "count": 2,
-          "distance": 0.0011
+          "distance": 0.0017
+        },
+        {
+          "value": "#ffffffeb",
+          "count": 2,
+          "distance": 0.0006
         },
         {
           "value": "#fffffff2",
           "count": 2,
-          "distance": 0.0005
+          "distance": 0.0002
         },
         {
           "value": "#fbfaf71a",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf733",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf757",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf78c",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf7a6",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf7cc",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf7d1",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#fbfaf7fa",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#ffffff00",
           "count": 1,
-          "distance": 0.0143
+          "distance": 0.0149
         },
         {
           "value": "#ffffff14",
           "count": 1,
-          "distance": 0.013
+          "distance": 0.0137
         },
         {
           "value": "#ffffff40",
           "count": 1,
-          "distance": 0.0104
+          "distance": 0.011
         },
         {
           "value": "#ffffff59",
           "count": 1,
-          "distance": 0.0088
+          "distance": 0.0095
         },
         {
           "value": "#ffffffad",
           "count": 1,
-          "distance": 0.0037
+          "distance": 0.0043
         },
         {
           "value": "#ffffffb3",
           "count": 1,
-          "distance": 0.0034
+          "distance": 0.004
         },
         {
           "value": "#ffffffb8",
           "count": 1,
-          "distance": 0.0031
+          "distance": 0.0037
         },
         {
           "value": "#ffffffbd",
           "count": 1,
-          "distance": 0.0028
+          "distance": 0.0034
         },
         {
           "value": "#ffffffbf",
           "count": 1,
-          "distance": 0.0026
+          "distance": 0.0033
         },
         {
           "value": "#ffffffe6",
           "count": 1,
-          "distance": 0.0003
+          "distance": 0.0009
         }
       ],
       "token": {
         "name": "--pz-surface",
         "value": "#ffffff",
-        "distance": 0.0012,
+        "distance": 0.0006,
         "match": true
       }
     },
@@ -409,35 +811,40 @@
       }
     },
     {
-      "lead": "#2a26220f",
+      "lead": "#2a262214",
       "translucent": true,
-      "count": 22,
+      "count": 21,
       "members": [
         {
-          "value": "#2a26220f",
-          "count": 9,
+          "value": "#2a262214",
+          "count": 7,
           "distance": 0
         },
         {
-          "value": "#2a262214",
-          "count": 8,
+          "value": "#2a26220f",
+          "count": 6,
           "distance": 0.0128
         },
         {
           "value": "#2a26221a",
           "count": 3,
-          "distance": 0.0256
+          "distance": 0.0128
+        },
+        {
+          "value": "#2a26221f",
+          "count": 3,
+          "distance": 0.0257
         },
         {
           "value": "#2a26220d",
           "count": 2,
-          "distance": 0.0064
+          "distance": 0.0191
         }
       ],
       "token": {
-        "name": "--pz-line-soft",
-        "value": "#f2eee8",
-        "distance": 0.0061,
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0099,
         "match": true
       }
     },
@@ -473,51 +880,61 @@
         }
       ],
       "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0535,
-        "match": false
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0129,
+        "match": true
       }
     },
     {
-      "lead": "#f8e4db",
+      "lead": "#ebe6df",
       "translucent": false,
-      "count": 15,
+      "count": 16,
       "members": [
         {
-          "value": "#f8e4db",
-          "count": 5,
+          "value": "#ebe6df",
+          "count": 4,
           "distance": 0
         },
         {
-          "value": "#ebe6df",
+          "value": "#f8e4db",
           "count": 4,
           "distance": 0.0177
         },
         {
           "value": "#e6e1da",
           "count": 2,
-          "distance": 0.0267
+          "distance": 0.0152
         },
         {
           "value": "#f2efea",
           "count": 2,
-          "distance": 0.0283
+          "distance": 0.0264
+        },
+        {
+          "value": "#dfeddf",
+          "count": 1,
+          "distance": 0.0229
+        },
+        {
+          "value": "#e5e7eb",
+          "count": 1,
+          "distance": 0.0166
         },
         {
           "value": "#e9e3da",
           "count": 1,
-          "distance": 0.0211
+          "distance": 0.0093
         },
         {
           "value": "#efe9e1",
           "count": 1,
-          "distance": 0.016
+          "distance": 0.0097
         }
       ],
       "token": {
-        "name": "--pz-a100",
-        "value": "#f8e4db",
+        "name": "--pz-line",
+        "value": "#ebe6df",
         "distance": 0,
         "match": true
       }
@@ -569,34 +986,6 @@
       }
     },
     {
-      "lead": "#2a262226",
-      "translucent": true,
-      "count": 10,
-      "members": [
-        {
-          "value": "#2a262226",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#2a26221f",
-          "count": 3,
-          "distance": 0.0194
-        },
-        {
-          "value": "#2a262224",
-          "count": 3,
-          "distance": 0.0065
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0357,
-        "match": false
-      }
-    },
-    {
       "lead": "#93402a1a",
       "translucent": true,
       "count": 10,
@@ -626,49 +1015,6 @@
         "name": "--pz-line",
         "value": "#ebe6df",
         "distance": 0.0097,
-        "match": true
-      }
-    },
-    {
-      "lead": "#fcf3ef",
-      "translucent": false,
-      "count": 10,
-      "members": [
-        {
-          "value": "#fcf3ef",
-          "count": 4,
-          "distance": 0
-        },
-        {
-          "value": "#edf5fc",
-          "count": 2,
-          "distance": 0.0238
-        },
-        {
-          "value": "#edf8ee",
-          "count": 1,
-          "distance": 0.0228
-        },
-        {
-          "value": "#eef5fc",
-          "count": 1,
-          "distance": 0.0229
-        },
-        {
-          "value": "#eef7ee",
-          "count": 1,
-          "distance": 0.0205
-        },
-        {
-          "value": "#eef7ef",
-          "count": 1,
-          "distance": 0.0201
-        }
-      ],
-      "token": {
-        "name": "--pz-a50",
-        "value": "#fcf3ef",
-        "distance": 0,
         "match": true
       }
     },
@@ -709,25 +1055,25 @@
       }
     },
     {
-      "lead": "#3d3731",
-      "translucent": false,
+      "lead": "#2a262226",
+      "translucent": true,
       "count": 7,
       "members": [
         {
-          "value": "#3d3731",
-          "count": 5,
+          "value": "#2a262226",
+          "count": 4,
           "distance": 0
         },
         {
-          "value": "#3a3530",
-          "count": 2,
-          "distance": 0.0088
+          "value": "#2a262224",
+          "count": 3,
+          "distance": 0.0065
         }
       ],
       "token": {
-        "name": "--pz-ink-2",
-        "value": "#4f4841",
-        "distance": 0.0653,
+        "name": "--pz-a200",
+        "value": "#f4d6c9",
+        "distance": 0.0357,
         "match": false
       }
     },
@@ -770,6 +1116,57 @@
       }
     },
     {
+      "lead": "#3d3731",
+      "translucent": false,
+      "count": 6,
+      "members": [
+        {
+          "value": "#3d3731",
+          "count": 4,
+          "distance": 0
+        },
+        {
+          "value": "#3a3530",
+          "count": 2,
+          "distance": 0.0088
+        }
+      ],
+      "token": {
+        "name": "--pz-ink-hover",
+        "value": "#3d3731",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
+      "lead": "#fcf3ef",
+      "translucent": false,
+      "count": 6,
+      "members": [
+        {
+          "value": "#fcf3ef",
+          "count": 4,
+          "distance": 0
+        },
+        {
+          "value": "#eef5fc",
+          "count": 1,
+          "distance": 0.0229
+        },
+        {
+          "value": "#eef7ee",
+          "count": 1,
+          "distance": 0.0205
+        }
+      ],
+      "token": {
+        "name": "--pz-a50",
+        "value": "#fcf3ef",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#d2694a",
       "translucent": false,
       "count": 5,
@@ -785,34 +1182,6 @@
         "value": "#d2694a",
         "distance": 0,
         "match": true
-      }
-    },
-    {
-      "lead": "#f1c9c4",
-      "translucent": false,
-      "count": 5,
-      "members": [
-        {
-          "value": "#f1c9c4",
-          "count": 3,
-          "distance": 0
-        },
-        {
-          "value": "#efc7b8",
-          "count": 1,
-          "distance": 0.0159
-        },
-        {
-          "value": "#efcdbf",
-          "count": 1,
-          "distance": 0.0144
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0327,
-        "match": false
       }
     },
     {
@@ -836,34 +1205,6 @@
         "value": "#6b645d",
         "distance": 0.0621,
         "match": false
-      }
-    },
-    {
-      "lead": "#48735a21",
-      "translucent": true,
-      "count": 4,
-      "members": [
-        {
-          "value": "#48735a21",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#4f766033",
-          "count": 1,
-          "distance": 0.029
-        },
-        {
-          "value": "#50765f29",
-          "count": 1,
-          "distance": 0.0113
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0106,
-        "match": true
       }
     },
     {
@@ -896,10 +1237,10 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0394,
-        "match": false
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0292,
+        "match": true
       }
     },
     {
@@ -914,9 +1255,9 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0472,
+        "name": "--pz-tree-thread",
+        "value": "#e3a590",
+        "distance": 0.0382,
         "match": false
       }
     },
@@ -937,158 +1278,10 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.1588,
+        "name": "--pz-success-mark",
+        "value": "#7fae74",
+        "distance": 0.0798,
         "match": false
-      }
-    },
-    {
-      "lead": "#2a26224d",
-      "translucent": true,
-      "count": 3,
-      "members": [
-        {
-          "value": "#2a26224d",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#2a262252",
-          "count": 1,
-          "distance": 0.0134
-        }
-      ],
-      "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0723,
-        "match": false
-      }
-    },
-    {
-      "lead": "#37668f",
-      "translucent": false,
-      "count": 3,
-      "members": [
-        {
-          "value": "#37668f",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#3a678f",
-          "count": 1,
-          "distance": 0.0046
-        }
-      ],
-      "token": {
-        "name": "--pz-media-badge-bg",
-        "value": "#2a2622bf",
-        "distance": 0.0938,
-        "match": false
-      }
-    },
-    {
-      "lead": "#38679121",
-      "translucent": true,
-      "count": 3,
-      "members": [
-        {
-          "value": "#38679121",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#37668f29",
-          "count": 1,
-          "distance": 0.0148
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0175,
-        "match": true
-      }
-    },
-    {
-      "lead": "#d6cec3",
-      "translucent": false,
-      "count": 3,
-      "members": [
-        {
-          "value": "#d6cec3",
-          "count": 2,
-          "distance": 0
-        },
-        {
-          "value": "#d9cfc6",
-          "count": 1,
-          "distance": 0.0063
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0494,
-        "match": false
-      }
-    },
-    {
-      "lead": "#2f6b4e",
-      "translucent": false,
-      "count": 3,
-      "members": [
-        {
-          "value": "#2f6b4e",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#3d6e54",
-          "count": 1,
-          "distance": 0.0195
-        },
-        {
-          "value": "#3f6d55",
-          "count": 1,
-          "distance": 0.0211
-        }
-      ],
-      "token": {
-        "name": "--pz-success",
-        "value": "#2f6e3a",
-        "distance": 0.0329,
-        "match": false
-      }
-    },
-    {
-      "lead": "#dbe9dc",
-      "translucent": false,
-      "count": 3,
-      "members": [
-        {
-          "value": "#dbe9dc",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#dfeddf",
-          "count": 1,
-          "distance": 0.0119
-        },
-        {
-          "value": "#e5e7eb",
-          "count": 1,
-          "distance": 0.0272
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.023,
-        "match": true
       }
     },
     {
@@ -1103,9 +1296,9 @@
         }
       ],
       "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.1495,
+        "name": "--pz-route-soft",
+        "value": "#4076aa",
+        "distance": 0.0333,
         "match": false
       }
     },
@@ -1121,9 +1314,27 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0657,
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0334,
+        "match": false
+      }
+    },
+    {
+      "lead": "#2a26224d",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#2a26224d",
+          "count": 2,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0.0652,
         "match": false
       }
     },
@@ -1139,28 +1350,46 @@
         }
       ],
       "token": {
-        "name": "--pz-ink-2",
-        "value": "#4f4841",
-        "distance": 0.0735,
+        "name": "--pz-ink-hover",
+        "value": "#3d3731",
+        "distance": 0.0546,
         "match": false
       }
     },
     {
-      "lead": "#2f5a7e",
-      "translucent": false,
+      "lead": "#38679121",
+      "translucent": true,
       "count": 2,
       "members": [
         {
-          "value": "#2f5a7e",
+          "value": "#38679121",
           "count": 2,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-media-badge-bg",
-        "value": "#2a2622bf",
-        "distance": 0.0858,
-        "match": false
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0175,
+        "match": true
+      }
+    },
+    {
+      "lead": "#48735a21",
+      "translucent": true,
+      "count": 2,
+      "members": [
+        {
+          "value": "#48735a21",
+          "count": 2,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-line",
+        "value": "#ebe6df",
+        "distance": 0.0106,
+        "match": true
       }
     },
     {
@@ -1175,9 +1404,9 @@
         }
       ],
       "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.1774,
+        "name": "--pz-route-soft",
+        "value": "#4076aa",
+        "distance": 0.1598,
         "match": false
       }
     },
@@ -1229,10 +1458,10 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0475,
-        "match": false
+        "name": "--pz-tree-thread",
+        "value": "#e3a590",
+        "distance": 0,
+        "match": true
       }
     },
     {
@@ -1265,56 +1494,33 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.1238,
+        "name": "--pz-warning-mark",
+        "value": "#e0b25a",
+        "distance": 0.0589,
         "match": false
       }
     },
     {
-      "lead": "#2a2622b8",
-      "translucent": true,
+      "lead": "#2f6b4e",
+      "translucent": false,
       "count": 2,
       "members": [
         {
-          "value": "#2a2622b8",
+          "value": "#2f6b4e",
           "count": 1,
           "distance": 0
         },
         {
-          "value": "#2a2622bf",
+          "value": "#3d6e54",
           "count": 1,
-          "distance": 0.0226
+          "distance": 0.0195
         }
       ],
       "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.0139,
+        "name": "--pz-place",
+        "value": "#2f6b4e",
+        "distance": 0,
         "match": true
-      }
-    },
-    {
-      "lead": "#37668f73",
-      "translucent": true,
-      "count": 2,
-      "members": [
-        {
-          "value": "#37668f73",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#3a678f73",
-          "count": 1,
-          "distance": 0.0023
-        }
-      ],
-      "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.1106,
-        "match": false
       }
     },
     {
@@ -1334,9 +1540,9 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0772,
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0.0372,
         "match": false
       }
     },
@@ -1357,10 +1563,10 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0542,
-        "match": false
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0.0265,
+        "match": true
       }
     },
     {
@@ -1380,56 +1586,33 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0763,
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0.055,
         "match": false
       }
     },
     {
-      "lead": "#dbe9f8",
+      "lead": "#d6cec3",
       "translucent": false,
       "count": 2,
       "members": [
         {
-          "value": "#dbe9f8",
+          "value": "#d6cec3",
           "count": 1,
           "distance": 0
         },
         {
-          "value": "#deeaf8",
+          "value": "#d9cfc6",
           "count": 1,
-          "distance": 0.0049
+          "distance": 0.0063
         }
       ],
       "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.0361,
-        "match": false
-      }
-    },
-    {
-      "lead": "#e0a84f",
-      "translucent": false,
-      "count": 2,
-      "members": [
-        {
-          "value": "#e0a84f",
-          "count": 1,
-          "distance": 0
-        },
-        {
-          "value": "#e0b25a",
-          "count": 1,
-          "distance": 0.0241
-        }
-      ],
-      "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.0979,
-        "match": false
+        "name": "--pz-line-strong",
+        "value": "#d6cec3",
+        "distance": 0,
+        "match": true
       }
     },
     {
@@ -1452,6 +1635,29 @@
         "name": "--pz-a50",
         "value": "#fcf3ef",
         "distance": 0.0076,
+        "match": true
+      }
+    },
+    {
+      "lead": "#efc7b8",
+      "translucent": false,
+      "count": 2,
+      "members": [
+        {
+          "value": "#efc7b8",
+          "count": 1,
+          "distance": 0
+        },
+        {
+          "value": "#efcdbf",
+          "count": 1,
+          "distance": 0.0151
+        }
+      ],
+      "token": {
+        "name": "--pz-danger-border",
+        "value": "#f1c9c4",
+        "distance": 0.0159,
         "match": true
       }
     },
@@ -1485,27 +1691,9 @@
         }
       ],
       "token": {
-        "name": "--pz-line-soft",
+        "name": "--pz-sunken",
         "value": "#f2eee8",
         "distance": 0.0146,
-        "match": true
-      }
-    },
-    {
-      "lead": "#2a262200",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2a262200",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-bg",
-        "value": "#fbfaf7",
-        "distance": 0,
         "match": true
       }
     },
@@ -1521,10 +1709,10 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0542,
-        "match": false
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0,
+        "match": true
       }
     },
     {
@@ -1546,6 +1734,24 @@
       }
     },
     {
+      "lead": "#2a2622bf",
+      "translucent": true,
+      "count": 1,
+      "members": [
+        {
+          "value": "#2a2622bf",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-media-badge-bg",
+        "value": "#2a2622bf",
+        "distance": 0,
+        "match": true
+      }
+    },
+    {
       "lead": "#2a2622e0",
       "translucent": true,
       "count": 1,
@@ -1557,9 +1763,9 @@
         }
       ],
       "token": {
-        "name": "--pz-ink-2",
-        "value": "#4f4841",
-        "distance": 0.0353,
+        "name": "--pz-ink-hover",
+        "value": "#3d3731",
+        "distance": 0.0311,
         "match": false
       }
     },
@@ -1575,64 +1781,10 @@
         }
       ],
       "token": {
-        "name": "--pz-line-soft",
+        "name": "--pz-sunken",
         "value": "#f2eee8",
         "distance": 0.0111,
         "match": true
-      }
-    },
-    {
-      "lead": "#2f5a46",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2f5a46",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-ink-2",
-        "value": "#4f4841",
-        "distance": 0.0665,
-        "match": false
-      }
-    },
-    {
-      "lead": "#2f5a7ea6",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#2f5a7ea6",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.0625,
-        "match": false
-      }
-    },
-    {
-      "lead": "#37668f3d",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#37668f3d",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0591,
-        "match": false
       }
     },
     {
@@ -1647,45 +1799,45 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.086,
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0.0474,
         "match": false
       }
     },
     {
-      "lead": "#3f6d5538",
-      "translucent": true,
-      "count": 1,
-      "members": [
-        {
-          "value": "#3f6d5538",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0469,
-        "match": false
-      }
-    },
-    {
-      "lead": "#4076aa",
+      "lead": "#3a678f",
       "translucent": false,
       "count": 1,
       "members": [
         {
-          "value": "#4076aa",
+          "value": "#3a678f",
           "count": 1,
           "distance": 0
         }
       ],
       "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.1223,
+        "name": "--pz-route",
+        "value": "#37668f",
+        "distance": 0.0046,
+        "match": true
+      }
+    },
+    {
+      "lead": "#3a678f73",
+      "translucent": true,
+      "count": 1,
+      "members": [
+        {
+          "value": "#3a678f73",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-scrim",
+        "value": "#2a262266",
+        "distance": 0.0615,
         "match": false
       }
     },
@@ -1701,63 +1853,9 @@
         }
       ],
       "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.1963,
-        "match": false
-      }
-    },
-    {
-      "lead": "#4f7660",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#4f7660",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.0624,
-        "match": false
-      }
-    },
-    {
-      "lead": "#7a5600",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#7a5600",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a700",
-        "value": "#93402a",
-        "distance": 0.084,
-        "match": false
-      }
-    },
-    {
-      "lead": "#7fae74",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#7fae74",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-faint",
-        "value": "#9a948d",
-        "distance": 0.098,
+        "name": "--pz-route-soft",
+        "value": "#4076aa",
+        "distance": 0.1148,
         "match": false
       }
     },
@@ -1780,24 +1878,6 @@
       }
     },
     {
-      "lead": "#93201a",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#93201a",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a800",
-        "value": "#7a3421",
-        "distance": 0.0552,
-        "match": false
-      }
-    },
-    {
       "lead": "#9a6a5f",
       "translucent": false,
       "count": 1,
@@ -1809,9 +1889,9 @@
         }
       ],
       "token": {
-        "name": "--pz-muted",
-        "value": "#6b645d",
-        "distance": 0.0832,
+        "name": "--pz-birthday",
+        "value": "#b4532f",
+        "distance": 0.0735,
         "match": false
       }
     },
@@ -1827,28 +1907,10 @@
         }
       ],
       "token": {
-        "name": "--pz-danger",
-        "value": "#b3261e",
-        "distance": 0.0773,
-        "match": false
-      }
-    },
-    {
-      "lead": "#b9d8b2",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#b9d8b2",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0892,
-        "match": false
+        "name": "--pz-birthday",
+        "value": "#b4532f",
+        "distance": 0,
+        "match": true
       }
     },
     {
@@ -1881,27 +1943,9 @@
         }
       ],
       "token": {
-        "name": "--pz-a500",
-        "value": "#d2694a",
-        "distance": 0.0472,
-        "match": false
-      }
-    },
-    {
-      "lead": "#cfe3cb",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#cfe3cb",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-line",
-        "value": "#ebe6df",
-        "distance": 0.048,
+        "name": "--pz-birthday",
+        "value": "#b4532f",
+        "distance": 0.0439,
         "match": false
       }
     },
@@ -1935,10 +1979,46 @@
         }
       ],
       "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0395,
-        "match": false
+        "name": "--pz-danger-border",
+        "value": "#f1c9c4",
+        "distance": 0.0145,
+        "match": true
+      }
+    },
+    {
+      "lead": "#deeaf8",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#deeaf8",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-route-wash-edge",
+        "value": "#dbe9f8",
+        "distance": 0.0049,
+        "match": true
+      }
+    },
+    {
+      "lead": "#e0a84f",
+      "translucent": false,
+      "count": 1,
+      "members": [
+        {
+          "value": "#e0a84f",
+          "count": 1,
+          "distance": 0
+        }
+      ],
+      "token": {
+        "name": "--pz-warning-mark",
+        "value": "#e0b25a",
+        "distance": 0.0241,
+        "match": true
       }
     },
     {
@@ -1956,24 +2036,6 @@
         "name": "--pz-a500",
         "value": "#d2694a",
         "distance": 0.071,
-        "match": false
-      }
-    },
-    {
-      "lead": "#ecd29a",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#ecd29a",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a200",
-        "value": "#f4d6c9",
-        "distance": 0.0607,
         "match": false
       }
     },
@@ -2025,27 +2087,9 @@
         }
       ],
       "token": {
-        "name": "--pz-a300",
-        "value": "#edb6a4",
-        "distance": 0.1309,
-        "match": false
-      }
-    },
-    {
-      "lead": "#fff1d6",
-      "translucent": false,
-      "count": 1,
-      "members": [
-        {
-          "value": "#fff1d6",
-          "count": 1,
-          "distance": 0
-        }
-      ],
-      "token": {
-        "name": "--pz-a50",
-        "value": "#fcf3ef",
-        "distance": 0.0315,
+        "name": "--pz-warning-mark",
+        "value": "#e0b25a",
+        "distance": 0.0668,
         "match": false
       }
     }
@@ -2053,20 +2097,18 @@
   "fontSizes": [
     {
       "value": "10.5px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 1
+        "frontend/src/components/navbar/ContextualNavbar.css": 1
       }
     },
     {
       "value": "11px",
-      "count": 4,
+      "count": 3,
       "files": {
         "frontend/src/components/FirstPortraitButton.css": 1,
         "frontend/src/components/Galaxy.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2079,7 +2121,7 @@
     },
     {
       "value": "12px",
-      "count": 23,
+      "count": 15,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 1,
@@ -2088,10 +2130,8 @@
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 4,
         "frontend/src/components/SearchSourcesPanel.css": 4,
-        "frontend/src/components/SettingsPanels.css": 2,
-        "frontend/src/styles/pz.css": 4
+        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
@@ -2103,33 +2143,29 @@
     },
     {
       "value": "12.5px",
-      "count": 44,
+      "count": 33,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 2,
-        "frontend/src/components/LifeTimeline.css": 3,
         "frontend/src/components/MediaManagerPanel.css": 3,
         "frontend/src/components/MediaPeople.css": 3,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 5,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 6,
         "frontend/src/components/SettingsPanels.css": 6,
-        "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "13px",
-      "count": 46,
+      "count": 35,
       "files": {
         "frontend/src/App.css": 2,
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/EditModeOverlay.css": 1,
@@ -2137,41 +2173,33 @@
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/ImmichFacePanel.css": 4,
-        "frontend/src/components/LifeTimeline.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
         "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/PersonCard.css": 6,
         "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 12,
-        "frontend/src/components/TreeCreationWizard.css": 2,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "13.5px",
-      "count": 21,
+      "count": 12,
       "files": {
-        "frontend/src/components/AccountScreens.css": 2,
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 1,
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/MomentSheet.css": 2,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 1,
-        "frontend/src/components/SettingsPanels.css": 4,
-        "frontend/src/styles/pz.css": 4
+        "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "14px",
-      "count": 56,
+      "count": 45,
       "files": {
-        "frontend/src/components/AccountScreens.css": 3,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/DrawingOptions.css": 1,
         "frontend/src/components/annotations/SizeOptions.css": 1,
@@ -2185,21 +2213,18 @@
         "frontend/src/components/GeoMediaThumbnail.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/LifeTimeline.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MediaViewer.css": 8,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 4,
         "frontend/src/components/ProposalCard.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 4,
-        "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
@@ -2219,39 +2244,34 @@
     },
     {
       "value": "15px",
-      "count": 15,
+      "count": 10,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 1,
-        "frontend/src/components/SettingsPanels.css": 3,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/SettingsPanels.css": 3
       }
     },
     {
       "value": "15.5px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/PersonCard.css": 1
+        "frontend/src/components/FamilyOnboarding.css": 1
       }
     },
     {
       "value": "16px",
-      "count": 16,
+      "count": 12,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/TextInputOverlay.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/MediaViewer.css": 2,
-        "frontend/src/components/PersonCard.css": 3,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 2
@@ -2270,9 +2290,8 @@
     },
     {
       "value": "18px",
-      "count": 7,
+      "count": 6,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
@@ -2283,49 +2302,29 @@
     },
     {
       "value": "19px",
-      "count": 7,
+      "count": 5,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 3
       }
     },
     {
       "value": "20px",
-      "count": 8,
+      "count": 4,
       "files": {
-        "frontend/src/components/AccountScreens.css": 3,
         "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/ImmichAssetPicker.css": 2,
-        "frontend/src/components/PersonCard.css": 1
-      }
-    },
-    {
-      "value": "21px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
+        "frontend/src/components/ImmichAssetPicker.css": 2
       }
     },
     {
       "value": "22px",
-      "count": 8,
+      "count": 7,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/SettingsPanels.css": 3
-      }
-    },
-    {
-      "value": "24px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/PersonCard.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2333,6 +2332,13 @@
       "count": 1,
       "files": {
         "frontend/src/components/ErrorBoundary.jsx": 1
+      }
+    },
+    {
+      "value": "24px",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2346,21 +2352,17 @@
     },
     {
       "value": "28px",
-      "count": 4,
+      "count": 2,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/annotations/StickerPicker.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
       "value": "30px",
-      "count": 3,
+      "count": 1,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2383,12 +2385,11 @@
     },
     {
       "value": "2px",
-      "count": 6,
+      "count": 5,
       "files": {
         "frontend/src/components/annotations/SizeOptions.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2
       }
     },
@@ -2403,29 +2404,19 @@
     },
     {
       "value": "4px",
-      "count": 7,
+      "count": 3,
       "files": {
-        "frontend/src/components/LifeTimeline.css": 3,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/PortraitCropModal.css": 1
       }
     },
     {
-      "value": "5px",
-      "count": 1,
-      "files": {
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
       "value": "6px",
-      "count": 8,
+      "count": 7,
       "files": {
         "frontend/src/components/ErrorBoundary.jsx": 3,
         "frontend/src/components/FirstPortraitButton.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/PortraitCropModal.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/Skeleton.css": 1
@@ -2454,20 +2445,17 @@
     },
     {
       "value": "10px",
-      "count": 18,
+      "count": 14,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/StickerPicker.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaViewer.css": 5,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -2479,9 +2467,8 @@
     },
     {
       "value": "12px",
-      "count": 10,
+      "count": 9,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
@@ -2501,9 +2488,8 @@
     },
     {
       "value": "16px",
-      "count": 5,
+      "count": 4,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/SettingsPanels.css": 2
@@ -2511,10 +2497,9 @@
     },
     {
       "value": "18px",
-      "count": 3,
+      "count": 2,
       "files": {
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/PortraitCropModal.css": 1
       }
     },
@@ -2536,10 +2521,9 @@
     },
     {
       "value": "24%",
-      "count": 3,
+      "count": 2,
       "files": {
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1
       }
     },
@@ -2552,40 +2536,16 @@
     },
     {
       "value": "26px",
-      "count": 8,
+      "count": 4,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
-        "frontend/src/components/PersonCard.css": 2,
-        "frontend/src/components/SearchSourcesPanel.css": 2,
-        "frontend/src/styles/pz.css": 2
-      }
-    },
-    {
-      "value": "34px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/PersonCard.css": 1
-      }
-    },
-    {
-      "value": "38%",
-      "count": 1,
-      "files": {
-        "frontend/src/components/PersonCard.css": 1
-      }
-    },
-    {
-      "value": "40px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/PersonCard.css": 2
+        "frontend/src/components/SearchSourcesPanel.css": 2
       }
     },
     {
       "value": "50%",
-      "count": 46,
+      "count": 36,
       "files": {
-        "frontend/src/components/AccountScreens.css": 3,
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/SizeOptions.css": 2,
         "frontend/src/components/annotations/TextOptions.css": 1,
@@ -2593,13 +2553,11 @@
         "frontend/src/components/EditModeOverlay.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 4,
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 5,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 3,
-        "frontend/src/components/PersonCard.css": 4,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 1,
@@ -2608,13 +2566,12 @@
         "frontend/src/components/SettingsPanels.css": 2,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/VideoThumb.css": 1,
-        "frontend/src/components/ZoomControl.css": 2,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/ZoomControl.css": 2
       }
     },
     {
       "value": "999px",
-      "count": 52,
+      "count": 38,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/DrawingOptions.css": 1,
@@ -2624,21 +2581,18 @@
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 3,
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MediaPeople.css": 3,
         "frontend/src/components/MediaViewer.css": 3,
         "frontend/src/components/MomentSheet.css": 2,
         "frontend/src/components/navbar/ContextualNavbar.css": 4,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 8,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
         "frontend/src/components/SettingsPanels.css": 7,
         "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/components/ZoomControl.css": 1,
-        "frontend/src/styles/pz.css": 5
+        "frontend/src/components/ZoomControl.css": 1
       }
     }
   ],
@@ -2688,20 +2642,18 @@
     },
     {
       "value": "-6px",
-      "count": 10,
+      "count": 7,
       "files": {
         "frontend/src/App.css": 1,
         "frontend/src/components/AddPersonPanel.css": 4,
         "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 3
+        "frontend/src/components/navbar/ContextualNavbar.css": 1
       }
     },
     {
       "value": "-4px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
@@ -2714,77 +2666,59 @@
     },
     {
       "value": "-2px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MomentSheet.css": 1
       }
     },
     {
-      "value": "-1px",
-      "count": 1,
-      "files": {
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
       "value": "1px",
-      "count": 11,
+      "count": 5,
       "files": {
         "frontend/src/components/DraftRestoreBanner.css": 1,
-        "frontend/src/components/LifeTimeline.css": 1,
-        "frontend/src/components/PersonCard.css": 3,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 1,
-        "frontend/src/components/SettingsPanels.css": 2,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "2px",
-      "count": 48,
+      "count": 35,
       "files": {
-        "frontend/src/components/AccountScreens.css": 2,
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/TextOptions.css": 2,
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 3,
-        "frontend/src/components/LifeTimeline.css": 4,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 6,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 3,
         "frontend/src/components/SearchSourcesPanel.css": 6,
         "frontend/src/components/SettingsPanels.css": 8,
         "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/components/VideoThumb.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/VideoThumb.css": 1
       }
     },
     {
       "value": "3px",
-      "count": 14,
+      "count": 12,
       "files": {
         "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MediaPeople.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 3,
         "frontend/src/components/SearchSourcesPanel.css": 3,
-        "frontend/src/components/SettingsPanels.css": 2,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
       "value": "4px",
-      "count": 85,
+      "count": 67,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AccountScreens.css": 5,
         "frontend/src/components/AddPersonPanel.css": 3,
         "frontend/src/components/annotations/AnnotationToolbar.css": 2,
         "frontend/src/components/annotations/StickerPicker.css": 1,
@@ -2794,43 +2728,37 @@
         "frontend/src/components/FamilyOnboarding.css": 3,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 2,
-        "frontend/src/components/LifeTimeline.css": 3,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MediaPeople.css": 7,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 2,
-        "frontend/src/components/PersonCard.css": 7,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProposalCard.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 4,
         "frontend/src/components/SettingsPanels.css": 19,
         "frontend/src/components/Skeleton.css": 2,
-        "frontend/src/components/TreeCreationWizard.css": 2,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "5px",
-      "count": 20,
+      "count": 16,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/EditModeOverlay.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
-        "frontend/src/components/SettingsPanels.css": 4,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "6px",
-      "count": 105,
+      "count": 80,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 8,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/DrawingOptions.css": 3,
@@ -2843,51 +2771,38 @@
         "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/ImmichFacePanel.css": 2,
-        "frontend/src/components/LifeTimeline.css": 5,
         "frontend/src/components/MediaManagerPanel.css": 9,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 2,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 2,
-        "frontend/src/components/PersonCard.css": 16,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 3,
         "frontend/src/components/search/ExpandableSearch.css": 1,
         "frontend/src/components/search/SearchResultsDropdown.css": 3,
         "frontend/src/components/SearchSourcesPanel.css": 3,
         "frontend/src/components/SettingsPanels.css": 14,
-        "frontend/src/components/TreeCreationWizard.css": 2,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/TreeCreationWizard.css": 2
       }
     },
     {
       "value": "7px",
-      "count": 15,
+      "count": 13,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 5,
         "frontend/src/components/ImmichFacePanel.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/components/Skeleton.css": 1,
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
-      "value": "0.45em",
-      "count": 1,
-      "files": {
-        "frontend/src/components/PersonCard.css": 1
+        "frontend/src/components/Skeleton.css": 1
       }
     },
     {
       "value": "8px",
-      "count": 123,
+      "count": 93,
       "files": {
-        "frontend/src/components/AccountScreens.css": 5,
         "frontend/src/components/AddPersonPanel.css": 3,
         "frontend/src/components/annotations/AnnotationToolbar.css": 2,
         "frontend/src/components/annotations/SizeOptions.css": 1,
@@ -2898,13 +2813,11 @@
         "frontend/src/components/Galaxy.css": 2,
         "frontend/src/components/ImmichAssetPicker.css": 6,
         "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/LifeTimeline.css": 3,
         "frontend/src/components/MediaPeople.css": 6,
         "frontend/src/components/MediaViewer.css": 9,
         "frontend/src/components/MomentSheet.css": 6,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 4,
-        "frontend/src/components/PersonCard.css": 15,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/PortraitCropModal.css": 1,
         "frontend/src/components/ProposalCard.css": 3,
@@ -2913,8 +2826,7 @@
         "frontend/src/components/SearchSourcesPanel.css": 4,
         "frontend/src/components/SettingsPanels.css": 28,
         "frontend/src/components/Skeleton.css": 1,
-        "frontend/src/components/ZoomControl.css": 1,
-        "frontend/src/styles/pz.css": 7
+        "frontend/src/components/ZoomControl.css": 1
       }
     },
     {
@@ -2926,21 +2838,19 @@
     },
     {
       "value": "9px",
-      "count": 7,
+      "count": 6,
       "files": {
         "frontend/src/components/ImmichAssetPicker.css": 2,
         "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 2,
         "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
       "value": "10px",
-      "count": 90,
+      "count": 67,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AccountScreens.css": 7,
         "frontend/src/components/AddPersonPanel.css": 4,
         "frontend/src/components/annotations/TextInputOverlay.css": 1,
         "frontend/src/components/ContributionSessionModal.css": 1,
@@ -2950,40 +2860,34 @@
         "frontend/src/components/Galaxy.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 4,
         "frontend/src/components/ImmichFacePanel.css": 3,
-        "frontend/src/components/LifeTimeline.css": 4,
         "frontend/src/components/MediaManagerPanel.css": 3,
         "frontend/src/components/MediaViewer.css": 8,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/AvatarMenu.css": 1,
         "frontend/src/components/navbar/NavMenu.css": 5,
-        "frontend/src/components/PersonCard.css": 10,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 7,
         "frontend/src/components/SettingsPanels.css": 14,
-        "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/TreeCreationWizard.css": 1
       }
     },
     {
       "value": "11px",
-      "count": 10,
+      "count": 6,
       "files": {
-        "frontend/src/components/LifeTimeline.css": 1,
         "frontend/src/components/MomentSheet.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 1,
-        "frontend/src/components/SettingsPanels.css": 4,
-        "frontend/src/styles/pz.css": 3
+        "frontend/src/components/SettingsPanels.css": 4
       }
     },
     {
       "value": "12px",
-      "count": 120,
+      "count": 91,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AccountScreens.css": 8,
         "frontend/src/components/AddPersonPanel.css": 4,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/annotations/DrawingOptions.css": 1,
@@ -2993,14 +2897,12 @@
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
         "frontend/src/components/ImmichFacePanel.css": 6,
-        "frontend/src/components/LifeTimeline.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 4,
         "frontend/src/components/MediaPeople.css": 2,
         "frontend/src/components/MediaViewer.css": 10,
         "frontend/src/components/MomentSheet.css": 3,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
         "frontend/src/components/navbar/NavMenu.css": 3,
-        "frontend/src/components/PersonCard.css": 12,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProposalCard.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
@@ -3010,8 +2912,7 @@
         "frontend/src/components/SettingsPanels.css": 18,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 4,
-        "frontend/src/components/ZoomControl.css": 3,
-        "frontend/src/styles/pz.css": 7
+        "frontend/src/components/ZoomControl.css": 3
       }
     },
     {
@@ -3023,21 +2924,18 @@
     },
     {
       "value": "14px",
-      "count": 69,
+      "count": 52,
       "files": {
         "frontend/src/App.css": 1,
-        "frontend/src/components/AccountScreens.css": 6,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
         "frontend/src/components/FamilyOnboarding.css": 4,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
         "frontend/src/components/ImmichFacePanel.css": 4,
-        "frontend/src/components/LifeTimeline.css": 2,
         "frontend/src/components/MediaManagerPanel.css": 2,
         "frontend/src/components/MomentSheet.css": 2,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
-        "frontend/src/components/PersonCard.css": 3,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/PortraitCropModal.css": 2,
         "frontend/src/components/ProposalCard.css": 1,
@@ -3047,15 +2945,13 @@
         "frontend/src/components/SettingsPanels.css": 14,
         "frontend/src/components/Skeleton.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 2,
-        "frontend/src/components/ZoomControl.css": 1,
-        "frontend/src/styles/pz.css": 6
+        "frontend/src/components/ZoomControl.css": 1
       }
     },
     {
       "value": "16px",
-      "count": 50,
+      "count": 40,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/ContributionSessionModal.css": 1,
         "frontend/src/components/DraftRestoreBanner.css": 1,
@@ -3067,12 +2963,10 @@
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/PersonCard.css": 5,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/ProvisionalNotice.css": 1,
         "frontend/src/components/search/ExpandableSearch.css": 1,
-        "frontend/src/components/SettingsPanels.css": 19,
-        "frontend/src/styles/pz.css": 4
+        "frontend/src/components/SettingsPanels.css": 19
       }
     },
     {
@@ -3084,9 +2978,8 @@
     },
     {
       "value": "18px",
-      "count": 29,
+      "count": 26,
       "files": {
-        "frontend/src/components/AccountScreens.css": 2,
         "frontend/src/components/AddPersonPanel.css": 2,
         "frontend/src/components/DraftRestoreBanner.css": 2,
         "frontend/src/components/EditModeOverlay.css": 1,
@@ -3095,7 +2988,6 @@
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaViewer.css": 1,
         "frontend/src/components/navbar/ContextualNavbar.css": 2,
-        "frontend/src/components/PersonCard.css": 1,
         "frontend/src/components/PhotoStartPanel.css": 2,
         "frontend/src/components/ProvisionalNotice.css": 2,
         "frontend/src/components/search/SearchResultsDropdown.css": 1,
@@ -3105,30 +2997,20 @@
       }
     },
     {
-      "value": "19px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
-      }
-    },
-    {
       "value": "20px",
-      "count": 30,
+      "count": 22,
       "files": {
-        "frontend/src/components/AccountScreens.css": 1,
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/annotations/AnnotationToolbar.css": 1,
         "frontend/src/components/FamilyOnboarding.css": 2,
         "frontend/src/components/Galaxy.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 7,
         "frontend/src/components/navbar/ContextualNavbar.css": 3,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/search/ExpandableSearch.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
         "frontend/src/components/TreeCreationWizard.css": 1,
-        "frontend/src/components/ZoomControl.css": 2,
-        "frontend/src/styles/pz.css": 5
+        "frontend/src/components/ZoomControl.css": 2
       }
     },
     {
@@ -3140,17 +3022,15 @@
     },
     {
       "value": "22px",
-      "count": 16,
+      "count": 12,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 4,
         "frontend/src/components/MediaViewer.css": 3,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/PhotoStartPanel.css": 1,
         "frontend/src/components/SearchSourcesPanel.css": 1,
         "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/components/Skeleton.css": 1,
-        "frontend/src/styles/pz.css": 2
+        "frontend/src/components/Skeleton.css": 1
       }
     },
     {
@@ -3162,14 +3042,12 @@
     },
     {
       "value": "24px",
-      "count": 11,
+      "count": 8,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 3,
         "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/PersonCard.css": 2,
         "frontend/src/components/SearchSourcesPanel.css": 3,
-        "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -3181,26 +3059,9 @@
     },
     {
       "value": "28px",
-      "count": 8,
+      "count": 7,
       "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 7,
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
-      "value": "30px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1,
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
-      "value": "32px",
-      "count": 2,
-      "files": {
-        "frontend/src/components/FamilyOnboarding.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/ImmichAssetPicker.css": 7
       }
     },
     {
@@ -3211,13 +3072,18 @@
       }
     },
     {
+      "value": "32px",
+      "count": 1,
+      "files": {
+        "frontend/src/components/FamilyOnboarding.css": 1
+      }
+    },
+    {
       "value": "36px",
-      "count": 5,
+      "count": 2,
       "files": {
         "frontend/src/components/AddPersonPanel.css": 1,
-        "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/PersonCard.css": 2,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/MediaViewer.css": 1
       }
     },
     {
@@ -3232,13 +3098,6 @@
       "count": 1,
       "files": {
         "frontend/src/components/MediaViewer.css": 1
-      }
-    },
-    {
-      "value": "40px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/PersonCard.css": 1
       }
     },
     {
@@ -3288,25 +3147,10 @@
       }
     },
     {
-      "value": "50px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
-      }
-    },
-    {
-      "value": "51px",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
-      }
-    },
-    {
       "value": "54px",
-      "count": 2,
+      "count": 1,
       "files": {
-        "frontend/src/components/ImmichAssetPicker.css": 1,
-        "frontend/src/components/LifeTimeline.css": 1
+        "frontend/src/components/ImmichAssetPicker.css": 1
       }
     },
     {
@@ -3401,32 +3245,13 @@
   "shadows": [
     {
       "value": "0 0 0 3px var(--pz-a100)",
-      "count": 9,
+      "count": 6,
       "files": {
         "frontend/src/components/FamilyOnboarding.css": 1,
         "frontend/src/components/ImmichAssetPicker.css": 1,
         "frontend/src/components/MediaManagerPanel.css": 1,
         "frontend/src/components/MediaPeople.css": 1,
-        "frontend/src/components/PersonCard.css": 2,
-        "frontend/src/components/SettingsPanels.css": 2,
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
-      "count": 3,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1,
-        "frontend/src/components/MomentSheet.css": 1,
-        "frontend/src/components/search/SearchResultsDropdown.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "count": 3,
-      "files": {
-        "frontend/src/components/ImmichFacePanel.css": 1,
-        "frontend/src/components/PersonCard.css": 2
+        "frontend/src/components/SettingsPanels.css": 2
       }
     },
     {
@@ -3448,12 +3273,11 @@
       }
     },
     {
-      "value": "inset 0 0 0 1px var(--pz-line)",
-      "count": 3,
+      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
+      "count": 2,
       "files": {
-        "frontend/src/components/PersonCard.css": 1,
-        "frontend/src/components/SettingsPanels.css": 1,
-        "frontend/src/styles/pz.css": 1
+        "frontend/src/components/MomentSheet.css": 1,
+        "frontend/src/components/search/SearchResultsDropdown.css": 1
       }
     },
     {
@@ -3495,14 +3319,6 @@
       }
     },
     {
-      "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/MediaViewer.css": 1,
-        "frontend/src/components/PersonCard.css": 1
-      }
-    },
-    {
       "value": "0 8px 20px rgba(42, 38, 34, 0.2), 0 2px 6px rgba(42, 38, 34, 0.1)",
       "count": 2,
       "files": {
@@ -3517,28 +3333,6 @@
       }
     },
     {
-      "value": "inset 0 0 0 1px var(--pz-a300)",
-      "count": 2,
-      "files": {
-        "frontend/src/components/SearchSourcesPanel.css": 1,
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px #cfe3cb",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
-      "value": "0 0 0 1px #ecd29a",
-      "count": 1,
-      "files": {
-        "frontend/src/components/SettingsPanels.css": 1
-      }
-    },
-    {
       "value": "0 0 0 1px #efcdbf",
       "count": 1,
       "files": {
@@ -3546,10 +3340,10 @@
       }
     },
     {
-      "value": "0 0 0 1px #f1c9c4",
+      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
       "count": 1,
       "files": {
-        "frontend/src/components/SettingsPanels.css": 1
+        "frontend/src/components/ImmichFacePanel.css": 1
       }
     },
     {
@@ -3574,6 +3368,13 @@
       }
     },
     {
+      "value": "0 0 0 1px var(--pz-danger-border)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SettingsPanels.css": 1
+      }
+    },
+    {
       "value": "0 0 0 1px var(--pz-line), var(--pz-shadow)",
       "count": 1,
       "files": {
@@ -3581,10 +3382,17 @@
       }
     },
     {
-      "value": "0 0 0 2px var(--pz-a300)",
+      "value": "0 0 0 1px var(--pz-success-border-soft)",
       "count": 1,
       "files": {
-        "frontend/src/components/PersonCard.css": 1
+        "frontend/src/components/SettingsPanels.css": 1
+      }
+    },
+    {
+      "value": "0 0 0 1px var(--pz-warning-border)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -3644,13 +3452,6 @@
       }
     },
     {
-      "value": "0 1px 2px rgba(42, 38, 34, .08)",
-      "count": 1,
-      "files": {
-        "frontend/src/styles/pz.css": 1
-      }
-    },
-    {
       "value": "0 1px 2px rgba(42, 38, 34, 0.05), 0 10px 30px rgba(42, 38, 34, 0.12)",
       "count": 1,
       "files": {
@@ -3707,6 +3508,13 @@
       }
     },
     {
+      "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/MediaViewer.css": 1
+      }
+    },
+    {
       "value": "0 4px 16px rgba(42, 38, 34, 0.2)",
       "count": 1,
       "files": {
@@ -3735,24 +3543,24 @@
       }
     },
     {
-      "value": "inset 0 0 0 1.5px var(--pz-a500)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
-      }
-    },
-    {
-      "value": "inset 0 0 0 1.5px var(--pz-line)",
-      "count": 1,
-      "files": {
-        "frontend/src/components/LifeTimeline.css": 1
-      }
-    },
-    {
       "value": "inset 0 0 0 1px var(--pz-a100)",
       "count": 1,
       "files": {
         "frontend/src/components/PhotoStartPanel.css": 1
+      }
+    },
+    {
+      "value": "inset 0 0 0 1px var(--pz-a300)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SearchSourcesPanel.css": 1
+      }
+    },
+    {
+      "value": "inset 0 0 0 1px var(--pz-line)",
+      "count": 1,
+      "files": {
+        "frontend/src/components/SettingsPanels.css": 1
       }
     },
     {
@@ -3766,30 +3574,21 @@
   "perFile": [
     {
       "file": "frontend/src/components/SettingsPanels.css",
-      "color": 15,
+      "color": 7,
       "fontSize": 48,
       "radius": 18,
       "spacing": 165,
       "shadow": 8,
-      "total": 254
-    },
-    {
-      "file": "frontend/src/components/PersonCard.css",
-      "color": 6,
-      "fontSize": 32,
-      "radius": 25,
-      "spacing": 95,
-      "shadow": 7,
-      "total": 165
+      "total": 246
     },
     {
       "file": "frontend/src/components/MediaViewer.css",
-      "color": 50,
+      "color": 41,
       "fontSize": 22,
       "radius": 18,
       "spacing": 47,
       "shadow": 5,
-      "total": 142
+      "total": 133
     },
     {
       "file": "frontend/src/components/ImmichAssetPicker.css",
@@ -3799,15 +3598,6 @@
       "spacing": 79,
       "shadow": 4,
       "total": 100
-    },
-    {
-      "file": "frontend/src/styles/pz.css",
-      "color": 7,
-      "fontSize": 20,
-      "radius": 11,
-      "spacing": 56,
-      "shadow": 4,
-      "total": 98
     },
     {
       "file": "frontend/src/components/galaxy/renderers.js",
@@ -3829,12 +3619,12 @@
     },
     {
       "file": "frontend/src/components/SearchSourcesPanel.css",
-      "color": 2,
+      "color": 0,
       "fontSize": 17,
       "radius": 3,
       "spacing": 45,
       "shadow": 1,
-      "total": 68
+      "total": 66
     },
     {
       "file": "frontend/src/components/AddPersonPanel.css",
@@ -3844,15 +3634,6 @@
       "spacing": 46,
       "shadow": 1,
       "total": 64
-    },
-    {
-      "file": "frontend/src/components/AccountScreens.css",
-      "color": 0,
-      "fontSize": 15,
-      "radius": 6,
-      "spacing": 38,
-      "shadow": 0,
-      "total": 59
     },
     {
       "file": "frontend/src/components/Galaxy.css",
@@ -3871,15 +3652,6 @@
       "spacing": 26,
       "shadow": 4,
       "total": 52
-    },
-    {
-      "file": "frontend/src/components/LifeTimeline.css",
-      "color": 1,
-      "fontSize": 9,
-      "radius": 5,
-      "spacing": 32,
-      "shadow": 3,
-      "total": 50
     },
     {
       "file": "frontend/src/components/MomentSheet.css",
@@ -4006,15 +3778,6 @@
       "spacing": 14,
       "shadow": 0,
       "total": 20
-    },
-    {
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "color": 17,
-      "fontSize": 2,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 19
     },
     {
       "file": "frontend/src/components/ProvisionalNotice.css",
@@ -4161,6 +3924,15 @@
       "total": 5
     },
     {
+      "file": "frontend/src/components/GeoMediaThumbnail.css",
+      "color": 2,
+      "fontSize": 2,
+      "radius": 0,
+      "spacing": 0,
+      "shadow": 0,
+      "total": 4
+    },
+    {
       "file": "frontend/src/components/ProviderButton.jsx",
       "color": 4,
       "fontSize": 0,
@@ -4236,15 +4008,6 @@
       "file": "frontend/src/components/Galaxy.jsx",
       "color": 0,
       "fontSize": 1,
-      "radius": 0,
-      "spacing": 0,
-      "shadow": 0,
-      "total": 1
-    },
-    {
-      "file": "frontend/src/components/NoPhotoPortrait.css",
-      "color": 1,
-      "fontSize": 0,
       "radius": 0,
       "spacing": 0,
       "shadow": 0,
@@ -4349,419 +4112,6 @@
       "value": "#2a2622",
       "file": "frontend/src/App.css",
       "line": 69
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 3
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 4
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 10
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 10
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 12
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 16
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 18
-    },
-    {
-      "kind": "radius",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 26
-    },
-    {
-      "kind": "fontSize",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 27
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 29
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 31
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 31
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 34
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 36
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 36
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 36
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 39
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 40
-    },
-    {
-      "kind": "fontSize",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 40
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 41
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 45
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 45
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 45
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 45
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 51
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 51
-    },
-    {
-      "kind": "fontSize",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 52
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 55
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 55
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 55
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 56
-    },
-    {
-      "kind": "fontSize",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 56
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 58
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 59
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 61
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 61
-    },
-    {
-      "kind": "radius",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 61
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 64
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 64
-    },
-    {
-      "kind": "fontSize",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 66
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 68
-    },
-    {
-      "kind": "fontSize",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 71
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 78
-    },
-    {
-      "kind": "radius",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 79
-    },
-    {
-      "kind": "fontSize",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 79
-    },
-    {
-      "kind": "fontSize",
-      "raw": "30px",
-      "value": "30px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 82
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 86
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/AccountScreens.css",
-      "line": 86
     },
     {
       "kind": "spacing",
@@ -8174,13 +7524,6 @@
     },
     {
       "kind": "color",
-      "raw": "#f8e4db",
-      "value": "#f8e4db",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 9
-    },
-    {
-      "kind": "color",
       "raw": "rgba(42, 38, 34, 0.55)",
       "value": "#2a26228c",
       "file": "frontend/src/components/GeoMediaThumbnail.css",
@@ -8206,104 +7549,6 @@
       "value": "12px",
       "file": "frontend/src/components/GeoMediaThumbnail.css",
       "line": 27
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(80, 118, 95, 0.16)",
-      "value": "#50765f29",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 34
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(55, 102, 143, 0.16)",
-      "value": "#37668f29",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 40
-    },
-    {
-      "kind": "color",
-      "raw": "#edf8ee",
-      "value": "#edf8ee",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 45
-    },
-    {
-      "kind": "color",
-      "raw": "#dbe9dc",
-      "value": "#dbe9dc",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 49
-    },
-    {
-      "kind": "color",
-      "raw": "#edf5fc",
-      "value": "#edf5fc",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 53
-    },
-    {
-      "kind": "color",
-      "raw": "#dbe9f8",
-      "value": "#dbe9f8",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 57
-    },
-    {
-      "kind": "color",
-      "raw": "#3f6d55",
-      "value": "#3f6d55",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 62
-    },
-    {
-      "kind": "color",
-      "raw": "#37668f",
-      "value": "#37668f",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 70
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(63, 109, 85, 0.22)",
-      "value": "#3f6d5538",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 78
-    },
-    {
-      "kind": "color",
-      "raw": "#2f5a46",
-      "value": "#2f5a46",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 82
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.92)",
-      "value": "#ffffffeb",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 83
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(55, 102, 143, 0.24)",
-      "value": "#37668f3d",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 88
-    },
-    {
-      "kind": "color",
-      "raw": "#2f5a7e",
-      "value": "#2f5a7e",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 92
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(255, 255, 255, 0.92)",
-      "value": "#ffffffeb",
-      "file": "frontend/src/components/GeoMediaThumbnail.css",
-      "line": 93
     },
     {
       "kind": "spacing",
@@ -9207,356 +8452,6 @@
       "value": "13px",
       "file": "frontend/src/components/ImmichFacePanel.css",
       "line": 99
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 3
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 3
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 4
-    },
-    {
-      "kind": "spacing",
-      "raw": "30px",
-      "value": "30px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 7
-    },
-    {
-      "kind": "spacing",
-      "raw": "54px",
-      "value": "54px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "-2px",
-      "value": "-2px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 8
-    },
-    {
-      "kind": "spacing",
-      "raw": "51px",
-      "value": "51px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 13
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 13
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 13
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1.5px var(--pz-a500)",
-      "value": "inset 0 0 0 1.5px var(--pz-a500)",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 14
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 16
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 16
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 17
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 18
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 18
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 19
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 19
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 22
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 22
-    },
-    {
-      "kind": "spacing",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 23
-    },
-    {
-      "kind": "spacing",
-      "raw": "50px",
-      "value": "50px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 23
-    },
-    {
-      "kind": "fontSize",
-      "raw": "21px",
-      "value": "21px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 24
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 25
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 25
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1.5px var(--pz-line)",
-      "value": "inset 0 0 0 1.5px var(--pz-line)",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 28
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 31
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 33
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 34
-    },
-    {
-      "kind": "radius",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 37
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 39
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 39
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 41
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 46
-    },
-    {
-      "kind": "radius",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 53
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 60
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 61
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 64
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .06)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .06)",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 64
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 71
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 71
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 72
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 73
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 79
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 80
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 81
-    },
-    {
-      "kind": "radius",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/LifeTimeline.css",
-      "line": 86
     },
     {
       "kind": "spacing",
@@ -10785,20 +9680,6 @@
     },
     {
       "kind": "color",
-      "raw": "#edf5fc",
-      "value": "#edf5fc",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 308
-    },
-    {
-      "kind": "color",
-      "raw": "#eef7ef",
-      "value": "#eef7ef",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 308
-    },
-    {
-      "kind": "color",
       "raw": "rgba(42, 38, 34, 0.12)",
       "value": "#2a26221f",
       "file": "frontend/src/components/MediaViewer.css",
@@ -10820,31 +9701,10 @@
     },
     {
       "kind": "color",
-      "raw": "#4076aa",
-      "value": "#4076aa",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 327
-    },
-    {
-      "kind": "color",
-      "raw": "#4f7660",
-      "value": "#4f7660",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 334
-    },
-    {
-      "kind": "color",
       "raw": "rgba(255, 255, 255, 0.85)",
       "value": "#ffffffd9",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 335
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(79, 118, 96, 0.2)",
-      "value": "#4f766033",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 340
     },
     {
       "kind": "spacing",
@@ -10952,39 +9812,11 @@
       "line": 372
     },
     {
-      "kind": "color",
-      "raw": "#37668f",
-      "value": "#37668f",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 376
-    },
-    {
       "kind": "fontSize",
       "raw": "14px",
       "value": "14px",
       "file": "frontend/src/components/MediaViewer.css",
       "line": 377
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(55, 102, 143, 0.45)",
-      "value": "#37668f73",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 380
-    },
-    {
-      "kind": "color",
-      "raw": "#2f5a7e",
-      "value": "#2f5a7e",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 384
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(47, 90, 126, 0.65)",
-      "value": "#2f5a7ea6",
-      "file": "frontend/src/components/MediaViewer.css",
-      "line": 385
     },
     {
       "kind": "spacing",
@@ -12240,1168 +11072,6 @@
       "line": 154
     },
     {
-      "kind": "color",
-      "raw": "#D6CEC3",
-      "value": "#d6cec3",
-      "file": "frontend/src/components/NoPhotoPortrait.css",
-      "line": 3
-    },
-    {
-      "kind": "spacing",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 9
-    },
-    {
-      "kind": "spacing",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 10
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 16
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 17
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 29
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 29
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "36px",
-      "value": "36px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 33
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 34
-    },
-    {
-      "kind": "radius",
-      "raw": "24%",
-      "value": "24%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 36
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 37
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 37
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 51
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 51
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 53
-    },
-    {
-      "kind": "color",
-      "raw": "#fff",
-      "value": "#ffffff",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 53
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .06)",
-      "value": "#2a26220f",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 54
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "value": "0 0 0 1px rgba(42, 38, 34, .06), var(--pz-shadow)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 54
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 63
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 63
-    },
-    {
-      "kind": "fontSize",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 64
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 66
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15.5px",
-      "value": "15.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 69
-    },
-    {
-      "kind": "spacing",
-      "raw": "0.45em",
-      "value": "0.45em",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 70
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 71
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 74
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 75
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 78
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 93
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 93
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 94
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 98
-    },
-    {
-      "kind": "fontSize",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 100
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 108
-    },
-    {
-      "kind": "spacing",
-      "raw": "-6px",
-      "value": "-6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 109
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 109
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 109
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 110
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 111
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 111
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 114
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 115
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 115
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 115
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 119
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 119
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 119
-    },
-    {
-      "kind": "fontSize",
-      "raw": "19px",
-      "value": "19px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 120
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 122
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 122
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 125
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 126
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 131
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 132
-    },
-    {
-      "kind": "radius",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 133
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 134
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 136
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 2px var(--pz-a300)",
-      "value": "0 0 0 2px var(--pz-a300)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 144
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 146
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 146
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 146
-    },
-    {
-      "kind": "fontSize",
-      "raw": "10.5px",
-      "value": "10.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 147
-    },
-    {
-      "kind": "color",
-      "raw": "#fff",
-      "value": "#ffffff",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 147
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .72)",
-      "value": "#2a2622b8",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 148
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, 0)",
-      "value": "#2a262200",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 148
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 153
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 155
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 156
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 156
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 158
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 158
-    },
-    {
-      "kind": "radius",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 163
-    },
-    {
-      "kind": "fontSize",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 163
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 165
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 166
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 167
-    },
-    {
-      "kind": "radius",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 168
-    },
-    {
-      "kind": "spacing",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 171
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 172
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 175
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 176
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 179
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 180
-    },
-    {
-      "kind": "fontSize",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 186
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 189
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 189
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 190
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 191
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 193
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 198
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 198
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 200
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 201
-    },
-    {
-      "kind": "fontSize",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 204
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 206
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 208
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 210
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 210
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 211
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 212
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 218
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 220
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 222
-    },
-    {
-      "kind": "spacing",
-      "raw": "40px",
-      "value": "40px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 222
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 222
-    },
-    {
-      "kind": "spacing",
-      "raw": "36px",
-      "value": "36px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 222
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 223
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 224
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 224
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 227
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 228
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 228
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 229
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 229
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 229
-    },
-    {
-      "kind": "radius",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 229
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 233
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 233
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 242
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 242
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "value": "0 40px 0 var(--pz-surface), var(--pz-shadow-lg)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 244
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 254
-    },
-    {
-      "kind": "radius",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 254
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 255
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 255
-    },
-    {
-      "kind": "fontSize",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 257
-    },
-    {
-      "kind": "radius",
-      "raw": "34px",
-      "value": "34px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 263
-    },
-    {
-      "kind": "radius",
-      "raw": "38%",
-      "value": "38%",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 264
-    },
-    {
-      "kind": "radius",
-      "raw": "18px",
-      "value": "18px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 265
-    },
-    {
-      "kind": "radius",
-      "raw": "40px",
-      "value": "40px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 266
-    },
-    {
-      "kind": "radius",
-      "raw": "40px",
-      "value": "40px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 266
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 279
-    },
-    {
-      "kind": "spacing",
-      "raw": "-4px",
-      "value": "-4px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 279
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 279
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 281
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 281
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 282
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 285
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 285
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 286
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 286
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 286
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 291
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 292
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 292
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 292
-    },
-    {
-      "kind": "spacing",
-      "raw": "9px",
-      "value": "9px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 292
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 293
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 293
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 293
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 297
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 298
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 301
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 305
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 305
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 305
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1px var(--pz-line)",
-      "value": "inset 0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 306
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/components/PersonCard.css",
-      "line": 306
-    },
-    {
       "kind": "spacing",
       "raw": "22px",
       "value": "22px",
@@ -14627,20 +12297,6 @@
       "line": 62
     },
     {
-      "kind": "color",
-      "raw": "#e0b25a",
-      "value": "#e0b25a",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 62
-    },
-    {
-      "kind": "color",
-      "raw": "#7fae74",
-      "value": "#7fae74",
-      "file": "frontend/src/components/SearchSourcesPanel.css",
-      "line": 63
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
@@ -14994,13 +12650,6 @@
       "kind": "spacing",
       "raw": "16px",
       "value": "16px",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 52
-    },
-    {
-      "kind": "color",
-      "raw": "#f1c9c4",
-      "value": "#f1c9c4",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 52
     },
@@ -15894,20 +13543,6 @@
       "line": 211
     },
     {
-      "kind": "color",
-      "raw": "#b9d8b2",
-      "value": "#b9d8b2",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 212
-    },
-    {
-      "kind": "color",
-      "raw": "#f1c9c4",
-      "value": "#f1c9c4",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 213
-    },
-    {
       "kind": "spacing",
       "raw": "8px",
       "value": "8px",
@@ -15964,16 +13599,9 @@
       "line": 217
     },
     {
-      "kind": "color",
-      "raw": "#cfe3cb",
-      "value": "#cfe3cb",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 218
-    },
-    {
       "kind": "shadow",
-      "raw": "0 0 0 1px #cfe3cb",
-      "value": "0 0 0 1px #cfe3cb",
+      "raw": "0 0 0 1px var(--pz-success-border-soft)",
+      "value": "0 0 0 1px var(--pz-success-border-soft)",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 218
     },
@@ -15992,44 +13620,16 @@
       "line": 219
     },
     {
-      "kind": "color",
-      "raw": "#f1c9c4",
-      "value": "#f1c9c4",
+      "kind": "shadow",
+      "raw": "0 0 0 1px var(--pz-danger-border)",
+      "value": "0 0 0 1px var(--pz-danger-border)",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 220
     },
     {
       "kind": "shadow",
-      "raw": "0 0 0 1px #f1c9c4",
-      "value": "0 0 0 1px #f1c9c4",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 220
-    },
-    {
-      "kind": "color",
-      "raw": "#fff1d6",
-      "value": "#fff1d6",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 221
-    },
-    {
-      "kind": "color",
-      "raw": "#7a5600",
-      "value": "#7a5600",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 221
-    },
-    {
-      "kind": "color",
-      "raw": "#ecd29a",
-      "value": "#ecd29a",
-      "file": "frontend/src/components/SettingsPanels.css",
-      "line": 221
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 1px #ecd29a",
-      "value": "0 0 0 1px #ecd29a",
+      "raw": "0 0 0 1px var(--pz-warning-border)",
+      "value": "0 0 0 1px var(--pz-warning-border)",
       "file": "frontend/src/components/SettingsPanels.css",
       "line": 221
     },
@@ -16948,714 +14548,28 @@
       "raw": "#e5e7eb",
       "value": "#e5e7eb",
       "file": "frontend/src/index.css",
-      "line": 7
+      "line": 8
     },
     {
       "kind": "color",
       "raw": "#9ca3af",
       "value": "#9ca3af",
       "file": "frontend/src/index.css",
-      "line": 15
+      "line": 16
     },
     {
       "kind": "color",
       "raw": "#FBFAF7",
       "value": "#fbfaf7",
       "file": "frontend/src/index.css",
-      "line": 27
+      "line": 28
     },
     {
       "kind": "color",
       "raw": "#2A2622",
       "value": "#2a2622",
       "file": "frontend/src/index.css",
-      "line": 28
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 45
-    },
-    {
-      "kind": "fontSize",
-      "raw": "30px",
-      "value": "30px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 46
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 48
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 49
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 54
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 55
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 55
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 56
-    },
-    {
-      "kind": "color",
-      "raw": "#fff",
-      "value": "#ffffff",
-      "file": "frontend/src/styles/pz.css",
-      "line": 63
-    },
-    {
-      "kind": "color",
-      "raw": "#fff",
-      "value": "#ffffff",
-      "file": "frontend/src/styles/pz.css",
-      "line": 64
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1px var(--pz-line)",
-      "value": "inset 0 0 0 1px var(--pz-line)",
-      "file": "frontend/src/styles/pz.css",
-      "line": 65
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 67
-    },
-    {
-      "kind": "color",
-      "raw": "#fff",
-      "value": "#ffffff",
-      "file": "frontend/src/styles/pz.css",
-      "line": 68
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 69
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 70
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 70
-    },
-    {
-      "kind": "color",
-      "raw": "#3d3731",
-      "value": "#3d3731",
-      "file": "frontend/src/styles/pz.css",
-      "line": 74
-    },
-    {
-      "kind": "shadow",
-      "raw": "inset 0 0 0 1px var(--pz-a300)",
-      "value": "inset 0 0 0 1px var(--pz-a300)",
-      "file": "frontend/src/styles/pz.css",
-      "line": 76
-    },
-    {
-      "kind": "color",
-      "raw": "#93201a",
-      "value": "#93201a",
-      "file": "frontend/src/styles/pz.css",
-      "line": 79
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 82
-    },
-    {
-      "kind": "spacing",
-      "raw": "7px",
-      "value": "7px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 87
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13px",
-      "value": "13px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 88
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 90
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 90
-    },
-    {
-      "kind": "fontSize",
-      "raw": "15px",
-      "value": "15px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 91
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 97
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 99
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 0 0 3px var(--pz-a100)",
-      "value": "0 0 0 3px var(--pz-a100)",
-      "file": "frontend/src/styles/pz.css",
-      "line": 102
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 104
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 108
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 108
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 108
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 109
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 112
-    },
-    {
-      "kind": "spacing",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 112
-    },
-    {
-      "kind": "spacing",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 112
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 113
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 115
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 121
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 121
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 121
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 121
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 122
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/styles/pz.css",
-      "line": 125
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 126
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 126
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 130
-    },
-    {
-      "kind": "spacing",
-      "raw": "4px",
-      "value": "4px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 130
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 130
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 132
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 132
-    },
-    {
-      "kind": "fontSize",
-      "raw": "13.5px",
-      "value": "13.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 133
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .08)",
-      "value": "#2a262214",
-      "file": "frontend/src/styles/pz.css",
-      "line": 135
-    },
-    {
-      "kind": "shadow",
-      "raw": "0 1px 2px rgba(42, 38, 34, .08)",
-      "value": "0 1px 2px rgba(42, 38, 34, .08)",
-      "file": "frontend/src/styles/pz.css",
-      "line": 135
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 139
-    },
-    {
-      "kind": "color",
-      "raw": "rgba(42, 38, 34, .32)",
-      "value": "#2a262252",
-      "file": "frontend/src/styles/pz.css",
-      "line": 140
-    },
-    {
-      "kind": "spacing",
-      "raw": "28px",
-      "value": "28px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 146
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 146
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 152
-    },
-    {
-      "kind": "spacing",
-      "raw": "36px",
-      "value": "36px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 152
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 153
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 153
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 154
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 160
-    },
-    {
-      "kind": "radius",
-      "raw": "26px",
-      "value": "26px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 160
-    },
-    {
-      "kind": "spacing",
-      "raw": "32px",
-      "value": "32px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 167
-    },
-    {
-      "kind": "spacing",
-      "raw": "16px",
-      "value": "16px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 167
-    },
-    {
-      "kind": "spacing",
-      "raw": "22px",
-      "value": "22px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 170
-    },
-    {
-      "kind": "spacing",
-      "raw": "30px",
-      "value": "30px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 172
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 172
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 173
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 173
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 174
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 174
-    },
-    {
-      "kind": "spacing",
-      "raw": "24px",
-      "value": "24px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 175
-    },
-    {
-      "kind": "spacing",
-      "raw": "20px",
-      "value": "20px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 175
-    },
-    {
-      "kind": "spacing",
-      "raw": "6px",
-      "value": "6px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 179
-    },
-    {
-      "kind": "spacing",
-      "raw": "2px",
-      "value": "2px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 180
-    },
-    {
-      "kind": "spacing",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 184
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 184
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 184
-    },
-    {
-      "kind": "radius",
-      "raw": "10px",
-      "value": "10px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 185
-    },
-    {
-      "kind": "fontSize",
-      "raw": "14px",
-      "value": "14px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 186
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 214
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 215
-    },
-    {
-      "kind": "radius",
-      "raw": "50%",
-      "value": "50%",
-      "file": "frontend/src/styles/pz.css",
-      "line": 216
-    },
-    {
-      "kind": "spacing",
-      "raw": "-1px",
-      "value": "-1px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 225
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 239
-    },
-    {
-      "kind": "spacing",
-      "raw": "8px",
-      "value": "8px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 241
-    },
-    {
-      "kind": "radius",
-      "raw": "999px",
-      "value": "999px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 241
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12.5px",
-      "value": "12.5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 242
-    },
-    {
-      "kind": "fontSize",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 249
-    },
-    {
-      "kind": "spacing",
-      "raw": "3px",
-      "value": "3px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 266
-    },
-    {
-      "kind": "spacing",
-      "raw": "12px",
-      "value": "12px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 266
-    },
-    {
-      "kind": "spacing",
-      "raw": "1px",
-      "value": "1px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 267
-    },
-    {
-      "kind": "spacing",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 267
-    },
-    {
-      "kind": "radius",
-      "raw": "5px",
-      "value": "5px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 267
-    },
-    {
-      "kind": "fontSize",
-      "raw": "11px",
-      "value": "11px",
-      "file": "frontend/src/styles/pz.css",
-      "line": 267
+      "line": 29
     },
     {
       "kind": "color",

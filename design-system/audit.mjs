@@ -10,6 +10,9 @@ const repo = join(here, '..')
 const src = join(repo, 'frontend/src')
 const args = new Set(process.argv.slice(2))
 const NEAR = 0.03
+const SAME = 0.012
+const HUE = 20
+const GREY = 0.006
 const PAGE_BG = '#fbfaf7'
 
 function walk(dir, out = []) {
@@ -95,6 +98,15 @@ function seen(c) {
 }
 function deltaE(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
+}
+function hueOf(lab) {
+  const chroma = Math.hypot(lab[1], lab[2])
+  return chroma < GREY ? null : (Math.atan2(lab[2], lab[1]) * 180) / Math.PI
+}
+function sameHue(a, b) {
+  const [ha, hb] = [hueOf(a), hueOf(b)]
+  if (ha === null || hb === null) return ha === hb
+  return Math.abs(((ha - hb + 540) % 360) - 180) < HUE
 }
 
 const LENGTH_RE = /(-?\d*\.?\d+)(px|rem|em|%)/g
@@ -331,10 +343,18 @@ const vars = (names) => names.map((n) => `var(${n})`).join(' or ')
 
 function hint(report, kind, value) {
   if (kind === 'color') {
-    const lab = seen(parseColor(value))
-    const near = report.tokens.filter((t) => t.color).map((t) => ({ name: t.name, d: deltaE(seen(parseColor(t.color)), lab) })).sort((a, b) => a.d - b.d)[0]
-    if (!near) return ''
-    return near.d < NEAR ? `use var(${near.name}), the same colour` : `closest token: var(${near.name}) (ΔE ${near.d.toFixed(3)})`
+    const c = parseColor(value)
+    const lab = seen(c)
+    const own = oklab(c)
+    const tokens = report.tokens.filter((t) => t.color).map((t) => {
+      const tc = parseColor(t.color)
+      return { name: t.name, d: deltaE(seen(tc), lab), alpha: tc.a, hue: sameHue(oklab(tc), own) }
+    }).sort((a, b) => a.d - b.d)
+    const same = tokens.find((t) => t.d < SAME && t.hue && Math.abs(t.alpha - c.a) <= 0.05)
+    if (same) return `use var(${same.name}), the same colour`
+    const near = tokens.find((t) => t.hue)
+    if (!near || near.d >= NEAR * 3) return 'no token of this hue yet: propose one (design-system/CONTRIBUTING.md) rather than change the colour'
+    return `closest token of the same hue: var(${near.name}) (ΔE ${near.d.toFixed(3)}), check on screen that nothing changes`
   }
   if (kind === 'fontSize') {
     const steps = scale(report, /^--pz-text-/)
@@ -359,6 +379,8 @@ function hint(report, kind, value) {
     const [px, names] = nearest(steps, toPx(value))
     return `${px === toPx(value) ? 'use' : `${px}px,`} ${vars(names)}`
   }
+  const layers = value.split(/,(?![^(]*\))/).map((l) => l.trim())
+  if (layers.every((l) => /^(inset\s+)?0(px)?\s+0(px)?\s+0(px)?\s+-?\d*\.?\d+px\s/.test(l))) return 'an outline, not a shadow: keep the box-shadow, with a colour token (a --pz-*-border token or var(--pz-line)), or use var(--pz-ring-focus) / var(--pz-ring-selected)'
   return 'no drop shadows (decisions/0004): a border with var(--pz-line), var(--pz-scrim) behind a window, or var(--pz-ring-focus) / var(--pz-ring-selected)'
 }
 

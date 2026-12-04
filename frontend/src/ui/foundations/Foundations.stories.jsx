@@ -6,8 +6,9 @@ const surface = hexOf('color.background.surface')
 const ink = hexOf('color.text.default')
 const isSurface = (t) => ['background', 'border'].includes(t.path[1]) || t.path.join('.') === 'color.accent.50' || t.path.join('.').endsWith('.background')
 
-const textGroups = ['color.text.', 'color.accent.700', 'color.accent.800', 'color.danger.default', 'color.danger.strong', 'color.success.default', 'color.link', 'color.tree.birthday', 'color.memory.']
-const isText = (t) => textGroups.some((p) => t.path.join('.').startsWith(p)) && !t.path.join('.').startsWith('color.text.faint')
+const textGroups = ['color.text.', 'color.accent.700', 'color.accent.800', 'color.danger.default', 'color.danger.strong', 'color.success.default', 'color.warning.default', 'color.link', 'color.tree.birthday', 'color.memory.place', 'color.memory.route', 'color.memory.route-strong']
+const isText = (t) => textGroups.some((p) => t.path.join('.') === p || (p.endsWith('.') && t.path.join('.').startsWith(p))) && !t.path.join('.').startsWith('color.text.faint')
+const ownBackground = (t, list) => t.path[2] === 'default' && list.find((o) => o.path[1] === t.path[1] && o.path[2] === 'background')
 
 function Ratio({ fg, bg, alpha, text }) {
   if (alpha < 1) return <span className="fd-ratio fd-ratio--na">translucide</span>
@@ -37,6 +38,7 @@ function Palette() {
                     : <>
                         <span className="fd-ratios"><span>sur le papier</span><Ratio fg={t.hex} bg={paper} alpha={t.alpha} text={isText(t)} /></span>
                         <span className="fd-ratios"><span>sur la surface</span><Ratio fg={t.hex} bg={surface} alpha={t.alpha} text={isText(t)} /></span>
+                        {ownBackground(t, list) && <span className="fd-ratios"><span>sur <code>{ownBackground(t, list).name}</code></span><Ratio fg={t.hex} bg={ownBackground(t, list).hex} alpha={t.alpha} text /></span>}
                       </>}
                   {t.description && <p className="fd-desc">{t.description}</p>}
                 </div>

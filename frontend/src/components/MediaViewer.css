@@ -305,7 +305,7 @@
 }
 
 .media-map-svg--standalone {
-  background: linear-gradient(160deg, #edf5fc 0%, #eef7ef 100%);
+  background: linear-gradient(160deg, var(--pz-route-wash) 0%, var(--pz-place-wash) 100%);
 }
 
 .media-map-grid {
@@ -324,20 +324,20 @@
 
 .media-map-trace {
   fill: none;
-  stroke: #4076aa;
+  stroke: var(--pz-route-soft);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .media-map-point {
-  fill: #4f7660;
+  fill: var(--pz-place-soft);
   stroke: rgba(255, 255, 255, 0.85);
   stroke-width: 1.4;
 }
 
 .media-map-point-ring {
-  fill: rgba(79, 118, 96, 0.2);
+  fill: color-mix(in srgb, var(--pz-place-soft) 20%, transparent);
 }
 
 .media-map-meta {
@@ -373,16 +373,16 @@
 }
 
 .media-map-open {
-  color: #37668f;
+  color: var(--pz-route);
   font-size: 14px;
   font-weight: 450;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(55, 102, 143, 0.45);
+  border-bottom: 1px dashed color-mix(in srgb, var(--pz-route) 45%, transparent);
 }
 
 .media-map-open:hover {
-  color: #2f5a7e;
-  border-bottom-color: rgba(47, 90, 126, 0.65);
+  color: var(--pz-route-strong);
+  border-bottom-color: color-mix(in srgb, var(--pz-route-strong) 65%, transparent);
 }
 
 /* Citation */
