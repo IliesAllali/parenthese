@@ -68,12 +68,12 @@ Trop longs pour une issue de moins d'une heure. Découpez chacun par section du 
 
 ## Déjà migré
 
-En décembre 2026, les valeurs qui n'étaient pas égales à un token sont passées au plus proche, en quatre pull requests (#335 à #338) : à 2 px ou moins d'un pas, ou une couleur de même teinte à ΔE 0,05 ou moins (Oklab). Les ombres portées ont laissé la place à une bordure de 1 px, les contours à `--pz-ring-*` ou à un `outline` de même largeur. Le compteur est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 183, 105, 114 et 12.
+En décembre 2026, les valeurs qui n'étaient pas égales à un token sont passées au plus proche, en quatre pull requests (#335 à #338) : à 2 px ou moins d'un pas, ou une couleur de même teinte à ΔE 0,05 ou moins (Oklab). Les ombres portées ont laissé la place à une bordure de 1 px, les contours à `--pz-ring-*` ou à un `outline` de même largeur. Puis les valeurs plus loin de tout token ont été tranchées sur une planche : les lieux et les trajets sont devenus une pastille terracotta (#339, voir [decisions/0007](decisions/0007-map-and-status-colours.fr.md)), les autres couleurs, transparences et longueurs ont pris le token que proposait la planche (#340). Le compteur est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 125, 102, 112 et 12.
 
-## Ce qui attend une décision
+## Tranché, dans les fichiers des issues ouvertes
 
-Quelques valeurs sont plus loin de tout token : une quinzaine de couleurs (des gris venus de Tailwind, quelques rouges et bruns) et quelques longueurs. Les remplacer change l'écran : chaque groupe attend d'abord une décision de direction artistique, dans une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md). Les positions (un décalage sous une barre, 50 % pour centrer) restent telles quelles.
+La planche a aussi tranché des valeurs dans les fichiers des issues de la vague 1 (#315, #319, #320, #321, #326, #328, #329). Ces fichiers restent à qui prend l'issue : chacune de ces issues a un tableau « Also decided » avec les lignes en plus. Les positions (un décalage sous une barre, 50 % pour centrer), les couleurs avec lesquelles on dessine et le logo d'un fournisseur de connexion restent tels quels. Une nouvelle valeur loin de tout token demande une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
 ## Le canevas
 
-L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Ses couleurs avec transparence, et la palette dans laquelle on dessine, restent écrites en JavaScript.
+L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Une couleur avec transparence s'écrit à partir de son token avec `withAlpha`, du même fichier : `withAlpha(pz.ink, 0.08)`. La palette dans laquelle on dessine reste écrite en JavaScript.

@@ -59,8 +59,8 @@ export default function TextInputOverlay({
           color: style.color,
           fontSize: style.fontSize,
           background: style.stabilo
-            ? 'rgba(237, 182, 164, 0.5)'
-            : 'rgba(255, 255, 255, 0.85)',
+            ? 'color-mix(in srgb, var(--pz-a300) 50%, transparent)'
+            : 'color-mix(in srgb, var(--pz-surface) 85%, transparent)',
         }}
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}

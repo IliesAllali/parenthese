@@ -71,7 +71,7 @@ export const NODE_LABEL_Y = PERSON_R + 24
 export const NODE_LABEL_LINE = 15
 
 export const COLORS = {
-  nodeAlive: '#F2EFEA',
+  nodeAlive: pz.sunken,
   nodeDead: pz.line,
   // Silhouette d'une personne sans photo (#244) : un ton à peine plus foncé que le cadre
   noPhotoIcon: pz.treeEmpty,
@@ -81,7 +81,7 @@ export const COLORS = {
   textLight: pz.muted,
   link: pz.ink,
   linkUnknown: pz.muted,
-  placeholder: '#C0BEBB',
-  placeholderBorder: '#A2A09D',
+  placeholder: pz.lineStrong,
+  placeholderBorder: pz.faint,
   placeholderFill: pz.line,
 }

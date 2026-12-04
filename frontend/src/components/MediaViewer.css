@@ -100,7 +100,7 @@
 .media-video-player {
   width: 100%;
   border-radius: 10px;
-  background: #191817;
+  background: var(--pz-ink);
 }
 
 .media-video-container--youtube {
@@ -168,7 +168,7 @@
 }
 
 .media-audio-player-wrap {
-  margin-top: 36px;
+  margin-top: var(--pz-space-32);
   padding: var(--pz-space-12);
   border-radius: 999px;
   background: var(--pz-a100);

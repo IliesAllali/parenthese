@@ -1,10 +1,10 @@
 /* Galerie Immich dans la DA terracotta des souvenirs. */
 .iap-overlay { z-index: var(--pz-z-modal-nested); }
 .pz-modal.iap { width: min(100%, 850px); padding: 0; gap: 0; overflow: auto; }
-.iap-head { padding: 28px 64px var(--pz-space-24) 28px; border-bottom: 1px solid var(--pz-line-soft); }
+.iap-head { padding: var(--pz-space-32) 64px var(--pz-space-24) var(--pz-space-32); border-bottom: 1px solid var(--pz-line-soft); }
 .iap-head .pz-eyebrow { display: flex; align-items: center; gap: var(--pz-space-8); color: var(--pz-a700); }
 .iap-head .pz-title { margin: var(--pz-space-4) 0 var(--pz-space-4); }
-.iap-controls { display: grid; gap: var(--pz-space-16); padding: var(--pz-space-24) 28px var(--pz-space-20); background: var(--pz-bg); border-bottom: 1px solid var(--pz-line-soft); }
+.iap-controls { display: grid; gap: var(--pz-space-16); padding: var(--pz-space-24) var(--pz-space-32) var(--pz-space-20); background: var(--pz-bg); border-bottom: 1px solid var(--pz-line-soft); }
 .iap-search { display: flex; align-items: center; gap: var(--pz-space-12); padding: var(--pz-space-8) var(--pz-space-8) var(--pz-space-8) var(--pz-space-16); background: var(--pz-surface); border: 1px solid var(--pz-line); border-radius: 999px; color: var(--pz-faint); }
 .iap-search:focus-within { border-color: var(--pz-a500); box-shadow: var(--pz-ring-focus); }
 .iap-search > svg { flex: none; }
@@ -20,7 +20,7 @@
 .iap-face-choice.is-active { background: var(--pz-a50); border-color: var(--pz-a300); color: var(--pz-a700); }
 .iap-face { display: grid; place-items: center; flex: none; width: 30px; height: 30px; overflow: hidden; border-radius: 50%; color: var(--pz-a700); background: var(--pz-a100); }
 .iap-face img { width: 100%; height: 100%; object-fit: cover; }
-.iap-results { min-height: 200px; padding: var(--pz-space-24) 28px; }
+.iap-results { min-height: 200px; padding: var(--pz-space-24) var(--pz-space-32); }
 .iap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .iap-asset { min-width: 0; border-radius: var(--pz-r-m); background: var(--pz-surface); outline: 1px solid var(--pz-line); overflow: hidden; transition: outline-color 160ms ease; }
 .iap-asset.is-selected { outline: 2px solid var(--pz-a500); }
@@ -48,16 +48,16 @@
 .iap-empty > p { margin: 0; font: 400 20px/1.2 var(--pz-serif); color: var(--pz-ink-2); }
 .iap-empty .pz-busy { width: 40px; height: 24px; }
 .iap-pagination { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pz-space-24) var(--pz-space-20); }
-.iap-footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: var(--pz-space-20) 28px; background: var(--pz-surface); border-top: 1px solid var(--pz-line); z-index: 2; }
+.iap-footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: var(--pz-space-20) var(--pz-space-32); background: var(--pz-surface); border-top: 1px solid var(--pz-line); z-index: 2; }
 .iap-footer > p span { display: block; color: var(--pz-faint); font-size: var(--pz-text-meta); }
-.iap-error { padding: 0 28px var(--pz-space-16); }
+.iap-error { padding: 0 var(--pz-space-32) var(--pz-space-16); }
 .iap-results > .iap-error { padding: 0 0 var(--pz-space-16); }
 .iap-error .pz-error { margin: 0; }
 .iap-preview-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
 .iap-preview-stage { height: min(56dvh, 520px); margin: 0 20px; overflow: hidden; border-radius: var(--pz-r-m); background: var(--pz-ink); }
 .iap-image--large { background: var(--pz-ink); }
 .iap-image--large img { width: 100%; height: 100%; object-fit: contain; }
-.iap-preview-caption { display: grid; gap: 4px; padding: var(--pz-space-16) 28px 20px; }
+.iap-preview-caption { display: grid; gap: 4px; padding: var(--pz-space-16) var(--pz-space-32) 20px; }
 .iap-preview-caption > p { margin: 0; font: 400 20px/1.2 var(--pz-serif); color: var(--pz-ink); overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) {
   .iap-open:hover .iap-image img { transform: scale(1.035); }

@@ -5,7 +5,7 @@
   /* Ce que faisait la remise à zéro de Tailwind 3 et que la 4 ne fait plus : main sur les boutons, placeholder gris,
      bordure grise quand une règle donne une largeur ou un style sans couleur */
   *, ::after, ::before, ::backdrop, ::file-selector-button {
-    border-color: #e5e7eb;
+    border-color: var(--pz-line);
   }
 
   button:not(:disabled), [role="button"]:not(:disabled) {
@@ -13,7 +13,7 @@
   }
 
   input::placeholder, textarea::placeholder {
-    color: #9ca3af;
+    color: var(--pz-faint);
   }
 
   * {
