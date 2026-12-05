@@ -73,9 +73,9 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 125 |
-| Tailles de texte | 102 |
-| Rayons | 112 |
+| Couleurs | 90 |
+| Tailles de texte | 70 |
+| Rayons | 69 |
 | Ombres | 12 |
 <!-- counter:end -->
 
@@ -109,7 +109,7 @@ Les couleurs sont comparées en OKLab : deux couleurs à moins de 0,03 l'une de 
 
 ## Contribuer
 
-Pour proposer un token, un composant ou une règle, ou pour prendre une issue de migration toute prête, lisez [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
+Pour proposer un token, un composant ou une règle, lisez [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
 
 ## Décisions
 

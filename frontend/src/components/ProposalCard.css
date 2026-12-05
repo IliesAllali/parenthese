@@ -15,7 +15,7 @@
 }
 
 .proposal-years {
-  margin: 2px 0 0;
+  margin: var(--pz-space-2) 0 0;
   color: var(--pz-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -23,7 +23,7 @@
 .proposal-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--pz-space-12);
 }
 
 .proposal-who,
@@ -31,7 +31,7 @@
 .proposal-change {
   margin: 0;
   color: var(--pz-ink-2);
-  font-size: 14px;
+  font-size: var(--pz-text-meta);
   line-height: 1.45;
 }
 
@@ -42,13 +42,13 @@
 .proposal-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--pz-space-8);
 }
 
 .proposal-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--pz-space-8);
 }
 
 .proposal-details {
@@ -63,25 +63,25 @@
 .proposal-banner {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
+  gap: var(--pz-space-8);
+  padding: var(--pz-space-12) var(--pz-space-16);
   border: 1px dashed var(--pz-a300);
-  border-radius: 12px;
+  border-radius: var(--pz-radius-card);
   background: var(--pz-a50);
 }
 
 .proposal-fields {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--pz-space-4);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: var(--pz-text-meta);
   color: var(--pz-ink);
 }
 
 .proposal-field {
   color: var(--pz-muted);
-  margin-right: 4px;
+  margin-right: var(--pz-space-4);
 }

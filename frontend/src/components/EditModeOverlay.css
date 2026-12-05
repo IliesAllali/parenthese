@@ -10,17 +10,17 @@
 
 .edit-mode-toast {
   position: fixed;
-  top: 18px;
+  top: var(--pz-space-20);
   left: 50%;
   z-index: 1001;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--pz-space-12);
   max-width: calc(100vw - 140px);
-  padding: 5px 5px 5px 16px;
+  padding: var(--pz-space-4) var(--pz-space-4) var(--pz-space-4) var(--pz-space-16);
   background: var(--pz-surface);
   border: 1px solid var(--pz-line);
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   box-shadow: var(--pz-shadow-lg);
   transform: translateX(-50%);
   animation: edit-toast-in 260ms var(--pz-ease) both;
@@ -34,12 +34,12 @@
   width: 8px;
   height: 8px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--pz-radius-round);
   background: var(--pz-a500);
   box-shadow: 0 0 0 4px var(--pz-a100);
 }
 .edit-mode-toast-text {
-  font: 500 14px var(--pz-sans);
+  font: 500 var(--pz-text-meta) var(--pz-sans);
   color: var(--pz-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -52,15 +52,15 @@
 .edit-mode-toast-short { display: none; }
 
 @media (max-width: 768px) {
-  .edit-mode-toast { top: 68px; max-width: calc(100vw - 24px); }
-  .edit-mode-toast-text { font-size: 13px; }
+  .edit-mode-toast { top: var(--pz-space-64); max-width: calc(100vw - 24px); }
+  .edit-mode-toast-text { font-size: var(--pz-text-meta); }
   .edit-mode-toast--contrib .edit-mode-toast-long { display: none; }
   .edit-mode-toast--contrib .edit-mode-toast-short { display: inline; }
 }
 
 /* « Terminé » dans la barre du bas fait déjà sortir de l'édition : pas de seconde croix dans la bulle (Patch, 27/10) */
 body:has(.nav-annot-exit) .edit-mode-toast-close { display: none; }
-body:has(.nav-annot-exit) .edit-mode-toast:not(.edit-mode-toast--with-submit) { padding-right: 16px; }
+body:has(.nav-annot-exit) .edit-mode-toast:not(.edit-mode-toast--with-submit) { padding-right: var(--pz-space-16); }
 
 /* Téléphone : le texte de l'éditeur se coupait en « Vous modifi… » à côté du bouton, qui suffit à lui seul.
    L'invité garde son texte court, qui tient sur une ligne. */

@@ -73,9 +73,9 @@ The front end still has values written by hand from before the tokens. They are 
 <!-- counter:start -->
 | Category | Hard-coded values left |
 |---|---|
-| Colours | 125 |
-| Font sizes | 102 |
-| Radii | 112 |
+| Colours | 90 |
+| Font sizes | 70 |
+| Radii | 69 |
 | Shadows | 12 |
 <!-- counter:end -->
 
@@ -109,7 +109,7 @@ Colours are compared in OKLab: two colours less than 0.03 apart are grouped, and
 
 ## Contributing
 
-To propose a token, a component or a rule, or to take a ready-made migration issue, read [CONTRIBUTING.md](CONTRIBUTING.md).
+To propose a token, a component or a rule, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Decisions
 

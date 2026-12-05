@@ -2,78 +2,49 @@
 
 [English version](MIGRATION.md)
 
-Le CSS de Parenthèse écrit encore beaucoup de couleurs, de tailles et de rayons à la main. Ils passent aux tokens fichier par fichier, par petites issues qu'une personne nouvelle peut prendre en moins d'une heure. Cette page donne l'ordre dans lequel ces issues sont ouvertes.
+En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs écrites à la main aux tokens du design system. Cette page dit comment chaque valeur a été remplacée, ce qui reste et pourquoi.
 
-## Comment une issue est faite
+## Comment une valeur a été remplacée
 
-- Un fichier par issue, ou deux petits fichiers qui vont ensemble.
-- Seulement les valeurs dont le token a **exactement** la même valeur : `node design-system/audit.mjs --replacements <fichier>` donne « use var(…) » et la valeur du token est celle qui est écrite. L'écran ne change pas, la relecture est donc courte.
-- Étiquettes `design-system` et `good first issue`, et un lien vers [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
-- Au plus 15 de ces issues ouvertes à la fois. Quand l'une se ferme, on ouvre le fichier suivant de la liste ci-dessous.
+- Une valeur égale à un token prend ce token : `#2a2622` devient `var(--pz-ink)`.
+- Une valeur sans token exact prend le pas le plus proche de l'échelle : texte de 12 à 30 px, et jamais sous 14 px pour un texte qu'on lit ; espacement sur une grille de 4 px ; rayons par emboîtement (`sheet` > `card` > `control` > `inner`) ; couleurs de la palette, à ΔE 0,05 ou moins (Oklab) et de même teinte. L'écran bouge de l'arrondi, 2 px au plus.
+- Une couleur transparente s'écrit depuis son token avec `color-mix(in srgb, var(--pz-ink) 55%, transparent)`, qui donne la même couleur que le `rgba()` remplacé.
+- Une ombre portée a laissé la place à une bordure de 1 px ; un contour à `--pz-ring-*` ou à un `outline` de même largeur.
+- Les positions (un décalage sous une barre, 50 % pour centrer) ne sont pas des tailles et restent telles quelles.
 
-## Vague 1, ouverte
+## Pull requests
 
-| Issue | Fichier | Valeurs |
-|---|---|---|
-| [#315](https://github.com/IliesAllali/parenthese/issues/315) | `components/VideoThumb.css` | 3 |
-| [#316](https://github.com/IliesAllali/parenthese/issues/316) | `components/EditConfirmModal.css`, `components/ContributionSessionModal.css` | 6 |
-| [#317](https://github.com/IliesAllali/parenthese/issues/317) | `components/Skeleton.css` | 5 |
-| [#318](https://github.com/IliesAllali/parenthese/issues/318) | `components/EditModeOverlay.css` | 5 |
-| [#319](https://github.com/IliesAllali/parenthese/issues/319) | `App.css` | 6 |
-| [#320](https://github.com/IliesAllali/parenthese/issues/320) | `components/PortraitCropModal.css` | 6 |
-| [#321](https://github.com/IliesAllali/parenthese/issues/321) | `components/DraftRestoreBanner.css` | 7 |
-| [#322](https://github.com/IliesAllali/parenthese/issues/322) | `components/ProvisionalNotice.css` | 7 |
-| [#323](https://github.com/IliesAllali/parenthese/issues/323) | `components/ProposalCard.css` | 9 |
-| [#324](https://github.com/IliesAllali/parenthese/issues/324) | `components/search/ExpandableSearch.css` | 10 |
-| [#325](https://github.com/IliesAllali/parenthese/issues/325) | `components/TreeCreationWizard.css` | 10 |
-| [#326](https://github.com/IliesAllali/parenthese/issues/326) | `components/annotations/SizeOptions.css` | 10 |
-| [#327](https://github.com/IliesAllali/parenthese/issues/327) | `components/PhotoStartPanel.css` | 12 |
-| [#328](https://github.com/IliesAllali/parenthese/issues/328) | `components/search/SearchResultsDropdown.css` | 13 |
-| [#329](https://github.com/IliesAllali/parenthese/issues/329) | `components/ZoomControl.css` | 13 |
-
-Ensemble, elles font passer le compteur de 349 couleurs, 216 tailles de texte et 154 rayons à 332, 204 et 126.
-
-## Vague 2, la suivante
-
-Fichiers sous `frontend/src/`, dans cet ordre. En décembre 2026, toutes les autres valeurs de ces fichiers sont passées au token le plus proche ; il reste pour une issue les valeurs déjà égales à un token. Le nombre est leur compte après cette migration ; recomptez avec `--replacements` avant d'ouvrir l'issue.
-
-| Fichier | Valeurs |
+| Pull request | Ce qui a changé |
 |---|---|
-| `index.css` | 2 |
-| `components/navbar/AvatarMenu.css` | 3 |
-| `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
-| `components/ImmichFacePanel.css` | 6 |
-| `components/navbar/NavMenu.css` | 9 |
-| `components/annotations/StickerPicker.css` | 10 |
-| `components/MediaManagerPanel.css` | 11 |
-| `components/annotations/AnnotationToolbar.css` | 12 |
-| `components/FamilyOnboarding.css` | 15 |
-| `components/annotations/TextOptions.css` | 17 |
-| `components/AddPersonPanel.css` | 18 |
-| `components/MomentSheet.css` | 19 |
-| `components/Galaxy.css` | 19 |
-| `components/MediaPeople.css` | 22 |
-| `components/navbar/ContextualNavbar.css` | 24 |
+| #335 | Arbre et barre : valeurs à portée d'un token |
+| #336 | Fenêtres des médias |
+| #337 | Réglages et écran d'erreur |
+| #338 | Canevas et favicon, par le `tokens.js` généré |
+| #339 | Les lieux et les trajets deviennent une pastille terracotta, voir [decisions/0007](decisions/0007-map-and-status-colours.md) |
+| #340 | Les couleurs, transparences et longueurs restantes de la planche ; `withAlpha` pour le canevas |
+| #341 | Les seize petits fichiers qui étaient laissés aux nouveaux venus |
 
-## Vague 3, les gros fichiers
+Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 90, 70, 69 et 12.
 
-Trop longs pour une issue de moins d'une heure. Découpez chacun par section du fichier (un groupe de règles, un panneau), une douzaine de valeurs par issue. Comme pour la vague 2, il ne reste que les valeurs égales à un token.
+## Encore à migrer
 
-| Fichier | Valeurs |
+Ces fichiers suivent, de la même façon.
+
+| Fichier | Quoi |
 |---|---|
-| `components/SearchSourcesPanel.css` | 28 |
-| `components/ImmichAssetPicker.css` | 29 |
-| `components/MediaViewer.css` | 61 |
-| `components/SettingsPanels.css` | 106 |
+| `frontend/src/**/*.css` | Les valeurs des autres feuilles de style, égales à un token ou proches d'un token |
+| `frontend/src/**/*.jsx, *.js` | Les styles en ligne et le canevas |
 
-## Déjà migré
+## Ce qui reste écrit à la main
 
-En décembre 2026, les valeurs qui n'étaient pas égales à un token sont passées au plus proche, en quatre pull requests (#335 à #338) : à 2 px ou moins d'un pas, ou une couleur de même teinte à ΔE 0,05 ou moins (Oklab). Les ombres portées ont laissé la place à une bordure de 1 px, les contours à `--pz-ring-*` ou à un `outline` de même largeur. Puis les valeurs plus loin de tout token ont été tranchées sur une planche : les lieux et les trajets sont devenus une pastille terracotta (#339, voir [decisions/0007](decisions/0007-map-and-status-colours.fr.md)), les autres couleurs, transparences et longueurs ont pris le token que proposait la planche (#340). Le compteur est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 125, 102, 112 et 12.
+- Les couleurs avec lesquelles on dessine et écrit sur une photo, et le logo d'un fournisseur de connexion : ce sont des contenus, pas l'interface.
 
-## Tranché, dans les fichiers des issues ouvertes
-
-La planche a aussi tranché des valeurs dans les fichiers des issues de la vague 1 (#315, #319, #320, #321, #326, #328, #329). Ces fichiers restent à qui prend l'issue : chacune de ces issues a un tableau « Also decided » avec les lignes en plus. Les positions (un décalage sous une barre, 50 % pour centrer), les couleurs avec lesquelles on dessine et le logo d'un fournisseur de connexion restent tels quels. Une nouvelle valeur loin de tout token demande une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
+Une valeur de cette liste ne passe à un token qu'après une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
 ## Le canevas
 
-L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Une couleur avec transparence s'écrit à partir de son token avec `withAlpha`, du même fichier : `withAlpha(pz.ink, 0.08)`. La palette dans laquelle on dessine reste écrite en JavaScript.
+L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Une couleur avec transparence s'écrit depuis son token avec `withAlpha`, du même fichier : `withAlpha(pz.ink, 0.08)`.
+
+## Le nouveau code
+
+`npm --prefix frontend run lint` lance `audit.mjs --check` : un fichier qui gagne une couleur, une taille, un rayon ou une ombre en dur échoue, avec le token à utiliser à la place. Une valeur qu'aucun token ne donne demande d'abord une proposition, voir [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
