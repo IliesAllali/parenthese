@@ -6,7 +6,7 @@ Le design system, ce sont les tokens de `tokens/`, les composants de `frontend/s
 
 ## Deux sortes de changement
 
-**Mieux utiliser le système** ne demande pas de proposition. Remplacer une valeur en dur par son token, utiliser un composant là où un écran le refaisait à la main, corriger un contraste : ouvrez directement une pull request. Les issues étiquetées [`design-system` et `good first issue`](https://github.com/IliesAllali/parenthese/issues?q=is%3Aopen+label%3Adesign-system+label%3A%22good+first+issue%22) sont prêtes à prendre, un fichier chacune ; [MIGRATION.fr.md](MIGRATION.fr.md) donne l'ordre des suivantes.
+**Mieux utiliser le système** ne demande pas de proposition. Remplacer une valeur en dur par son token, utiliser un composant là où un écran le refaisait à la main, corriger un contraste : ouvrez directement une pull request. [MIGRATION.fr.md](MIGRATION.fr.md) dit comment les valeurs existantes ont été remplacées ; le nouveau code suit les mêmes règles.
 
 **Changer le système** commence par une issue, avec le modèle [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md) : un nouveau token, un nouveau composant ou une variante, une valeur qui change, une nouvelle règle. Discutez-en là avant d'écrire du code, pour qu'une pull request soignée ne soit pas refusée pour une raison qu'on aurait pu dire plus tôt.
 

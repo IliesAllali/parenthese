@@ -5,7 +5,7 @@
   height: 100dvh;
   position: relative;
   overflow: hidden;
-  background: #FBFAF7;
+  background: var(--pz-bg);
 }
 
 .app::before {
@@ -37,22 +37,20 @@
 
 /* Écran compte : contexte de retour sur un arbre partagé + aide */
 .account-pending-tree {
-  margin: -6px 0 14px;
-  font-size: 13px;
-  color: var(--ink-2, #6B645D);
+  margin: calc(-1 * var(--pz-space-8)) 0 var(--pz-space-16);
+  font-size: var(--pz-text-meta);
+  color: var(--ink-2, var(--pz-muted));
 }
 
 .account-delete-link {
   border: 0;
   background: transparent;
-  padding: 4px 0;
-  color: #9a6a5f;
-  font-size: 13px;
+  padding: var(--pz-space-4) 0;
+  font-size: var(--pz-text-meta);
   cursor: pointer;
 }
 
 .account-delete-link:hover:not(:disabled) {
-  color: #862f2f;
   text-decoration: underline;
 }
 
@@ -62,11 +60,11 @@
 }
 
 .account-delete-modal .ghost {
-  border: 1px solid #efc7b8;
-  border-radius: 10px;
-  padding: 10px 12px;
+  border: 1px solid var(--pz-danger-border);
+  border-radius: var(--pz-radius-control);
+  padding: var(--pz-space-12) var(--pz-space-12);
   background: transparent;
-  color: #2a2622;
+  color: var(--pz-ink);
   font-weight: 450;
   cursor: pointer;
 }
