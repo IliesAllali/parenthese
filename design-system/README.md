@@ -73,9 +73,9 @@ The front end still has values written by hand from before the tokens. They are 
 <!-- counter:start -->
 | Category | Hard-coded values left |
 |---|---|
-| Colours | 90 |
-| Font sizes | 70 |
-| Radii | 68 |
+| Colours | 30 |
+| Font sizes | 3 |
+| Radii | 0 |
 | Shadows | 12 |
 <!-- counter:end -->
 

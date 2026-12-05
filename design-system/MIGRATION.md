@@ -23,8 +23,9 @@ In December 2026 the CSS and the canvas of Parenthèse moved from values written
 | #339 | Places and routes become a terracotta pastille, see [decisions/0007](decisions/0007-map-and-status-colours.md) |
 | #340 | The remaining colours, transparencies and lengths of the design board; `withAlpha` for the canvas |
 | #341 | The sixteen small files that were left for newcomers |
+| #342 | The other style sheets: settings, media windows, search, menus, annotations |
 
-The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 90, 70, 68 and 12.
+The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 30, 3, 0 and 12.
 
 ## Still to migrate
 
@@ -32,8 +33,7 @@ These files are next, in the same way.
 
 | File | What |
 |---|---|
-| `frontend/src/**/*.css` | The values of the other style sheets, equal to a token or close to one |
-| `frontend/src/**/*.jsx, *.js` | Inline styles and the canvas |
+| `frontend/src/**/*.jsx, *.js` | Inline styles, the annotation sizes and the rings written as box-shadow |
 
 ## What stays written by hand
 

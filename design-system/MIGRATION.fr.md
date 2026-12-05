@@ -23,8 +23,9 @@ En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs 
 | #339 | Les lieux et les trajets deviennent une pastille terracotta, voir [decisions/0007](decisions/0007-map-and-status-colours.md) |
 | #340 | Les couleurs, transparences et longueurs restantes de la planche ; `withAlpha` pour le canevas |
 | #341 | Les seize petits fichiers qui étaient laissés aux nouveaux venus |
+| #342 | Les autres feuilles de style : réglages, fenêtres des médias, recherche, menus, annotations |
 
-Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 90, 70, 68 et 12.
+Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 30, 3, 0 et 12.
 
 ## Encore à migrer
 
@@ -32,8 +33,7 @@ Ces fichiers suivent, de la même façon.
 
 | Fichier | Quoi |
 |---|---|
-| `frontend/src/**/*.css` | Les valeurs des autres feuilles de style, égales à un token ou proches d'un token |
-| `frontend/src/**/*.jsx, *.js` | Les styles en ligne et le canevas |
+| `frontend/src/**/*.jsx, *.js` | Les styles en ligne, les tailles des annotations et les anneaux écrits en box-shadow |
 
 ## Ce qui reste écrit à la main
 
