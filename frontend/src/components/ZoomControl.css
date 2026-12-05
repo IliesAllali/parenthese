@@ -162,7 +162,7 @@
   background: var(--pz-ink);
   border: 3px solid var(--pz-surface);
   border-radius: var(--pz-radius-round);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--pz-ink) 30%, transparent);
+  outline: 1px solid var(--pz-line-strong);
   pointer-events: none;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }

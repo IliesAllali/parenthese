@@ -24,20 +24,16 @@ In December 2026 the CSS and the canvas of Parenthèse moved from values written
 | #340 | The remaining colours, transparencies and lengths of the design board; `withAlpha` for the canvas |
 | #341 | The sixteen small files that were left for newcomers |
 | #342 | The other style sheets: settings, media windows, search, menus, annotations |
+| #343 | Rings and contours written as box-shadow become outlines or --pz-ring-focus; the last drop shadows give way to a line |
 
-The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 30, 3, 0 and 12.
-
-## Still to migrate
-
-These files are next, in the same way.
-
-| File | What |
-|---|---|
-| `frontend/src/**/*.jsx, *.js` | Inline styles, the annotation sizes and the rings written as box-shadow |
+The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 30, 3, 0 and 0.
 
 ## What stays written by hand
 
-- The colours people draw and write with on a photo, and the logo of a sign-in provider: they are content, not interface.
+- The eight colours people draw and write with on a photo (`DrawingOptions.jsx`, `TextOptions.jsx`, and their defaults in `useAnnotations.js` and `ContributionPanel.jsx`): they are saved with the annotation, so they must not change when a token does.
+- The size of a sticker or a text placed on a photo (`useAnnotations.js`, `Galaxy.jsx`): a size in the photo, saved with it, not a size of the interface.
+- The four colours of the Google logo on the sign-in button (`ProviderButton.jsx`): they belong to the brand.
+- The `#000` of the fading masks of the family tabs (`Galaxy.css`): in a mask it is an opacity, not a colour.
 
 A value from this list moves to a token only after a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
