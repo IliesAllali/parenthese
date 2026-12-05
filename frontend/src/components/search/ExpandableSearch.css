@@ -41,7 +41,7 @@
   background: var(--pz-surface);
   border: 1px solid var(--pz-a300);
   border-radius: var(--pz-radius-pill);
-  box-shadow: 0 0 0 4px var(--pz-a100), var(--pz-shadow);
+  box-shadow: var(--pz-ring-focus);
 }
 .search-input-icon { position: absolute; left: var(--pz-space-16); display: grid; place-items: center; color: var(--pz-muted); pointer-events: none; }
 .search-input-icon svg { width: 18px; height: 18px; }

@@ -15,7 +15,7 @@
   outline: none;
 }
 .pcrop-stage.is-dragging { cursor: grabbing; }
-.pcrop-stage:focus-visible { box-shadow: 0 0 0 2px var(--pz-a500); }
+.pcrop-stage:focus-visible { outline: 2px solid var(--pz-a500); }
 
 /* La photo, placée en pourcentages du conteneur par portraitCrop.js */
 .pcrop-img {
@@ -24,10 +24,11 @@
 }
 .pcrop-stage.is-dragging .pcrop-img { transition: none; }
 
-/* Masque : l'ombre étendue assombrit tout ce qui est hors du cadre */
+/* Masque : le contour étendu assombrit tout ce qui est hors du cadre */
 .pcrop-window {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  box-shadow: 0 0 0 999px color-mix(in srgb, var(--pz-ink) 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--pz-surface) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pz-surface) 75%, transparent);
+  outline: 999px solid color-mix(in srgb, var(--pz-ink) 55%, transparent);
 }
 .pcrop-window--round { border-radius: var(--pz-radius-round); }
 .pcrop-window--square { border-radius: var(--pz-radius-inner); }
@@ -35,7 +36,7 @@
 /* Forme imposée (photo d'un arbre) : le carré arrondi de sa pastille dans les menus */
 .pcrop-window--locked { border-radius: var(--pz-radius-portrait); }
 /* Polaroid : une bordure blanche autour de la zone photo */
-.pcrop-window--polaroid { border-radius: var(--pz-radius-inner); box-shadow: 0 0 0 7px var(--pz-surface), 0 0 0 999px color-mix(in srgb, var(--pz-ink) 55%, transparent); }
+.pcrop-window--polaroid { box-sizing: content-box; border: var(--pz-space-8) solid var(--pz-surface); border-radius: var(--pz-radius-inner); }
 
 .pcrop-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--pz-muted); }
 

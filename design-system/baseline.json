@@ -3,18 +3,12 @@
     "color": 30,
     "fontSize": 3,
     "radius": 0,
-    "shadow": 12
+    "shadow": 0
   },
   "files": {
     "frontend/src/components/ContributionPanel.jsx": {
       "color": {
         "#2a2622": 1
-      }
-    },
-    "frontend/src/components/EditModeOverlay.css": {
-      "shadow": {
-        "0 0 0 4px var(--pz-a100)": 1,
-        "inset 0 0 0 2px var(--pz-a500)": 1
       }
     },
     "frontend/src/components/Galaxy.css": {
@@ -27,30 +21,12 @@
         "40px": 1
       }
     },
-    "frontend/src/components/PhotoStartPanel.css": {
-      "shadow": {
-        "0 0 0 1px var(--pz-line), var(--pz-shadow)": 1,
-        "inset 0 0 0 1px var(--pz-a100)": 1
-      }
-    },
-    "frontend/src/components/PortraitCropModal.css": {
-      "shadow": {
-        "0 0 0 2px var(--pz-a500)": 1,
-        "0 0 0 7px var(--pz-surface), 0 0 0 999px color-mix(in srgb, var(--pz-ink) 55%, transparent)": 1,
-        "0 0 0 999px color-mix(in srgb, var(--pz-ink) 55%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--pz-surface) 75%, transparent)": 1
-      }
-    },
     "frontend/src/components/ProviderButton.jsx": {
       "color": {
         "#34a853": 1,
         "#4285f4": 1,
         "#ea4335": 1,
         "#fbbc05": 1
-      }
-    },
-    "frontend/src/components/ZoomControl.css": {
-      "shadow": {
-        "0 1px 4px color-mix(in srgb, var(--pz-ink) 30%, transparent)": 1
       }
     },
     "frontend/src/components/annotations/DrawingOptions.jsx": {
@@ -65,11 +41,6 @@
         "#f39c12": 1
       }
     },
-    "frontend/src/components/annotations/SizeOptions.css": {
-      "shadow": {
-        "0 1px 4px color-mix(in srgb, var(--pz-a700) 40%, transparent)": 2
-      }
-    },
     "frontend/src/components/annotations/TextOptions.jsx": {
       "color": {
         "#27ae60": 1,
@@ -80,16 +51,6 @@
         "#93402a": 1,
         "#c0392b": 1,
         "#f39c12": 1
-      }
-    },
-    "frontend/src/components/search/ExpandableSearch.css": {
-      "shadow": {
-        "0 0 0 4px var(--pz-a100), var(--pz-shadow)": 1
-      }
-    },
-    "frontend/src/components/search/SearchResultsDropdown.css": {
-      "shadow": {
-        "0 0 0 1px color-mix(in srgb, var(--pz-ink) 6%, transparent)": 1
       }
     },
     "frontend/src/hooks/useAnnotations.js": {

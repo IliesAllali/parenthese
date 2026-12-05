@@ -76,7 +76,7 @@ The front end still has values written by hand from before the tokens. They are 
 | Colours | 30 |
 | Font sizes | 3 |
 | Radii | 0 |
-| Shadows | 12 |
+| Shadows | 0 |
 <!-- counter:end -->
 
 `design-system/baseline.json` holds the count per file and per category (colours, font sizes, radii, shadows). `npm --prefix frontend run lint` runs ESLint and then `node design-system/audit.mjs --check`, which fails as soon as a file has more hard-coded values than its baseline, and gives each new value its replacement on the scales. A new file starts at zero. Nothing fails because of the values already there.

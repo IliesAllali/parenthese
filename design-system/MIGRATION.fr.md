@@ -24,20 +24,16 @@ En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs 
 | #340 | Les couleurs, transparences et longueurs restantes de la planche ; `withAlpha` pour le canevas |
 | #341 | Les seize petits fichiers qui étaient laissés aux nouveaux venus |
 | #342 | Les autres feuilles de style : réglages, fenêtres des médias, recherche, menus, annotations |
+| #343 | Les anneaux et contours écrits en box-shadow deviennent des outline ou --pz-ring-focus ; les dernières ombres portées laissent la place à un trait |
 
-Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 30, 3, 0 et 12.
-
-## Encore à migrer
-
-Ces fichiers suivent, de la même façon.
-
-| Fichier | Quoi |
-|---|---|
-| `frontend/src/**/*.jsx, *.js` | Les styles en ligne, les tailles des annotations et les anneaux écrits en box-shadow |
+Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 30, 3, 0 et 0.
 
 ## Ce qui reste écrit à la main
 
-- Les couleurs avec lesquelles on dessine et écrit sur une photo, et le logo d'un fournisseur de connexion : ce sont des contenus, pas l'interface.
+- Les huit couleurs avec lesquelles on dessine et écrit sur une photo (`DrawingOptions.jsx`, `TextOptions.jsx`, et leurs valeurs par défaut dans `useAnnotations.js` et `ContributionPanel.jsx`) : elles sont enregistrées avec l'annotation, elles ne doivent pas changer quand un token change.
+- La taille d'un autocollant ou d'un texte posé sur une photo (`useAnnotations.js`, `Galaxy.jsx`) : une taille dans la photo, enregistrée avec elle, pas une taille de l'interface.
+- Les quatre couleurs du logo Google sur le bouton de connexion (`ProviderButton.jsx`) : elles appartiennent à la marque.
+- Le `#000` des masques en fondu des onglets de famille (`Galaxy.css`) : dans un masque, c'est une opacité, pas une couleur.
 
 Une valeur de cette liste ne passe à un token qu'après une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 

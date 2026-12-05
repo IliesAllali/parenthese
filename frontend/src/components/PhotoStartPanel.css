@@ -19,7 +19,7 @@
 .psp-found { display: grid; gap: var(--pz-space-12); justify-items: start; }
 
 .psp-progress { display: grid; gap: var(--pz-space-8); }
-.psp-bar { height: 8px; border-radius: var(--pz-radius-pill); background: var(--pz-surface); box-shadow: inset 0 0 0 1px var(--pz-a100); overflow: hidden; }
+.psp-bar { height: 8px; border-radius: var(--pz-radius-pill); background: var(--pz-surface); border: 1px solid var(--pz-a100); overflow: hidden; }
 .psp-bar span { display: block; height: 100%; background: var(--pz-a500); border-radius: inherit; transition: width 240ms var(--pz-ease); }
 
 .psp-faces { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pz-space-4); }
@@ -45,7 +45,7 @@
   font: 400 var(--pz-text-body) var(--pz-serif);
   color: var(--pz-muted);
 }
-.psp-face-photo.is-set { border: 2px solid var(--pz-surface); box-shadow: 0 0 0 1px var(--pz-line), var(--pz-shadow); }
+.psp-face-photo.is-set { border: 2px solid var(--pz-surface); outline: 1px solid var(--pz-line); }
 .psp-face-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .psp-face-id { flex: 1; min-width: 0; display: grid; gap: var(--pz-space-2); }
 .psp-face-name { font: 400 var(--pz-text-name)/1.25 var(--pz-serif); color: var(--pz-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
