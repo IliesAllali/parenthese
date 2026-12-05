@@ -10,7 +10,7 @@
 
 .pcrop-stage {
   position: relative; width: min(100%, 300px); aspect-ratio: 1 / 1; margin: 0 auto;
-  overflow: hidden; border-radius: 18px; background: var(--pz-line-soft, var(--pz-line));
+  overflow: hidden; border-radius: var(--pz-radius-card); background: var(--pz-line-soft);
   touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   outline: none;
 }

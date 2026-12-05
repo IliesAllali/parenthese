@@ -24,7 +24,7 @@ En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs 
 | #340 | Les couleurs, transparences et longueurs restantes de la planche ; `withAlpha` pour le canevas |
 | #341 | Les seize petits fichiers qui étaient laissés aux nouveaux venus |
 
-Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 90, 70, 69 et 12.
+Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 90, 70, 68 et 12.
 
 ## Encore à migrer
 

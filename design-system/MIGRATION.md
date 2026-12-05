@@ -24,7 +24,7 @@ In December 2026 the CSS and the canvas of Parenthèse moved from values written
 | #340 | The remaining colours, transparencies and lengths of the design board; `withAlpha` for the canvas |
 | #341 | The sixteen small files that were left for newcomers |
 
-The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 90, 70, 69 and 12.
+The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 90, 70, 68 and 12.
 
 ## Still to migrate
 

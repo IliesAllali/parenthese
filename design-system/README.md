@@ -75,7 +75,7 @@ The front end still has values written by hand from before the tokens. They are 
 |---|---|
 | Colours | 90 |
 | Font sizes | 70 |
-| Radii | 69 |
+| Radii | 68 |
 | Shadows | 12 |
 <!-- counter:end -->
 
