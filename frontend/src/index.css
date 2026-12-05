@@ -25,8 +25,8 @@
   body {
     font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
     font-weight: 400;
-    background-color: #FBFAF7;
-    color: #2A2622;
+    background-color: var(--pz-bg);
+    color: var(--pz-ink);
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

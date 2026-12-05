@@ -73,9 +73,9 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 90 |
-| Tailles de texte | 70 |
-| Rayons | 68 |
+| Couleurs | 30 |
+| Tailles de texte | 3 |
+| Rayons | 0 |
 | Ombres | 12 |
 <!-- counter:end -->
 

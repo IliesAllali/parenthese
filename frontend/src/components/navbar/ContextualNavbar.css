@@ -1,8 +1,8 @@
 /* Barre flottante en bas à droite : une seule pilule (+ et compte), le zoom reste à gauche (DA terracotta, maquette C) */
 .contextual-navbar {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: var(--pz-space-20);
+  right: var(--pz-space-20);
   z-index: 1000;
   animation: navbarSlideIn 420ms var(--pz-ease) both;
 }
@@ -22,10 +22,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--pz-space-4);
   padding: var(--pz-space-4);
   background: var(--pz-surface);
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   border: 1px solid var(--pz-line);
 }
 
@@ -35,15 +35,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--pz-space-8);
   min-width: 46px;
   height: 46px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   background: var(--pz-ink);
-  color: #fff;
-  font: 500 14px/1 var(--pz-sans);
+  color: var(--pz-surface);
+  font: 500 var(--pz-text-meta)/1 var(--pz-sans);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms var(--pz-ease);
@@ -71,7 +71,7 @@
   overflow: visible;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--pz-radius-round);
   background: var(--pz-a100);
   color: var(--pz-a700);
   cursor: pointer;
@@ -79,7 +79,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .nav-avatar > img,
-.nav-avatar-photo { border-radius: 50%; }
+.nav-avatar-photo { border-radius: var(--pz-radius-round); }
 .nav-avatar--guest { background: var(--pz-line-soft); color: var(--pz-muted); }
 .nav-avatar:active { transform: scale(0.95); }
 @media (hover: hover) and (pointer: fine) { .nav-avatar:hover { box-shadow: var(--pz-ring-selected); } }
@@ -110,16 +110,16 @@
   height: 18px;
   box-sizing: border-box;
   padding: 0 var(--pz-space-4); /* 5 px faisait d'un chiffre seul un ovale de 20 × 18 */
-  border: 2px solid #fff;
-  border-radius: 999px;
+  border: 2px solid var(--pz-surface);
+  border-radius: var(--pz-radius-pill);
   background: var(--pz-a500);
-  color: #fff;
+  color: var(--pz-surface);
   font: 600 var(--pz-text-badge)/14px var(--pz-sans);
   text-align: center;
 }
 
 @media (max-width: 767px) {
-  .contextual-navbar { bottom: 12px; right: 12px; }
+  .contextual-navbar { bottom: var(--pz-space-12); right: var(--pz-space-12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,9 +191,9 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   background: color-mix(in srgb, var(--pz-ink) 8%, transparent);
-  color: #2A2622;
+  color: var(--pz-ink);
   font: 500 var(--pz-text-body)/1 var(--pz-sans);
   white-space: nowrap;
   cursor: pointer;
@@ -215,8 +215,7 @@
   width: 1px;
   height: 24px;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--pz-a700) 18%, transparent), transparent);
-  margin: 0 2px;
-  border-radius: 1px;
+  margin: 0 var(--pz-space-2);
   flex-shrink: 0;
 }
 
@@ -229,9 +228,9 @@
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--pz-radius-control);
   background: transparent;
-  color: #2A2622;
+  color: var(--pz-ink);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   flex-shrink: 0;
@@ -249,7 +248,7 @@
 /* Active tool — gradient fill */
 .nav-annot-btn--active {
   background: var(--pz-ink);
-  color: #ffffff;
+  color: var(--pz-surface);
 }
 
 .nav-annot-btn--active:hover:not(:disabled) {
@@ -265,8 +264,8 @@
   transform: translateX(-50%);
   width: 4px;
   height: 4px;
-  border-radius: 50%;
-  background: #ffffff;
+  border-radius: var(--pz-radius-round);
+  background: var(--pz-surface);
   opacity: 0.7;
   animation: annotDotFade 1.8s ease-in-out infinite;
 }
@@ -341,7 +340,7 @@
   border-radius: var(--pz-r-m);
   background: var(--pz-ink);
   color: var(--pz-bg);
-  font: 500 14px/1.4 var(--pz-sans);
+  font: 500 var(--pz-text-meta)/1.4 var(--pz-sans);
   text-align: left;
   text-wrap: balance;
   cursor: pointer;
