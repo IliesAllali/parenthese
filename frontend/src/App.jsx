@@ -74,7 +74,7 @@ import { useMediaManager } from './hooks/useMediaManager'
 import { useContributions } from './hooks/useContributions'
 import { useUserRole } from './hooks/useUserRole'
 import { usePersonSearch } from './hooks/usePersonSearch'
-import { useEditMode } from './hooks/useEditMode'
+import { readStoredDraft, useEditMode } from './hooks/useEditMode'
 import { useAnnotations } from './hooks/useAnnotations'
 import AnnotationToolbar from './components/annotations/AnnotationToolbar'
 import TextInputOverlay from './components/annotations/TextInputOverlay'
@@ -1312,19 +1312,11 @@ function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tree.treeContext.treeId, tree.treeContext.accessToken, auth.userAuth.token])
 
-  // Un brouillon resté d'une visite précédente : le bandeau « Restaurer » à l'ouverture de l'arbre. Le brouillon est lu
-  // dans le navigateur : au premier rendu, l'arbre n'est pas encore chargé et useEditMode ne le connaît pas encore
   useEffect(() => {
     const treeId = tree.treeContext.treeId
-    if (!treeId || editMode.isActive) return
-    try {
-      if (localStorage.getItem(`edit-draft-${treeId}`)) {
-        draftBannerReasonRef.current = 'reload'
-        setShowDraftBanner(true)
-      }
-    } catch {
-      // Stockage indisponible : pas de bandeau
-    }
+    if (!treeId || editMode.isActive || !readStoredDraft(treeId)) return
+    draftBannerReasonRef.current = 'reload'
+    setShowDraftBanner(true)
   }, [tree.treeContext.treeId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Toggle édition avec confirmation si draft en cours
