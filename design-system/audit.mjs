@@ -125,7 +125,7 @@ function fontSizeOf(prop, value) {
   return m ? m[1] : null
 }
 
-function scanCss(text) {
+export function scanCss(text) {
   const found = []
   const decl = /([a-zA-Z-]+)\s*:\s*([^;{}]+)(?=[;}])/g
   for (const m of text.matchAll(decl)) {
@@ -137,8 +137,8 @@ function scanCss(text) {
     const size = fontSizeOf(prop, value)
     if (size) found.push({ kind: 'fontSize', raw: size, at })
     if (RADIUS_PROPS.test(prop)) for (const v of lengths(value)) found.push({ kind: 'radius', raw: v, at })
-    if (SPACING_PROPS.test(prop) && !/var\(|calc\(|env\(/.test(value)) for (const v of lengths(value)) found.push({ kind: 'spacing', raw: v, at })
-    if (SHADOW_PROPS.test(prop) && !/^\s*(none|var\([^)]*\))\s*$/.test(value)) found.push({ kind: 'shadow', raw: value.trim().replace(/\s+/g, ' '), at })
+    if (SPACING_PROPS.test(prop) && !/calc\(|env\(/.test(value)) for (const v of lengths(value.replace(/var\([^()]*\)/g, '')).filter((l) => !l.endsWith('%'))) found.push({ kind: 'spacing', raw: v, at })
+    if (SHADOW_PROPS.test(prop) && !/^\s*(none|var\([^)]*\))\s*(!important\s*)?$/.test(value)) found.push({ kind: 'shadow', raw: value.trim().replace(/\s+/g, ' '), at })
   }
   return found
 }
@@ -215,27 +215,47 @@ function groupColors(colors, tokens) {
   return groups.sort((a, b) => b.count - a.count)
 }
 
-function audit() {
+const EXCEPTIONS = join(here, 'exceptions.json')
+
+export function applyExceptions(items, exceptions) {
+  const used = new Set()
+  const kept = []
+  const justified = []
+  for (const item of items) {
+    const i = exceptions.findIndex((e) => e.file === item.file && e.kind === item.kind && e.value === item.key)
+    if (i < 0) kept.push(item)
+    else {
+      justified.push({ ...item, reason: exceptions[i].reason })
+      used.add(i)
+    }
+  }
+  return { kept, justified, unused: exceptions.filter((_, i) => !used.has(i)) }
+}
+
+export function audit() {
   const files = walk(src)
-  const items = []
-  const perFile = {}
+  const found = []
   for (const file of files) {
     const rel = relative(repo, file).replaceAll('\\', '/')
-    if (rel.endsWith('styles/tokens.css')) continue
+    if (/styles\/tokens\.(css|js)$/.test(rel)) continue
     const isCss = extname(file) === '.css'
     const text = stripComments(readFileSync(file, 'utf8'), isCss)
-    const found = isCss ? scanCss(text) : scanJs(text)
-    for (const f of found) {
+    for (const f of isCss ? scanCss(text) : scanJs(text)) {
       let key = f.raw
       if (f.kind === 'color') {
         const c = parseColor(f.raw)
         if (!c) continue
         key = colorKey(c)
       }
-      items.push({ ...f, key, file: rel, line: lineAt(text, f.at) })
-      perFile[rel] ??= { color: 0, fontSize: 0, radius: 0, spacing: 0, shadow: 0 }
-      perFile[rel][f.kind]++
+      found.push({ ...f, key, file: rel, line: lineAt(text, f.at) })
     }
+  }
+  const exceptions = existsSync(EXCEPTIONS) ? JSON.parse(readFileSync(EXCEPTIONS, 'utf8')).exceptions : []
+  const { kept: items, justified, unused } = applyExceptions(found, exceptions)
+  const perFile = {}
+  for (const it of items) {
+    perFile[it.file] ??= { color: 0, fontSize: 0, radius: 0, spacing: 0, shadow: 0 }
+    perFile[it.file][it.kind]++
   }
   const tokens = readTokens()
   const byKind = (kind) => tally(items.filter((i) => i.kind === kind))
@@ -251,7 +271,7 @@ function audit() {
   return {
     date: new Date().toISOString().slice(0, 10),
     commit,
-    scope: 'frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css excluded)',
+    scope: 'frontend/src (*.css, *.js, *.jsx; tests and the generated tokens.css and tokens.js excluded)',
     summary: {
       files: files.length,
       cssFiles: cssFiles.length,
@@ -274,6 +294,8 @@ function audit() {
     shadows: byKind('shadow'),
     perFile: Object.entries(perFile).map(([file, n]) => ({ file, ...n, total: kinds.reduce((s, k) => s + n[k], 0) })).sort((a, b) => b.total - a.total),
     occurrences: items.map(({ kind, raw, key, file, line }) => ({ kind, raw, value: key, file, line })),
+    exceptions: justified.map(({ kind, raw, key, file, line, reason }) => ({ kind, raw, value: key, file, line, reason })),
+    unusedExceptions: unused,
   }
 }
 
@@ -291,6 +313,7 @@ function summaryText(r) {
     `  radii        ${s.total.radius} / ${s.distinct.radius}`,
     `  spacing      ${s.total.spacing} / ${s.distinct.spacing}`,
     `  shadows      ${s.total.shadow} / ${s.distinct.shadow}`,
+    `Justified exceptions (design-system/exceptions.json), not counted: ${r.exceptions.length}`,
     '',
     `Colour groups (OKLab ΔE < ${NEAR}, translucent colours seen over ${PAGE_BG}): ${s.colorGroups}, of which ${s.colorsMatchingToken} sit on a --pz-* token`,
   ]
@@ -303,9 +326,9 @@ function summaryText(r) {
   return lines.join('\n')
 }
 
-const RATCHET = ['color', 'fontSize', 'radius', 'shadow']
-const LABEL = { color: 'colours', fontSize: 'font sizes', radius: 'radii', shadow: 'shadows' }
-const LABEL_FR = { color: 'couleurs', fontSize: 'tailles de texte', radius: 'rayons', shadow: 'ombres' }
+const RATCHET = ['color', 'fontSize', 'radius', 'spacing', 'shadow']
+const LABEL = { color: 'colours', fontSize: 'font sizes', radius: 'radii', spacing: 'spacing', shadow: 'shadows' }
+const LABEL_FR = { color: 'couleurs', fontSize: 'tailles de texte', radius: 'rayons', spacing: 'espacements', shadow: 'ombres' }
 const BASELINE = join(here, 'baseline.json')
 const BASELINE_CMD = 'npm --prefix design-system run baseline'
 
@@ -416,6 +439,10 @@ function check(report) {
     }
   }
   const line = RATCHET.map((k) => `${LABEL[k]} ${now.total[k]}`).join(', ')
+  if (report.unusedExceptions.length) {
+    console.error(['design-system/exceptions.json lists values that are no longer in the code. Remove them:', ...report.unusedExceptions.map((e) => `  ${e.file}: ${e.kind} ${e.value}`)].join('\n'))
+    return 1
+  }
   if (!rises.length) {
     console.log(`Hard-coded values: ${line}. None went up.`)
     if (lower) console.log(`${lower} fewer than design-system/baseline.json: lock the progress in with ${BASELINE_CMD}`)

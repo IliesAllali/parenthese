@@ -13,7 +13,7 @@ Trois pistes ont été comparées sur une planche : aucune ombre, une ombre douc
 Pas d'ombres portées.
 
 - **Les surfaces** (cartes, menus, fiche, champs) se détachent par leur filet, `--pz-line`, et leur fond blanc sur le papier.
-- **Les fenêtres** se détachent par un voile plus sombre derrière elles, `--pz-scrim` (encre à 40 %), pas par une ombre.
+- **Les fenêtres** se détachent par un voile plus sombre derrière elles, `--pz-scrim` (encre à 40 %), et par leur propre filet, `--pz-modal-border` (1 px de `--pz-line`), jamais par une ombre. (Amendée en décembre 2026 : le filet est gardé.)
 - **Les anneaux** sont des contours, pas des ombres, et restent : `--pz-ring-focus` autour d'un champ actif, `--pz-ring-selected` autour d'une vignette survolée ou choisie.
 - `--pz-shadow` et `--pz-shadow-lg` sont retirés. Ils restent définis seulement pour les écrans pas encore migrés ; le code neuf ne s'en sert pas, et le cliquet compte chaque ombre écrite à la main.
 

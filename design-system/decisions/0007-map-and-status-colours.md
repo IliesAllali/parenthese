@@ -35,6 +35,8 @@ Translucent variants are not tokens: they are written from the token, `color-mix
 
 ## Not covered
 
+Replaced by [decision 0008](0008-canvas-annotations-and-exceptions.md).
+
 - The tree drawn on the canvas (`frontend/src/components/galaxy/renderers.js`) draws its places and routes with its own values, including `--pz-place` (#2f6b4e). It reads no CSS variable yet.
 - The colours a person picks to draw on a photo (`annotations/`) and the colours of a sign-in provider's logo are content and brands, not the interface: they stay as they are.
 

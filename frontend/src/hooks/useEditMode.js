@@ -151,7 +151,6 @@ export function useEditMode({ treeId, canEdit }) {
       ...draftDataRef.current,
       ...data,
     }
-    // Considérer qu'il y a désormais un draft actif (le bouton « Envoyer » de la famille)
     setHasDraft(true)
     setDraftRevision((r) => r + 1)
   }, [])
@@ -172,6 +171,17 @@ export function useEditMode({ treeId, canEdit }) {
       console.error('Failed to clear draft:', err)
     }
   }, [treeId, getDraftKey])
+
+  const forgetSent = useCallback((sent) => {
+    const rest = draftWithout(draftDataRef.current, sent)
+    if (!rest) {
+      clearDraft()
+      return
+    }
+    draftDataRef.current = rest
+    saveDraftInternal()
+    setDraftRevision((r) => r + 1)
+  }, [clearDraft]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /**
    * Restore draft data
@@ -196,6 +206,35 @@ export function useEditMode({ treeId, canEdit }) {
     saveDraft,
     updateDraft,
     clearDraft,
+    forgetSent,
     restoreDraft,
   }
+}
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+
+const ANNOTATION_LISTS = ['addedAnnotations', 'modifiedAnnotations']
+
+export function draftWithout(current, sent) {
+  const dataOf = (draft, id) => (draft.annotationsData || []).find((ann) => ann.id === id)
+  const keptAnnotations = new Set(ANNOTATION_LISTS.flatMap((key) => (current[key] || [])
+    .filter((id) => !(sent[key] || []).includes(id) || !same(dataOf(sent, id), dataOf(current, id)))))
+  const rest = {}
+  for (const [key, value] of Object.entries(current)) {
+    if (key === 'timestamp') continue
+    const before = sent[key]
+    if (ANNOTATION_LISTS.includes(key) || key === 'annotationsData') {
+      const left = value.filter((item) => keptAnnotations.has(key === 'annotationsData' ? item.id : item))
+      if (left.length) rest[key] = left
+    } else if (Array.isArray(value)) {
+      const left = value.filter((item) => !(Array.isArray(before) && before.some((old) => same(old, item))))
+      if (left.length) rest[key] = left
+    } else if (value && typeof value === 'object') {
+      const left = Object.fromEntries(Object.entries(value).filter(([id, item]) => !same(before?.[id], item)))
+      if (Object.keys(left).length) rest[key] = left
+    } else if (!same(before, value)) {
+      rest[key] = value
+    }
+  }
+  return Object.keys(rest).length ? rest : null
 }

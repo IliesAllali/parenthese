@@ -13,7 +13,7 @@ Three options were compared on a board: no shadow at all, one soft shadow kept f
 No drop shadows.
 
 - **Surfaces** (cards, menus, the person card, fields) are set apart by their hairline border, `--pz-line`, and their white surface on the paper.
-- **Windows** are set apart by a darker scrim behind them, `--pz-scrim` (ink at 40 %), not by a shadow.
+- **Windows** are set apart by a darker scrim behind them, `--pz-scrim` (ink at 40 %), and by their own hairline, `--pz-modal-border` (1 px of `--pz-line`), never by a shadow. (Amended in December 2026: the hairline is kept.)
 - **Rings** are outlines, not shadows, and stay: `--pz-ring-focus` around a focused field, `--pz-ring-selected` around a hovered or selected tile.
 - `--pz-shadow` and `--pz-shadow-lg` are retired. They stay defined only for the screens not migrated yet; new code doesn't use them, and the ratchet counts every hand-written shadow.
 

@@ -1614,6 +1614,29 @@ describe('API security and authz', () => {
     await app.close()
   })
 
+  it('enregistre le nom sous le prénom pour toute la famille, affiché par défaut, et refuse une valeur qui n est pas un booléen', async () => {
+    const app = createApp()
+    const token = await createUserToken(app)
+    const patch = (payload: object) => app.inject({ method: 'PATCH', url: '/trees/tree-1/settings', headers: { authorization: `Bearer ${token}` }, payload })
+
+    expect((await patch({ surnameShown: false })).statusCode).toBe(200)
+    expect(prismaMock.treeSettings.upsert).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({ surnameShown: false }),
+        update: expect.objectContaining({ surnameShown: false, surnameUppercase: undefined }),
+      }),
+    )
+    expect((await patch({ surnameUppercase: true })).statusCode).toBe(200)
+    expect(prismaMock.treeSettings.upsert).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        create: expect.objectContaining({ surnameShown: true }),
+        update: expect.objectContaining({ surnameShown: undefined }),
+      }),
+    )
+    expect((await patch({ surnameShown: 'oui' })).statusCode).toBe(400)
+    await app.close()
+  })
+
   it('enregistre la forme des portraits pour tout l arbre, variées par défaut, et refuse une forme inconnue', async () => {
     const app = createApp()
     const token = await createUserToken(app)

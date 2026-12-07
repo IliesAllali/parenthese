@@ -1,4 +1,3 @@
-// Traductions chinoises : premiers proches (#245), clé = texte français exact passé à t().
 export default {
   'Ajouter {name}': '添加{name}',
   'Son père ou sa mère ?': '父亲还是母亲？',
@@ -16,14 +15,12 @@ export default {
   'Pour <em>qui</em> ?': '为了<em>谁</em>？',
   'vous': '你',
   'Un proche <em>{ofName}</em>': '<em>{ofName}</em>亲戚',
-  "Pour quelqu'un d'autre": '为了别人',
   'Un proche': '亲戚',
   'Un parent': '父母',
   'Un frère ou une sœur': '兄弟姐妹',
   'après un parent': '先添加父母',
   'Un conjoint': '伴侣',
   'Un enfant': '孩子',
-  'd’{name}': '{name}的',
   'de {name}': '{name}的',
   'Ajouter <em>le père {ofName}</em>': '添加<em>{ofName}父亲</em>',
   'Ajouter <em>la mère {ofName}</em>': '添加<em>{ofName}母亲</em>',

@@ -10,8 +10,9 @@ design-system/
 │   ├── primitives.tokens.json   raw values: colour scales, sizes, font stacks, curves
 │   ├── semantic.tokens.json     roles: page background, text, border, accent, danger…
 │   └── components.tokens.json   a few component values: button, field, sheet
-├── build.mjs                    tokens → frontend/src/styles/tokens.css (Style Dictionary)
+├── build.mjs                    tokens → frontend/src/styles/tokens.css and tokens.js (Style Dictionary)
 ├── audit.mjs                    counts the values still written by hand in frontend/src
+├── exceptions.json              the values that cannot be tokens, each with its reason
 ├── inventaire/                  the inventory board (index.html) and its data (audit.json)
 ├── fondations/                  the boards the scales were chosen on (build.mjs writes them)
 └── decisions/                   one page per decision, so it isn't argued twice
@@ -27,7 +28,7 @@ The files follow the [W3C Design Tokens format 2025.10](https://www.w3.org/commu
 
 ## Using tokens
 
-In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`.
+In CSS, through the variables: `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. The full list, with each role, is in `tokens/semantic.tokens.json`; the generated values are in `frontend/src/styles/tokens.css`. Code that cannot read a CSS variable (the tree canvas, the favicon) imports the same values from `frontend/src/styles/tokens.js` (decisions/0008).
 
 The same tokens are Tailwind theme values: the class is the Tailwind namespace followed by the variable name, `--pz-a700` gives `bg-pz-a700`, `text-pz-a700`, `border-pz-a700`. Text sizes, spacing, radii and easings drop their repeated prefix: `text-pz-meta`, `p-pz-16`, `rounded-pz-card`, `shadow-pz-ring-focus`, `ease-pz-drawer`. Fonts: `font-pz-serif`, `font-pz-sans`.
 
@@ -55,14 +56,14 @@ When the padding is larger than the outer radius, the inner element takes its ow
 1. Check that an existing token doesn't already do the job. The [inventory](inventaire/index.html) shows the values in use and the closest token for each.
 2. Add the raw value to `primitives.tokens.json` if it's new, then the role in `semantic.tokens.json` pointing to it (`"$value": "{color.terracotta.700}"`), with a `$description` that says when to use it.
 3. A new semantic token is named after its path: `color.border.strong` becomes `--pz-color-border-strong`. The tokens that existed before this system keep their historic names through `$extensions["io.parenthese"].var` (see [decisions/0002](decisions/0002-keep-pz-names.md)).
-4. Build, and commit the JSON together with the generated `tokens.css`:
+4. Build, and commit the JSON together with the generated `tokens.css` and `tokens.js`:
 
 ```bash
 npm --prefix design-system ci
 npm --prefix design-system run build
 ```
 
-The CI runs `npm --prefix design-system run check` and fails if `tokens.css` doesn't match the JSON. Never edit `tokens.css` by hand.
+The CI runs `npm --prefix design-system run check` and fails if `tokens.css` or `tokens.js` doesn't match the JSON. Never edit them by hand.
 
 If the change touches what users see, explain why in the pull request, and record a lasting choice in `decisions/`.
 
@@ -73,13 +74,14 @@ The front end still has values written by hand from before the tokens. They are 
 <!-- counter:start -->
 | Category | Hard-coded values left |
 |---|---|
-| Colours | 279 |
-| Font sizes | 198 |
-| Radii | 136 |
-| Shadows | 40 |
+| Colours | 0 |
+| Font sizes | 0 |
+| Radii | 0 |
+| Spacing | 0 |
+| Shadows | 0 |
 <!-- counter:end -->
 
-`design-system/baseline.json` holds the count per file and per category (colours, font sizes, radii, shadows). `npm --prefix frontend run lint` runs ESLint and then `node design-system/audit.mjs --check`, which fails as soon as a file has more hard-coded values than its baseline, and gives each new value its replacement on the scales. A new file starts at zero. Nothing fails because of the values already there.
+`design-system/baseline.json` holds the count per file and per category (colours, font sizes, radii, spacing, shadows). `npm --prefix frontend run lint` runs ESLint and then `node design-system/audit.mjs --check`, which fails as soon as a file has more hard-coded values than its baseline, and gives each new value its replacement on the scales. A new file starts at zero. Nothing fails because of the values already there.
 
 To migrate a file, list every value still written by hand with its replacement:
 
@@ -120,3 +122,4 @@ To propose a token, a component or a rule, or to take a ready-made migration iss
 - [0005, radii by nesting level, and concentric corners](decisions/0005-concentric-radii.md)
 - [0006, type and spacing scales](decisions/0006-type-and-spacing-scales.md)
 - [0007, colours of maps, places and warnings](decisions/0007-map-and-status-colours.md)
+- [0008, tokens for the canvas, the annotations and the layout](decisions/0008-canvas-annotations-and-exceptions.md)

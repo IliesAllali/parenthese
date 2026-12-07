@@ -111,6 +111,8 @@ function mapRemotePersonToLocal(person, current = null) {
     birthDatePrecision: person ? (person.birthDatePrecision ?? null) : (current?.birthDatePrecision ?? null),
     deathDate: person?.deathDate || current?.deathDate || null,
     deathDatePrecision: person ? (person.deathDatePrecision ?? null) : (current?.deathDatePrecision ?? null),
+    birthDateEnd: person ? (person.birthDateEnd ?? null) : (current?.birthDateEnd ?? null),
+    deathDateEnd: person ? (person.deathDateEnd ?? null) : (current?.deathDateEnd ?? null),
     deathYear,
     // Décédé(e) sans date connue (issue #77)
     isDeceased: Boolean(person?.isDeceased) && !deathYear,
@@ -131,6 +133,7 @@ function mapRemotePersonToLocal(person, current = null) {
     avatarCrop: person ? (person.avatarCrop ?? null) : (current?.avatarCrop ?? null),
     // Aperçu flou du portrait pendant son chargement (utils/blurhash.js)
     avatarBlurhash: person ? (person.avatarBlurhash ?? null) : (current?.avatarBlurhash ?? null),
+    discreet: person ? Boolean(person.discreet) : Boolean(current?.discreet),
   }
 }
 

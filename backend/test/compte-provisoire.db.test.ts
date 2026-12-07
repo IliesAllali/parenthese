@@ -158,7 +158,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
       const cookie = String(start.headers['set-cookie']).split(';')[0]
       const back = await app.inject({ method: 'GET', url: '/auth/oidc/callback?code=c&state=s', headers: { cookie }, remoteAddress })
       const fragment = new URLSearchParams(String(back.headers.location).split('#')[1] ?? '')
-      if (!fragment.get('oidc')) return { error: fragment.get('oidc_error') }
+      if (!fragment.get('oidc')) return { error: fragment.get('oidc_error'), claim: fragment.get('oidc_claim') }
       const exchanged = await call('POST', '/auth/oidc/exchange', undefined, { code: fragment.get('oidc') })
       return { token: exchanged.body.token as string, user: exchanged.body.user }
     }
@@ -181,12 +181,18 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
       expect((await prisma.tree.findUnique({ where: { id: second.treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(owner.user.id)
     })
 
-    it('email d’un compte à mot de passe : refusé comme avant, l’arbre reste provisoire', async () => {
-      expect((await call('POST', '/auth/register', undefined, { email: mail('mdp'), password: 'mot-de-passe-solide', firstName: 'Mdp' })).status).toBe(201)
-      const { token } = await provisionalTree('rose')
+    it('email d’un compte à mot de passe : l’arbre reste provisoire jusqu’au « oui », puis rejoint le compte', async () => {
+      const registered = await call('POST', '/auth/register', undefined, { email: mail('mdp'), password: 'mot-de-passe-solide', firstName: 'Mdp' })
+      expect(registered.status).toBe(201)
+      const { token, treeId } = await provisionalTree('rose')
       const result = await keepWithProvider(token, { subject: `g-rose-${run}`, email: mail('mdp'), emailVerified: true })
-      expect(result.error).toBe('oidc_email_taken')
+      expect(result.claim).toBeTruthy()
       expect((await call('GET', '/auth/me', token)).body.user.provisional).toBe(true)
+
+      const confirmed = await call('POST', '/auth/oidc/claim', undefined, { code: result.claim })
+      expect(confirmed.status).toBe(200)
+      expect(confirmed.body.user.id).toBe(registered.body.user.id)
+      expect((await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(registered.body.user.id)
     })
   })
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  confirmOidcClaim,
   deleteAccount,
   exchangeOidcCode,
   fetchAccountProfile,
@@ -8,6 +9,7 @@ import {
   loginUser,
   logoutUser,
   registerUser,
+  resetPassword,
   startProvisionalAccount,
   resumeProvisionalSession,
   updateLastOpenedTree,
@@ -97,6 +99,10 @@ export function useAuth() {
   const handleLogin = (email, password, measure = {}) => signIn(() => loginUser(email, password, provisional ? userAuth.token : ''), { ...measure, method: 'login' })
 
   const handleOidcExchange = (code, measure = {}) => signIn(() => exchangeOidcCode(code), { ...measure, method: 'oidc' })
+
+  const handleOidcClaim = (code) => signIn(() => confirmOidcClaim(code), { method: 'oidc', from: 'claim' })
+
+  const handlePasswordReset = (token, password) => signIn(() => resetPassword(token, password), { method: 'reset' })
 
   const signIn = async (request, measure) => {
     const wasProvisional = loadUserProfile()?.provisional === true
@@ -258,6 +264,8 @@ export function useAuth() {
     handleKeep,
     resumeProvisional,
     handleOidcExchange,
+    handleOidcClaim,
+    handlePasswordReset,
     handleLogout,
     handleDeleteAccount,
     restoreUserToken,

@@ -16,15 +16,15 @@
 }
 
 .geo-media-thumb__status {
-  color: rgba(42, 38, 34, 0.55);
-  font-size: 14px;
+  color: color-mix(in srgb, var(--pz-ink) 55%, transparent);
+  font-size: var(--pz-text-meta);
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
 .geo-media-thumb__fallback {
-  color: rgba(42, 38, 34, 0.75);
-  font-size: 12px;
+  color: color-mix(in srgb, var(--pz-ink) 75%, transparent);
+  font-size: var(--pz-text-meta);
   font-weight: 700;
   letter-spacing: 0.8px;
 }

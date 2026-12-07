@@ -1,13 +1,11 @@
-/* Barre flottante en bas à droite : une seule pilule (+ et compte), le zoom reste à gauche (DA terracotta, maquette C) */
 .contextual-navbar {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: var(--pz-space-20);
+  right: var(--pz-space-20);
   z-index: 1000;
   animation: navbarSlideIn 420ms var(--pz-ease) both;
 }
 
-/* Laisse passer les gestes vers le canvas pendant le glisser d'une annotation */
 .contextual-navbar--dragging {
   pointer-events: none;
 }
@@ -17,33 +15,31 @@
   to { opacity: 1; transform: none; }
 }
 
-/* La pilule : ancre des menus (ils s'ouvrent au-dessus, calés à droite) */
 .navbar-content {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--pz-space-4);
   padding: var(--pz-space-4);
   background: var(--pz-surface);
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   border: 1px solid var(--pz-line);
 }
 
-/* Bouton + : noir, rond ; « Ajouter » à côté quand il y a la place */
 .nav-add {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-width: 46px;
-  height: 46px;
+  gap: var(--pz-space-8);
+  min-width: var(--pz-button-height);
+  height: var(--pz-button-height);
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pz-radius-pill);
   background: var(--pz-ink);
-  color: #fff;
-  font: 500 14px/1 var(--pz-sans);
+  color: var(--pz-surface);
+  font: 500 var(--pz-text-meta)/1 var(--pz-sans);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms var(--pz-ease);
@@ -53,25 +49,24 @@
 .nav-add:active { transform: scale(0.96); }
 .nav-add:focus-visible { outline: 2px solid var(--pz-a500); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .nav-add:hover { background: var(--pz-ink-hover); } }
-.nav-add.is-open,
-.nav-add.is-editing { box-shadow: var(--pz-ring-focus); }
-/* « Modifier » en clair dans la démo, quand « Créer mon arbre » prend le noir à côté */
+.nav-add.is-open { box-shadow: var(--pz-ring-focus); }
 .nav-add--soft { background: var(--pz-line-soft); color: var(--pz-ink); }
 @media (hover: hover) and (pointer: fine) { .nav-add--soft:hover { background: var(--pz-line); } }
+.nav-add--soft.is-editing { background: var(--pz-a500); color: var(--pz-surface); }
+@media (hover: hover) and (pointer: fine) { .nav-add--soft.is-editing:hover { background: var(--pz-a700); } }
 
-/* Rond du compte */
 .nav-dropdown-wrapper { position: static; }
 .nav-avatar {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: var(--pz-button-height);
+  height: var(--pz-button-height);
   flex: none;
   display: grid;
   place-items: center;
   overflow: visible;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--pz-radius-round);
   background: var(--pz-a100);
   color: var(--pz-a700);
   cursor: pointer;
@@ -79,7 +74,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .nav-avatar > img,
-.nav-avatar-photo { border-radius: 50%; }
+.nav-avatar-photo { border-radius: var(--pz-radius-round); }
 .nav-avatar--guest { background: var(--pz-line-soft); color: var(--pz-muted); }
 .nav-avatar:active { transform: scale(0.95); }
 @media (hover: hover) and (pointer: fine) { .nav-avatar:hover { box-shadow: var(--pz-ring-selected); } }
@@ -92,7 +87,6 @@
   user-select: none;
 }
 
-/* Posée sur le rond : en cellule de grille, height: 100% suivait la hauteur naturelle de la photo (ovale) */
 .nav-avatar-photo {
   position: absolute;
   inset: 0;
@@ -101,7 +95,6 @@
   object-fit: cover;
 }
 
-/* Pastille : propositions à relire, sur le rond lui-même */
 .nav-avatar-badge {
   position: absolute;
   top: calc(-1 * var(--pz-space-4));
@@ -109,28 +102,23 @@
   min-width: 18px;
   height: 18px;
   box-sizing: border-box;
-  padding: 0 var(--pz-space-4); /* 5 px faisait d'un chiffre seul un ovale de 20 × 18 */
-  border: 2px solid #fff;
-  border-radius: 999px;
+  padding: 0 var(--pz-space-4);
+  border: 2px solid var(--pz-surface);
+  border-radius: var(--pz-radius-pill);
   background: var(--pz-a500);
-  color: #fff;
+  color: var(--pz-surface);
   font: 600 var(--pz-text-badge)/14px var(--pz-sans);
   text-align: center;
 }
 
 @media (max-width: 767px) {
-  .contextual-navbar { bottom: 12px; right: 12px; }
+  .contextual-navbar { bottom: var(--pz-space-12); right: var(--pz-space-12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .contextual-navbar { animation-duration: 1ms; }
 }
-/* ============================================================
-   Mobile Annotation Mode — Navbar Morph
-   The pill transforms to host annotation tools on mobile
-   ============================================================ */
 
-/* Pill styling in annotation mode */
 .navbar-content--annot {
   gap: var(--pz-space-4);
   padding: var(--pz-space-4);
@@ -154,7 +142,6 @@
   }
 }
 
-/* Staggered pop-in for each child element */
 .navbar-content--annot > * {
   animation: annotBtnPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -182,56 +169,44 @@
   }
 }
 
-/* --- Exit edit mode button --- */
-/* Même hauteur que le « + » à côté (46 px), zone de tap comprise (Patch, 27/10) */
 .nav-annot-exit {
-  height: 46px;
-  padding: 0 var(--pz-space-20);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: var(--pz-button-height);
+  height: var(--pz-button-height);
+  padding: 0;
+  display: grid;
+  place-items: center;
   border: none;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--pz-ink) 8%, transparent);
-  color: #2A2622;
-  font: 500 var(--pz-text-body)/1 var(--pz-sans);
-  white-space: nowrap;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-a500);
+  color: var(--pz-surface);
   cursor: pointer;
   transition: background-color 160ms ease, transform 140ms var(--pz-ease);
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
 }
+.nav-annot-exit:active { transform: scale(0.97); }
+.nav-annot-exit:focus-visible { outline: 2px solid var(--pz-a500); outline-offset: 3px; }
 
-@media (hover: hover) and (pointer: fine) {
-  .nav-annot-exit:hover { background: color-mix(in srgb, var(--pz-ink) 14%, transparent); }
-}
-
-.nav-annot-exit:active {
-  transform: scale(0.97);
-}
-
-/* --- Separator --- */
 .nav-annot-sep {
   width: 1px;
   height: 24px;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--pz-a700) 18%, transparent), transparent);
-  margin: 0 2px;
-  border-radius: 1px;
+  margin: 0 var(--pz-space-2);
+  border-radius: var(--pz-radius-inner);
   flex-shrink: 0;
 }
 
-/* --- Annotation tool buttons --- */
 .nav-annot-btn {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: var(--pz-control-height-compact);
+  height: var(--pz-control-height-compact);
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--pz-radius-control);
   background: transparent;
-  color: #2A2622;
+  color: var(--pz-ink);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   flex-shrink: 0;
@@ -246,17 +221,15 @@
   transform: scale(0.92);
 }
 
-/* Active tool — gradient fill */
 .nav-annot-btn--active {
   background: var(--pz-ink);
-  color: #ffffff;
+  color: var(--pz-surface);
 }
 
 .nav-annot-btn--active:hover:not(:disabled) {
   background: var(--pz-ink-hover);
 }
 
-/* Panel-open indicator — tiny dot below */
 .nav-annot-btn--panel-open::after {
   content: '';
   position: absolute;
@@ -265,8 +238,8 @@
   transform: translateX(-50%);
   width: 4px;
   height: 4px;
-  border-radius: 50%;
-  background: #ffffff;
+  border-radius: var(--pz-radius-round);
+  background: var(--pz-surface);
   opacity: 0.7;
   animation: annotDotFade 1.8s ease-in-out infinite;
 }
@@ -276,7 +249,6 @@
   50% { opacity: 1; }
 }
 
-/* --- Trash button --- */
 .nav-annot-btn--trash:disabled {
   opacity: 0.28;
   cursor: not-allowed;
@@ -300,7 +272,6 @@
   transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --- Sub-panel (options) above navbar --- */
 .navbar-annot-panel {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -326,22 +297,19 @@
   }
 }
 
-/* Flèche d'accueil, une seule fois (#245) : la notification de l'app (.contrib-success-toast), posée au-dessus du « + »,
-   sa pointe sur lui */
 .nav-add-wrap { position: relative; display: inline-flex; }
 .nav-add-hint {
   position: absolute;
-  /* La pointe (29 px du bord droit) tombe au milieu du « + », quelle que soit sa largeur */
   right: calc(50% - 29px);
   bottom: calc(100% + 16px);
   width: max-content;
   max-width: min(240px, calc(100vw - 32px));
-  padding: var(--pz-space-12) 20px;
+  padding: var(--pz-space-12) var(--pz-space-20);
   border: 0;
   border-radius: var(--pz-r-m);
   background: var(--pz-ink);
   color: var(--pz-bg);
-  font: 500 14px/1.4 var(--pz-sans);
+  font: 500 var(--pz-text-meta)/1.4 var(--pz-sans);
   text-align: left;
   text-wrap: balance;
   cursor: pointer;

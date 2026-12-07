@@ -4,13 +4,14 @@ import { z } from 'zod'
 import { UPLOAD_BODY_LIMIT } from '../config/env.js'
 import { parseGedcomDate } from '../lib/gedcom-dates.js'
 import { adoptedFamilies, cleanGedcomPlace, FAMILY_EVENT_TYPES, familyExtras, PERSON_EVENT_TYPES, personExtras } from '../lib/gedcom-events.js'
-import { indexGedcomRecords, mediaRefsForPerson, noteText, photoPathForPerson } from '../lib/gedcom-photos.js'
+import { citedMediaForPerson, indexGedcomRecords, noteText, photoPathForPerson, webPhotoSite } from '../lib/gedcom-photos.js'
 import { gedcomSoftware } from '../lib/gedcom-software.js'
 import type { GedcomRecords } from '../lib/gedcom-photos.js'
 import type { MembershipRole } from '../types/auth.js'
 import { nextSiblingOrder } from '../lib/sibling-order.js'
 import { sexOrNull, type PersonSex } from '../lib/person-sex.js'
 import { mostlySurnamesInCapitals } from '../lib/tree-display.js'
+import { isLiving } from '../lib/family-view.js'
 import { presumedDeceased } from '../lib/presumed-deceased.js'
 
 const treeIdParamSchema = z.object({
@@ -617,9 +618,9 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
     const records = indexGedcomRecords(roots)
     const objeByXref = records.obje
     const photoRefs: Array<{ personId: string; file: string }> = []
-    // Les autres fichiers cités (actes, registres, photos de famille) : des souvenirs pour les personnes
-    // créées par cet import. Une personne déjà dans l'arbre n'en reçoit pas, un second import ne double rien.
     const mediaRefs: Array<{ personId: string; file: string; caption: string | null; source: string | null }> = []
+    const webPhotoAddresses = new Set<string>()
+    let webPhotoPersons = 0
 
     // Ce que l'arbre contient déjà : un second import du même fichier complète l'arbre sans rien doubler.
     // Chaque personne existante ne sert qu'une fois, deux fiches identiques du fichier restent deux personnes.
@@ -715,6 +716,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
         const notes = clip(personNotes(indi, records), 2000)
         const { events, ...extras } = personExtras(indi, records)
+        // « 1 DEAT Y » ou un décès sans date : décédé(e), date inconnue ; sans DEAT, née il y a plus de 110 ans aussi
+        const isDeceased = !deathDate && (Boolean(deatNode) || presumedDeceased(birthDate))
         const person = await tx.person.create({
           data: {
             treeId,
@@ -723,8 +726,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
             sex,
             birthDate,
             deathDate,
-            // « 1 DEAT Y » ou un décès sans date : décédé(e), date inconnue ; sans DEAT, née il y a plus de 110 ans aussi
-            isDeceased: !deathDate && (Boolean(deatNode) || presumedDeceased(birthDate)),
+            isDeceased,
+            familyView: isLiving({ birthDate, deathDate, isDeceased }) ? 'discreet' : null,
             birthPlace,
             profession,
             notes,
@@ -741,10 +744,14 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
         xrefToPersonId.set(indi.xref!, person.id)
         personsCreated++
         if (photoPath) photoRefs.push({ personId: person.id, file: photoPath })
-        const personMedia = mediaRefs.length < MAX_IMPORTED_MEDIA_REFS ? mediaRefsForPerson(indi, records, photoPath) : []
-        for (const ref of personMedia) {
+        const cited = citedMediaForPerson(indi, records, photoPath)
+        for (const ref of cited.files) {
           if (mediaRefs.length >= MAX_IMPORTED_MEDIA_REFS) break
           mediaRefs.push({ personId: person.id, ...ref })
+        }
+        if (cited.webAddresses.length) {
+          webPhotoPersons++
+          for (const address of cited.webAddresses) webPhotoAddresses.add(address)
         }
       }
 
@@ -825,11 +832,12 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
         }
       }
 
-      if (surnamesInCapitals && personsCreated > 0) {
+      if (existingPersons.length === 0 && personsCreated > 0) {
+        const display = { surnameShown: true, ...(surnamesInCapitals ? { surnameUppercase: true } : {}) }
         await tx.treeSettings.upsert({
           where: { treeId },
-          create: { treeId, surnameUppercase: true },
-          update: { surnameUppercase: true },
+          create: { treeId, ...display },
+          update: display,
         })
       }
 
@@ -841,7 +849,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
           action: 'gedcom_imported',
           entityType: 'tree',
           entityId: treeId,
-          payloadJson: { personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs: photoRefs.length, mediaRefs: mediaRefs.length, surnameUppercase: surnamesInCapitals && personsCreated > 0 },
+          payloadJson: { personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs: photoRefs.length, mediaRefs: mediaRefs.length, webPhotos: webPhotoAddresses.size, webPhotoPersons, surnameUppercase: surnamesInCapitals && personsCreated > 0 },
         },
       })
     }, { timeout: 60000 })
@@ -849,8 +857,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
       importInProgress = false
     }
 
-    // photoRefs : chemin de la photo que le logiciel d'origine associait à chaque personne ; mediaRefs : les
-    // autres fichiers cités, avec leur titre et leur source (rien n'est gardé en base)
-    return reply.send({ personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs, mediaRefs, software: gedcomSoftware(roots) })
+    const software = gedcomSoftware(roots)
+    const webPhotos = { count: webPhotoAddresses.size, persons: webPhotoPersons, site: webPhotoSite(webPhotoAddresses, software) }
+    return reply.send({ personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs, mediaRefs, webPhotos, software })
   })
 }

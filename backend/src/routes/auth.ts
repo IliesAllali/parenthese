@@ -4,10 +4,11 @@ import { z } from 'zod'
 
 import { env } from '../config/env.js'
 import { confirmsWithPassword, hashPassword, verifyPassword } from '../lib/auth.js'
+import { isMailEnabled } from '../lib/mailer.js'
 import { isOidcEnabled } from '../lib/oidc.js'
 import { createAccountIfAllowed, isRegistrationOpen } from '../lib/registration.js'
 import { acceptInvitation, findPendingInvitationByToken } from '../lib/tree-invitations.js'
-import { clearProvisionalCookie, isUserSessionValid, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
+import { clearProvisionalCookie, isUserSessionValid, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
 import { revokeUserToken } from '../lib/token-revocation.js'
 import { removeTreeMediaDirectories } from '../lib/tree-purge.js'
 import {
@@ -121,7 +122,6 @@ async function resolveAccessibleLastTree(
 }
 
 export const authRoutes: FastifyPluginAsync = async (app) => {
-  // Ce que l'écran d'accueil propose : l'app cache « Créer un compte » quand l'instance n'en accepte plus
   app.get(
     '/options',
     { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } },
@@ -131,15 +131,14 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         registration,
         passwordLogin: env.PASSWORD_LOGIN,
         oidc: isOidcEnabled() ? { name: env.OIDC_PROVIDER_NAME } : null,
-        // L'arbre avant le compte (#251) : seulement là où n'importe qui peut ouvrir un compte
         provisional: env.ALLOW_REGISTRATION,
-        // Rien à proposer quand l'instance ne crée plus de compte
         signupPrompts: env.SIGNUP_PROMPTS && registration && env.PASSWORD_LOGIN,
+        mail: isMailEnabled(),
+        contact: env.INSTANCE_CONTACT || null,
       })
     },
   )
 
-  // « Créer mon arbre » sans compte : un compte provisoire, sans email ni mot de passe, effacé au bout de 30 jours
   app.post(
     '/provisional',
     { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } },
@@ -154,7 +153,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
 
       const user = await app.prisma.user.create({
         data: { email: null, firstName: trimmedFirstName(parsed.data.firstName), passwordHash: null, lastSeenAt: new Date() },
-        select: { id: true, email: true, firstName: true, createdAt: true, lastSeenAt: true },
+        select: { id: true, email: true, firstName: true, createdAt: true, lastSeenAt: true, sessionVersion: true },
       })
       const token = signUserSession(app, user)
       setProvisionalCookie(request, reply, token)
@@ -165,8 +164,6 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     },
   )
 
-  // Chaque visite d'un arbre provisoire : la session revient (du cookie si Safari a vidé le stockage de la page),
-  // renouvelée, et les 30 jours repartent. lastVisitAt, la visite d'avant, dit à l'app si l'arbre allait s'effacer.
   app.post(
     '/provisional/resume',
     { config: { rateLimit: { max: 60, timeWindow: '1 minute' } } },
@@ -178,11 +175,10 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
           const payload = app.jwt.verify<AnyJwtPayload>(cookieToken)
           if (payload.kind === 'user' && payload.email === null && await isUserSessionValid(app, payload)) userId = payload.userId
         } catch {
-          // Jeton expiré ou modifié : pas de session à reprendre
         }
       }
       const user = userId
-        ? await app.prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, firstName: true, createdAt: true, lastSeenAt: true } })
+        ? await app.prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true, firstName: true, createdAt: true, lastSeenAt: true, sessionVersion: true } })
         : null
       if (!user || !isProvisional(user)) {
         clearProvisionalCookie(request, reply)
@@ -202,7 +198,6 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     },
   )
 
-  // « Gardez votre arbre » : le compte provisoire reçoit un email et un mot de passe. Même compte, mêmes arbres.
   app.post(
     '/keep',
     { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
@@ -234,23 +229,21 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
 
       const passwordHash = await hashPassword(parsed.data.password)
       try {
-        // email: null dans le filtre : deux envois simultanés ne gardent le compte qu'une fois
         const updated = await app.prisma.user.updateMany({ where: { id: userId, email: null }, data: { email, passwordHash } })
         if (updated.count === 0) return reply.code(409).send({ error: 'account_already_kept' })
       } catch (error: unknown) {
         if (isUniqueViolation(error)) return reply.code(409).send({ error: 'email_already_exists' })
         throw error
       }
-      const kept = await app.prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { id: true, email: true, firstName: true } })
+      const kept = await app.prisma.user.findUniqueOrThrow({ where: { id: userId }, select: SESSION_FIELDS })
 
-      // La session provisoire (30 jours, sans email) laisse place à une session de compte
       const payload = await request.jwtVerify<AnyJwtPayload & { exp?: number }>()
       if (payload.kind === 'user' && typeof payload.exp === 'number') {
         await revokeUserToken(app.prisma, payload.jti, payload.exp)
       }
 
       clearProvisionalCookie(request, reply)
-      return reply.send({ token: signUserSession(app, kept), user: { ...kept, hasPassword: true, provisional: false } })
+      return reply.send({ token: signUserSession(app, kept), user: { id: kept.id, email: kept.email, firstName: kept.firstName, hasPassword: true, provisional: false } })
     },
   )
 
@@ -270,7 +263,6 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(400).send({ error: 'invalid_payload', details: parsed.error.flatten() })
       }
 
-      // Connexion par le fournisseur seulement (PASSWORD_LOGIN=false) : pas de compte à mot de passe
       if (!env.PASSWORD_LOGIN) {
         return reply.code(403).send({ error: 'password_login_disabled' })
       }
@@ -284,7 +276,6 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(403).send({ error: 'invitation_email_mismatch' })
       }
 
-      // Inscription fermée : refusée avant toute lecture, la réponse ne dit pas si l'adresse a un compte
       if (!invitation && !(await isRegistrationOpen(app.prisma))) {
         return reply.code(403).send({ error: 'registration_closed' })
       }
@@ -301,31 +292,24 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
           passwordHash,
           firstName: trimmedFirstName(parsed.data.firstName),
         },
-        select: {
-          id: true,
-          email: true,
-          firstName: true,
-        },
+        select: SESSION_FIELDS,
       }), { invited: Boolean(invitation) })
-      // Un autre compte est né pendant le calcul du hash, sur une instance fermée
       if (!user) {
         return reply.code(403).send({ error: 'registration_closed' })
       }
 
-      // Compte ouvert par une invitation : co-gestionnaire de l'arbre tout de suite
       let joinedTreeId: string | null = null
       if (invitation) {
         const accepted = await acceptInvitation(app.prisma, invitation.id, user.id, email)
         if (accepted.ok) {
           joinedTreeId = accepted.treeId
         } else if (!(await isRegistrationOpen(app.prisma))) {
-          // Invitation annulée ou servie entre-temps, sur une instance fermée : pas de compte sans arbre
           await app.prisma.user.delete({ where: { id: user.id } })
           return reply.code(410).send({ error: 'invitation_invalid' })
         }
       }
 
-      return reply.code(201).send({ token: signUserSession(app, user), user: { ...user, hasPassword: true }, joinedTreeId })
+      return reply.code(201).send({ token: signUserSession(app, user), user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: true }, joinedTreeId })
     },
   )
 
@@ -352,16 +336,9 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       const email = parsed.data.email.trim().toLowerCase()
       const user = await app.prisma.user.findUnique({
         where: { email },
-        select: {
-          id: true,
-          email: true,
-          firstName: true,
-          passwordHash: true,
-        },
+        select: { ...SESSION_FIELDS, passwordHash: true },
       })
 
-      // Adresse inconnue, ou compte né d'une connexion OIDC (sans mot de passe) : même durée qu'un mauvais mot de
-      // passe, la réponse ne dit pas si l'adresse a un compte
       if (!user?.passwordHash) {
         await verifyPassword(parsed.data.password, await getDummyHash())
         return reply.code(401).send({ error: 'invalid_credentials' })
@@ -372,8 +349,6 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(401).send({ error: 'invalid_credentials' })
       }
 
-      // Connexion depuis un arbre provisoire (« Déjà un compte ? » dans « Gardez votre arbre ») : l'arbre rejoint le
-      // compte retrouvé au lieu d'être perdu
       if (request.actor?.kind === 'user' && request.actor.email === null) {
         await adoptProvisionalAccount(app.prisma, request.actor.userId, user.id)
         clearProvisionalCookie(request, reply)

@@ -35,6 +35,8 @@ Les variantes transparentes ne sont pas des tokens : elles s'écrivent à partir
 
 ## Hors de cette décision
 
+Remplacée par la [décision 0008](0008-canvas-annotations-and-exceptions.fr.md).
+
 - L'arbre dessiné sur le canvas (`frontend/src/components/galaxy/renderers.js`) dessine ses lieux et ses trajets avec ses propres valeurs, dont `--pz-place` (#2f6b4e). Il ne lit encore aucune variable CSS.
 - Les couleurs qu'une personne choisit pour dessiner sur une photo (`annotations/`) et celles du logo d'un fournisseur de connexion sont du contenu et des marques, pas l'interface : elles restent telles quelles.
 

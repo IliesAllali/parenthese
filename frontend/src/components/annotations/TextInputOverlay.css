@@ -12,12 +12,12 @@
   border-radius: var(--pz-radius-control);
   outline: none;
   font-family: inherit;
-  font-size: 16px; /* ≥16px prevents iOS Safari from auto-zooming on focus */
+  font-size: var(--pz-text-body); /* ≥16px prevents iOS Safari from auto-zooming on focus */
   transition: border-color 0.15s ease;
 }
 
 .text-input-overlay__input:focus {
-  border-color: #93402A;
+  border-color: var(--pz-a700);
   outline: 3px solid color-mix(in srgb, var(--pz-a700) 12%, transparent);
 }
 
