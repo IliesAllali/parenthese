@@ -613,7 +613,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
   const { cx, cy } = pos
   const person = getPersonById(node._data.id) || node._data
   const rd = nodeRandomData.get(node.id)
-  const img = person.photo ? imageCache.get(person.photo) : null
+  const img = treeImage(imageCache, person.photoThumb || person.photo)
   const frameType = resolveFrameType(person, img)
   const frameRot = rd?.frameRotation || 0
   const personMedias = getPersonMedias(person.id)
@@ -891,7 +891,8 @@ function drawGeoTile(ctx, ms, icon) {
 }
 
 export function drawMediaContent(ctx, media, ms, imageCache) {
-  const mImg = media.type === 'photo' && media.url ? (imageCache.get(media.url) || blurhashCanvas(media.blurhash)) : null
+  const mImg = media.type === 'photo' && media.url ? (treeImage(imageCache, media.thumbUrl || media.url) || blurhashCanvas(media.blurhash)) : null
+  const vImg = media.type === 'video' ? treeImage(imageCache, media.thumbUrl) : null
 
   if (media.type === 'photo' && mImg) {
     ctx.save()
@@ -900,12 +901,12 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
     ctx.clip()
     drawImageCover(ctx, mImg, -ms, -ms, ms * 2, ms * 2)
     ctx.restore()
-  } else if (media.type === 'video' && media.thumbUrl && imageCache.get(media.thumbUrl)) {
+  } else if (vImg) {
     ctx.save()
     ctx.beginPath()
     ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
     ctx.clip()
-    drawImageCover(ctx, imageCache.get(media.thumbUrl), -ms, -ms, ms * 2, ms * 2)
+    drawImageCover(ctx, vImg, -ms, -ms, ms * 2, ms * 2)
     ctx.restore()
     ctx.fillStyle = withAlpha('ink', 0.62)
     ctx.beginPath()
@@ -1220,6 +1221,14 @@ function drawPersonImage(ctx, img, person, x, y, w, h) {
     const iconSize = Math.min(w, h) * NO_PHOTO_ICON_SCALE
     drawLucideIcon(ctx, userRoundIcon.node, x + w / 2, y + h / 2, iconSize, COLORS.noPhotoIcon, iconSize / 12)
   }
+}
+
+function treeImage(imageCache, url) {
+  if (!url) return null
+  const img = imageCache.get(url)
+  if (img) return img
+  imageCache.request?.(url)
+  return null
 }
 
 function drawImageCover(ctx, img, x, y, w, h, crop = null) {

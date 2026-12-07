@@ -27,6 +27,7 @@ export type GraphPayload = {
     region: string | null
     nationality: string | null
     avatarUrlPath: string | null
+    avatarThumbUrlPath: string | null
     sex: string | null
     notes: string | null
     avatarFromImmich: boolean
@@ -133,6 +134,7 @@ export function buildGraphPayload(
         region: person.region,
         nationality: person.nationality,
         avatarUrlPath: person.avatarPath ? `/trees/${treeId}/persons/${person.id}/avatar` : null,
+        avatarThumbUrlPath: person.avatarPath ? `/trees/${treeId}/persons/${person.id}/avatar/thumbnail` : null,
         sex: sexOrNull(person.sex),
         notes: person.notes,
         avatarFromImmich: isImmichAvatarPath(person.avatarPath),
@@ -167,9 +169,7 @@ export function buildGraphPayload(
         type: media.type,
         mimeType: media.mimeType,
         urlPath: media.mimeType === 'video/youtube' ? media.filePath : `/trees/${treeId}/media/${media.id}`,
-        // Miniature d'une vidéo, servie par Parenthèse. YouTube : cherchée à sa première demande si elle manque ;
-        // fichier vidéo : seulement s'il en a une (prise par le navigateur à l'envoi, ou plus tard par qui gère l'arbre)
-        thumbUrlPath: media.mimeType === 'video/youtube' || (media.type === 'video' && media.thumbPath)
+        thumbUrlPath: media.type === 'photo' || media.mimeType === 'video/youtube' || (media.type === 'video' && media.thumbPath)
           ? `/trees/${treeId}/media/${media.id}/thumbnail`
           : null,
         caption: media.caption,
@@ -213,6 +213,7 @@ function maskedPerson(person: Person): GraphPayload['persons'][number] {
     region: null,
     nationality: null,
     avatarUrlPath: null,
+    avatarThumbUrlPath: null,
     sex: sexOrNull(person.sex),
     notes: null,
     avatarFromImmich: false,

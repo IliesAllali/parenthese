@@ -1220,7 +1220,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         for (const { edges, alpha } of bySource.values()) if (alpha > 0.004) drawFiliations(ctx, edges, posMap, nodeMap, random, null, false, 0, view, { alpha })
         drawNodes(ctx, { children: sentiers.nodes.filter((n) => n._fade > 0.004) }, posMap, null, false, 0, {
           nodeRandomData: sentiers.randomData,
-          imageCache: imageCache.current,
+          imageCache: imageCache,
           hoverScales: new Map(),
           selectedGlowScales: new Map(),
           searchGlowScales: new Map(),
@@ -1246,7 +1246,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       })
       const nodeOptions = {
         nodeRandomData: nodeRandomDataRef.current,
-        imageCache: imageCache.current,
+        imageCache: imageCache,
         hoverScales: hoverScales.current,
         selectedGlowScales: selectedGlowScales.current,
         searchGlowScales: searchGlowScales.current,
@@ -1279,7 +1279,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       if (transition?.leaving.length && leavingFade > 0) {
         drawNodes(ctx, { children: transition.leaving }, posMap, null, false, 0, {
           nodeRandomData: transition.randomData,
-          imageCache: imageCache.current,
+          imageCache: imageCache,
           hoverScales: new Map(),
           selectedGlowScales: new Map(),
           searchGlowScales: new Map(),
@@ -1313,7 +1313,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
           draggingAnnotationId,
           dragLiftProgress.current,
           entranceAlpha,
-          imageCache.current,
+          imageCache,
         )
       }
       ctx.restore()

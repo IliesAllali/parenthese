@@ -1,4 +1,5 @@
 import { Prisma, type PrismaClient } from '../generated/prisma/client.js'
+import { avatarThumbnailPath } from './photo-thumbnail.js'
 
 type Db = PrismaClient | Prisma.TransactionClient
 
@@ -103,6 +104,7 @@ export async function softDeletePersonCascade(
 
   const filePaths = [
     person.avatarPath,
+    person.avatarPath ? avatarThumbnailPath(person.avatarPath) : null,
     ...medias.flatMap((media) => [media.filePath, media.thumbPath]),
   ].filter((value): value is string => Boolean(value) && !/^https?:\/\//.test(value as string))
 

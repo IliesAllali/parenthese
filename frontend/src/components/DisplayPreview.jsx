@@ -97,10 +97,11 @@ const DisplayPreview = ({ fullNames, surnameUppercase, portraitShape }) => {
     const redraw = () => drawScene(canvasRef.current, stageRef.current, imagesRef.current, seen, settingsRef.current)
     const images = imagesRef.current
     for (const person of [seen.left, seen.right, seen.child]) {
-      if (!person.photo || images.has(person.photo)) continue
+      const url = person.photoThumb || person.photo
+      if (!url || images.has(url)) continue
       const img = new Image()
-      img.onload = () => { images.set(person.photo, img); redraw() }
-      img.src = person.photo
+      img.onload = () => { images.set(url, img); redraw() }
+      img.src = url
     }
     document.fonts?.ready?.then(redraw)
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(redraw) : null
