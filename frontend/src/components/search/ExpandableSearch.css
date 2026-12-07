@@ -1,24 +1,20 @@
-/* Recherche (DA terracotta) : bouton rond en haut à droite, champ en pilule une fois ouvert */
 .expandable-search {
   position: fixed;
   top: var(--pz-space-20);
   right: var(--pz-space-20);
   z-index: 1000;
 }
-/* Ouverte, ses résultats passent devant la bannière d'édition et « Créer mon arbre » (1001), qui descendent
-   sous le champ sur téléphone et rendaient les résultats intouchables. Les panneaux (1050) restent devant. */
 .expandable-search:has(.search-expanded-content) { z-index: 1003; }
 
 .search-icon-button {
-  width: 46px;
-  height: 46px;
+  width: var(--pz-button-height);
+  height: var(--pz-button-height);
   display: grid;
   place-items: center;
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-radius-round);
   background: var(--pz-surface);
   color: var(--pz-ink);
-  box-shadow: var(--pz-shadow);
   cursor: pointer;
   transition: transform 140ms var(--pz-ease), border-color 160ms ease;
 }
@@ -37,7 +33,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  height: 48px;
+  height: var(--pz-field-height);
   background: var(--pz-surface);
   border: 1px solid var(--pz-a300);
   border-radius: var(--pz-radius-pill);
@@ -59,8 +55,8 @@
 .search-close-button {
   position: absolute;
   right: var(--pz-space-8);
-  width: 36px;
-  height: 36px;
+  width: var(--pz-button-height-small);
+  height: var(--pz-button-height-small);
   display: grid;
   place-items: center;
   border: 0;

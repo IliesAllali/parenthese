@@ -18,7 +18,6 @@ export default function TextInputOverlay({
 
   if (!textInputState) return null
 
-  // Texte déjà posé et rouvert : sa saisie et son style à lui
   const style = textInputState.style || currentStyle
 
   const handleKeyDown = (e) => {

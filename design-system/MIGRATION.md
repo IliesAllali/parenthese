@@ -30,16 +30,15 @@ The counter of `node design-system/audit.mjs` went from 349 colours, 216 font si
 
 ## What stays written by hand
 
-- The eight colours people draw and write with on a photo (`DrawingOptions.jsx`, `TextOptions.jsx`, and their defaults in `useAnnotations.js` and `ContributionPanel.jsx`): they are saved with the annotation, so they must not change when a token does.
-- The size of a sticker or a text placed on a photo (`useAnnotations.js`, `Galaxy.jsx`): a size in the photo, saved with it, not a size of the interface.
-- The four colours of the Google logo on the sign-in button (`ProviderButton.jsx`): they belong to the brand.
-- The `#000` of the fading masks of the family tabs (`Galaxy.css`): in a mask it is an opacity, not a colour.
+- The four colours of the Google logo on the sign-in button (`ProviderButton.jsx`): they belong to the brand. They are listed in `exceptions.json`.
+
+The colours people draw and write with on a photo, and the size of a sticker or a text placed on it, are content tokens, `--pz-annot-*`: they keep their values, see [decisions/0008](decisions/0008-canvas-annotations-and-exceptions.md).
 
 A value from this list moves to a token only after a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
 ## The canvas
 
-The tree drawn on a canvas cannot read CSS variables. It imports the colours from `frontend/src/styles/tokens.js`, generated with `tokens.css`: `ctx.fillStyle = pz.ink`. A colour with transparency is written from its token with `withAlpha`, from the same file: `withAlpha(pz.ink, 0.08)`.
+The tree drawn on a canvas cannot read CSS variables. It reads the values of `frontend/src/styles/tokens.js`, generated with `tokens.css`, through `components/galaxy/colors.js`: `ctx.fillStyle = token('ink')`. A colour with transparency is written from its token with `withAlpha`, from the same file: `withAlpha('ink', 0.08)`.
 
 ## New code
 

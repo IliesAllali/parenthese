@@ -49,7 +49,7 @@
 
 .text-options__size-btn {
   flex: 1;
-  padding: var(--pz-space-8) 4px;
+  padding: var(--pz-space-8) var(--pz-space-4);
   border-radius: var(--pz-radius-control);
   border: 1.5px solid color-mix(in srgb, var(--pz-a700) 20%, transparent);
   background: transparent;
@@ -70,7 +70,6 @@
   color: var(--pz-a700);
 }
 
-/* Toggle switch */
 .text-options__toggle {
   display: flex;
   align-items: center;

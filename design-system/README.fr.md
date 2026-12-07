@@ -12,6 +12,7 @@ design-system/
 │   └── components.tokens.json   quelques valeurs de composant : bouton, champ, feuille
 ├── build.mjs                    tokens → frontend/src/styles/tokens.css et tokens.js (Style Dictionary)
 ├── audit.mjs                    compte les valeurs encore écrites à la main dans frontend/src
+├── exceptions.json              les valeurs qui ne peuvent pas être des tokens, chacune avec sa raison
 ├── inventaire/                  la planche d'inventaire (index.html) et ses données (audit.json)
 ├── fondations/                  les planches sur lesquelles les échelles ont été choisies (build.mjs les écrit)
 └── decisions/                   une page par décision, pour ne pas la rediscuter
@@ -27,7 +28,7 @@ Les fichiers suivent le [format W3C Design Tokens 2025.10](https://www.w3.org/co
 
 ## Utiliser les tokens
 
-En CSS, par les variables : `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. La liste complète, avec le rôle de chacun, est dans `tokens/semantic.tokens.json` ; les valeurs générées dans `frontend/src/styles/tokens.css`. Le canevas, qui ne lit pas les variables CSS, importe les couleurs de `frontend/src/styles/tokens.js` : `import { pz } from '../../styles/tokens.js'`, puis `ctx.fillStyle = pz.ink` ; avec de la transparence, `withAlpha(pz.ink, 0.08)`.
+En CSS, par les variables : `color: var(--pz-ink); font-size: var(--pz-text-meta); padding: var(--pz-space-16); border-radius: var(--pz-radius-card);`. La liste complète, avec le rôle de chacun, est dans `tokens/semantic.tokens.json` ; les valeurs générées dans `frontend/src/styles/tokens.css`. Le code qui ne lit pas les variables CSS (le canevas de l'arbre, le favicon) importe les mêmes valeurs depuis `frontend/src/styles/tokens.js` (decisions/0008).
 
 Les mêmes tokens sont des valeurs du thème Tailwind : la classe est l'espace de noms Tailwind suivi du nom de la variable, `--pz-a700` donne `bg-pz-a700`, `text-pz-a700`, `border-pz-a700`. Tailles de texte, espacements, rayons et courbes perdent leur préfixe répété : `text-pz-meta`, `p-pz-16`, `rounded-pz-card`, `shadow-pz-ring-focus`, `ease-pz-drawer`. Polices : `font-pz-serif`, `font-pz-sans`.
 
@@ -55,7 +56,7 @@ Quand la marge dépasse le rayon extérieur, l'élément intérieur prend son pr
 1. Vérifier qu'un token existant ne fait pas déjà l'affaire. L'[inventaire](inventaire/index.html) montre les valeurs en usage et le token le plus proche de chacune.
 2. Ajouter la valeur brute dans `primitives.tokens.json` si elle est nouvelle, puis le rôle dans `semantic.tokens.json` qui pointe vers elle (`"$value": "{color.terracotta.700}"`), avec une `$description` qui dit quand s'en servir.
 3. Un nouveau token sémantique prend le nom de son chemin : `color.border.strong` devient `--pz-color-border-strong`. Les tokens d'avant ce système gardent leur nom historique par `$extensions["io.parenthese"].var` (voir [decisions/0002](decisions/0002-keep-pz-names.fr.md)).
-4. Reconstruire, et commiter le JSON avec le `tokens.css` et le `tokens.js` générés :
+4. Reconstruire, et commiter le JSON avec les `tokens.css` et `tokens.js` générés :
 
 ```bash
 npm --prefix design-system ci
@@ -73,13 +74,14 @@ Le front garde des valeurs écrites à la main d'avant les tokens. Elles ne sont
 <!-- counter:start -->
 | Catégorie | Valeurs en dur restantes |
 |---|---|
-| Couleurs | 30 |
-| Tailles de texte | 3 |
+| Couleurs | 0 |
+| Tailles de texte | 0 |
 | Rayons | 0 |
+| Espacements | 0 |
 | Ombres | 0 |
 <!-- counter:end -->
 
-`design-system/baseline.json` garde le compte par fichier et par catégorie (couleurs, tailles de texte, rayons, ombres). `npm --prefix frontend run lint` lance ESLint puis `node design-system/audit.mjs --check`, qui échoue dès qu'un fichier a plus de valeurs en dur que dans la référence, et donne à chaque nouvelle valeur son remplaçant sur les échelles. Un fichier neuf part de zéro. Rien n'échoue à cause des valeurs déjà là.
+`design-system/baseline.json` garde le compte par fichier et par catégorie (couleurs, tailles de texte, rayons, espacements, ombres). `npm --prefix frontend run lint` lance ESLint puis `node design-system/audit.mjs --check`, qui échoue dès qu'un fichier a plus de valeurs en dur que dans la référence, et donne à chaque nouvelle valeur son remplaçant sur les échelles. Un fichier neuf part de zéro. Rien n'échoue à cause des valeurs déjà là.
 
 Pour migrer un fichier, la liste de chaque valeur encore écrite à la main, avec son remplaçant :
 
@@ -120,3 +122,4 @@ Pour proposer un token, un composant ou une règle, lisez [CONTRIBUTING.fr.md](C
 - [0005, rayons par niveau d'emboîtement, et coins concentriques](decisions/0005-concentric-radii.fr.md)
 - [0006, échelles de texte et d'espacement](decisions/0006-type-and-spacing-scales.fr.md)
 - [0007, couleurs des cartes, des lieux et des alertes](decisions/0007-map-and-status-colours.fr.md)
+- [0008, des tokens pour le canevas, les annotations et la mise en page](decisions/0008-canvas-annotations-and-exceptions.fr.md)

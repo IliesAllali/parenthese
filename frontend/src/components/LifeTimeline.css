@@ -14,6 +14,7 @@
   box-sizing: border-box; background: var(--pz-surface); border: 1.5px solid var(--pz-a500);
 }
 .lt-year { font: 400 var(--pz-text-meta)/1.35 var(--pz-sans); color: var(--pz-ink-2); font-variant-numeric: tabular-nums; text-align: right; padding-top: var(--pz-space-2); }
+.lt-year-q { display: block; }
 .lt-title { font: 400 var(--pz-text-body)/1.35 var(--pz-sans); color: var(--pz-ink); overflow-wrap: anywhere; }
 .lt-meta { font: 400 var(--pz-text-meta)/1.45 var(--pz-sans); color: var(--pz-muted); margin-top: var(--pz-space-2); }
 .lt-note { font: 400 var(--pz-text-meta)/1.5 var(--pz-sans); color: var(--pz-ink-2); margin: var(--pz-space-4) 0 0; white-space: pre-line; }
@@ -68,7 +69,7 @@
 .lt-photo:active { transform: scale(.97); }
 .lt-photo:focus-visible, .lt-file:focus-visible { outline: 2px solid var(--pz-focus); outline-offset: 2px; }
 .lt-file {
-  appearance: none; display: inline-flex; align-items: center; gap: var(--pz-space-8); max-width: 100%; min-height: 32px; padding: 0 var(--pz-space-12);
+  appearance: none; display: inline-flex; align-items: center; gap: var(--pz-space-8); max-width: 100%; min-height: var(--pz-button-height-small); padding: 0 var(--pz-space-12);
   border: 1px solid var(--pz-line); border-radius: var(--pz-radius-pill); background: var(--pz-surface); cursor: pointer;
   font: 500 var(--pz-text-label) var(--pz-sans); color: var(--pz-ink-2); transition: border-color 160ms ease, transform 140ms var(--pz-ease);
 }

@@ -46,7 +46,7 @@ class ErrorBoundary extends Component {
               onClick={this.handleReset}
               style={{
                 padding: 'var(--pz-space-8) var(--pz-space-20)',
-                borderRadius: 'var(--pz-radius-inner)',
+                borderRadius: 'var(--pz-radius-control)',
                 border: '1px solid var(--pz-line-strong)',
                 background: 'var(--pz-surface)',
                 color: 'var(--pz-ink)',
@@ -61,7 +61,7 @@ class ErrorBoundary extends Component {
               onClick={() => window.location.reload()}
               style={{
                 padding: 'var(--pz-space-8) var(--pz-space-20)',
-                borderRadius: 'var(--pz-radius-inner)',
+                borderRadius: 'var(--pz-radius-control)',
                 border: 'none',
                 background: 'var(--pz-ink)',
                 color: 'var(--pz-surface)',
@@ -78,7 +78,7 @@ class ErrorBoundary extends Component {
               padding: 'var(--pz-space-16)',
               background: 'var(--pz-a100)',
               borderRadius: 'var(--pz-radius-inner)',
-              fontSize: 'var(--pz-text-meta)',
+              fontSize: 'var(--pz-text-badge)',
               color: 'var(--pz-muted)',
               maxWidth: '600px',
               overflow: 'auto',

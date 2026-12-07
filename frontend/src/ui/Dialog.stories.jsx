@@ -31,3 +31,12 @@ export const Danger = {
 }
 export const Saving = { args: { actions: <><Button variant="ghost" disabled>Annuler</Button><Button loading loadingLabel="Enregistrement">Enregistrer</Button></> } }
 export const Phone = { tags: ['phone'], globals: { viewport: { value: 'mobile1', isRotated: false } } }
+export const Busy = { args: { busy: true, actions: <><Button variant="ghost" disabled>Annuler</Button><Button loading loadingLabel="Enregistrement">Enregistrer</Button></> } }
+export const Nested = {
+  render: (args) => (
+    <Dialog {...args}>
+      {args.children}
+      <Dialog open nested onClose={fn()} title="Supprimer ce souvenir ?" description="Il disparaîtra de la fiche. Ce n’est pas réversible." actions={<><Button variant="ghost">Garder</Button><Button variant="danger">Supprimer</Button></>} />
+    </Dialog>
+  ),
+}

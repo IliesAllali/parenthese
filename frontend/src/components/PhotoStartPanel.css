@@ -1,5 +1,3 @@
-/* Premiers visages après un import : retrouver les photos du logiciel, puis cinq portraits à demander */
-
 .psp { width: min(100%, 560px); gap: var(--pz-space-24); }
 .psp .pz-title em { font-style: italic; color: var(--pz-a700); }
 
@@ -14,12 +12,13 @@
 .psp-p { margin: 0; font: 400 var(--pz-text-body)/1.55 var(--pz-sans); color: var(--pz-ink-2); }
 .psp-p strong { font-weight: 600; color: var(--pz-ink); }
 .psp-block .pz-hint { overflow-wrap: anywhere; }
-.psp-folder-btn { justify-self: start; }
+.psp-folder-btn, .psp-guide-btn { justify-self: start; }
+.psp-block .export-guide { background: var(--pz-surface); }
 .psp-row-actions { display: flex; flex-wrap: wrap; gap: var(--pz-space-8); }
 .psp-found { display: grid; gap: var(--pz-space-12); justify-items: start; }
 
 .psp-progress { display: grid; gap: var(--pz-space-8); }
-.psp-bar { height: 8px; border-radius: var(--pz-radius-pill); background: var(--pz-surface); border: 1px solid var(--pz-a100); overflow: hidden; }
+.psp-bar { height: 8px; border-radius: var(--pz-radius-pill); background: var(--pz-surface); box-shadow: var(--pz-ring-inset-accent-soft); overflow: hidden; }
 .psp-bar span { display: block; height: 100%; background: var(--pz-a500); border-radius: inherit; transition: width 240ms var(--pz-ease); }
 
 .psp-faces { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pz-space-4); }
@@ -27,7 +26,7 @@
   display: flex;
   align-items: center;
   gap: var(--pz-space-16);
-  min-height: 62px;
+  min-height: var(--pz-row-height);
   padding: var(--pz-space-8) var(--pz-space-4);
   border-bottom: 1px solid var(--pz-line-soft);
 }
@@ -45,7 +44,7 @@
   font: 400 var(--pz-text-body) var(--pz-serif);
   color: var(--pz-muted);
 }
-.psp-face-photo.is-set { border: 2px solid var(--pz-surface); outline: 1px solid var(--pz-line); }
+.psp-face-photo.is-set { border: 2px solid var(--pz-surface); box-shadow: var(--pz-ring-line); }
 .psp-face-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .psp-face-id { flex: 1; min-width: 0; display: grid; gap: var(--pz-space-2); }
 .psp-face-name { font: 400 var(--pz-text-name)/1.25 var(--pz-serif); color: var(--pz-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

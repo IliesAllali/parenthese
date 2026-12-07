@@ -10,21 +10,16 @@
   overscroll-behavior: contain;
 }
 
-/* ============================================================
-   Overlay label lien de parenté — taille fixe, bas-centre
-   ============================================================ */
-
 .path-label-overlay {
   position: fixed;
-  bottom: 88px;
+  bottom: var(--pz-navbar-clearance);
   left: 50%;
   transform: translateX(-50%);
   z-index: 500;
 
-  background: color-mix(in srgb, var(--pz-ink) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--pz-surface);
+  background: var(--pz-surface);
+  border: 1px solid var(--pz-a200);
+  color: var(--pz-ink);
   font-size: var(--pz-text-label);
   font-weight: 500;
   font-family: "DM Sans", system-ui, sans-serif;
@@ -43,86 +38,7 @@
 
 @media (max-width: 768px) {
   .path-label-overlay {
-    bottom: 76px;
+    bottom: var(--pz-navbar-clearance-compact);
     font-size: var(--pz-text-label);
   }
 }
-
-/* ============================================================
-   Onglets de familles : un onglet par famille, en haut à gauche
-   ============================================================ */
-
-.family-tabs {
-  position: fixed;
-  top: var(--pz-space-16);
-  left: var(--pz-space-16);
-  z-index: 500;
-  display: flex;
-  gap: var(--pz-space-8);
-  max-width: calc(100vw - 120px);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: var(--pz-space-4);
-}
-.family-tabs::-webkit-scrollbar { display: none; }
-/* Bords coupés : un fondu de chaque côté qui défile encore */
-.family-tabs.has-left { mask-image: linear-gradient(to right, transparent, #000 36px); -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); }
-.family-tabs.has-right { mask-image: linear-gradient(to left, transparent, #000 36px); -webkit-mask-image: linear-gradient(to left, transparent, #000 36px); }
-.family-tabs.has-left.has-right { mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
-
-.family-tab {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--pz-space-8);
-  padding: var(--pz-space-8) var(--pz-space-16) 8px;
-  border-radius: var(--pz-radius-pill);
-  border: 1px solid var(--pz-line);
-  background: var(--pz-surface);
-  color: var(--pz-ink);
-  font-family: "Newsreader", Georgia, serif;
-  font-size: var(--pz-text-body);
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.family-tab:hover { border-color: var(--pz-line-strong); }
-.family-tab:focus-visible { outline: 2px solid var(--pz-a500); outline-offset: 2px; }
-.family-tab.is-active { background: var(--pz-ink); border-color: var(--pz-ink); color: var(--pz-surface); }
-.family-tab-count {
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-size: var(--pz-text-badge);
-  color: var(--pz-a700);
-}
-.family-tab.is-active .family-tab-count { color: var(--pz-a300); }
-
-/* En mode modification, le message « Vous proposez des changements » occupe le haut au centre : la barre
-   se limite à la moitié gauche sur grand écran et descend sous le message sur téléphone */
-.family-tabs--lowered { max-width: calc(50vw - 200px); }
-
-/* Fiche ouverte sur grand écran (à gauche, 384 px depuis 24 px, posée en bas) : la barre passe à sa droite
-   seulement quand la fiche monte jusqu'à elle (data-fiche-haute, posé par PersonCard) */
-@media (min-width: 769px) {
-  body[data-fiche-haute] .family-tabs { left: 424px; max-width: calc(100vw - 424px - 96px); }
-  /* Recherche ouverte (environ 540 px à droite) : la barre s'arrête avant elle et se fond au bord */
-  body:has(.expandable-search.expanded) .family-tabs { max-width: calc(100vw - 16px - 560px); }
-  body[data-fiche-haute]:has(.expandable-search.expanded) .family-tabs { max-width: calc(100vw - 424px - 560px); }
-}
-
-@media (max-width: 768px) {
-  .family-tabs { top: var(--pz-space-12); left: var(--pz-space-12); max-width: calc(100vw - 84px); }
-  /* Le message « Vous proposez » est sous la première ligne sur téléphone (EditModeOverlay.css, top: 68px) :
-     la barre reste en haut, à côté de la loupe, au lieu de passer dessous (Patch, 27/10) */
-  .family-tabs--lowered { top: var(--pz-space-12); max-width: calc(100vw - 84px); }
-  body:has(.edit-mode-toast):has(.expandable-search.expanded) .family-tabs { top: 124px; }
-  /* Recherche ouverte sur téléphone : elle prend toute la largeur du haut, la barre passe dessous */
-  body:has(.expandable-search.expanded) .family-tabs { top: 80px; max-width: calc(100vw - 20px); }
-  .family-tab { font-size: var(--pz-text-label); padding: var(--pz-space-8) 12px var(--pz-space-8); }
-}
-
-/* Trait d'union entre deux onglets voisins quand le second part du premier (planche A, variante 2) */
-.family-tabs { gap: 0; }
-.family-tab + .family-tab:not([style]) { margin-left: var(--pz-space-8); }
-.family-tab--suite { position: relative; }
-.family-tab--suite::before { content: ""; position: absolute; right: 100%; top: 50%; width: 10px; height: 1.3px; transform: translateY(-50%); background: var(--pz-tree-thread); pointer-events: none; }
-.family-tab--trait-on::before { background: var(--pz-a500); }

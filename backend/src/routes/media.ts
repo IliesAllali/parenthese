@@ -26,12 +26,13 @@ import { computeBlurhash } from '../lib/blurhash.js'
 import { syncPersonMediaOrder } from '../lib/media-order.js'
 import { mediaPeopleSchema, normalizeMediaPeople, replaceMediaPeople } from '../lib/media-people.js'
 import { resolveTreeMediaDirectory } from '../lib/tree-purge.js'
+import { hiddenFromReader, type Reader } from '../lib/family-view.js'
 import { canReadTree, canReadTreeWithMediaToken } from '../lib/tree-access.js'
 import { sendTreeImage, treeImageOf } from '../lib/tree-visual.js'
 import { ensureYoutubeThumbnail } from '../lib/youtube-thumbnail.js'
 import { decodeThumbnailBase64, isVideoFileMime, sanitizeVideoThumbnail, storeMediaThumbnail } from '../lib/media-thumbnail.js'
 import type { MembershipRole } from '../types/auth.js'
-import { ContributionRouteError, resolveSubmissionContext } from './contributions.js'
+import { ContributionRouteError, resolveSubmissionContext, submissionLabel } from './contributions.js'
 import { forgetPendingPhoto, reservePendingPhoto, sweepStalePendingPhotos } from '../lib/annotation-changes.js'
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -271,15 +272,21 @@ async function canReadMedia(app: FastifyRequest['server'], treeId: string, reque
 }
 
 // Compte qui demande un média : celui de la session, sinon celui du jeton médias (lien de partage : aucun)
-async function mediaRequesterUserId(app: FastifyRequest['server'], request: FastifyRequest, token: string | undefined): Promise<string | null> {
-  if (request.actor?.kind === 'user') return request.actor.userId
-  if (!token) return null
+async function mediaReader(app: FastifyRequest['server'], request: FastifyRequest, token: string | undefined): Promise<Reader> {
+  if (request.actor?.kind === 'user') return { userId: request.actor.userId, askId: null }
+  if (request.actor?.kind === 'tree_access') return { userId: null, askId: request.actor.askId ?? null }
+  if (!token) return { userId: null, askId: null }
   try {
-    const payload = await app.jwt.verify<{ kind?: string; userId?: string }>(token)
-    return payload.kind === 'media' && payload.userId ? payload.userId : null
+    const payload = await app.jwt.verify<{ kind?: string; userId?: string; askId?: string }>(token)
+    if (payload.kind !== 'media') return { userId: null, askId: null }
+    return { userId: payload.userId ?? null, askId: payload.askId ?? null }
   } catch {
-    return null
+    return { userId: null, askId: null }
   }
+}
+
+async function mediaRequesterUserId(app: FastifyRequest['server'], request: FastifyRequest, token: string | undefined): Promise<string | null> {
+  return (await mediaReader(app, request, token)).userId
 }
 
 export const mediaRoutes: FastifyPluginAsync = async (app) => {
@@ -428,7 +435,8 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
           data: {
             treeId: params.data.id,
             submittedByUserId: contribution.submittedByUserId,
-            submittedByLabel: payload.data.submittedByLabel?.trim() || contribution.submittedByLabel,
+            submittedByLabel: submissionLabel(contribution, payload.data.submittedByLabel),
+            askId: contribution.askId,
             mode: contribution.mode,
             status: contribution.autoStatus,
             title: `Souvenir pour ${person.firstName || person.lastName}`.slice(0, 120),
@@ -1111,6 +1119,10 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
       return reply.code(401).send({ error: 'authentication_required' })
     }
 
+    if (await hiddenFromReader(app, params.data.id, params.data.personId, await mediaReader(app, request, query.data.token))) {
+      return reply.code(403).send({ error: 'person_discreet' })
+    }
+
     const person = await app.prisma.person.findFirst({
       where: {
         id: params.data.personId,
@@ -1341,6 +1353,11 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
         reply.code(404).send({ error: 'media_not_found' })
         return null
       }
+    }
+
+    if (await hiddenFromReader(app, params.data.id, media.personId, await mediaReader(app, request, query.data.token))) {
+      reply.code(403).send({ error: 'person_discreet' })
+      return null
     }
 
     return media

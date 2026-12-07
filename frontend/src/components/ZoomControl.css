@@ -1,7 +1,3 @@
-/* ============================================================
-   ZoomControl — Contrôle de zoom bas-gauche
-   Même langage visuel que ContextualNavbar / navbar-content
-   ============================================================ */
 
 .zoom-control {
   position: fixed;
@@ -11,8 +7,6 @@
   animation: zoomControlSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Fiche ouverte sur ordinateur : elle recouvre le bouton, dont le bord dépassait en bas à gauche (fiche à 25 px
-   du bord, bouton à 20 px). Il revient quand la fiche se ferme. */
 @media (min-width: 769px) {
   body:has(.person-card) .zoom-control { visibility: hidden; }
 }
@@ -28,27 +22,20 @@
   }
 }
 
-/* ============================================================
-   Bouton principal — pill solo identique à navbar-content
-   ============================================================ */
-
 .zoom-button {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: var(--pz-button-height);
+  height: var(--pz-button-height);
   border-radius: var(--pz-radius-round);
 
-  /* Même pastille que la barre d'actions */
   background: var(--pz-surface);
   border: 1px solid var(--pz-line);
-  box-shadow: var(--pz-shadow-lg);
 
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  /* Même comportement que nav-button */
   color: var(--pz-ink);
   transition: border-color 160ms ease, transform 140ms var(--pz-ease);
 }
@@ -63,18 +50,12 @@
 
 .zoom-btn-icon {
   color: var(--pz-ink);
-  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--pz-ink) 5%, transparent));
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .zoom-button:hover .zoom-btn-icon {
   color: var(--pz-a700);
 }
-
-/* ============================================================
-   Panel slider (desktop, apparaît au hover)
-   Même style que .navbar-annot-panel
-   ============================================================ */
 
 .zoom-slider-panel {
   position: absolute;
@@ -84,18 +65,15 @@
   width: 52px;
   padding: var(--pz-space-16) 0 var(--pz-space-12);
 
-  /* Même panel que navbar-annot-panel */
   background: var(--pz-surface);
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-radius-pill);
-  box-shadow: var(--pz-shadow-lg);
 
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--pz-space-8);
 
-  /* Caché par défaut */
   max-height: 0;
   overflow: hidden;
   opacity: 0;
@@ -121,10 +99,6 @@
   flex-shrink: 0;
 }
 
-/* ============================================================
-   Slider track custom
-   ============================================================ */
-
 .zoom-slider-track {
   width: 4px;
   height: 120px;
@@ -136,7 +110,6 @@
   user-select: none;
 }
 
-/* Zone de clic élargie */
 .zoom-slider-track::before {
   content: '';
   position: absolute;
@@ -162,7 +135,6 @@
   background: var(--pz-ink);
   border: 3px solid var(--pz-surface);
   border-radius: var(--pz-radius-round);
-  outline: 1px solid var(--pz-line-strong);
   pointer-events: none;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -171,10 +143,6 @@
   transform: translateX(-50%) scale(1.15);
 }
 
-/* ============================================================
-   Responsive mobile
-   ============================================================ */
-
 @media (max-width: 768px) {
   .zoom-control {
     bottom: var(--pz-space-12);
@@ -182,7 +150,7 @@
   }
 
   .zoom-button {
-    width: 44px;
-    height: 44px;
+    width: var(--pz-control-hit-target);
+    height: var(--pz-control-hit-target);
   }
 }

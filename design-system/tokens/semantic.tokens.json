@@ -75,7 +75,10 @@
     "name": { "$value": "{font-size.lg}", "$description": "Names of people and trees in a list (serif).", "$extensions": {"io.parenthese": {"var": "--pz-text-name"} } },
     "heading": { "$value": "{font-size.xl}", "$description": "Section headings, quotes, milestones, the name fields (serif).", "$extensions": {"io.parenthese": {"var": "--pz-text-heading"} } },
     "title-compact": { "$value": "{font-size.2xl}", "$description": "A title on a phone, where 30 px would wrap.", "$extensions": {"io.parenthese": {"var": "--pz-text-title-compact"} } },
-    "title": { "$value": "{font-size.3xl}", "$description": "Titles of windows and screens, the name on a person card (serif).", "$extensions": {"io.parenthese": {"var": "--pz-text-title"} } }
+    "title": { "$value": "{font-size.3xl}", "$description": "Titles of windows and screens, the name on a person card (serif).", "$extensions": {"io.parenthese": {"var": "--pz-text-title"} } },
+    "display": { "$value": "{font-size.4xl}", "$description": "A welcome title on a whole screen of a phone flow (serif). Only inside font-size.display-fluid." },
+    "title-fluid": { "$value": "clamp(var(--pz-text-title-compact), 6vw, var(--pz-text-title))", "$description": "The title of a phone flow that grows with the screen: 24 px on a small phone, 30 px from 500 px wide." },
+    "display-fluid": { "$value": "clamp(var(--pz-text-title), 7vw, var(--pz-font-size-display))", "$description": "The welcome title of a phone flow, larger than title-fluid: 30 px on a small phone, 36 px from 515 px wide." }
   },
   "space": {
     "2": { "$value": "{size.2}" },
@@ -108,7 +111,20 @@
   "ring": {
     "$type": "shadow",
     "focus": { "$value": {"color": "{color.accent.100}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 3, "unit": "px"} }, "$description": "Around a focused field, with a border in accent.500." },
-    "selected": { "$value": {"color": "{color.accent.300}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 2, "unit": "px"} }, "$description": "Around a hovered or selected tile." }
+    "selected": { "$value": {"color": "{color.accent.300}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 2, "unit": "px"} }, "$description": "Around a hovered or selected tile." },
+    "chosen": { "$value": {"color": "{color.accent.500}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 2, "unit": "px"} }, "$description": "Around a tile that is chosen, or a stage with the keyboard focus. Stronger than ring.selected." },
+    "error": { "$value": {"color": "{color.danger.background}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 3, "unit": "px"} }, "$description": "Around a field whose value is wrong, in place of ring.focus." },
+    "line": { "$value": {"color": "{color.border.default}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "A 1 px outline outside a tile or a small badge, drawn without changing its size." },
+    "image": { "$value": {"color": {"colorSpace": "srgb", "components": [0.1647,0.149,0.1333], "alpha": 0.06, "hex": "#2a2622"}, "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "Around a photo, so a pale photo does not melt into the surface. Ink at 6 %." },
+    "accent": { "$value": {"color": "{color.accent.300}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "A 1 px accent outline: a tile hovered." },
+    "accent-soft": { "$value": {"color": "{color.accent.200}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "Outline of a small badge on accent.100: a change to review." },
+    "success": { "$value": {"color": "{color.success.border-soft}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "Outline of a small badge on success.background: something added." },
+    "warning": { "$value": {"color": "{color.warning.border}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "Outline of a small badge on warning.background: a conflict." },
+    "danger": { "$value": {"color": "{color.danger.border}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"} }, "$description": "Outline of a small badge on danger.background: something deleted." },
+    "inset-line": { "$value": {"color": "{color.border.default}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"}, "inset": true}, "$description": "A 1 px border drawn inside a pill without changing its size." },
+    "inset-accent": { "$value": {"color": "{color.accent.300}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"}, "inset": true}, "$description": "A 1 px accent border drawn inside a row that is selected." },
+    "inset-accent-soft": { "$value": {"color": "{color.accent.100}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 1, "unit": "px"}, "inset": true}, "$description": "A 1 px soft accent border drawn inside a progress bar." },
+    "inset-chosen": { "$value": {"color": "{color.accent.500}", "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 0, "unit": "px"}, "blur": {"value": 0, "unit": "px"}, "spread": {"value": 2, "unit": "px"}, "inset": true}, "$description": "A 2 px accent frame drawn inside the screen while the tree is being edited." }
   },
   "shadow": {
     "$type": "shadow",
@@ -122,6 +138,7 @@
   },
   "z-index": {
     "$type": "number",
-    "modal-nested": { "$value": 2400, "$description": "A window opened from another window.", "$extensions": {"io.parenthese": {"var": "--pz-z-modal-nested"} } }
+    "modal": { "$value": 2000, "$description": "A window and its scrim." },
+    "modal-nested": { "$value": 2400, "$description": "A window opened from another window (Dialog nested)." }
   }
 }

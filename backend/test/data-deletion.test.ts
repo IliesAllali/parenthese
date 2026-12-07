@@ -419,7 +419,7 @@ describe('DELETE /auth/me', () => {
     })
 
     expect(response.statusCode).toBe(401)
-    expect(prismaMock.user.count).toHaveBeenCalledWith({ where: { id: 'user-1' } })
+    expect(prismaMock.user.count).toHaveBeenCalledWith({ where: { id: 'user-1', sessionVersion: 0 } })
     await app.close()
   })
 })

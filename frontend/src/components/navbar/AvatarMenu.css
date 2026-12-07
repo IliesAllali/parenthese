@@ -1,6 +1,5 @@
-/* Menu du compte : contenu propre, la coque (popover ou feuille) vit dans NavMenu.css */
 .navm-head {
-  min-height: 60px;
+  min-height: var(--pz-row-height);
   padding: var(--pz-space-12);
   border-radius: var(--pz-radius-card);
 }
@@ -30,7 +29,6 @@
   color: var(--pz-a700);
   font: 400 var(--pz-text-heading)/1 var(--pz-serif);
 }
-/* Une personne de l'arbre (#244) : sa photo ou la silhouette, rognées au rond */
 .navm-head-mono--portrait { overflow: hidden; background: var(--pz-line-soft); }
 .navm-chevron { color: var(--pz-faint); flex: none; }
 
@@ -47,9 +45,7 @@
 .navm-check { color: var(--pz-a700); }
 .navm-current { cursor: default; }
 .navm-current:hover { background: transparent !important; }
-/* Arbre en cours : désactivé pour le clavier et le clic, mais texte à sa couleur normale (pas la mise en retrait de .navm-item:disabled) */
 .navm-item.navm-current:disabled { opacity: 1; cursor: default; color: var(--pz-ink); }
 
-/* Arbre avec une icône choisie : l'emoji seul, sans la pastille de couleur de la lettre */
 .navm-tree-mono--emoji { background: transparent; font-size: var(--pz-text-name); line-height: 1; }
 .navm-tree-mono--photo { background: transparent; overflow: hidden; }

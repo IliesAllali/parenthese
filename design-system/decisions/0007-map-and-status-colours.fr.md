@@ -33,6 +33,8 @@ Un lieu et un trajet sont maintenant une icône Lucide (`map-pin`, `route`, trai
 
 ## Hors de cette décision
 
+Remplacée par la [décision 0008](0008-canvas-annotations-and-exceptions.fr.md).
+
 - Les couleurs qu'une personne choisit pour dessiner sur une photo (`annotations/`) et celles du logo d'un fournisseur de connexion sont du contenu et des marques, pas l'interface : elles restent telles quelles.
 
 ## Conséquences
