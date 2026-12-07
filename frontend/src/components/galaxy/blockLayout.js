@@ -24,6 +24,13 @@ import { persons as globalPersons, unions as globalUnions, filiations as globalF
 //   plus), ses belles-familles se poussent au-delà. Une rangée d'ancêtres
 //   se lit ainsi dans l'ordre des lignées (parents du grand-père, de la
 //   grand-mère paternels, puis maternels), sans fil qui en croise un autre.
+//   La fratrie du conjoint, sur sa rangée, a la même place réservée : une
+//   famille venue d'en dessous qui s'y était posée part au-delà, la fratrie
+//   reste à côté de lui (sablier-fratrie-conjoint).
+//
+//   Un enfant dont le bloc déborde de son côté, sur sa rangée ou au-dessus
+//   (la belle-famille d'un petit-enfant monte jusqu'à lui), va au bout de sa
+//   fratrie de ce côté (belle-famille-arriere-petit-fils).
 //
 //   Un couple seul sous ses parents, dont le conjoint amène les siens,
 //   glisse avec ses descendants à mi-chemin entre ses deux couples de
@@ -330,14 +337,14 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   // demandé : sur les rangées de l'enfant et en dessous (sa fratrie, leurs descendants), au-delà de toute
   // l'étendue déjà posée, jamais sous la ligne d'une fratrie ; sur les rangées au-dessus (ses ancêtres, de
   // petits couples), au premier trou libre, à côté des autres ancêtres.
-  function pushHybrid(blockRows, ideal, rows, side, anchorGen, gap) {
+  function pushHybrid(blockRows, ideal, rows, side, anchorGen, gap, holeRow = null) {
     let d = ideal
     for (let iter = 0; iter < 500; iter++) {
       let push = 0
       for (const [g, list] of blockRows) {
         const occ = rows.get(g)
         if (!occ?.length) continue
-        if (g >= anchorGen) {
+        if (g >= anchorGen && g !== holeRow) {
           const l = list[0][0] + d, r = list[list.length - 1][1] + d
           const ol = occ[0][0], or = occ[occ.length - 1][1]
           if (l < or + gap && r > ol - gap) push = Math.max(push, side > 0 ? or + gap - l : r - (ol - gap))
@@ -376,6 +383,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   }
   const inlaws = [] // { anchorId, side } : toutes les belles-familles construites, pour la seconde passe
   const reserves = new Map()
+  const siblingHoles = new Set()
 
   // `outer` : côté extérieur hérité de la lignée (−1 gauche, +1 droite). Les belles-familles d'une branche vont
   // toutes du même côté, celui où la branche est au bord de l'arbre, pour ne pas se poser entre deux familles.
@@ -616,7 +624,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       let maxPush = 0, sideOfMax = 0
       for (const p of built) {
         const ideal = idealOf(p, rx)
-        const x = pushHybrid(p.block.rows, ideal, r, p.side, gen, FAMILY_GAP)
+        const x = pushHybrid(p.block.rows, ideal, r, p.side, gen, FAMILY_GAP, siblingHoles.has(p.anchorId) ? gen : null)
         if (Math.abs(x - ideal) > maxPush) { maxPush = Math.abs(x - ideal); sideOfMax = p.side }
         list.push({ block: p.block, x, ideal, anchorId: p.anchorId, side: p.side })
         mergeRows(r, p.block.rows, x)
@@ -661,6 +669,14 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       })
       return moved
     }
+    const cutsSiblings = (p, at) => {
+      const row = p.block.rows.get(gen)
+      if (!row?.length) return false
+      const a = rowX + offsets.get(p.anchorId) + byId.get(p.anchorId).width / 2
+      const l = row[0][0] + at, r = row[row.length - 1][1] + at
+      const [lo, hi] = a < l ? [a, l] : r < a ? [r, a] : [a, a]
+      return hi > lo && (rowsBase.get(gen) || []).some(([fl, fr]) => fl < hi && fr > lo)
+    }
     function claimAbove() {
       const wish = new Map([...rowsBase].filter(([g]) => g >= gen).map(([g, l]) => [g, l.map(i => [...i])]))
       mergeRows(wish, new Map([[gen, [[rowX, rowX + rowW]]]]), 0)
@@ -673,6 +689,13 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
         mergeRows(wish, p.block.rows, x)
         const placedAt = result.list[k]
         if (lineage.has(p.anchorId) && Math.abs(placedAt.x - placedAt.ideal) - Math.abs(x - ideal) > RESERVE_PX) mergeRows(claimed, new Map([...p.block.rows].filter(([g]) => g < gen)), x)
+        if (lineage.has(p.anchorId) && cutsSiblings(p, placedAt.x)) {
+          const own = new Map([[gen, [[rowX, rowX + rowW]]]])
+          reserveAbove(own, rowX)
+          const near = pushHybrid(p.block.rows, ideal, own, p.side, gen, FAMILY_GAP)
+          mergeRows(claimed, new Map([...p.block.rows].filter(([g]) => g <= gen)), near)
+          siblingHoles.add(p.anchorId)
+        }
       })
       let changed = false
       childBlocks.forEach((b, i) => {
@@ -680,7 +703,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
         const at = packed.xs[i] + b.chain[0]
         const claim = new Map()
         for (const [g, list] of claimed) {
-          const occ = g < gen && b.rows.get(g)
+          const occ = g <= gen && b.rows.get(g)
           if (!occ) continue
           const hit = list.filter(([l, r]) => overlaps(l, r, occ.map(([a, c]) => [a + packed.xs[i], c + packed.xs[i]]), FAMILY_GAP))
           if (hit.length) claim.set(g, hit.map(([l, r]) => [l - at, r - at]))
@@ -713,7 +736,10 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     for (const a of result.list) {
       attachedEdges.add(`${parentUnionOf.get(a.anchorId)}>${a.anchorId}`)
     }
-    const attachSide = built.length ? (built.every(p => p.side < 0) ? -1 : built.every(p => p.side > 0) ? 1 : 0) : 0
+    const overhang = (s) => [...rows].some(([g, list]) => g <= gen && list.some(([l, r]) => (s < 0 ? l < rowX - 1 : r > rowX + rowW + 1)))
+    const attachSide = built.length
+      ? (built.every(p => p.side < 0) ? -1 : built.every(p => p.side > 0) ? 1 : 0)
+      : (overhang(-1) && !overhang(1) ? -1 : overhang(1) && !overhang(-1) ? 1 : 0)
     // Une belle-famille attachée qui dépasse les seuls parents (frères et sœurs ou ancêtres du conjoint)
     for (const p of built) inlaws.push({ anchorId: p.anchorId, side: p.side })
 
