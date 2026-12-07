@@ -617,8 +617,9 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       if (kept) {
         const ghostKey = new Set(kept.members.map((m) => `p-${m.personId}`))
         const byKey = new Map(kept.members.map((m) => [`p-${m.personId}`, m]))
+        const mainChild = new Set((result.edges || []).filter((e) => !ghostKey.has(e.targets[0])).map((e) => e.sources[0]))
         const dropUnion = new Set([
-          ...coupleBarMeta.filter((e) => ghostKey.has(e.p1Key) && ghostKey.has(e.p2Key)).map((e) => e.elkId),
+          ...coupleBarMeta.filter((e) => (ghostKey.has(e.p1Key) && ghostKey.has(e.p2Key)) || ((ghostKey.has(e.p1Key) || ghostKey.has(e.p2Key)) && !mainChild.has(e.elkId))).map((e) => e.elkId),
           ...result.children.filter((n) => n.id.startsWith('vu-') && ghostKey.has(`p-${n.id.slice(3)}`)).map((n) => n.id),
         ])
         const couples = []
@@ -1201,8 +1202,10 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         }
         for (const u of sentiers.unions) { posMap.set(u.id, { cx: u.x + u.width / 2, cy: u.y + u.height / 2 }); nodeMap.set(u.id, u) }
         const random = { get: (k) => nodeRandomDataRef.current.get(k) ?? sentiers.randomData.get(k) }
+        const childFade = new Map()
+        for (const e of sentiers.edges) childFade.set(e.sources[0], Math.max(childFade.get(e.sources[0]) ?? 0, fadeOf.get(e.targets[0]) ?? 0))
         for (const meta of sentiers.couples) {
-          const a = Math.max(fadeOf.get(meta.p1Key) ?? 0, fadeOf.get(meta.p2Key) ?? 0)
+          const a = Math.max(fadeOf.get(meta.p1Key) ?? 0, fadeOf.get(meta.p2Key) ?? 0, childFade.get(meta.elkId) ?? 0)
           fadeOf.set(meta.elkId, a)
           if (a > 0.004) drawCoupleLinks(ctx, [meta], posMap, nodeMap, random, null, false, 0, view, { alpha: a })
         }
