@@ -24,6 +24,14 @@ La largeur totale ne départage qu'une égalité parfaite. Pas de score composit
 - `SRC=<dossier frontend/src> TAG=<nom>` mesure une autre version du code (un autre worktree) et nomme le rapport. `npm run diff -- <tag A> <tag B>` compare deux rapports, arbre par arbre.
 - Sorties dans `out/` : `rapport-<tag>.json`, `<archétype>.txt`, `<arbre>.svg` pour les gros arbres.
 
+## Voir une vue
+
+`voir.mjs` dessine une vue lisible : noms, rangées, tracé de l'app, défauts numérotés. Il écrit aussi un texte qui nomme chaque défaut. Le trajet complet (export depuis l'app, rejeu sur une autre version du code) est dans `frontend/src/components/galaxy/PLACEMENT.md`.
+
+- `node --import ./register.mjs voir.mjs <placement.json>` : un placement exporté par l'app (`Alt+Maj+P`, ou `window.parenthesePlacement()`). `--rejouer` le recalcule avec le code de `SRC`.
+- `node --import ./register.mjs voir.mjs <arbre> --centre <prénom nom> --vue auto|lignee|tout|<n>` : une vue recalculée depuis un arbre du banc, sans sentiers.
+- `node recevoir.mjs` écoute sur le port 5878 et écrit dans `out/` ce que la page lui envoie : `fetch('http://localhost:5878', { method: 'POST', body: JSON.stringify(window.parenthesePlacement()) })`. Utile pour exporter sans passer par le dossier des téléchargements.
+
 ## Arbres
 
 - Archétypes : dans le dépôt, personnes fictives.
