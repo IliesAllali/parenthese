@@ -30,16 +30,15 @@ Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 ta
 
 ## Ce qui reste écrit à la main
 
-- Les huit couleurs avec lesquelles on dessine et écrit sur une photo (`DrawingOptions.jsx`, `TextOptions.jsx`, et leurs valeurs par défaut dans `useAnnotations.js` et `ContributionPanel.jsx`) : elles sont enregistrées avec l'annotation, elles ne doivent pas changer quand un token change.
-- La taille d'un autocollant ou d'un texte posé sur une photo (`useAnnotations.js`, `Galaxy.jsx`) : une taille dans la photo, enregistrée avec elle, pas une taille de l'interface.
-- Les quatre couleurs du logo Google sur le bouton de connexion (`ProviderButton.jsx`) : elles appartiennent à la marque.
-- Le `#000` des masques en fondu des onglets de famille (`Galaxy.css`) : dans un masque, c'est une opacité, pas une couleur.
+- Les quatre couleurs du logo Google sur le bouton de connexion (`ProviderButton.jsx`) : elles appartiennent à la marque. Elles sont listées dans `exceptions.json`.
+
+Les couleurs avec lesquelles on dessine et écrit sur une photo, et la taille d'un autocollant ou d'un texte posé dessus, sont des tokens de contenu, `--pz-annot-*` : elles gardent leurs valeurs, voir [decisions/0008](decisions/0008-canvas-annotations-and-exceptions.fr.md).
 
 Une valeur de cette liste ne passe à un token qu'après une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
 ## Le canevas
 
-L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il importe les couleurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css` : `ctx.fillStyle = pz.ink`. Une couleur avec transparence s'écrit depuis son token avec `withAlpha`, du même fichier : `withAlpha(pz.ink, 0.08)`.
+L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il lit les valeurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css`, par `components/galaxy/colors.js` : `ctx.fillStyle = token('ink')`. Une couleur avec transparence s'écrit depuis son token avec `withAlpha`, du même fichier : `withAlpha('ink', 0.08)`.
 
 ## Le nouveau code
 

@@ -1,4 +1,3 @@
-/* Proposition pas encore relue (1.5.1) : même place et même cadre que la fiche, bordure en pointillés */
 .proposal-card {
   border-style: dashed;
   border-color: var(--pz-a300);
@@ -59,7 +58,6 @@
   margin: 0;
 }
 
-/* Fiche existante dont une modification est proposée */
 .proposal-banner {
   display: flex;
   flex-direction: column;
@@ -84,4 +82,19 @@
 .proposal-field {
   color: var(--pz-muted);
   margin-right: var(--pz-space-4);
+}
+
+.proposal-media {
+  display: flex;
+  align-items: center;
+  gap: var(--pz-space-12);
+}
+
+.proposal-thumb {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--pz-radius-control);
+  border: 1px solid var(--pz-line);
 }

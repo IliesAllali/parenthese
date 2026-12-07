@@ -49,7 +49,7 @@
 
 .drawing-options__width-btn {
   flex: 1;
-  height: 36px;
+  height: var(--pz-button-height-small);
   display: flex;
   align-items: center;
   justify-content: center;

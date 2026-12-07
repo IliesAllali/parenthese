@@ -1,7 +1,6 @@
 .app {
   width: 100vw;
   height: 100vh;
-  /* La hauteur visible réelle (barres de Safari comprises) là où le navigateur la connaît */
   height: 100dvh;
   position: relative;
   overflow: hidden;
@@ -35,22 +34,23 @@
   transform: translateX(0);
 }
 
-/* Écran compte : contexte de retour sur un arbre partagé + aide */
 .account-pending-tree {
   margin: calc(-1 * var(--pz-space-8)) 0 var(--pz-space-16);
   font-size: var(--pz-text-meta);
-  color: var(--ink-2, var(--pz-muted));
+  color: var(--pz-muted);
 }
 
 .account-delete-link {
   border: 0;
   background: transparent;
   padding: var(--pz-space-4) 0;
+  color: var(--pz-muted);
   font-size: var(--pz-text-meta);
   cursor: pointer;
 }
 
 .account-delete-link:hover:not(:disabled) {
+  color: var(--pz-danger-strong);
   text-decoration: underline;
 }
 
@@ -59,17 +59,3 @@
   cursor: not-allowed;
 }
 
-.account-delete-modal .ghost {
-  border: 1px solid var(--pz-danger-border);
-  border-radius: var(--pz-radius-control);
-  padding: var(--pz-space-12) var(--pz-space-12);
-  background: transparent;
-  color: var(--pz-ink);
-  font-weight: 450;
-  cursor: pointer;
-}
-
-.account-delete-modal .ghost:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}

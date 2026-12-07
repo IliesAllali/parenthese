@@ -2,8 +2,6 @@
 @import "./styles/tokens.css";
 
 @layer base {
-  /* Ce que faisait la remise à zéro de Tailwind 3 et que la 4 ne fait plus : main sur les boutons, placeholder gris,
-     bordure grise quand une règle donne une largeur ou un style sans couleur */
   *, ::after, ::before, ::backdrop, ::file-selector-button {
     border-color: var(--pz-line);
   }
@@ -37,7 +35,6 @@
     font-weight: 400;
   }
 
-  /* DM Sans pour les petits éléments UI : labels, meta, nav, badges */
   button, input, select, textarea,
   label,
   .contrib-item-meta span,

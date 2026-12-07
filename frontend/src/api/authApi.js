@@ -132,3 +132,46 @@ export async function resumeProvisionalSession(token = '') {
     headers: token ? bearer(token) : {},
   })
 }
+
+export async function requestPasswordReset(email, locale) {
+  return apiRequest('/auth/password/forgot', {
+    method: 'POST',
+    body: JSON.stringify({ email, locale }),
+  })
+}
+
+export async function checkPasswordResetLink(token) {
+  return apiRequest('/auth/password/check', {
+    method: 'POST',
+    body: JSON.stringify({ token }),
+  })
+}
+
+export async function resetPassword(token, password) {
+  return apiRequest('/auth/password/reset', {
+    method: 'POST',
+    body: JSON.stringify({ token, password }),
+  })
+}
+
+export async function previewOidcClaim(code) {
+  return apiRequest('/auth/oidc/claim/preview', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  })
+}
+
+export async function confirmOidcClaim(code) {
+  return apiRequest('/auth/oidc/claim', {
+    method: 'POST',
+    credentials: 'include',
+    body: JSON.stringify({ code }),
+  })
+}
+
+export async function declineOidcClaim(code) {
+  return apiRequest('/auth/oidc/claim/decline', {
+    method: 'POST',
+    body: JSON.stringify({ code }),
+  })
+}

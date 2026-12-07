@@ -1,42 +1,31 @@
-/* ============================================================
-   Recadrage du portrait (fenêtre pz)
-   Le masque garde la forme du cadre de la personne dans l'arbre. La photo glisse dessous.
-   Les variables --pz-* viennent de src/styles/pz.css.
-   ============================================================ */
-
 .pcrop-modal { width: min(100%, 440px); }
 
 .pcrop-body { display: grid; gap: var(--pz-space-16); min-width: 0; }
 
 .pcrop-stage {
   position: relative; width: min(100%, 300px); aspect-ratio: 1 / 1; margin: 0 auto;
-  overflow: hidden; border-radius: var(--pz-radius-card); background: var(--pz-line-soft);
+  overflow: hidden; border-radius: var(--pz-radius-sheet); background: var(--pz-line-soft);
   touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
   outline: none;
 }
 .pcrop-stage.is-dragging { cursor: grabbing; }
-.pcrop-stage:focus-visible { outline: 2px solid var(--pz-a500); }
+.pcrop-stage:focus-visible { box-shadow: var(--pz-ring-chosen); }
 
-/* La photo, placée en pourcentages du conteneur par portraitCrop.js */
 .pcrop-img {
   position: absolute; max-width: none; pointer-events: none;
   transition: left 220ms var(--pz-ease), top 220ms var(--pz-ease), width 220ms var(--pz-ease), height 220ms var(--pz-ease);
 }
 .pcrop-stage.is-dragging .pcrop-img { transition: none; }
 
-/* Masque : le contour étendu assombrit tout ce qui est hors du cadre */
 .pcrop-window {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
-  border: 1px solid color-mix(in srgb, var(--pz-surface) 75%, transparent);
-  outline: 999px solid color-mix(in srgb, var(--pz-ink) 55%, transparent);
+  box-shadow: var(--pz-portrait-crop-mask);
 }
 .pcrop-window--round { border-radius: var(--pz-radius-round); }
 .pcrop-window--square { border-radius: var(--pz-radius-inner); }
 .pcrop-window--rect { border-radius: var(--pz-radius-inner); }
-/* Forme imposée (photo d'un arbre) : le carré arrondi de sa pastille dans les menus */
 .pcrop-window--locked { border-radius: var(--pz-radius-portrait); }
-/* Polaroid : une bordure blanche autour de la zone photo */
-.pcrop-window--polaroid { box-sizing: content-box; border: var(--pz-space-8) solid var(--pz-surface); border-radius: var(--pz-radius-inner); }
+.pcrop-window--polaroid { border-radius: var(--pz-radius-inner); box-shadow: var(--pz-portrait-crop-mask-polaroid); }
 
 .pcrop-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--pz-muted); }
 
@@ -44,9 +33,9 @@
 
 .pcrop-zoom {
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--pz-space-16);
-  min-height: 40px; max-width: 300px; width: 100%; margin: 0 auto;
+  min-height: var(--pz-control-height-compact); max-width: 300px; width: 100%; margin: 0 auto;
 }
-.pcrop-zoom input[type="range"] { width: 100%; min-height: 40px; accent-color: var(--pz-a500); cursor: pointer; }
+.pcrop-zoom input[type="range"] { width: 100%; min-height: var(--pz-control-height-compact); accent-color: var(--pz-a500); cursor: pointer; }
 .pcrop-zoom input[type="range"]:disabled { opacity: .5; cursor: default; }
 
 .pcrop-actions { display: flex; gap: var(--pz-space-8); flex-wrap: wrap; justify-content: flex-end; }
@@ -59,15 +48,13 @@
   .pcrop-img { transition: none; }
 }
 
-/* Forme du cadre : chaque choix montre sa forme, son nom est dans aria-label et title */
 .pcrop-shapes { width: min(100%, 300px); margin: 0 auto; }
-.pcrop-shapes .pz-tab { display: grid; place-items: center; min-height: 40px; padding: 0; color: var(--pz-muted); }
+.pcrop-shapes .pz-tab { display: grid; place-items: center; min-height: var(--pz-control-height-compact); padding: 0; color: var(--pz-muted); }
 .pcrop-shapes .pz-tab.is-active { color: var(--pz-a700, var(--pz-a700)); }
 .pcrop-shapes .pz-tab:disabled { cursor: default; opacity: .5; }
 .pcrop-ico { display: block; border: 1.75px solid currentColor; }
 .pcrop-ico--round { width: 20px; height: 20px; border-radius: var(--pz-radius-round); }
 .pcrop-ico--square { width: 20px; height: 20px; border-radius: var(--pz-radius-inner); }
-/* Polaroïd : la marge du bas plus large que les côtés */
 .pcrop-ico--polaroid { width: 20px; height: 22px; border-radius: var(--pz-radius-inner); border-bottom-width: 5px; }
 .pcrop-ico--portrait { width: 16px; height: 22px; border-radius: var(--pz-radius-inner); }
 .pcrop-ico--landscape { width: 26px; height: 16px; border-radius: var(--pz-radius-inner); }

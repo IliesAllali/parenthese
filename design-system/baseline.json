@@ -1,66 +1,10 @@
 {
   "total": {
-    "color": 30,
-    "fontSize": 3,
+    "color": 0,
+    "fontSize": 0,
     "radius": 0,
+    "spacing": 0,
     "shadow": 0
   },
-  "files": {
-    "frontend/src/components/ContributionPanel.jsx": {
-      "color": {
-        "#2a2622": 1
-      }
-    },
-    "frontend/src/components/Galaxy.css": {
-      "color": {
-        "#000000": 8
-      }
-    },
-    "frontend/src/components/Galaxy.jsx": {
-      "fontSize": {
-        "40px": 1
-      }
-    },
-    "frontend/src/components/ProviderButton.jsx": {
-      "color": {
-        "#34a853": 1,
-        "#4285f4": 1,
-        "#ea4335": 1,
-        "#fbbc05": 1
-      }
-    },
-    "frontend/src/components/annotations/DrawingOptions.jsx": {
-      "color": {
-        "#27ae60": 1,
-        "#2980b9": 1,
-        "#2a2622": 1,
-        "#2c3e50": 1,
-        "#8e44ad": 1,
-        "#93402a": 1,
-        "#c0392b": 1,
-        "#f39c12": 1
-      }
-    },
-    "frontend/src/components/annotations/TextOptions.jsx": {
-      "color": {
-        "#27ae60": 1,
-        "#2980b9": 1,
-        "#2a2622": 1,
-        "#2c3e50": 1,
-        "#8e44ad": 1,
-        "#93402a": 1,
-        "#c0392b": 1,
-        "#f39c12": 1
-      }
-    },
-    "frontend/src/hooks/useAnnotations.js": {
-      "color": {
-        "#93402a": 1
-      },
-      "fontSize": {
-        "18px": 1,
-        "40px": 1
-      }
-    }
-  }
+  "files": {}
 }

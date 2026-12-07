@@ -423,19 +423,19 @@ describe('Graph routes', () => {
     expect(body.graph.persons[0].firstName).toBe('Alice')
     expect(body.graph.unions).toHaveLength(0)
     expect(body.graph.filiations).toHaveLength(0)
-    expect(body.display).toEqual({ surnameUppercase: false, portraitShape: 'varied' })
+    expect(body.display).toEqual({ surnameUppercase: false, surnameShown: false, portraitShape: 'varied' })
     await app.close()
   })
 
-  it('envoie le réglage des noms en capitales avec le graphe, à tous ceux qui l ouvrent', async () => {
+  it('envoie les réglages des noms avec le graphe, à tous ceux qui l ouvrent', async () => {
     const app = createApp()
     const token = await createUserToken(app)
-    prismaMock.treeSettings.findUnique.mockResolvedValue({ surnameUppercase: true, portraitShape: 'polaroid' })
+    prismaMock.treeSettings.findUnique.mockResolvedValue({ surnameUppercase: true, surnameShown: true, portraitShape: 'polaroid' })
 
     const response = await app.inject({ method: 'GET', url: '/trees/tree-1/graph', headers: { authorization: `Bearer ${token}` } })
 
     expect(response.statusCode).toBe(200)
-    expect(response.json().display).toEqual({ surnameUppercase: true, portraitShape: 'polaroid' })
+    expect(response.json().display).toEqual({ surnameUppercase: true, surnameShown: true, portraitShape: 'polaroid' })
     await app.close()
   })
 
@@ -446,7 +446,7 @@ describe('Graph routes', () => {
 
     const response = await app.inject({ method: 'GET', url: '/trees/tree-1/graph', headers: { authorization: `Bearer ${token}` } })
 
-    expect(response.json().display).toEqual({ surnameUppercase: false, portraitShape: 'varied' })
+    expect(response.json().display).toEqual({ surnameUppercase: false, surnameShown: false, portraitShape: 'varied' })
     await app.close()
   })
 
@@ -945,16 +945,17 @@ describe('Import GEDCOM, noms de famille en capitales', () => {
     await app.close()
   }
   const gedcom = (names: string[]) => ['0 HEAD', ...names.flatMap((name, i) => [`0 @I${i + 1}@ INDI`, `1 NAME ${name}`]), '0 TRLR'].join('\n')
-  const capitalsOn = expect.objectContaining({ where: { treeId: 'tree-1' }, create: expect.objectContaining({ surnameUppercase: true }), update: { surnameUppercase: true } })
+  const capitalsOn = expect.objectContaining({ where: { treeId: 'tree-1' }, create: expect.objectContaining({ surnameUppercase: true, surnameShown: true }), update: { surnameShown: true, surnameUppercase: true } })
+  const namesOnly = expect.objectContaining({ where: { treeId: 'tree-1' }, create: { treeId: 'tree-1', surnameShown: true }, update: { surnameShown: true } })
 
   it('arbre vide et quatre noms sur cinq en capitales : le réglage s allume', async () => {
     await importer(gedcom(['Jean /MARTIN/', 'Marie /DURAND/', 'Paul /MARTIN/', 'Rose /LEFÈVRE/', 'Luc /Martin/']))
     expect(prismaMock.treeSettings.upsert).toHaveBeenCalledWith(capitalsOn)
   })
 
-  it('moins de 80 % en capitales : rien ne change', async () => {
+  it('arbre vide et moins de 80 % en capitales : les noms s affichent, sans capitales', async () => {
     await importer(gedcom(['Jean /MARTIN/', 'Marie /DURAND/', 'Paul /MARTIN/', 'Rose /Lefèvre/', 'Luc /Martin/']))
-    expect(prismaMock.treeSettings.upsert).not.toHaveBeenCalled()
+    expect(prismaMock.treeSettings.upsert).toHaveBeenCalledWith(namesOnly)
   })
 
   it('un arbre qui a déjà des personnes garde son réglage, même avec un fichier tout en capitales', async () => {

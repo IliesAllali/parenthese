@@ -1,4 +1,3 @@
-// Traduzioni italiane, chiave = testo francese esatto passato a t().
 export default {
   'Ajouter {name}': 'Aggiungi {name}',
   'Son père ou sa mère ?': 'Suo padre o sua madre?',
@@ -17,14 +16,12 @@ export default {
   'Pour <em>qui</em> ?': 'Per <em>chi</em>?',
   'vous': 'tu',
   'Un proche <em>{ofName}</em>': 'Un parente <em>{ofName}</em>',
-  "Pour quelqu'un d'autre": 'Per qualcun altro',
   'Un proche': 'Un parente',
   'Un parent': 'Un genitore',
   'Un frère ou une sœur': 'Un fratello o una sorella',
   'après un parent': 'aggiungi prima un genitore',
   'Un conjoint': 'Un/a compagno/a',
   'Un enfant': 'Un/a figlio/a',
-  'd’{name}': 'di {name}',
   'de {name}': 'di {name}',
   'Ajouter <em>le père {ofName}</em>': 'Aggiungi <em>il padre {ofName}</em>',
   'Ajouter <em>la mère {ofName}</em>': 'Aggiungi <em>la madre {ofName}</em>',

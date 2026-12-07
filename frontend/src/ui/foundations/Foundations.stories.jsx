@@ -62,7 +62,7 @@ function Type() {
           <div key={t.name} className="fd-row">
             <div className="fd-row-meta">
               <code className="fd-name">{t.name}</code>
-              <span className="fd-value">{t.css} · {parseFloat(t.css) * 16} px · {t.alias}</span>
+              <span className="fd-value">{[t.css, /^[\d.]+rem$/.test(t.css) && `${parseFloat(t.css) * 16} px`, t.alias].filter(Boolean).join(' · ')}</span>
             </div>
             <p className="fd-specimen" style={{ fontSize: `var(${t.name})`, fontFamily: serif ? 'var(--pz-serif)' : 'var(--pz-sans)' }}>Louise Martin, born in Lyon in 1931</p>
             {t.description && <p className="fd-desc">{t.description}</p>}

@@ -33,6 +33,8 @@ A place and a route are now a Lucide icon (`map-pin`, `route`, stroke 2 like eve
 
 ## Not covered
 
+Replaced by [decision 0008](0008-canvas-annotations-and-exceptions.md).
+
 - The colours a person picks to draw on a photo (`annotations/`) and the colours of a sign-in provider's logo are content and brands, not the interface: they stay as they are.
 
 ## Consequences

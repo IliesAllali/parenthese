@@ -1,9 +1,5 @@
-/* ============================================================
-   Visionneuse d'un souvenir (DA terracotta)
-   L'image d'abord, la légende dessous. Fond sombre discret.
-   ============================================================ */
 .media-viewer-overlay {
-  z-index: 2000;
+  z-index: var(--pz-z-index-modal);
   background: color-mix(in srgb, var(--pz-ink) 62%, transparent);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -20,8 +16,6 @@
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-r-l);
   animation: pz-rise 240ms var(--pz-ease) both;
-  scrollbar-width: thin;
-  scrollbar-color: var(--pz-line) transparent;
 }
 .media-viewer-card--citation,
 .media-viewer-card--audio,
@@ -53,16 +47,12 @@
 .mv-people-notice { margin: 0; font: 400 var(--pz-text-meta)/1.45 var(--pz-sans); color: var(--pz-success); }
 .mv-source { margin: 0; font: 400 var(--pz-text-meta)/1.5 var(--pz-sans); color: var(--pz-muted); overflow-wrap: anywhere; }
 
-/* --- Skins par type --- */
-
-/* Photo */
 .media-photo-frame {
   overflow: hidden;
   border-radius: var(--pz-radius-card);
   background: var(--pz-bg);
 }
 
-/* La boîte suit la taille rendue de l'image : les points des visages s'y posent en pourcentage */
 .media-photo-frame { display: grid; place-items: center; }
 .mv-photo-box { position: relative; max-width: 100%; }
 
@@ -74,7 +64,6 @@
   background: var(--pz-bg);
 }
 
-/* Video */
 .media-video-container {
   background: var(--pz-ink);
   border-radius: var(--pz-radius-control);
@@ -100,7 +89,7 @@
 .media-video-player {
   width: 100%;
   border-radius: var(--pz-radius-control);
-  background: var(--pz-ink);
+  background: var(--pz-media-viewer-stage);
 }
 
 .media-video-container--youtube {
@@ -115,7 +104,6 @@
   border-radius: var(--pz-radius-control);
 }
 
-/* Audio */
 .media-audio-container {
   background: var(--pz-ink);
   border-radius: var(--pz-radius-round);
@@ -126,6 +114,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
+  box-shadow: var(--pz-media-viewer-vignette);
 }
 
 .media-audio-grooves {
@@ -168,7 +157,7 @@
 }
 
 .media-audio-player-wrap {
-  margin-top: var(--pz-space-32);
+  margin-top: var(--pz-space-40);
   padding: var(--pz-space-12);
   border-radius: var(--pz-radius-pill);
   background: var(--pz-a100);
@@ -178,14 +167,13 @@
   width: 100%;
 }
 
-/* Document */
 .media-document-container {
   background: var(--pz-a50);
   border-radius: var(--pz-radius-inner);
   padding: var(--pz-space-32) var(--pz-space-24);
   min-height: 160px;
   position: relative;
-  outline: 1px solid color-mix(in srgb, var(--pz-ink) 6%, transparent);
+  box-shadow: var(--pz-ring-image);
 }
 
 .media-document-corner {
@@ -217,7 +205,7 @@
 .media-document-line {
   height: 3px;
   background: color-mix(in srgb, var(--pz-ink) 8%, transparent);
-  border-radius: var(--pz-radius-pill);
+  border-radius: var(--pz-radius-inner);
 }
 
 .media-document-line:nth-child(3) { width: 85%; }
@@ -264,7 +252,6 @@
   border-bottom-color: color-mix(in srgb, var(--pz-ink) 60%, transparent);
 }
 
-/* Geo map */
 .media-map-viewer {
   display: grid;
   gap: var(--pz-space-12);
@@ -374,10 +361,9 @@
   border-bottom-color: color-mix(in srgb, var(--pz-a800) 65%, transparent);
 }
 
-/* Citation */
 .media-citation-container {
   margin: var(--pz-space-48) 0 0;
-  padding: 8px 12px 8px var(--pz-space-24);
+  padding: var(--pz-space-8) var(--pz-space-12) var(--pz-space-8) var(--pz-space-24);
   border-left: 2px solid var(--pz-a300);
 }
 
@@ -388,18 +374,13 @@
   text-wrap: pretty;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .media-audio-container {
     width: 140px;
     height: 140px;
   }
-  .mv-title { font-size: var(--pz-text-title-compact); }
-  .media-citation-text { font-size: var(--pz-text-title-compact); }
 }
 
-/* Modifier un souvenir : crayon discret, visible au survol sur ordinateur et au focus clavier,
-   toujours visible sur écran tactile (pointeur grossier) */
 .mv-title-row { display: flex; align-items: flex-start; gap: var(--pz-space-8); min-width: 0; }
 .mv-title-row .mv-title { min-width: 0; }
 .mv-edit-btn {
@@ -447,13 +428,10 @@
 .mv-edit-error { margin: 0; font: 400 var(--pz-text-meta) var(--pz-sans); color: var(--pz-a700); }
 .mv-edit-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--pz-space-8); }
 
-/* Mouvements réduits : la carte n'a pas la classe .pz-modal que vise pz.css, elle jouait donc sa montée quand même */
 @media (prefers-reduced-motion: reduce) {
   .media-viewer-card { animation: none; }
 }
 
-/* Téléphone : la photo se glisse vers le bas pour fermer (useSheetDrag, zone .mv-photo-box). L'entrée ne garde pas sa
-   valeur finale (fill-mode backwards) : sinon elle l'emporterait sur le transform du glisser, posé en ligne. */
 @media (max-width: 768px) {
   .media-viewer-card {
     animation-fill-mode: backwards;
@@ -462,7 +440,6 @@
   .media-viewer-card[data-dragging] { transition: none; }
   .media-viewer-card .mv-photo-box { touch-action: none; }
 }
-/* Collée en bas (pz.css, sous 560 px) : un fond plein sous la carte, pour qu'elle tirée vers le haut ne découvre pas l'arbre */
 @media (max-width: 560px) {
   .media-viewer-card { box-shadow: var(--pz-sheet-underlay); }
 }

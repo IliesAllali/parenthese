@@ -114,7 +114,7 @@ function fragmentOf(location: string | undefined) {
 describe('départ et retour', () => {
   it("annonce le fournisseur à l'écran de connexion", async () => {
     const res = await app.inject({ method: 'GET', url: '/auth/options' })
-    expect(res.json()).toEqual({ registration: true, passwordLogin: true, oidc: { name: 'Authentik' }, provisional: true, signupPrompts: false })
+    expect(res.json()).toEqual({ registration: true, passwordLogin: true, oidc: { name: 'Authentik' }, provisional: true, signupPrompts: false, mail: false, contact: null })
   })
 
   it('part chez le fournisseur avec un cookie signé, httpOnly, lax, sécurisé en https', async () => {
@@ -203,11 +203,13 @@ describe('compte relié, créé ou refusé', () => {
     expect(prismaMock.user.create).not.toHaveBeenCalled()
   })
 
-  it("email vérifié d'un compte à mot de passe : refusé, ni relié ni dupliqué (le compte a pu être créé par un tiers)", async () => {
+  it("email vérifié d'un compte à mot de passe : une question, ni relié ni dupliqué avant la réponse", async () => {
     prismaMock.user.findUnique.mockResolvedValue({ id: 'user-7', passwordHash: 'hash' })
     const { cookie } = await start()
     const res = await callback(cookie)
-    expect(fragmentOf(res.headers.location).get('oidc_error')).toBe('oidc_email_taken')
+    const fragment = fragmentOf(res.headers.location)
+    expect(fragment.get('oidc_claim')).toBeTruthy()
+    expect(fragment.get('oidc')).toBeNull()
     expect(prismaMock.userIdentity.create).not.toHaveBeenCalled()
     expect(prismaMock.user.create).not.toHaveBeenCalled()
   })

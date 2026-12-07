@@ -1,4 +1,3 @@
-/* Brouillon retrouvé au rechargement (DA terracotta) : bandeau sombre en haut au centre */
 .draft-restore-banner {
   position: fixed;
   top: var(--pz-space-20);
@@ -21,7 +20,7 @@
   background: var(--pz-ink);
   color: var(--pz-bg);
   border-radius: var(--pz-radius-pill);
-  box-shadow: var(--pz-shadow-lg);
+  border: 1px solid var(--pz-line);
 }
 
 .draft-restore-text { display: grid; gap: var(--pz-space-2); font: 500 var(--pz-text-meta)/1.3 var(--pz-sans); }
@@ -32,7 +31,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--pz-space-8);
-  min-height: 36px;
+  min-height: var(--pz-button-height-small);
   padding: 0 var(--pz-space-16);
   border: 0;
   border-radius: var(--pz-radius-pill);
@@ -49,6 +48,6 @@
 }
 
 @media (max-width: 768px) {
-  .draft-restore-banner { top: var(--pz-space-64); max-width: calc(100vw - 24px); width: calc(100vw - 24px); }
+  .draft-restore-banner { top: var(--pz-topbar-clearance-compact); max-width: calc(100vw - 24px); width: calc(100vw - 24px); }
   .draft-restore-content { border-radius: var(--pz-radius-sheet); flex-wrap: wrap; padding: var(--pz-space-12) var(--pz-space-12) var(--pz-space-12) var(--pz-space-16); }
 }

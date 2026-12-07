@@ -1,5 +1,6 @@
 // Traduzioni italiane, chiave = testo francese esatto passato a t().
 export default {
+  'Merci, c’est envoyé': 'Grazie, è stato inviato',
   // App.jsx : récapitulatif des modifications
   'Nouvelle personne': 'Nuova persona',
   'Personne': 'Persona',
@@ -14,13 +15,10 @@ export default {
   // App.jsx : ajout de personnes et contributions
   "Ajoutez d'abord un parent à {name} pour pouvoir lui rattacher un frère ou une sœur.": 'Aggiungi prima un genitore a(d) {name} per poter collegare un fratello o una sorella.',
   "Ajoutez d'abord un parent à cette personne pour pouvoir lui rattacher un frère ou une sœur.": 'Aggiungi prima un genitore a questa persona per poter collegare un fratello o una sorella.',
-  "{name} est sur l'arbre, en brouillon. Envoyez quand vous avez fini.": "{name} è sull'albero come bozza. Invia quando hai finito.",
   "Erreur lors de l'ajout de la personne": 'Impossibile aggiungere questa persona',
-  'Aucune modification à soumettre.': 'Nessuna modifica da inviare.',
   'Contribution de {name} · {date}': 'Contributo di {name} · {date}',
   'Contribution de la famille · {date}': 'Contributo della famiglia · {date}',
   "Erreur lors de l'envoi des contributions": 'Impossibile inviare i contributi',
-  "Merci, c'est envoyé ! C'est en pointillés sur l'arbre jusqu'à la relecture.": 'Grazie, è stato inviato! È tratteggiato sull’albero fino alla verifica.',
 
   // App.jsx : mot de passe de partage
   'Session invalide.': 'Sessione non valida.',
@@ -44,15 +42,11 @@ export default {
   'Faire le mien': 'Crea il mio',
   'un arbre pour votre famille, gratuit': 'un albero per la tua famiglia, gratuito',
   'et': 'e',
-  "{names} sont sur l'arbre, en brouillon. Envoyez quand vous avez fini.": '{names} sono sull’albero come bozze. Invia quando hai finito.',
-  'Lien ajouté à la contribution': 'Legame aggiunto al contributo',
   'Lien familial ajouté': 'Legame familiare aggiunto',
   'Lien modifié (démo locale)': 'Legame modificato (demo locale)',
   'Lien modifié': 'Legame modificato',
-  'Modification ajoutée à la contribution': 'Modifica aggiunta al contributo',
   'Relation introuvable pour suppression': 'Impossibile trovare questo legame da eliminare',
   'Lien familial supprimé (démo locale)': 'Legame familiare eliminato (demo locale)',
-  'Suppression de lien ajoutée à la contribution': 'Eliminazione del legame aggiunta al contributo',
   'Lien familial supprimé': 'Legame familiare eliminato',
 
   // App.jsx : accès à l'arbre
@@ -71,7 +65,6 @@ export default {
   "L'application a rencontré un problème. Vous pouvez essayer de recharger ou revenir à l'écran précédent.": "L'applicazione ha avuto un problema. Puoi provare a ricaricare la pagina o tornare alla schermata precedente.",
   'Réessayer': 'Riprova',
   'Recharger la page': 'Ricarica la pagina',
-  "Ouverture de l'arbre": "Apertura dell'albero",
   'Arbre prêt': 'Albero pronto',
 
   // utils/mediaUpload.js

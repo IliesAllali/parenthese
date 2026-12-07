@@ -1,4 +1,3 @@
-/* Confirmation à la sortie du mode édition (DA terracotta) : la fenêtre vient de pz.css */
 .edit-confirm-right {
   display: flex;
   gap: var(--pz-space-8);
