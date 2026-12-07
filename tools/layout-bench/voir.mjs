@@ -175,7 +175,7 @@ for (const n of nodes) {
   const isFocus = n._data?.id != null && String(n._data.id) === String(focus)
   const op = n._sentier ? 0.4 : 1
   const stroke = flagged.has(n.id) ? '#D2462F' : isFocus ? '#1F5FA8' : '#B98F75'
-  svg.push(`<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#FFFDF8" stroke="${stroke}" stroke-width="${flagged.has(n.id) || isFocus ? 3 : 1.4}"${n._type === 'unknown' ? ' stroke-dasharray="3 3"' : ''}/>`)
+  svg.push(`<g fill-opacity="${op}" stroke-opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#FFFDF8" stroke="${stroke}" stroke-width="${flagged.has(n.id) || isFocus ? 3 : 1.4}"${n._type === 'unknown' ? ' stroke-dasharray="3 3"' : ''}/>`)
   if (n._type === 'unknown') svg.push(`<text x="${x}" y="${y + 5}" font-size="14" text-anchor="middle" fill="#A08C78">?</text>`)
   const p = n._data || {}
   const lines = n._type === 'unknown' ? ['Inconnu'] : [p.firstName || '?', p.lastName || '', [year(p.birthYear ?? p.birthDate), year(p.deathYear ?? p.deathDate)].filter(Boolean).join('–')].filter(Boolean)
@@ -195,7 +195,8 @@ const svgText = svg.join('\n')
 writeFileSync(`${OUT}voir-${name}.svg`, svgText)
 
 const png = (file, viewBox, width) => {
-  const text = viewBox ? svgText.replace(/viewBox="[^"]+" width="[^"]+" height="[^"]+"/, `viewBox="${viewBox.join(' ')}" width="${viewBox[2]}" height="${viewBox[3]}"`) : svgText
+  const [vx, vy, vw, vh] = viewBox || []
+  const text = viewBox ? svgText.replace(/viewBox="[^"]+" width="[^"]+" height="[^"]+"([^>]*)>/, `viewBox="0 0 ${vw} ${vh}" width="${vw}" height="${vh}"$1><g transform="translate(${-vx} ${-vy})">`).replace(/<\/svg>$/, '</g></svg>') : svgText
   writeFileSync(file, new Resvg(text, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true } }).render().asPng())
   return file
 }
