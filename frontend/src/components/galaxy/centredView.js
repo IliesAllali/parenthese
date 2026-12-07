@@ -1,3 +1,5 @@
+import { separatedPairUnions } from './elkLayout'
+
 const add = (map, key, value) => {
   if (!map.has(key)) map.set(key, new Set())
   map.get(key).add(value)
@@ -6,7 +8,7 @@ const add = (map, key, value) => {
 export function familyIndex({ persons = [], unions = [], filiations = [] }) {
   const parents = new Map(), children = new Map(), partners = new Map()
   const unionById = new Map(unions.map((u) => [String(u.id), u]))
-  for (const u of unions) {
+  for (const u of [...unions, ...separatedPairUnions(filiations, unions)]) {
     if (u.partner1Id == null || u.partner2Id == null) continue
     const a = String(u.partner1Id), b = String(u.partner2Id)
     add(partners, a, b)
