@@ -90,7 +90,7 @@ Les défauts dessinés sont ceux du banc : invariants (`invariants.mjs`), défau
 
 | Défaut | Ce qu'on voit | Cause | État |
 |---|---|---|---|
-| Coparent sans enfant dans la vue | une personne seule, sans fil | `familyIndex` compte un coparent comme un conjoint ; il entre au bord de la vue même quand l'enfant commun n'y est pas | cause trouvée, correctif à faire |
+| Coparent sans enfant dans la vue | une personne seule, sans fil | `familyIndex` compte un coparent comme un conjoint ; il entre au bord de la vue même quand l'enfant commun n'y est pas | corrigé dans #350 |
 | Fratrie d'un grand-parent du mauvais côté du couple | les lignes de deux couples d'arrière-grands-parents se croisent au-dessus du couple | le frère ou la sœur du grand-parent de gauche est posé à droite du couple, après la fratrie de l'autre conjoint ; ses parents le suivent | cause à trouver dans `blockLayout` |
 | Les sentiers déplacent la famille | les ancêtres changent de côté selon la taille de la fenêtre | les proches estompés entrent dans le calcul du placement (étape 3) | constaté |
 | Ligne de fratrie plus large qu'un écran | une grande fratrie avec ses conjoints s'étale sur plus de 1 440 px | placement par blocs : chaque enfant garde la largeur de sa descendance | connu, chantier de placement global |
