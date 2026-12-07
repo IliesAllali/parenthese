@@ -34,9 +34,9 @@ export const tokens = all.semantic.concat(all.components).map((t) => ({ ...t, na
 
 export const group = (prefix) => tokens.filter((t) => t.path.join('.').startsWith(prefix))
 
-export const colors = () => group('color.').map((t) => ({ ...t, hex: t.resolved.hex, alpha: t.resolved.alpha ?? 1, alias: typeof t.value === 'string' ? t.value.slice(1, -1) : null }))
+export const colors = () => group('color.').map((t) => ({ ...t, hex: t.resolved.hex, alpha: t.resolved.alpha ?? 1, alias: /^\{.+\}$/.test(t.value) ? t.value.slice(1, -1) : null }))
 
-export const sizes = (prefix) => group(prefix).map((t) => ({ ...t, css: toCss(t.resolved), alias: typeof t.value === 'string' ? t.value.slice(1, -1) : null }))
+export const sizes = (prefix) => group(prefix).map((t) => ({ ...t, css: toCss(t.resolved), alias: /^\{.+\}$/.test(t.value) ? t.value.slice(1, -1) : null }))
 
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
