@@ -7,6 +7,7 @@ import { planRedessin, threadReveal } from './galaxy/redessin'
 import { computeBlockLayout, subgraphOf } from './galaxy/blockLayout'
 import { centredView, closeFamily, familyIndex } from './galaxy/centredView'
 import { computeSentiers, keepTrails, revealOf, sentierAlpha, sentiersShownAt } from './galaxy/sentiers'
+import { downloadPlacement, placementSnapshot } from './galaxy/placementExport'
 import { hasGhosts, withGhosts } from '../utils/ghosts'
 
 import { findPathBFS } from './galaxy/pathfinding'
@@ -100,6 +101,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
   useEffect(() => { onRecentreRef.current = onRecentre }, [onRecentre])
   const anchorRef = useRef(null)
   const sentiersRef = useRef(null)
+  const placementRef = useRef(null)
   const hoveredSentierRef = useRef(null)
   const anchorOn = (personId, t = transformRef.current) => {
     const layout = layoutDataRef.current
@@ -426,9 +428,16 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
   }, [getSiblingGroups])
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape' && reorderRef.current?.phase === 'dragging') endReorder(false) }
+    window.parenthesePlacement = () => placementRef.current?.()
+    const onKey = (e) => {
+      if (e.key === 'Escape' && reorderRef.current?.phase === 'dragging') endReorder(false)
+      if (e.altKey && e.shiftKey && e.code === 'KeyP' && placementRef.current) downloadPlacement(placementRef.current())
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      delete window.parenthesePlacement
+    }
   }, [endReorder])
 
   useEffect(() => { if (!reorderEnabled && reorderRef.current) endReorder(false) }, [reorderEnabled, endReorder])
@@ -561,6 +570,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
     const prevCouples = coupleBarMeta
     const departure = legacy && graph ? computeBlockLayout(null, focusPersonId) : null
     let result = computeBlockLayout(graph, focusPersonId)
+    let layoutInput = graph || { persons: graphPersons, unions: graphUnions, filiations: graphFiliations }
     if (legacy) {
       const anchored = anchorLegacy(annotationData, layoutCenters(departure || result))
       for (const ann of anchored) updateAnnotationInStore(ann.id, { style: ann.style })
@@ -590,7 +600,8 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       if (!kept.members.length) result = computeBlockLayout(graph, focusPersonId)
       else {
         const wide = subgraphOf(new Set([...view.personIds, ...kept.members.map((m) => m.personId)]))
-        result = computeBlockLayout(hasGhosts(ghosts) ? withGhosts(wide, ghosts, false) : wide, focusPersonId)
+        layoutInput = hasGhosts(ghosts) ? withGhosts(wide, ghosts, false) : wide
+        result = computeBlockLayout(layoutInput, focusPersonId)
         const ghostKey = new Set(kept.members.map((m) => `p-${m.personId}`))
         const byKey = new Map(kept.members.map((m) => [`p-${m.personId}`, m]))
         const dropUnion = new Set([
@@ -830,6 +841,8 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
     offsetsRef.current = new Map()
     reorderRef.current = null
     layoutDataRef.current = result
+    const couplesNow = [...coupleBarMeta]
+    placementRef.current = () => placementSnapshot({ input: layoutInput, focusPersonId, depth, result, couples: couplesNow, sentier })
     needsRedrawRef.current = true
     setLayoutReady(true)
     if (ancNode && !held && !(last && last.focus === focusPersonId && last.depth === depth)) {
