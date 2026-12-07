@@ -1,94 +1,13 @@
 import { computeLayout, componentOrderPerGen, chainGap } from './elkLayout'
-import { persons as globalPersons, unions as globalUnions, filiations as globalFiliations } from '../../data/mockData'
-
-// ============================================================
-// Layout par blocs familiaux (Reingold-Tilford adapté aux couples)
-//
-// S'appuie sur computeLayout pour tout ce qui n'est pas en cause
-// (normalisation des filiations, rangées, chaînes de couples,
-// coupleBarMeta, componentOrderPerGen) et ne recalcule que le X.
-//
-//   Un bloc = une chaîne de couples (même rangée) + les blocs de ses
-//   enfants imbriqués en dessous, la chaîne centrée au-dessus. Fratries
-//   contiguës et parents centrés par construction.
-//
-//   Un seul arbre. La famille d'un conjoint (ses parents, sa fratrie,
-//   ses ancêtres) se colle à lui, au-dessus et de son côté, en poussant
-//   les voisins pour faire la place : jamais posée dans un trou ailleurs.
-//   Le conjoint est tourné vers l'extérieur de sa fratrie pour que sa
-//   famille ne passe pas au-dessus des frères et sœurs.
-//
-//   Une famille de conjoint garde sa place au-dessus de lui même quand
-//   celles des générations suivantes, construites avant elle, la prenaient :
-//   la place est réservée et le bloc de l'enfant est refait (trois fois au
-//   plus), ses belles-familles se poussent au-delà. Une rangée d'ancêtres
-//   se lit ainsi dans l'ordre des lignées (parents du grand-père, de la
-//   grand-mère paternels, puis maternels), sans fil qui en croise un autre.
-//   La fratrie du conjoint, sur sa rangée, a la même place réservée : une
-//   famille venue d'en dessous qui s'y était posée part au-delà, la fratrie
-//   reste à côté de lui (sablier-fratrie-conjoint).
-//
-//   Un enfant dont le bloc déborde de son côté, sur sa rangée ou au-dessus
-//   (la belle-famille d'un petit-enfant monte jusqu'à lui), va au bout de sa
-//   fratrie de ce côté (belle-famille-arriere-petit-fils).
-//
-//   Un couple seul sous ses parents, dont le conjoint amène les siens,
-//   glisse avec ses descendants à mi-chemin entre ses deux couples de
-//   parents (le sablier des outils de généalogie : la personne au centre,
-//   un fil de chaque côté), si le trajet est libre et vaut au moins deux
-//   écarts de famille : un petit glissement ouvrirait un trou où une
-//   famille d'ancêtres viendrait se glisser.
-//
-//   Ces deux règles valent pour les ancêtres de la référence et ceux de
-//   ses descendants (les familles qui se rejoignent sous elle), quelle que
-//   soit sa place dans l'arbre : ailleurs, refaire des blocs coûterait
-//   cher pour rien.
-//
-//   Le sang de la référence gagne : les lignées de la personne de
-//   référence sont dessinées d'abord, les familles des pièces rapportées
-//   s'y attachent. Une famille reliée deux fois (cousins qui se marient,
-//   deux grandes lignées de la référence) n'est dessinée qu'une fois :
-//   l'autre filiation devient un renvoi si son fil croiserait une famille.
-//
-//   L'ordre ne dépend jamais des effectifs : rangée, année de naissance,
-//   identifiant. Ajouter une personne ne bouge que son foyer.
-//
-//   Trois conjoints ou plus qui ont une famille dans l'arbre : la personne
-//   est au milieu, ses premiers conjoints à gauche, les suivants à droite
-//   (ordre des mariages, sinon du premier enfant), chaque union au-dessus
-//   de sa fratrie. Le trait vers un conjoint qui n'est pas à côté d'elle
-//   passe au-dessus des portraits (elkLayout starOf, renderers traceJump).
-//
-//   Remariage : la chaîne prend son orientation (tournée vers les familles
-//   des conjoints) avant que ses enfants soient rangés, pour que chaque
-//   union reste au-dessus de ses propres enfants. Une chaîne dont la
-//   prévision a raté est défaite et rebâtie une fois, et l'orientation
-//   apprise sert aux passes suivantes.
-//
-//   Un conjoint isolé (sans parent ni enfant) est un petit portrait collé
-//   à son partenaire, du côté libre de la chaîne, dans l'ordre des
-//   mariages : jamais entre lui et le parent de ses enfants, quel que
-//   soit l'ordre des unions (elkLayout traverseChain).
-//
-// Banc, archétypes et témoins : tools/layout-bench/.
-// ============================================================
 
 const NODE_SPACING = 30
 const FAMILY_GAP = 60
-// Au-delà de cet écart entre la place idéale d'une famille de conjoint et la première place libre, on ne la colle pas
-// Jamais d'îlot (Patch, 19/10) : une famille collée trop loin garde son fil, aussi long soit-il
 const DETACH_PX = Infinity
 const RENVOI_FAR_PX = 1440
-// Famille de conjoint poussée plus loin que ça : ses parents reviennent juste au-dessus de leur enfant
-// Famille de conjoint poussée plus loin que ça par les descendants du couple : la chaîne se décale au bord de sa rangée d'enfants
 const PARENT_SHIFT_PX = 400
 const RESERVE_PX = 400
-// Côté d'une belle-famille : le côté extérieur de la branche, sauf si l'autre côté la rapproche d'au moins ça
 const SIDE_SWITCH_PX = 1440
 
-// Le fil d'une filiation union → enfant : une personne d'une autre famille, sur la ligne de l'enfant,
-// entre l'aplomb de l'union et l'enfant, est croisée. Frères et sœurs et leurs conjoint(e)s ne comptent pas
-// (un petit conjoint collé à un frère faisait passer le fil en pastille).
 export function filCroiseAutreFamille(nodes, childrenOfUnion, spouseKeysOf, u, c) {
   const byIdLocal = new Map(nodes.map(n => [n.id, n]))
   const kid = byIdLocal.get(c)
@@ -103,14 +22,14 @@ export function filCroiseAutreFamille(nodes, childrenOfUnion, spouseKeysOf, u, c
     && n.x + n.width > lo && n.x < hi)
 }
 
-// Contours : par rangée, une liste d'intervalles [gauche, droite] triés et fusionnés. Les intervalles qui se
-// touchent (écart ≤ 1) sont réunis. Un seul tri par rangée : insérer les intervalles un à un recopiait la
-// liste à chaque fois, quadratique sur un gros arbre.
 function mergeRows(target, source, dx) {
   for (const [g, list] of source) {
-    const all = (target.get(g) || []).concat(list.map(([l, r]) => [l + dx, r + dx])).sort((x, y) => x[0] - y[0])
+    const t = target.get(g) || []
     const out = []
-    for (const [a, b] of all) {
+    let i = 0, j = 0
+    while (i < t.length || j < list.length) {
+      let a, b
+      if (j >= list.length || (i < t.length && t[i][0] <= list[j][0] + dx)) { [a, b] = t[i++] } else { a = list[j][0] + dx; b = list[j][1] + dx; j++ }
       const last = out[out.length - 1]
       if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b)
       else out.push([a, b])
@@ -125,20 +44,13 @@ const extentOf = (rows) => {
 }
 const overlaps = (l, r, list, gap) => list.some(([a, b]) => l < b + gap && r > a - gap)
 
-// Règle globale (Patch, 19/10) : l'arbre s'ouvre à partir de la personne de référence. Toute belle-famille,
-// grosse ou petite, part du côté opposé à la référence (à droite pour un conjoint à sa droite), le couple se
-// tourne vers elle. Ce côté ne se connaît qu'une fois la lignée posée, d'où une seconde passe.
-export function computeBlockLayout(graphData = null, referenceId = null) {
+export function computeBlockLayout(graphData, referenceId = null) {
   const forced = new Map()
   const learnedTurn = new Map()
   let result = layoutOnce(graphData, referenceId, forced, learnedTurn)
-  // Chaque passe fixe le côté des belles-familles d'après la passe précédente ; on s'arrête dès que plus rien
-  // ne change, ou après quatre passes (les positions bougent d'une passe à l'autre)
   for (let pass = 0; pass < 4 && result._inlaws?.length; pass++) {
     const byId = new Map(result.children.map(n => [n.id, n]))
     const persons = result.children.filter(n => n._type === 'person')
-    // Pivot : le centre de la famille dessinée. La référence elle-même, souvent au bord (dernière génération,
-    // conjoint ajouté), enverrait toutes les belles-familles du même côté (Patch, 19/10 : « moins clair »)
     const pivot = persons.length ? (Math.min(...persons.map(n => n.x)) + Math.max(...persons.map(n => n.x + n.width))) / 2 : 0
     let changed = false
     for (const { anchorId, side } of result._inlaws) {
@@ -158,7 +70,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   const nodes = result.children
   const byId = new Map(nodes.map(n => [n.id, n]))
 
-  // Chaînes de couples (composantes d'une rangée) telles que computeLayout les a ordonnées
   const chainOf = new Map()
   const chains = []
   for (const gen of [...componentOrderPerGen.keys()].sort((a, b) => a - b)) {
@@ -178,15 +89,12 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     childrenOfUnion.get(u).push(c)
     if (!parentUnionOf.has(c)) parentUnionOf.set(c, u)
   }
-  // Fratrie dans l'ordre choisi par la famille (displayOrder) ; à ordre égal, l'ordre d'arrivée
-  // est gardé (tri stable), donc un arbre jamais réordonné ne bouge pas
   const toOrder = (v) => (Number.isFinite(v) ? v : Number.MAX_SAFE_INTEGER)
   const edgeOrder = new Map(result.edges.map(e => [`${e.sources[0]}>${e.targets[0]}`, toOrder(e._displayOrder)]))
   for (const [u, kids] of childrenOfUnion) kids.sort((a, b) => edgeOrder.get(`${u}>${a}`) - edgeOrder.get(`${u}>${b}`))
   const chosenUnions = new Set(result.edges.filter(e => e._orderChosen).map(e => e.sources[0]))
   const hasParents = (chain) => chain.some(id => parentUnionOf.has(id))
 
-  // Ligne de sang de la référence : tout ce qu'on atteint par les seuls liens parent / enfant
   const unionsOfPerson = new Map()
   for (const n of nodes) {
     if (n._type !== 'union') continue
@@ -200,8 +108,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   const lineage = new Set()
   const referenceKey = result.referenceId != null ? `p-${result.referenceId}` : null
   if (referenceKey && byId.has(referenceKey)) {
-    // On ne monte que depuis la référence et ses ancêtres (jamais depuis un descendant : son autre
-    // parent est une pièce rapportée), puis on descend depuis chacun d'eux
     const up = [referenceKey]
     blood.add(referenceKey)
     while (up.length) {
@@ -242,9 +148,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return offsets
   }
 
-  // Chaîne en étoile posée sur ses enfants : chaque union qui a des enfants au-dessus du centre de sa fratrie,
-  // les autres nœuds serrés à l'écart minimal, les conjoints entre deux unions centrés dans la place qui reste.
-  // Rend la position de la chaîne, sa largeur et l'écart de chaque nœud à son bord gauche.
   const spreadStar = (chain, unionsOfChain, childBlocks, packed) => {
     const want = new Map()
     for (const u of unionsOfChain) {
@@ -254,7 +157,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     const anchors = chain.map((id, i) => (want.has(id) ? i : -1)).filter(i => i >= 0)
     if (!anchors.length) return null
     const w = (i) => byId.get(chain[i]).width
-    const step = (i) => w(i) + gapAfter(chain, i) // du bord gauche du nœud i au bord gauche du suivant
+    const step = (i) => w(i) + gapAfter(chain, i)
     const pos = new Array(chain.length)
     pos[anchors[0]] = want.get(chain[anchors[0]])
     for (let i = anchors[0] + 1; i < chain.length; i++) {
@@ -276,9 +179,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     }
   }
 
-  // La chaîne la plus haute d'une famille : on remonte de parents en parents, par le sang de la référence
-  // quand un membre en est (on retombe alors sur la lignée principale, déjà en cours : rien à attacher,
-  // la filiation sera un renvoi), sinon par le premier membre qui a des parents
   function topChainOf(chain) {
     let cur = chain
     const seen = new Set()
@@ -291,10 +191,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return cur
   }
 
-  // Un couple « enfant + pièce rapportée » se tourne vers l'extérieur de la fratrie : la pièce rapportée
-  // à gauche dans la moitié gauche, à droite dans la moitié droite, pour que sa famille se pose à côté
-  // Remariage (chaîne plus longue) : si l'enfant de la lignée est à un bout, il reste du côté de sa fratrie
-  // et toute la suite de conjoints (ex-époux compris) part de l'autre côté, vers la belle-famille.
   const inlawSide = (chain, id, outer) => ((chain.length === 3 && outer) ? outer : (forcedSide.get(id) ?? (chain.indexOf(id) < chain.length / 2 ? -1 : 1)))
   const turned = []
   const turn = (chain) => { chain.reverse(); turned.push(chain) }
@@ -313,11 +209,10 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
 
   const pos = new Map()
   const placed = new Set()
-  const externalEdges = new Set() // `${union}>${enfant}` : enfant dessiné sous une autre lignée
-  const detached = [] // familles qu'on n'a pas pu coller à leur enfant (trop loin) : posées à part, renvoi
-  const attachedEdges = new Set() // `${union}>${enfant}` : fil d'une famille collée à son enfant, toujours dessiné
+  const externalEdges = new Set()
+  const detached = []
+  const attachedEdges = new Set()
 
-  // Imbrique des blocs de gauche à droite, rangée par rangée
   function packBlocks(blocks, gap) {
     const acc = new Map()
     const xs = []
@@ -333,10 +228,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return { xs, rows: acc }
   }
 
-  // Pose une famille de conjoint depuis sa place idéale (parents juste au-dessus de l'enfant), poussée du côté
-  // demandé : sur les rangées de l'enfant et en dessous (sa fratrie, leurs descendants), au-delà de toute
-  // l'étendue déjà posée, jamais sous la ligne d'une fratrie ; sur les rangées au-dessus (ses ancêtres, de
-  // petits couples), au premier trou libre, à côté des autres ancêtres.
   function pushHybrid(blockRows, ideal, rows, side, anchorGen, gap, holeRow = null) {
     let d = ideal
     for (let iter = 0; iter < 500; iter++) {
@@ -349,9 +240,18 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
           const ol = occ[0][0], or = occ[occ.length - 1][1]
           if (l < or + gap && r > ol - gap) push = Math.max(push, side > 0 ? or + gap - l : r - (ol - gap))
         } else {
-          for (const [l0, r0] of list) for (const [ol, or] of occ) {
+          for (const [l0, r0] of list) {
             const l = l0 + d, r = r0 + d
-            if (l < or + gap && r > ol - gap) push = Math.max(push, side > 0 ? or + gap - l : r - (ol - gap))
+            let lo = 0, hi = occ.length
+            if (side > 0) {
+              while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][0] - gap < r) lo = m + 1; else hi = m }
+              const o = occ[lo - 1]
+              if (o && l < o[1] + gap) push = Math.max(push, o[1] + gap - l)
+            } else {
+              while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][1] + gap > l) hi = m; else lo = m + 1 }
+              const o = occ[lo]
+              if (o && r > o[0] - gap) push = Math.max(push, r - (o[0] - gap))
+            }
           }
         }
       }
@@ -361,16 +261,12 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return d
   }
 
-  // Place fantôme d'un enfant déjà dessiné ailleurs : il garde sa place dans l'ordre de la fratrie et
-  // dans le centrage des parents, sans occuper de contour (c'est l'enfant réel qui l'occupe)
   const ghostBlock = (kid) => {
     const n = byId.get(kid)
     return { ghost: true, kid, rows: new Map([[n._generation, [[0, n.width]]]]), members: new Set(), external: [], gen: n._generation, chain: [0, n.width], rel: () => null, width: n.width, place() {} }
   }
 
-  // Famille attachée à un conjoint : l'enfant à coller (ancre) doit finir au bout de sa fratrie, du côté du
-  // couple. Une fratrie rangée à la main (orderChosen) passe avant cette règle et celle du gros bloc.
-  let anchor = null // { kid, end: 'left' | 'right', path: Set<chaîne> } : la branche du conjoint longe ce bord
+  let anchor = null
   const pathOf = (kid) => {
     const s = new Set([chainOf.get(kid)])
     let cur = chainOf.get(parentUnionOf.get(kid))
@@ -381,19 +277,20 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     }
     return s
   }
-  const inlaws = [] // { anchorId, side } : toutes les belles-familles construites, pour la seconde passe
+  const inlaws = []
   const reserves = new Map()
   const siblingHoles = new Set()
 
-  // `outer` : côté extérieur hérité de la lignée (−1 gauche, +1 droite). Les belles-familles d'une branche vont
-  // toutes du même côté, celui où la branche est au bord de l'arbre, pour ne pas se poser entre deux familles.
-  // Défaire ce qu'une construction a posé : chaînes, arêtes externes notées
   const chainsOf = (members) => new Set([...members].map(m => chainOf.get(m)).filter(Boolean))
   const unplace = (members) => { for (const ch of chainsOf(members)) placed.delete(ch) }
-  const forgetExternal = (before, after) => { for (const e of after) if (!before.has(e)) externalEdges.delete(e) }
+  const externalLog = []
+  const attachedLog = []
+  const addExternal = (e) => { if (!externalEdges.has(e)) { externalEdges.add(e); externalLog.push(e) } }
+  const addAttached = (e) => { if (!attachedEdges.has(e)) { attachedEdges.add(e); attachedLog.push(e) } }
+  const rewind = (set, log, mark) => { while (log.length > mark) set.delete(log.pop()) }
 
   function buildBlock(chain, ownerUnion = null, outer = 0, attempt = 0, replay = null) {
-    const before = { external: new Set(externalEdges), inlaws: inlaws.length, turned: turned.length }
+    const before = { external: externalLog.length, inlaws: inlaws.length, turned: turned.length }
     placed.add(chain)
     const gen = genOf(chain)
     const childBlocks = []
@@ -415,7 +312,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       retournee = true
     }
     const start = !replay && !learned && buildOrder.filter(u => childrenOfUnion.get(u)?.length).length > 1
-      ? { external: new Set(externalEdges), attached: new Set(attachedEdges), inlaws: inlaws.length }
+      ? { external: externalLog.length, attached: attachedLog.length, inlaws: inlaws.length }
       : null
     if (start) {
       const trial = [...chain]
@@ -431,9 +328,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       retournee = trial.find(id => byId.get(id)._type === 'union') !== buildOrder[0]
       if (trial[0] !== chain[0]) turn(chain)
     }
-    // Remariage : les enfants de chaque union restent groupés dans l'ordre des unions de la chaîne, et une
-    // belle-famille va du côté de son union (gauche pour la première, droite pour la dernière), jamais au-delà
-    // des demi-frères et demi-sœurs
     const unionsOfChain = chain.filter(id => byId.get(id)._type === 'union')
     const sideOfUnion = (unionId) => {
       if (unionsOfChain.length < 2) return 0
@@ -441,12 +335,10 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     }
     kidsOfChain.forEach(({ unionId, kid }, i) => {
       const kc = chainOf.get(kid)
-      // Belle-famille en construction : une chaîne dont aucun membre du sang n'est enfant de cette union, mais
-      // dont un membre du sang a ses parents ailleurs, ira sous ces parents-là (le sang de la référence gagne)
       const duSang = anchor && !kc.some(id => blood.has(id) && parentUnionOf.get(id) === unionId) && kc.some(id => blood.has(id) && byId.get(id)._type === 'person' && parentUnionOf.has(id))
       if (placed.has(kc) || duSang) {
         external.push({ kid, unionId })
-        externalEdges.add(`${unionId}>${kid}`)
+        addExternal(`${unionId}>${kid}`)
         childBlocks.push({ ...ghostBlock(kid), unionId })
         return
       }
@@ -454,12 +346,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       const b = buildBlock(kc, unionId, side)
       childBlocks.push({ ...b, unionId, kid, side })
     })
-    // Un enfant dont le conjoint amène sa famille va au bout de la fratrie, de son côté : sa belle-famille,
-    // qui fait partie de son bloc, se retrouve au bord, sans survoler ses frères et sœurs. L'ordre de
-    // naissance s'efface pour lui (choix de Patch, 19/10).
-    // Et un enfant dont le couple est au bord d'un large bloc de descendants va du côté où son bloc déborde
-    // le moins : les couples de la fratrie restent groupés sous leurs parents, le gros bloc part au-delà
-    // (Patch, 20/10 : « Antoine devrait être juste en dessous de ses parents »)
     const offCenter = (b) => (b.chain[0] + b.chain[1]) / 2 - b.width / 2
     const byOffCenter = (list, end = 0) => [...list].sort((a, b) => end * ((b.retournee ? 1 : 0) - (a.retournee ? 1 : 0)) || offCenter(b) - offCenter(a))
     const kids = unionsOfChain.flatMap(u => {
@@ -467,7 +353,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       if (chosenUnions.has(u)) return group
       return [...byOffCenter(group.filter(b => b.attachSide < 0), 1), ...byOffCenter(group.filter(b => !b.attachSide)), ...byOffCenter(group.filter(b => b.attachSide > 0), -1)]
     })
-    // La branche qui mène au conjoint d'une autre famille va au bout, du côté de cette famille
     if (anchor) {
       const i = kids.findIndex(b => b.kid != null && (b.ghost || !chosenUnions.has(b.unionId)) && anchor.path.has(chainOf.get(b.kid)))
       if (i >= 0) { const [b] = kids.splice(i, 1); if (anchor.end === 'right') kids.push(b); else kids.unshift(b) }
@@ -478,10 +363,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     const rows = new Map()
     childBlocks.forEach((b, i) => { if (!b.ghost) mergeRows(rows, b.rows, packed.xs[i]) })
 
-    // Familles des conjoints de la chaîne pas encore dessinées : construites entières depuis leur ancêtre
-    // le plus haut. Le couple se tourne vers cette famille (conjoint du côté où elle se pose). Une famille
-    // déjà dessinée (reliée deux fois) ne l'est pas une seconde fois : la filiation reste externe, renvoi si
-    // son fil croise une autre famille.
     const built = []
     for (const id of [...chain]) {
       if (byId.get(id)._type !== 'person') continue
@@ -491,8 +372,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       if (placed.has(pc)) continue
       const top = topChainOf(pc)
       if (placed.has(top)) continue
-      // Le côté extérieur de la branche prime : une branche au bout de sa fratrie pose ses belles-familles au-delà,
-      // jamais dans la fratrie des aînés (Patch, 20/10 : la branche de Paul à droite d'Eugénie)
       const side = plannedSide.get(id) ?? inlawSide(chain, id, outer)
       const saved = anchor
       anchor = { kid: id, end: side < 0 ? 'right' : 'left', path: pathOf(id) }
@@ -503,13 +382,11 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       orient(chain, kidOfChain ?? (chain.length === 3 ? (chain[0] === id ? chain[2] : chain[0]) : null), side)
     }
 
-    // Chaîne centrée sur la rangée de ses enfants directs (fantômes compris), décalée au plus près si une
-    // famille de conjoint occupe déjà cette rangée
     const unionsNow = chain.filter(id => byId.get(id)._type === 'union')
     if (start && unionsNow[0] !== unionsOfChain[0] && new Set(childBlocks.map(b => b.unionId)).size > 1) {
       unplace(new Set([...chain, ...childBlocks.flatMap(b => [...b.members]), ...built.flatMap(p => [...p.block.members])]))
-      forgetExternal(start.external, new Set(externalEdges))
-      for (const e of [...attachedEdges]) if (!start.attached.has(e)) attachedEdges.delete(e)
+      rewind(externalEdges, externalLog, start.external)
+      rewind(attachedEdges, attachedLog, start.attached)
       inlaws.length = start.inlaws
       learnedTurn.set(chainKey, { first: unionsNow[0], order: buildOrder })
       const again = buildBlock(chain, ownerUnion, outer, attempt, buildOrder)
@@ -525,23 +402,16 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       if (!overlaps(x, x + rowW, obstacles, FAMILY_GAP)) return x
       const candidates = obstacles.flatMap(([l, r]) => [r + FAMILY_GAP, l - FAMILY_GAP - rowW])
         .filter(c => !overlaps(c, c + rowW, obstacles, FAMILY_GAP))
-      // De préférence une place encore au-dessus de la rangée des enfants (sinon la ligne de fratrie
-      // partirait de l'extérieur et croiserait les familles voisines)
       const over = candidates.filter(c => c + rowW > kidRowL && c < kidRowR)
       const pool = over.length ? over : candidates
       return pool.length ? pool.reduce((best, c) => (Math.abs(c - x) < Math.abs(best - x) ? c : best)) : x
     }
     let rowX = (kidRowL + kidRowR) / 2 - rowW / 2
-    // Une personne au milieu de trois conjoints ou plus (elkLayout, starOf) : la chaîne s'écarte pour que chaque
-    // union soit au-dessus de sa fratrie, au lieu d'une rangée serrée d'où les fratries partaient en éventail
     const starRow = childBlocks.length && unionsOfChain.some(u => byId.get(u)?._data?._hub) ? spreadStar(chain, unionsOfChain, childBlocks, packed) : null
     if (starRow) {
       ({ rowX, rowW, offsets } = starRow)
       rowX = avoidObstacles(rowX)
     } else if (childBlocks.length) {
-      // Remariage : chaque union au plus près au-dessus de ses propres enfants. Parmi les positions qui
-      // alignent une union sur un bord ou le centre de son groupe, on garde celle où les lignes de fratrie
-      // débordent le moins au-dessus des demi-frères et demi-sœurs (égalité : la plus proche du centrage).
       if (unionsOfChain.length > 1) {
         const groups = unionsOfChain.map(u => {
           const g = childBlocks.map((b, i) => (b.unionId === u ? [packed.xs[i] + b.chain[0], packed.xs[i] + b.chain[1]] : null)).filter(Boolean)
@@ -564,21 +434,12 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       rowX = avoidObstacles(rowX)
     }
 
-    // Belles-familles de la chaîne, collées au conjoint depuis leur place idéale (ses parents juste au-dessus
-    // de lui), poussées vers l'extérieur du bloc : sur la rangée du couple et en dessous, au-delà de tout le
-    // bloc (jamais sous la ligne de la fratrie des enfants) ; au-dessus, au premier trou libre.
-    // Elles font partie du bloc : le bloc du dessus les emporte avec l'enfant quand il l'empile au bout de
-    // sa fratrie.
-    const rowsBase = new Map([...rows].map(([g, l]) => [g, l.map(i => [...i])]))
     const idealOf = (p, rx) => {
       const at = p.block.rel(p.anchorId)
       const anchorX = rx + offsets.get(p.anchorId)
       return at == null ? anchorX - p.block.width / 2 : anchorX - at
     }
-    // Sur un remariage où l'enfant de la lignée est à un bout, seule sa moitié est réservée : au-dessus des
-    // ex-conjoints, la carte ou la famille du conjoint peut se poser.
-    // Seule la moitié de l'enfant de la lignée est réservée pour ses parents : au-dessus du conjoint, ses propres
-    // parents peuvent se poser (Patch, 20/10 : « Louis et Joséphine devraient être au-dessus de Victor »)
+    const rowsBase = new Map([...rows].map(([g, l]) => [g, l.map(i => [...i])]))
     const parentsSpan = (rx) => {
       if (kidOfChain && (chain.indexOf(kidOfChain) === 0 || chain.indexOf(kidOfChain) === chain.length - 1)) {
         const k = rx + offsets.get(kidOfChain)
@@ -590,8 +451,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       if (ownerUnion) mergeRows(r, new Map([[gen - 1, [parentsSpan(rx)]]]), 0)
       if (reserves.has(chain)) mergeRows(r, reserves.get(chain), rx)
     }
-    // 1) Le côté de chaque famille : celui prévu (extérieur de la branche), sauf si l'autre côté la rapproche
-    //    nettement. Le couple se retourne alors et l'enfant ira au bout de sa fratrie de ce côté-là.
     {
       const trial = new Map([...rowsBase].map(([g, l]) => [g, l.map(i => [...i])]))
       mergeRows(trial, new Map([[gen, [[rowX, rowX + rowW]]]]), 0)
@@ -611,11 +470,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
         }
       }
     }
-    // 2) Pose. Si une famille serait poussée loin par les descendants du couple, la chaîne se décale au bord
-    //    de sa rangée d'enfants, du côté de cette famille : les parents ne sont plus au centre de leurs enfants,
-    //    mais la belle-famille est tout près et son fil reste court.
-    // Au-dessus de la chaîne, la place de ses propres parents est réservée : les parents du conjoint se posent
-    // à côté, pas dessus (sinon le couple des parents, posé après, ne trouve plus sa place au-dessus des enfants)
     const placeAll = (rx) => {
       const r = new Map([...rowsBase].map(([g, l]) => [g, l.map(i => [...i])]))
       mergeRows(r, new Map([[gen, [[rx, rx + rowW]]]]), 0)
@@ -629,7 +483,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
         list.push({ block: p.block, x, ideal, anchorId: p.anchorId, side: p.side })
         mergeRows(r, p.block.rows, x)
       }
-      // Le contour rendu ne garde pas la réservation (elle ne sert qu'à pousser les belles-familles)
       const out = new Map([...rowsBase].map(([g, l]) => [g, l.map(i => [...i])]))
       mergeRows(out, new Map([[gen, [[rx, rx + rowW]]]]), 0)
       for (const a of list) mergeRows(out, a.block.rows, a.x)
@@ -718,7 +571,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     }
     if (attempt < 3 && claimAbove()) {
       unplace(new Set([...chain, ...childBlocks.flatMap(b => [...b.members]), ...built.flatMap(p => [...p.block.members])]))
-      forgetExternal(before.external, new Set(externalEdges))
+      rewind(externalEdges, externalLog, before.external)
       inlaws.length = before.inlaws
       while (turned.length > before.turned) turned.pop().reverse()
       return buildBlock(chain, ownerUnion, outer, attempt + 1, replay)
@@ -734,13 +587,12 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     for (const [g, l] of result.rows) rows.set(g, l)
     const attachments = result.list.map(a => ({ block: a.block, x: a.x }))
     for (const a of result.list) {
-      attachedEdges.add(`${parentUnionOf.get(a.anchorId)}>${a.anchorId}`)
+      addAttached(`${parentUnionOf.get(a.anchorId)}>${a.anchorId}`)
     }
     const overhang = (s) => [...rows].some(([g, list]) => g <= gen && list.some(([l, r]) => (s < 0 ? l < rowX - 1 : r > rowX + rowW + 1)))
     const attachSide = built.length
       ? (built.every(p => p.side < 0) ? -1 : built.every(p => p.side > 0) ? 1 : 0)
       : (overhang(-1) && !overhang(1) ? -1 : overhang(1) && !overhang(-1) ? 1 : 0)
-    // Une belle-famille attachée qui dépasse les seuls parents (frères et sœurs ou ancêtres du conjoint)
     for (const p of built) inlaws.push({ anchorId: p.anchorId, side: p.side })
 
     const members = new Set(chain)
@@ -749,7 +601,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     const ghosts = new Map()
     childBlocks.forEach((b, i) => { if (b.ghost) ghosts.set(b.kid, packed.xs[i]) })
 
-    // Origine du bloc au bord gauche de son contour
     const [minL] = extentOf(rows)
     for (const [g, list] of rows) rows.set(g, list.map(([l, r]) => [l - minL, r - minL]))
     rowX -= minL
@@ -807,17 +658,12 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return block
   }
 
-  // Racines : chaînes sans parents, le sang de la référence d'abord, puis par rangée, année de naissance, identifiant.
-  // Jamais par effectifs : ajouter une personne ne change pas l'ordre des lignées.
   const birthYearOf = (chain) => Math.min(...chain.map(id => {
     const d = byId.get(id)._data
     const raw = d?.birthYear ?? d?.birthDate
     const y = raw != null ? parseInt(String(raw).slice(0, 4), 10) : NaN
     return Number.isFinite(y) ? y : 9999
   }))
-  // La plus grande lignée d'abord : construite en premier, c'est elle qui reçoit les autres en belles-familles.
-  // Dans l'autre sens, une petite branche construite d'abord aspirerait toute la lignée principale comme
-  // « famille du conjoint » et la pousserait loin (vu le 19/10 sur un arbre réel : 249 personnes poussées).
   const descCount = new Map()
   const countDesc = (chain, seen = new Set()) => {
     if (descCount.has(chain)) return descCount.get(chain)
@@ -837,7 +683,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   free.push(...detached)
   const forest = packBlocks(free, FAMILY_GAP * 2)
   free.forEach((b, i) => b.place(forest.xs[i]))
-  // Réinjecter le X, normalisé à 0 ; Y inchangé (rangées)
   let minX = Infinity
   for (const n of nodes) if (pos.has(n.id)) minX = Math.min(minX, pos.get(n.id))
   for (const n of nodes) if (pos.has(n.id)) n.x = pos.get(n.id) - minX
@@ -862,10 +707,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     renvoisByUnion.set(u, e._renvoiIndex + 1)
   }
 
-  // Lignes de fratrie emboîtées, par rangée. Une ligne qui en contient une autre passe au-dessus d'elle.
-  // Deux lignes qui se chevauchent sans s'emboîter : celle dont l'union est en dehors de l'autre passe
-  // au-dessus (son fil n'entre dans l'autre famille qu'une fois, à l'enfant collé), sinon la plus longue.
-  // _railLift plus grand = plus haut ; 0 = la ligne la plus proche des enfants.
   const rails = new Map()
   for (const e of result.edges) {
     if (e._renvoi) continue
@@ -913,12 +754,11 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   return result
 }
 
-// Le sous-graphe d'un ensemble de personnes : leurs unions entre elles et leurs filiations entre elles.
-export function subgraphOf(personIds, graphData = null) {
+export function subgraphOf(personIds, graphData) {
   const keep = new Set([...personIds].map(String))
-  const persons = (graphData?.persons || globalPersons).filter(p => keep.has(String(p.id)))
-  const unions = (graphData?.unions || globalUnions).filter(u => keep.has(String(u.partner1Id)) && keep.has(String(u.partner2Id)))
+  const persons = graphData.persons.filter(p => keep.has(String(p.id)))
+  const unions = graphData.unions.filter(u => keep.has(String(u.partner1Id)) && keep.has(String(u.partner2Id)))
   const unionIds = new Set(unions.map(u => String(u.id)))
-  const filiations = (graphData?.filiations || globalFiliations).filter(f => keep.has(String(f.childId)) && (f.unionId ? unionIds.has(String(f.unionId)) : keep.has(String(f.parentId))))
+  const filiations = graphData.filiations.filter(f => keep.has(String(f.childId)) && (f.unionId ? unionIds.has(String(f.unionId)) : keep.has(String(f.parentId))))
   return { persons, unions, filiations }
 }
