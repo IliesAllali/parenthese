@@ -2,7 +2,7 @@
 
 Ce document explique comment une vue de l'arbre est calculée : qui est montré, à quelle rangée, à quelle position, et comment les fils sont tracés. Il dit aussi ce qui fait bouger un placement, comment le voir hors de l'écran et quels défauts sont connus.
 
-Pour le détail des règles en X, la référence est l'en-tête de `blockLayout.js`. Ce document en donne le plan.
+Les règles de la position en X sont détaillées à l'étape 5.
 
 ## Le trajet, des données aux pixels
 
@@ -48,7 +48,7 @@ En vue auto et en vue lignée, des proches cachés sont ajoutés, estompés, pou
 
 Un **bloc** est une chaîne de couples avec les blocs de ses enfants en dessous, la chaîne centrée au-dessus. Les fratries sont contiguës et les parents centrés sur leurs enfants par construction.
 
-Les grandes règles, détaillées dans l'en-tête du fichier :
+Les grandes règles :
 - **Le sang de la référence d'abord.** Ses lignées sont construites en premier. La famille d'un conjoint (belle-famille) se colle à lui, au-dessus et de son côté, en poussant les voisins.
 - **Côté des belles-familles.** Chaque belle-famille part du côté opposé au centre de la famille dessinée. Ce côté ne se connaît qu'une fois tout posé : le calcul est refait jusqu'à quatre fois de plus, tant qu'un côté change.
 - **Places réservées.** La famille d'un conjoint garde sa place au-dessus de lui, et sa fratrie garde la sienne sur sa rangée, même si un bloc construit avant voulait la prendre.
@@ -56,6 +56,17 @@ Les grandes règles, détaillées dans l'en-tête du fichier :
 - **Famille reliée deux fois** (cousins mariés entre eux) : dessinée une fois, l'autre filiation devient une pastille de renvoi.
 - **Ordre stable.** L'ordre ne dépend jamais des effectifs : rangée, année de naissance, identifiant. L'ordre d'une fratrie choisi par la famille (`displayOrder`) est respecté.
 - **Écarts.** 30 px entre deux nœuds d'une famille, 60 px entre deux familles.
+
+Le détail :
+- **Un seul arbre.** Une belle-famille (parents, fratrie, ancêtres du conjoint) se colle au conjoint en poussant les voisins, jamais posée dans un trou ailleurs. Le conjoint est tourné vers l'extérieur de sa fratrie, pour que sa famille ne passe pas au-dessus des frères et sœurs.
+- **Réservation.** Quand les générations suivantes, construites avant, prennent la place d'une belle-famille au-dessus de son conjoint, la place est réservée et le bloc de l'enfant refait (trois fois au plus). Une rangée d'ancêtres se lit ainsi dans l'ordre des lignées, sans fil qui en croise un autre. La fratrie du conjoint a la même réserve sur sa rangée (archétype `sablier-fratrie-conjoint`).
+- **Débord.** Un enfant dont le bloc déborde de son côté, sur sa rangée ou au-dessus, va au bout de sa fratrie de ce côté (`belle-famille-arriere-petit-fils`).
+- **Sablier.** Un couple seul sous ses parents, dont le conjoint amène les siens, glisse avec ses descendants à mi-chemin entre ses deux couples de parents, si le trajet est libre et vaut au moins deux écarts de famille.
+- **Portée.** Réservation et sablier valent pour les ancêtres de la référence et ceux de ses descendants ; ailleurs, refaire des blocs coûterait cher pour rien.
+- **La plus grande lignée d'abord.** Construite en premier, elle reçoit les autres en belles-familles. Dans l'autre sens, une petite branche aspirerait la lignée principale comme famille de conjoint et la pousserait loin.
+- **Trois conjoints ou plus** ayant une famille dans l'arbre : la personne au milieu, ses premiers conjoints à gauche, les suivants à droite, chaque union au-dessus de sa fratrie. Le trait vers un conjoint éloigné passe au-dessus des portraits (`elkLayout` `starOf`, `renderers` `traceJump`).
+- **Remariage.** La chaîne prend son orientation avant que ses enfants soient rangés, pour que chaque union reste au-dessus de ses enfants. Une chaîne dont la prévision a raté est rebâtie une fois, et l'orientation apprise sert aux passes suivantes.
+- **Conjoint isolé.** Petit portrait collé à son partenaire, du côté libre de la chaîne, jamais entre lui et le parent de ses enfants (`elkLayout` `traverseChain`).
 
 ### 6. Tracé
 
@@ -98,7 +109,9 @@ Les défauts dessinés sont ceux du banc : invariants (`invariants.mjs`), défau
 
 ## Coût
 
-Une vue avec sentiers demande plusieurs placements complets : un pour la vue, un par essai de lignée dans `keepTrails`, un pour la vue finale. Chacun peut refaire le calcul jusqu'à cinq fois pour le côté des belles-familles, et chaque passe recalcule aussi les X de `computeLayout` qui ne servent pas.
+Une vue avec sentiers demande plusieurs placements complets : un pour la vue, un par essai de lignée dans `keepTrails` (un même ensemble de personnes n'est calculé qu'une fois), un pour la vue finale. Chacun peut refaire le calcul jusqu'à cinq fois pour le côté des belles-familles, et chaque passe recalcule aussi les X de `computeLayout` qui ne servent pas.
+
+Le calcul tourne dans un worker (`layoutClient.js`, `layoutWorker.js`, `viewLayout.js`) : la page reste fluide pendant qu'un grand arbre se place, et une nouvelle vue annule le calcul en cours. `coupleBarMeta` et `componentOrderPerGen`, calculés dans le worker, sont rendus à la page avec le résultat (`restoreLayoutState`).
 
 ## Mesurer
 
