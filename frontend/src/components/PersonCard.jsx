@@ -712,7 +712,7 @@ const PersonCard = ({
           <div className="pc-photo" style={person.photo ? blurPlaceholder(person.avatarBlurhash).style : undefined}>
             {person.photo
               ? <img src={person.photo} alt={fullNameLabel(person)} onLoad={(event) => { event.currentTarget.parentElement.style.backgroundImage = 'none'; setPhotoSize({ w: event.currentTarget.naturalWidth, h: event.currentTarget.naturalHeight }) }} style={photoStyle} />
-              : <NoPhotoPortrait />}
+              : <NoPhotoPortrait person={person} />}
           </div>
           {editMode && onAvatarUpload && (
             <button

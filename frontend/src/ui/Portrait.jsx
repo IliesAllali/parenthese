@@ -10,13 +10,14 @@ import NoPhotoPortrait from '../components/NoPhotoPortrait.jsx'
  * @param {'portrait' | 'round'} [props.shape='portrait'] Square with 24 % corners on a person card, round in lists.
  * @param {'small' | 'medium' | 'large'} [props.size='large'] 32, 44 or 84 px.
  * @param {string} [props.className] Extra classes.
+ * @param {object} [props.person] Who it is, to pick the silhouette shown without a photo.
  */
-export default function Portrait({ src, alt, shape = 'portrait', size = 'large', className = '' }) {
+export default function Portrait({ src, alt, shape = 'portrait', size = 'large', className = '', person = null }) {
   const [failed, setFailed] = useState(false)
   const classes = ['pz-portrait', `pz-portrait--${size}`, shape === 'round' && 'pz-portrait--round', className].filter(Boolean).join(' ')
   return (
     <span className={classes} {...(!src || failed ? (alt ? { role: 'img', 'aria-label': alt } : {}) : {})}>
-      {src && !failed ? <img src={src} alt={alt} onError={() => setFailed(true)} /> : <NoPhotoPortrait />}
+      {src && !failed ? <img src={src} alt={alt} onError={() => setFailed(true)} /> : <NoPhotoPortrait person={person} />}
     </span>
   )
 }

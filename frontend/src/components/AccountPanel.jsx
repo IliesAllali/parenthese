@@ -81,7 +81,7 @@ const AccountPanel = ({
                       onClick={() => onSelectPerson?.(person.id)}
                     >
                       <span className="ap-item-avatar" aria-hidden="true">
-                        {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait />}
+                        {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait person={person} />}
                       </span>
                       <span className="ap-item-name"><PersonName person={person} /></span>
                       {isSelected && <Badge tone="accent">{t("C'est moi")}</Badge>}

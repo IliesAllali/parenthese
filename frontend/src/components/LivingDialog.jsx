@@ -45,7 +45,7 @@ export default function LivingDialog({ visible, people, onToggle, onPreview, onC
             return (
               <li key={person.id} className={`lvd-row${shown ? ' is-shown' : ''}`}>
                 <span className="lvd-avatar" aria-hidden="true">
-                  {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait />}
+                  {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait person={person} />}
                 </span>
                 <span className="lvd-text">
                   <span className="lvd-name"><PersonName person={person} tree /></span>

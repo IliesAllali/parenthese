@@ -2,6 +2,7 @@ import { t } from '../../i18n/index.js'
 import { getPersonById, getPersonMedias } from '../../data/mockData'
 import { cropShape, cropViewport, isLandscapeRect, resolveFrameKind } from '../../utils/portraitCrop.js'
 import { MapPin as mapPinIcon, Route as routeIcon, UserRound as userRoundIcon } from '@lucide/icons'
+import { silhouetteUrl, tintedSilhouette } from '../../utils/silhouettes.js'
 import {
   PERSON_R, UNKNOWN_R, UNION_W, UNION_H, COMPACT_R, COMPACT_SCALE,
   MAX_ORBIT_MEDIAS, ORBIT_MEDIA_SIZE,
@@ -614,6 +615,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
   const person = getPersonById(node._data.id) || node._data
   const rd = nodeRandomData.get(node.id)
   const img = treeImage(imageCache, person.photoThumb || person.photo)
+  const silhouette = img ? null : treeImage(imageCache, silhouetteUrl(person))
   const frameType = resolveFrameType(person, img)
   const frameRot = rd?.frameRotation || 0
   const personMedias = getPersonMedias(person.id)
@@ -738,7 +740,7 @@ function drawPersonNode(ctx, node, pos, nodeProgress, {
     ctx.shadowOffsetY = shadowY
   }
 
-  drawPortrait(ctx, frameType, person, img, person.toVerify && withDetail, centreId != null && String(person.id) === String(centreId))
+  drawPortrait(ctx, frameType, person, img, person.toVerify && withDetail, centreId != null && String(person.id) === String(centreId), silhouette)
   const birthday = withDetail ? birthdayToday(person, frameNow) : null
   if (birthday) drawBirthdayHat(ctx, frameTopOf(frameType, person, img))
   ctx.restore()
@@ -1012,9 +1014,9 @@ export function resolveFrameType(person, img) {
   return resolveFrameKind(person.frameType || 'round', ratio, cropShape(person.avatarCrop))
 }
 
-export function drawPortrait(ctx, frameType, person, img, withMark, ring = false) {
+export function drawPortrait(ctx, frameType, person, img, withMark, ring = false, silhouette = null) {
   ctx.save()
-  drawFrame(ctx, frameType, person, img, ring)
+  drawFrame(ctx, frameType, person, img, ring, silhouette)
   ctx.restore()
   if (withMark) drawToVerifyMark(ctx)
 }
@@ -1135,7 +1137,7 @@ function drawToVerifyMark(ctx) {
   ctx.fillText('?', x, y + 0.5)
 }
 
-function drawFrame(ctx, frameType, person, img, ring = false) {
+function drawFrame(ctx, frameType, person, img, ring = false, silhouette = null) {
   if (frameType === 'polaroid') {
     const pw = PERSON_R + 4
     const ph = PERSON_R + 4
@@ -1151,7 +1153,7 @@ function drawFrame(ctx, frameType, person, img, ring = false) {
     ctx.beginPath()
     ctx.roundRect(-pw, -ph, pw * 2, ph * 2, 2)
     ctx.clip()
-    drawPersonImage(ctx, img, person, -pw, -ph, pw * 2, ph * 2)
+    drawPersonImage(ctx, img, person, -pw, -ph, pw * 2, ph * 2, silhouette)
   } else if (frameType === 'square') {
     const s = PERSON_R + 4
     const pad = 3
@@ -1165,7 +1167,7 @@ function drawFrame(ctx, frameType, person, img, ring = false) {
     ctx.beginPath()
     ctx.roundRect(-s, -s, s * 2, s * 2, 2)
     ctx.clip()
-    drawPersonImage(ctx, img, person, -s, -s, s * 2, s * 2)
+    drawPersonImage(ctx, img, person, -s, -s, s * 2, s * 2, silhouette)
   } else if (frameType === 'rect') {
     const ratio = img?.naturalWidth && img?.naturalHeight
       ? img.naturalWidth / img.naturalHeight
@@ -1184,7 +1186,7 @@ function drawFrame(ctx, frameType, person, img, ring = false) {
     ctx.beginPath()
     ctx.roundRect(-rw, -rh, rw * 2, rh * 2, 3)
     ctx.clip()
-    drawPersonImage(ctx, img, person, -rw, -rh, rw * 2, rh * 2)
+    drawPersonImage(ctx, img, person, -rw, -rh, rw * 2, rh * 2, silhouette)
   } else {
     ctx.fillStyle = token('surface')
     ctx.beginPath()
@@ -1197,7 +1199,7 @@ function drawFrame(ctx, frameType, person, img, ring = false) {
     ctx.beginPath()
     ctx.arc(0, 0, PERSON_R, 0, Math.PI * 2)
     ctx.clip()
-    drawPersonImage(ctx, img, person, -PERSON_R, -PERSON_R, PERSON_R * 2, PERSON_R * 2)
+    drawPersonImage(ctx, img, person, -PERSON_R, -PERSON_R, PERSON_R * 2, PERSON_R * 2, silhouette)
   }
 }
 
@@ -1207,7 +1209,7 @@ function strokeEdge(ctx, ring, color, width) {
   ctx.stroke()
 }
 
-function drawPersonImage(ctx, img, person, x, y, w, h) {
+function drawPersonImage(ctx, img, person, x, y, w, h, silhouette = null) {
   const placeholder = !img && person.photo ? blurhashCanvas(person.avatarBlurhash) : null
   if (img || placeholder) {
     drawImageCover(ctx, img || placeholder, x, y, w, h, person.avatarCrop)
@@ -1218,8 +1220,12 @@ function drawPersonImage(ctx, img, person, x, y, w, h) {
   } else {
     ctx.fillStyle = person.isAlive ? COLORS.nodeAlive : COLORS.nodeDead
     ctx.fillRect(x, y, w, h)
-    const iconSize = Math.min(w, h) * NO_PHOTO_ICON_SCALE
-    drawLucideIcon(ctx, userRoundIcon.node, x + w / 2, y + h / 2, iconSize, COLORS.noPhotoIcon, iconSize / 12)
+    if (silhouette) {
+      drawImageCover(ctx, tintedSilhouette(silhouette, COLORS.noPhotoIcon), x, y, w, h)
+    } else {
+      const iconSize = Math.min(w, h) * NO_PHOTO_ICON_SCALE
+      drawLucideIcon(ctx, userRoundIcon.node, x + w / 2, y + h / 2, iconSize, COLORS.noPhotoIcon, iconSize / 12)
+    }
   }
 }
 
