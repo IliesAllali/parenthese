@@ -28,6 +28,16 @@ describe('centredView', () => {
     expect(centredView(index, 'p', 1).personIds.has('conj')).toBe(true)
   })
 
+  it('les deux parents d’un enfant viennent ensemble, même sans union entre eux', () => {
+    const famille = familyIndex({
+      persons: ['p', 'm', 'moi', 'frere', 'compagne', 'niece'].map(P),
+      unions: [U('u1', 'p', 'm')],
+      filiations: [F('moi', 'u1'), F('frere', 'u1'), { childId: 'niece', parentId: 'frere' }, { childId: 'niece', parentId: 'compagne' }],
+    })
+    expect(centredView(famille, 'moi', 3).personIds.has('compagne')).toBe(true)
+    expect(ids(centredView(famille, 'frere', 1))).toEqual(['compagne', 'frere', 'm', 'niece', 'p'])
+  })
+
   it('tout l’arbre : toutes les personnes reliées, pas les isolées', () => {
     const view = centredView(index, 'moi', Infinity)
     expect(view.personIds.size).toBe(graph.persons.length - 1)
