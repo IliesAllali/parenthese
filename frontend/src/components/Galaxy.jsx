@@ -13,7 +13,8 @@ import { downloadPlacement, placementSnapshot } from './galaxy/placementExport'
 import { hasGhosts, withGhosts } from '../utils/ghosts'
 
 import { findPathBFS } from './galaxy/pathfinding'
-import { drawBackground, drawCoupleLinks, drawFiliations, drawAnnotations, drawPathHighlight, drawNodes, drawRenvoiPills, nodeRadius, birthdayAnimating } from './galaxy/renderers'
+import { token } from './galaxy/colors.js'
+import { drawBackground, drawCoupleLinks, drawFiliations, drawAnnotations, drawPathHighlight, drawNodes, drawRenvoiPills, nodeRadius, birthdayAnimating, traversingSibships, hitSibship } from './galaxy/renderers'
 import { buildSiblingGroups, moveInOrder, pickSlot, rubberBand, springStep, isSettled, buildOrderPayload, filiationsWithOrder } from './galaxy/siblingReorder'
 import { annotations as annotationData, updateAnnotation as updateAnnotationInStore } from '../data/mockData'
 import { anchorLegacy, layoutCenters, placeAnnotations, readAnchor } from './annotations/anchor'
@@ -24,6 +25,8 @@ import { ANNOT_STICKER_SIZE } from './annotations/palette.js'
 
 const MIN_SCALE = 0.12
 const SENTIER_APPEAR_MS = 500
+
+const SIB_DWELL_MS = 350
 
 function approach(prev, target, k, eps = 1e-3) {
   const next = prev + (target - prev) * k
@@ -153,6 +156,8 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
   const targetTransformRef = useRef({ x: 0, y: 0, scale: 1 })
   const initialTransformRef = useRef(null)
   const mouseWorldPos = useRef({ x: -9999, y: -9999 })
+  const traversingRef = useRef({ layout: null, map: new Map(), nodeMap: new Map() })
+  const sibHoverRef = useRef({ id: null, shown: null, f: 0, since: 0 })
   const dprRef = useRef(1)
   const pinchRef = useRef(null) // { dist, center }
   const nodeRandomDataRef = useRef(new Map())
@@ -1122,6 +1127,26 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       const sentiers = sentiersRef.current
       if (sentiers && timestamp < sentiers.showFrom + SENTIER_APPEAR_MS) dirty = true
 
+      const trav = traversingRef.current
+      if (trav.layout !== layoutData) {
+        trav.layout = layoutData
+        trav.map = traversingSibships(layoutData, coupleBarMeta)
+        trav.nodeMap = new Map(layoutData.children.map(n => [n.id, n]))
+      }
+      const sibHover = sibHoverRef.current
+      const overSib = hoveredNodeId.current || isDragging.current ? null : hitSibship(mouseWorldPos.current.x, mouseWorldPos.current.y, trav.map, trav.nodeMap, 7 / scale)
+      if (overSib !== sibHover.id) {
+        sibHover.id = overSib
+        sibHover.since = timestamp
+        dirty = true
+      }
+      const dwelt = overSib && timestamp - sibHover.since >= SIB_DWELL_MS
+      if (dwelt) sibHover.shown = overSib
+      const sibTarget = dwelt ? 1 : 0
+      const sibNext = approach(sibHover.f, sibTarget, dwelt ? 0.12 : 0.1)
+      if (sibNext !== sibHover.f) { sibHover.f = sibNext; dirty = true }
+      if (sibHover.f < 0.002 && !overSib) sibHover.shown = null
+
       if (!dirty) { rafId = requestAnimationFrame(animate); return }
 
       const posMap = new Map()
@@ -1203,7 +1228,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         })
       }
       drawCoupleLinks(ctx, coupleBarMeta, posMap, nodeMap, nodeRandomDataRef.current, entrance, entranceActive, elapsed, view, { reveal })
-      drawFiliations(ctx, layoutData.edges, posMap, nodeMap, nodeRandomDataRef.current, entrance, entranceActive, elapsed, view, { reveal })
+      drawFiliations(ctx, layoutData.edges, posMap, nodeMap, nodeRandomDataRef.current, entrance, entranceActive, elapsed, view, { reveal, faded: trav.map })
       drawPathHighlight(ctx, {
         pathEdgesRef: pathEdgesRef.current,
         pathNodesRef: pathNodesRef.current,
@@ -1216,7 +1241,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         nodeRandomData: sentiers ? { get: (k) => nodeRandomDataRef.current.get(k) ?? sentiers.randomData.get(k) } : nodeRandomDataRef.current,
         layoutData: sentiers?.whole ?? layoutData,
       })
-      drawNodes(ctx, layoutData, posMap, entrance, entranceActive, elapsed, {
+      const nodeOptions = {
         nodeRandomData: nodeRandomDataRef.current,
         imageCache: imageCache.current,
         hoverScales: hoverScales.current,
@@ -1230,7 +1255,24 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         fullNames: fullNamesRef.current,
         selfId: selfPersonIdRef.current,
         centreId: focusPersonIdRef.current,
-      })
+      }
+      drawNodes(ctx, layoutData, posMap, entrance, entranceActive, elapsed, nodeOptions)
+      const shownSib = sibHover.shown && trav.map.get(sibHover.shown)
+      if (shownSib && sibHover.f > 0.002) {
+        ctx.save()
+        ctx.globalAlpha = 0.6 * sibHover.f
+        ctx.fillStyle = token('bg')
+        ctx.fillRect(view.x0, view.y0, view.x1 - view.x0, view.y1 - view.y0)
+        ctx.restore()
+        const own = layoutData.edges.filter(e => e.sources[0] === sibHover.shown && !e._renvoi)
+        drawFiliations(ctx, own, posMap, nodeMap, nodeRandomDataRef.current, null, false, 0, view, { alpha: sibHover.f, strong: true, keepRenvois: true })
+        const couples = coupleBarMeta.filter(m => shownSib.members.has(m.p1Key) && shownSib.members.has(m.p2Key))
+        drawCoupleLinks(ctx, couples, posMap, nodeMap, nodeRandomDataRef.current, null, false, 0, view, { alpha: sibHover.f })
+        ctx.save()
+        ctx.globalAlpha = sibHover.f
+        drawNodes(ctx, { children: layoutData.children.filter(n => shownSib.members.has(n.id)) }, posMap, null, false, 0, { ...nodeOptions, entrance: null, entranceActive: false, elapsed: 0 })
+        ctx.restore()
+      }
       if (transition?.leaving.length && leavingFade > 0) {
         drawNodes(ctx, { children: transition.leaving }, posMap, null, false, 0, {
           nodeRandomData: transition.randomData,
