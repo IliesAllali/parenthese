@@ -68,6 +68,12 @@ Le détail :
 - **Remariage.** La chaîne prend son orientation avant que ses enfants soient rangés, pour que chaque union reste au-dessus de ses enfants. Une chaîne dont la prévision a raté est rebâtie une fois, et l'orientation apprise sert aux passes suivantes.
 - **Conjoint isolé.** Petit portrait collé à son partenaire, du côté libre de la chaîne, jamais entre lui et le parent de ses enfants (`elkLayout` `traverseChain`).
 
+Une fois les blocs posés, quatre retouches rapprochent chaque enfant de ses parents. L'ordre de priorité, choisi par le mainteneur : ne jamais couper l'arbre, puis rapprocher l'enfant de ses parents, l'ordre de naissance d'une fratrie ensuite.
+- **Resserrage** (`compactRows`). Chaque rangée glisse vers ses liens parent-enfant, quarante allers-retours de haut en bas, sans changer l'ordre d'une rangée ni descendre sous les écarts. Un glissement qui ferait passer une ligne de fratrie au-dessus de plus de portraits étrangers qu'avant est réduit de moitié, puis d'un quart, sinon annulé.
+- **Trou sous les parents** (`fillHoles`). Un couple sans enfant à plus de 1 440 px de ses parents vient dans le trou libre de sa rangée le plus proche d'eux.
+- **Couple retourné** (`swapCouples`). Un couple échange ses deux conjoints quand ça rapproche chacun de ses parents.
+- **Petite belle-famille sur le chemin.** Sur la branche qui mène à un conjoint d'une autre famille, un couple dont la belle-famille est petite (sans petits-enfants) et qui a des frères et sœurs pose cette belle-famille du côté du chemin. Une famille de conjoint peut aussi descendre dans les trous des rangées sous le conjoint, au lieu d'être poussée au-delà de tout le bloc.
+
 ### 6. Tracé
 
 - **Couple** : un fil de chaque conjoint jusqu'au nœud d'union, en pointillés pour un couple séparé ou un « Inconnu ».

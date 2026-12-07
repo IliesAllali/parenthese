@@ -191,7 +191,8 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return cur
   }
 
-  const inlawSide = (chain, id, outer) => ((chain.length === 3 && outer) ? outer : (forcedSide.get(id) ?? (chain.indexOf(id) < chain.length / 2 ? -1 : 1)))
+  const pathSide = new Map()
+  const inlawSide = (chain, id, outer) => (chain.length === 3 && pathSide.get(chain)) || ((chain.length === 3 && outer) ? outer : (forcedSide.get(id) ?? (chain.indexOf(id) < chain.length / 2 ? -1 : 1)))
   const turned = []
   const turn = (chain) => { chain.reverse(); turned.push(chain) }
   function orient(chain, kid, side) {
@@ -228,30 +229,24 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
     return { xs, rows: acc }
   }
 
-  function pushHybrid(blockRows, ideal, rows, side, anchorGen, gap, holeRow = null) {
+  function pushHybrid(blockRows, ideal, rows, side, gap) {
     let d = ideal
     for (let iter = 0; iter < 500; iter++) {
       let push = 0
       for (const [g, list] of blockRows) {
         const occ = rows.get(g)
         if (!occ?.length) continue
-        if (g >= anchorGen && g !== holeRow) {
-          const l = list[0][0] + d, r = list[list.length - 1][1] + d
-          const ol = occ[0][0], or = occ[occ.length - 1][1]
-          if (l < or + gap && r > ol - gap) push = Math.max(push, side > 0 ? or + gap - l : r - (ol - gap))
-        } else {
-          for (const [l0, r0] of list) {
-            const l = l0 + d, r = r0 + d
-            let lo = 0, hi = occ.length
-            if (side > 0) {
-              while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][0] - gap < r) lo = m + 1; else hi = m }
-              const o = occ[lo - 1]
-              if (o && l < o[1] + gap) push = Math.max(push, o[1] + gap - l)
-            } else {
-              while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][1] + gap > l) hi = m; else lo = m + 1 }
-              const o = occ[lo]
-              if (o && r > o[0] - gap) push = Math.max(push, r - (o[0] - gap))
-            }
+        for (const [l0, r0] of list) {
+          const l = l0 + d, r = r0 + d
+          let lo = 0, hi = occ.length
+          if (side > 0) {
+            while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][0] - gap < r) lo = m + 1; else hi = m }
+            const o = occ[lo - 1]
+            if (o && l < o[1] + gap) push = Math.max(push, o[1] + gap - l)
+          } else {
+            while (lo < hi) { const m = (lo + hi) >> 1; if (occ[m][1] + gap > l) hi = m; else lo = m + 1 }
+            const o = occ[lo]
+            if (o && r > o[0] - gap) push = Math.max(push, r - (o[0] - gap))
           }
         }
       }
@@ -279,7 +274,6 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   }
   const inlaws = []
   const reserves = new Map()
-  const siblingHoles = new Set()
 
   const chainsOf = (members) => new Set([...members].map(m => chainOf.get(m)).filter(Boolean))
   const unplace = (members) => { for (const ch of chainsOf(members)) placed.delete(ch) }
@@ -341,6 +335,13 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
         addExternal(`${unionId}>${kid}`)
         childBlocks.push({ ...ghostBlock(kid), unionId })
         return
+      }
+      if (anchor && anchor.path.has(kc) && kc.length === 3) {
+        const sp = kc[0] === kid ? kc[2] : kc[0]
+        const spu = parentUnionOf.get(sp)
+        const small = spu && (childrenOfUnion.get(spu) || []).every(s => s === sp || !(chainOf.get(s) || []).some(id => (childrenOfUnion.get(id) || []).length))
+        const sibs = (childrenOfUnion.get(unionId) || []).length > 1
+        if (small && sibs) pathSide.set(kc, anchor.end === 'right' ? 1 : -1)
       }
       const side = sideOfUnion(unionId) || outer || (i < (kidsOfChain.length - 1) / 2 ? -1 : 1)
       const b = buildBlock(kc, unionId, side)
@@ -458,11 +459,11 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       for (const p of built) {
         if (chain.length !== 3) break
         const ideal = idealOf(p, rowX)
-        const x = pushHybrid(p.block.rows, ideal, trial, p.side, gen, FAMILY_GAP)
+        const x = pushHybrid(p.block.rows, ideal, trial, p.side, FAMILY_GAP)
         const other = -p.side
         const mirrored = (chain[0] === p.anchorId ? chain[2] : chain[0])
         const idealOther = ideal + (offsets.get(mirrored) - offsets.get(p.anchorId))
-        const xOther = pushHybrid(p.block.rows, idealOther, trial, other, gen, FAMILY_GAP)
+        const xOther = pushHybrid(p.block.rows, idealOther, trial, other, FAMILY_GAP)
         if (Math.abs(xOther - idealOther) + SIDE_SWITCH_PX < Math.abs(x - ideal)) {
           p.side = other
           orient(chain, mirrored, other)
@@ -478,7 +479,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       let maxPush = 0, sideOfMax = 0
       for (const p of built) {
         const ideal = idealOf(p, rx)
-        const x = pushHybrid(p.block.rows, ideal, r, p.side, gen, FAMILY_GAP, siblingHoles.has(p.anchorId) ? gen : null)
+        const x = pushHybrid(p.block.rows, ideal, r, p.side, FAMILY_GAP)
         if (Math.abs(x - ideal) > maxPush) { maxPush = Math.abs(x - ideal); sideOfMax = p.side }
         list.push({ block: p.block, x, ideal, anchorId: p.anchorId, side: p.side })
         mergeRows(r, p.block.rows, x)
@@ -538,16 +539,15 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
       if (reserves.has(chain)) mergeRows(claimed, reserves.get(chain), rowX)
       built.forEach((p, k) => {
         const ideal = idealOf(p, rowX)
-        const x = pushHybrid(p.block.rows, ideal, wish, p.side, gen, FAMILY_GAP)
+        const x = pushHybrid(p.block.rows, ideal, wish, p.side, FAMILY_GAP)
         mergeRows(wish, p.block.rows, x)
         const placedAt = result.list[k]
         if (lineage.has(p.anchorId) && Math.abs(placedAt.x - placedAt.ideal) - Math.abs(x - ideal) > RESERVE_PX) mergeRows(claimed, new Map([...p.block.rows].filter(([g]) => g < gen)), x)
         if (lineage.has(p.anchorId) && cutsSiblings(p, placedAt.x)) {
           const own = new Map([[gen, [[rowX, rowX + rowW]]]])
           reserveAbove(own, rowX)
-          const near = pushHybrid(p.block.rows, ideal, own, p.side, gen, FAMILY_GAP)
+          const near = pushHybrid(p.block.rows, ideal, own, p.side, FAMILY_GAP)
           mergeRows(claimed, new Map([...p.block.rows].filter(([g]) => g <= gen)), near)
-          siblingHoles.add(p.anchorId)
         }
       })
       let changed = false
@@ -686,6 +686,180 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn) {
   let minX = Infinity
   for (const n of nodes) if (pos.has(n.id)) minX = Math.min(minX, pos.get(n.id))
   for (const n of nodes) if (pos.has(n.id)) n.x = pos.get(n.id) - minX
+  const compactRows = () => {
+    const units = []
+    const unitByChain = new Map()
+    const unitOf = new Map()
+    for (const n of nodes) {
+      if (!pos.has(n.id)) continue
+      const ch = chainOf.get(n.id) || [n.id]
+      let u = unitByChain.get(ch)
+      if (!u) { u = { nodes: [], gen: n._generation, w: 1 }; unitByChain.set(ch, u); units.push(u) }
+      u.nodes.push(n)
+      unitOf.set(n.id, u)
+    }
+    const links = []
+    for (const e of result.edges) {
+      const a = e.sources[0], b = e.targets[0]
+      if (externalEdges.has(`${a}>${b}`) && !attachedEdges.has(`${a}>${b}`)) continue
+      const ua = unitOf.get(a), ub = unitOf.get(b)
+      if (!ua || !ub || ua === ub) continue
+      links.push([byId.get(a), byId.get(b), ua, ub])
+    }
+    const kidUnion = new Map()
+    for (const [a, , , ub] of links) kidUnion.set(ub, a.id)
+    const left = (u) => Math.min(...u.nodes.map(n => n.x))
+    const right = (u) => Math.max(...u.nodes.map(n => n.x + n.width))
+    const cx = (n) => n.x + n.width / 2
+    const rowsOf = new Map()
+    for (const u of units) { if (!rowsOf.has(u.gen)) rowsOf.set(u.gen, []); rowsOf.get(u.gen).push(u) }
+    for (const list of rowsOf.values()) {
+      list.sort((a, b) => left(a) - left(b))
+      for (let i = 1; i < list.length; i++) {
+        const cur = left(list[i]) - right(list[i - 1])
+        const sib = kidUnion.get(list[i]) && kidUnion.get(list[i]) === kidUnion.get(list[i - 1])
+        list[i].gap = Math.min(cur, sib ? NODE_SPACING : FAMILY_GAP)
+      }
+    }
+    const gens = [...rowsOf.keys()].sort((a, b) => a - b)
+    const famOf = new Map()
+    for (const [a, b, , ub] of links) {
+      if (!famOf.has(a.id)) famOf.set(a.id, { u: a, kidUnits: new Set(), kids: [] })
+      famOf.get(a.id).kidUnits.add(ub)
+      famOf.get(a.id).kids.push(b)
+    }
+    const famsOnRow = new Map()
+    for (const f of famOf.values()) {
+      const g = f.kids[0]._generation
+      if (!famsOnRow.has(g)) famsOnRow.set(g, [])
+      famsOnRow.get(g).push(f)
+    }
+    const strangers = (g) => {
+      const fams = famsOnRow.get(g)
+      if (!fams) return 0
+      const pts = []
+      for (const u of (rowsOf.get(g) || [])) for (const n of u.nodes) pts.push([cx(n), u])
+      pts.sort((a, b) => a[0] - b[0])
+      let c = 0
+      for (const f of fams) {
+        let lo = cx(f.u), hi = lo
+        for (const k of f.kids) { const x = cx(k); if (x < lo) lo = x; if (x > hi) hi = x }
+        let a = 0, b = pts.length
+        while (a < b) { const m = (a + b) >> 1; if (pts[m][0] <= lo) a = m + 1; else b = m }
+        const seen = new Set()
+        for (let i = a; i < pts.length && pts[i][0] < hi; i++) {
+          const u = pts[i][1]
+          if (!f.kidUnits.has(u) && !seen.has(u)) { seen.add(u); c++ }
+        }
+      }
+      return c
+    }
+    const linksOf = new Map()
+    for (const l of links) for (const u of [l[2], l[3]]) { if (!linksOf.has(u)) linksOf.set(u, []); linksOf.get(u).push(l) }
+    for (let it = 0; it < 40; it++) {
+      for (const g of (it % 2 ? [...gens].reverse() : gens)) {
+        const list = rowsOf.get(g)
+        const want = list.map(u => {
+          let su = 0, nu = 0, sd = 0, nd = 0
+          for (const [a, b, ua, ub] of (linksOf.get(u) || [])) {
+            if (ua === u) { sd += cx(b) - cx(a); nd++ } else if (ub === u) { su += cx(a) - cx(b); nu++ }
+          }
+          const n = nu + nd
+          return { d: n ? (su + sd) / n : 0, wt: n || 0.01 }
+        })
+        let cum = 0
+        const items = list.map((u, i) => {
+          if (i > 0) cum += right(list[i - 1]) - left(list[i - 1]) + list[i].gap
+          const y = left(u) + want[i].d - cum
+          return { y, wt: want[i].wt, cum }
+        })
+        const blocks = []
+        for (let i = 0; i < items.length; i++) {
+          blocks.push({ v: items[i].y, wt: items[i].wt, from: i, to: i })
+          while (blocks.length > 1 && blocks[blocks.length - 2].v > blocks[blocks.length - 1].v) {
+            const b2 = blocks.pop(), b1 = blocks.pop()
+            const wt = b1.wt + b2.wt
+            blocks.push({ v: (b1.v * b1.wt + b2.v * b2.wt) / wt, wt, from: b1.from, to: b2.to })
+          }
+        }
+        const dxs = list.map(() => 0)
+        for (const b of blocks) for (let i = b.from; i <= b.to; i++) dxs[i] = b.v + items[i].cum - left(list[i])
+        const move = (f) => list.forEach((u, i) => { for (const n of u.nodes) n.x += dxs[i] * f })
+        const before = strangers(g) + strangers(g + 1)
+        let applied = 0
+        for (const f of [1, 0.5, 0.25]) {
+          move(f - applied)
+          applied = f
+          if (strangers(g) + strangers(g + 1) <= before) break
+          if (f === 0.25) { move(-applied); applied = 0 }
+        }
+      }
+    }
+    const m = Math.min(...nodes.filter(n => pos.has(n.id)).map(n => n.x))
+    for (const n of nodes) if (pos.has(n.id)) n.x -= m
+  }
+
+  const fillHoles = () => {
+    const placedNodes = nodes.filter(n => pos.has(n.id))
+    const rowsOf = new Map()
+    for (const n of placedNodes) { if (!rowsOf.has(n._generation)) rowsOf.set(n._generation, []); rowsOf.get(n._generation).push(n) }
+    const units = new Map()
+    for (const n of placedNodes) {
+      const ch = chainOf.get(n.id) || [n.id]
+      if (!units.has(ch)) units.set(ch, [])
+      units.get(ch).push(n)
+    }
+    const cx = n => n.x + n.width / 2
+    for (const [ch, members] of units) {
+      if (ch.some(id => (childrenOfUnion.get(id) || []).some(k => pos.has(k)))) continue
+      const links = members.filter(n => n._type === 'person' && pos.has(parentUnionOf.get(n.id))).map(n => [cx(n) - members[0].x, cx(byId.get(parentUnionOf.get(n.id)))])
+      if (!links.length) continue
+      const lo0 = Math.min(...members.map(n => n.x)), w = Math.max(...members.map(n => n.x + n.width)) - lo0
+      const cost = (x) => links.reduce((c, [off, t]) => c + Math.abs(x - lo0 + members[0].x + off - t), 0)
+      const now = cost(lo0)
+      if (now < SIDE_SWITCH_PX * links.length) continue
+      const row = rowsOf.get(members[0]._generation).filter(m => !members.includes(m)).sort((a, b) => a.x - b.x)
+      let best = lo0, bestCost = now
+      const consider = (lo, hi) => {
+        if (hi < lo) return
+        for (const [off, t] of links) {
+          const x = Math.min(Math.max(t - off - members[0].x + lo0, lo), hi)
+          const c = cost(x)
+          if (c < bestCost) { best = x; bestCost = c }
+        }
+      }
+      consider(-Infinity, (row[0]?.x ?? Infinity) - FAMILY_GAP - w)
+      for (let i = 0; i + 1 < row.length; i++) consider(row[i].x + row[i].width + FAMILY_GAP, row[i + 1].x - FAMILY_GAP - w)
+      if (row.length) consider(row.at(-1).x + row.at(-1).width + FAMILY_GAP, Infinity)
+      if (best !== lo0) for (const n of members) n.x += best - lo0
+    }
+    const m = Math.min(...placedNodes.map(n => n.x))
+    for (const n of placedNodes) n.x -= m
+  }
+
+  const swapCouples = () => {
+    const cx = n => n.x + n.width / 2
+    const seen = new Set()
+    for (const n of nodes) {
+      const ch = chainOf.get(n.id)
+      if (!ch || ch.length !== 3 || seen.has(ch) || !ch.every(id => pos.has(id))) continue
+      seen.add(ch)
+      const [a, b] = [byId.get(ch[0]), byId.get(ch[2])]
+      const pull = (p, c) => { const pu = byId.get(parentUnionOf.get(p.id)); return pu && pos.has(pu.id) ? Math.abs(c - cx(pu)) : 0 }
+      const ca = cx(a), cb = cx(b)
+      const L = a.x, R = b.x + b.width
+      const na = R - a.width, nb = L
+      if (pull(a, na + a.width / 2) + pull(b, nb + b.width / 2) + 1 < pull(a, ca) + pull(b, cb)) {
+        a.x = na
+        b.x = nb
+        const u = byId.get(ch[1])
+        u.x = (nb + b.width + na) / 2 - u.width / 2
+      }
+    }
+  }
+  compactRows()
+  fillHoles()
+  swapCouples()
 
   const spouseKeysOf = new Map()
   for (const n of nodes) {
