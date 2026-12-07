@@ -1,5 +1,3 @@
-import { separatedPairUnions } from './elkLayout'
-
 const add = (map, key, value) => {
   if (!map.has(key)) map.set(key, new Set())
   map.get(key).add(value)
@@ -8,7 +6,7 @@ const add = (map, key, value) => {
 export function familyIndex({ persons = [], unions = [], filiations = [] }) {
   const parents = new Map(), children = new Map(), partners = new Map()
   const unionById = new Map(unions.map((u) => [String(u.id), u]))
-  for (const u of [...unions, ...separatedPairUnions(filiations, unions)]) {
+  for (const u of unions) {
     if (u.partner1Id == null || u.partner2Id == null) continue
     const a = String(u.partner1Id), b = String(u.partner2Id)
     add(partners, a, b)
@@ -66,6 +64,14 @@ function lineOf(index, centre) {
   for (const id of [centre, ...climb(index.children).slice(1)]) {
     for (const p of index.partners.get(id) || []) if (index.ids.has(p)) ids.add(p)
   }
+  return withCoparents(index, ids)
+}
+
+function withCoparents(index, ids) {
+  for (const child of [...ids]) {
+    const parents = [...(index.parents.get(child) || [])]
+    if (parents.some((p) => ids.has(p))) for (const p of parents) if (index.ids.has(p)) ids.add(p)
+  }
   return ids
 }
 
@@ -74,7 +80,7 @@ function viewAt(index, centre, depth) {
   for (const id of [...dist.keys()]) {
     for (const p of index.partners.get(id) || []) if (index.ids.has(p) && !dist.has(p)) dist.set(p, dist.get(id) + 1)
   }
-  return new Set(dist.keys())
+  return withCoparents(index, new Set(dist.keys()))
 }
 
 function autoView(index, centre) {

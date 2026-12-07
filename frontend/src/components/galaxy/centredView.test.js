@@ -38,6 +38,16 @@ describe('centredView', () => {
     expect(ids(centredView(famille, 'frere', 1))).toEqual(['compagne', 'frere', 'm', 'niece', 'p'])
   })
 
+  it('un coparent sans l’enfant commun dans la vue reste dehors', () => {
+    const famille = familyIndex({
+      persons: ['p', 'm', 'moi', 'frere', 'compagne', 'niece'].map(P),
+      unions: [U('u1', 'p', 'm')],
+      filiations: [F('moi', 'u1'), F('frere', 'u1'), { childId: 'niece', parentId: 'frere' }, { childId: 'niece', parentId: 'compagne' }],
+    })
+    expect(ids(centredView(famille, 'm', 1))).toEqual(['frere', 'm', 'moi', 'p'])
+    expect(centredView(famille, 'moi', DIRECT_LINE).personIds.has('compagne')).toBe(false)
+  })
+
   it('tout l’arbre : toutes les personnes reliées, pas les isolées', () => {
     const view = centredView(index, 'moi', Infinity)
     expect(view.personIds.size).toBe(graph.persons.length - 1)
