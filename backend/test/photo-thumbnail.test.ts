@@ -72,6 +72,17 @@ describe('miniature du portrait', () => {
     expect(existsSync(path.join(storage, avatarPath))).toBe(false)
   })
 
+  it('en fait trois à la fois au plus, et sert le portrait entier au-delà sans le compter comme un échec', async () => {
+    mkdirSync(path.join(storage, 't-1/p-1'), { recursive: true })
+    const paths = ['a', 'b', 'c', 'd'].map((n) => `t-1/p-1/avatar-${n}.png`)
+    for (const p of paths) writeFileSync(path.join(storage, p), await image(1200, 1200, 'png'))
+
+    const results = await Promise.all(paths.map((p) => ensureAvatarThumbnail(storage, p)))
+    expect(results.filter(Boolean)).toHaveLength(3)
+    expect(results[3]).toBeNull()
+    expect(await ensureAvatarThumbnail(storage, paths[3])).toBe(avatarThumbnailPath(paths[3]))
+  })
+
   it("renvoie null si le portrait manque ou s'il sort du stockage", async () => {
     expect(await ensureAvatarThumbnail(storage, avatarPath)).toBeNull()
     expect(await ensureAvatarThumbnail(storage, '../../ailleurs/avatar.png')).toBeNull()

@@ -11,6 +11,7 @@ import { storeMediaThumbnail } from './media-thumbnail.js'
 export const PORTRAIT_THUMBNAIL_SIDE = 448
 export const MEMORY_THUMBNAIL_SIDE = 352
 const RETRY_AFTER_MS = 60 * 60 * 1000
+const MAX_PARALLEL = 3
 
 const inFlight = new Map<string, Promise<string | null>>()
 const failedAt = new Map<string, number>()
@@ -37,6 +38,7 @@ function once(key: string, task: () => Promise<string | null>): Promise<string |
   if (running) return running
   const failed = failedAt.get(key)
   if (failed !== undefined && Date.now() - failed < RETRY_AFTER_MS) return Promise.resolve(null)
+  if (inFlight.size >= MAX_PARALLEL) return Promise.resolve(null)
   const promise = task()
     .catch(() => null)
     .then((result) => {

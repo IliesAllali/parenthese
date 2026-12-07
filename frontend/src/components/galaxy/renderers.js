@@ -1483,7 +1483,6 @@ function drawTextAnnotation(ctx, ann) {
   ctx.restore()
 }
 
-const photoPendingLoads = new Set()
 
 function drawPhotoAnnotation(ctx, ann, imageCache) {
   if (!imageCache) return
@@ -1500,19 +1499,8 @@ function drawPhotoAnnotation(ctx, ann, imageCache) {
   const drawW = aspect >= 1 ? size : size * aspect
   const drawH = aspect >= 1 ? size / aspect : size
 
-  const img = imageCache.get(url)
+  const img = treeImage(imageCache, url)
   if (!img) {
-    if (!photoPendingLoads.has(url)) {
-      photoPendingLoads.add(url)
-      const image = new Image()
-      image.crossOrigin = 'anonymous'
-      image.onload = () => {
-        imageCache.set(url, image)
-        photoPendingLoads.delete(url)
-      }
-      image.onerror = () => photoPendingLoads.delete(url)
-      image.src = url
-    }
     ctx.save()
     ctx.fillStyle = withAlpha('a500', 0.25)
     ctx.strokeStyle = withAlpha('a700', 0.4)

@@ -1427,11 +1427,11 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
     const thumbPath = media.thumbPath
       ?? (isYoutube ? await ensureYoutubeThumbnail(app.prisma, storageRoot, media) : null)
       ?? (isPhoto ? await ensureMemoryThumbnail(app.prisma, storageRoot, media) : null)
-    if (isPhoto && !thumbPath) {
-      return sendStoredMedia(request, reply, media.filePath, media.mimeType)
-    }
     const absolutePath = thumbPath ? path.resolve(storageRoot, thumbPath) : null
     const size = absolutePath && absolutePath.startsWith(storageRoot + path.sep) ? await storedFileSize(absolutePath) : null
+    if (isPhoto && size === null) {
+      return sendStoredMedia(request, reply, media.filePath, media.mimeType)
+    }
     if (!absolutePath || size === null) {
       return reply.code(404).send({ error: 'thumbnail_not_found' })
     }

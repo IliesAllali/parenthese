@@ -84,7 +84,6 @@ export function createImageCache({
       entries.set(url, entry)
       return entry.img
     },
-    set,
     request(url) {
       if (!url || entries.has(url) || loading.has(url) || failed.has(url)) return
       wanted.delete(url)
