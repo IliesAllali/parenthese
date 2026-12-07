@@ -302,9 +302,128 @@ export function drawRenvoiPills(ctx) {
   renvoiPills.length = 0
 }
 
-export function drawFiliations(ctx, edges, posMap, nodeMap, nodeRandomData, entrance, entranceActive, elapsed, view = null, { alpha = 1, reveal = null } = {}) {
-  renvoiHitAreas.length = 0
-  renvoiPills.length = 0
+const TRAVERSE_GREY = token('line-strong')
+const TRAVERSE_MARGIN = 24
+const TRAVERSE_RAMP = 260
+const TRAVERSE_RAMP_PX = 140
+const RAMP_STEPS = 10
+
+const rgbaCache = new Map()
+function parseColor(style) {
+  if (!rgbaCache.has(style)) {
+    const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+    c.fillStyle = style
+    c.fillRect(0, 0, 1, 1)
+    rgbaCache.set(style, [...c.getImageData(0, 0, 1, 1).data])
+  }
+  return rgbaCache.get(style)
+}
+
+function fadeStroke(ctx, zones, lo, hi, ramp) {
+  const from = parseColor(ctx.strokeStyle)
+  const to = parseColor(TRAVERSE_GREY)
+  const alpha = from[3] / 255
+  const mix = (k) => `rgba(${[0, 1, 2].map(i => Math.round(from[i] + (to[i] - from[i]) * k)).join(', ')}, ${alpha})`
+  const ease = (t) => t * t * (3 - 2 * t)
+  const out = ramp * 0.7
+  const merged = []
+  for (const [l, r] of zones) {
+    const last = merged[merged.length - 1]
+    if (last && l - out <= last[1] + out) last[1] = Math.max(last[1], r)
+    else merged.push([l, r])
+  }
+  const span = hi - lo
+  const at = (x) => Math.min(1, Math.max(0, (x - lo) / span))
+  const grad = ctx.createLinearGradient(lo, 0, hi, 0)
+  grad.addColorStop(0, mix(0))
+  for (const [l, r] of merged) {
+    const inside = Math.min(ramp * 0.3, (r - l) / 2)
+    for (let i = 0; i <= RAMP_STEPS; i++) {
+      const t = i / RAMP_STEPS
+      grad.addColorStop(at(l - out + (out + inside) * t), mix(ease(t)))
+    }
+    for (let i = 0; i <= RAMP_STEPS; i++) {
+      const t = i / RAMP_STEPS
+      grad.addColorStop(at(r - inside + (out + inside) * t), mix(ease(1 - t)))
+    }
+  }
+  grad.addColorStop(1, mix(0))
+  ctx.strokeStyle = grad
+}
+
+export function traversingSibships(layoutData, couples) {
+  const byId = new Map(layoutData.children.map(n => [n.id, n]))
+  const cx = (n) => n.x + n.width / 2
+  const spouses = new Map()
+  const parents = new Map()
+  for (const { elkId, p1Key, p2Key } of couples || []) {
+    if (!spouses.has(p1Key)) spouses.set(p1Key, new Set())
+    if (!spouses.has(p2Key)) spouses.set(p2Key, new Set())
+    spouses.get(p1Key).add(p2Key)
+    spouses.get(p2Key).add(p1Key)
+    parents.set(elkId, [p1Key, p2Key])
+  }
+  const rows = new Map()
+  for (const n of layoutData.children) {
+    if (n._type !== 'person' && n._type !== 'unknown') continue
+    if (!rows.has(n._generation)) rows.set(n._generation, [])
+    rows.get(n._generation).push(n)
+  }
+  const fams = new Map()
+  for (const e of layoutData.edges || []) {
+    if (e._renvoi || e._slot || e._ghost) continue
+    const u = e.sources[0]
+    if (!fams.has(u)) fams.set(u, [])
+    fams.get(u).push(e.targets[0])
+  }
+  const parentOf = new Map()
+  for (const [u, kids] of fams) for (const k of kids) parentOf.set(k, u)
+  const out = new Map()
+  for (const [u, kids] of fams) {
+    const un = byId.get(u)
+    const ks = kids.map(k => byId.get(k)).filter(Boolean)
+    if (!un || !ks.length) continue
+    const xs = [cx(un), ...ks.map(cx)]
+    const lo = Math.min(...xs), hi = Math.max(...xs)
+    const allowed = new Set(kids)
+    for (const k of kids) for (const sp of (spouses.get(k) || [])) allowed.add(sp)
+    const row = rows.get(ks[0]._generation) || []
+    if (!row.some(n => !allowed.has(n.id) && parentOf.has(n.id) && parentOf.get(n.id) !== u && cx(n) > lo && cx(n) < hi)) continue
+    const own = parents.get(u) || (u.startsWith('vu-') ? [`p-${u.slice(3)}`] : [])
+    const zones = []
+    for (const n of row.filter(n => !allowed.has(n.id) && cx(n) > lo && cx(n) < hi).sort((a, b) => a.x - b.x)) {
+      const l = n.x - TRAVERSE_MARGIN, r = n.x + n.width + TRAVERSE_MARGIN
+      const last = zones[zones.length - 1]
+      if (last && l <= last[1] + TRAVERSE_RAMP) last[1] = Math.max(last[1], r)
+      else zones.push([l, r])
+    }
+    out.set(u, { kids, members: new Set([...own, ...kids]), zones })
+  }
+  return out
+}
+
+export function hitSibship(x, y, traversing, nodeMap, tol) {
+  const centre = (n) => ({ cx: n.x + n.width / 2, cy: n.y + n.height / 2 })
+  for (const [u, f] of traversing) {
+    const un = nodeMap.get(u)
+    if (!un) continue
+    const s = centre(un)
+    const by = busY(un._railLift, s.cy)
+    const pts = f.kids.map(k => nodeMap.get(k)).filter(Boolean).map(n => ({ cx: centre(n).cx, cy: centre(n).cy - nodeRadius(n) }))
+    if (!pts.length) continue
+    const lo = Math.min(s.cx, ...pts.map(p => p.cx)), hi = Math.max(s.cx, ...pts.map(p => p.cx))
+    if (Math.abs(y - by) < tol && x > lo - tol && x < hi + tol) return u
+    if (Math.abs(x - s.cx) < tol && y > s.cy && y < by) return u
+    if (pts.some(p => Math.abs(x - p.cx) < tol && y > by && y < p.cy)) return u
+  }
+  return null
+}
+
+export function drawFiliations(ctx, edges, posMap, nodeMap, nodeRandomData, entrance, entranceActive, elapsed, view = null, { alpha = 1, reveal = null, faded = null, strong = false, keepRenvois = false } = {}) {
+  if (!keepRenvois) {
+    renvoiHitAreas.length = 0
+    renvoiPills.length = 0
+  }
   if (!edges) return
   const sibships = new Map()
 
@@ -357,10 +476,17 @@ export function drawFiliations(ctx, edges, posMap, nodeMap, nodeRandomData, entr
       ctx.setLineDash([])
       ctx.strokeStyle = FIL.color
     }
-    ctx.lineWidth = FIL.width
+    ctx.lineWidth = strong ? Math.max(FIL.width * 2, 2.4 / (view?.scale || 1)) : FIL.width
+    if (strong && !slot && !ghost && pType !== 'inconnu') ctx.strokeStyle = withAlpha('a500', 0.9)
     ctx.lineCap = 'round'
     const p = progress / items.length
     ctx.globalAlpha = Math.min(1, p * 1.5) * p * alpha
+    const zones = faded?.get(sourceId)?.zones
+    if (zones?.length) {
+      const xs = [sourcePos.cx, ...items.map(it => it.cx)]
+      const ramp = Math.max(TRAVERSE_RAMP, TRAVERSE_RAMP_PX / (view?.scale || 1))
+      fadeStroke(ctx, zones, Math.min(...xs) - ramp, Math.max(...xs) + ramp, ramp)
+    }
     if (reveal && !slot && !ghost && pType !== 'inconnu') revealSibship(ctx, sourceId, sourcePos, items, nodeMap.get(sourceId)?._railLift, reveal)
     else traceSibship(ctx, sourceId, sourcePos, items, nodeMap.get(sourceId)?._railLift)
     ctx.globalAlpha = 1
