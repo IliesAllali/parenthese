@@ -2,94 +2,22 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  overflow: hidden;
   display: grid;
   place-items: center;
-  position: relative;
+  background: var(--pz-a50);
+}
+
+.geo-media-thumb__badge {
+  display: grid;
+  place-items: center;
+  width: min(40px, 76%);
+  aspect-ratio: 1;
+  border-radius: var(--pz-radius-round);
   background: var(--pz-a100);
+  color: var(--pz-a700);
 }
 
-.geo-media-thumb__svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.geo-media-thumb__status {
-  color: color-mix(in srgb, var(--pz-ink) 55%, transparent);
-  font-size: var(--pz-text-meta);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.geo-media-thumb__fallback {
-  color: color-mix(in srgb, var(--pz-ink) 75%, transparent);
-  font-size: var(--pz-text-meta);
-  font-weight: 700;
-  letter-spacing: 0.8px;
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__grid {
-  fill: none;
-  stroke: color-mix(in srgb, var(--pz-place-soft) 16%, transparent);
-  stroke-width: 1;
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__grid {
-  fill: none;
-  stroke: color-mix(in srgb, var(--pz-route) 16%, transparent);
-  stroke-width: 1;
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__bg-center {
-  stop-color: var(--pz-place-wash);
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__bg-edge {
-  stop-color: var(--pz-place-wash-edge);
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__bg-center {
-  stop-color: var(--pz-route-wash);
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__bg-edge {
-  stop-color: var(--pz-route-wash-edge);
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__path {
-  fill: none;
-  stroke: var(--pz-place-line);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__path {
-  fill: none;
-  stroke: var(--pz-route);
-  stroke-width: 2.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 4 2;
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__point-ring {
-  fill: color-mix(in srgb, var(--pz-place-line) 22%, transparent);
-}
-
-.geo-media-thumb.geojson .geo-media-thumb__point-core {
-  fill: var(--pz-place-strong);
-  stroke: var(--pz-glass);
-  stroke-width: 1.2;
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__point-ring {
-  fill: color-mix(in srgb, var(--pz-route) 24%, transparent);
-}
-
-.geo-media-thumb.gpx .geo-media-thumb__point-core {
-  fill: var(--pz-route-strong);
-  stroke: var(--pz-glass);
-  stroke-width: 1.2;
+.geo-media-thumb__badge svg {
+  width: 56%;
+  height: 56%;
 }

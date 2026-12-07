@@ -6,7 +6,7 @@
 .ms-chips { display: flex; flex-wrap: wrap; gap: var(--pz-space-8); }
 .ms-chip {
   appearance: none; border: 1px solid var(--pz-line); background: var(--pz-surface); border-radius: var(--pz-radius-pill);
-  padding: var(--pz-space-4) var(--pz-space-12); font: 500 var(--pz-text-meta) var(--pz-sans); color: var(--pz-ink-2); cursor: pointer;
+  padding: var(--pz-space-4) var(--pz-space-12); font: 500 var(--pz-text-label) var(--pz-sans); color: var(--pz-ink-2); cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease, transform 140ms var(--pz-ease);
 }
 @media (hover: hover) and (pointer: fine) { .ms-chip:hover { border-color: var(--pz-a300); } }

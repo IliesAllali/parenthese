@@ -1,7 +1,7 @@
 import { t } from '../../i18n/index.js'
 import { getPersonById, getPersonMedias } from '../../data/mockData'
 import { cropShape, cropViewport, isLandscapeRect, resolveFrameKind } from '../../utils/portraitCrop.js'
-import { Map as mapIcon, MapPin as mapPinIcon, Route as routeIcon, UserRound as userRoundIcon } from '@lucide/icons'
+import { MapPin as mapPinIcon, Route as routeIcon, UserRound as userRoundIcon } from '@lucide/icons'
 import {
   PERSON_R, UNKNOWN_R, UNION_W, UNION_H, COMPACT_R, COMPACT_SCALE,
   MAX_ORBIT_MEDIAS, ORBIT_MEDIA_SIZE,
@@ -751,90 +751,17 @@ function drawLucideIcon(ctx, iconNode, x, y, size, color, lineWidth = 1.9, alpha
   ctx.restore()
 }
 
-function drawMapThumbnailBase(ctx, ms, palette) {
-  const size = ms * 2
-  const tileStep = Math.max(4, ms * 0.5)
-
-  ctx.save()
+function drawGeoTile(ctx, ms, icon) {
+  ctx.fillStyle = token('a50')
   ctx.beginPath()
-  ctx.roundRect(-ms, -ms, size, size, 2)
-  ctx.clip()
-
-  const bg = ctx.createLinearGradient(-ms, -ms, ms, ms)
-  bg.addColorStop(0, palette.bgA)
-  bg.addColorStop(1, palette.bgB)
-  ctx.fillStyle = bg
-  ctx.fillRect(-ms, -ms, size, size)
-
-  const vignette = ctx.createRadialGradient(0, 0, ms * 0.2, 0, 0, ms * 1.2)
-  vignette.addColorStop(0, withAlpha('surface', 0))
-  vignette.addColorStop(1, palette.vignette || withAlpha('ink', 0.06))
-  ctx.fillStyle = vignette
-  ctx.fillRect(-ms, -ms, size, size)
-
-  ctx.strokeStyle = palette.grid
-  ctx.lineWidth = 0.5
-  for (let x = -ms; x <= ms; x += tileStep) {
-    ctx.beginPath()
-    ctx.moveTo(x, -ms)
-    ctx.lineTo(x, ms)
-    ctx.stroke()
-  }
-  for (let y = -ms; y <= ms; y += tileStep) {
-    ctx.beginPath()
-    ctx.moveTo(-ms, y)
-    ctx.lineTo(ms, y)
-    ctx.stroke()
-  }
-
-  if (palette.fold) {
-    const foldSize = ms * 0.34
-    ctx.fillStyle = palette.fold
-    ctx.beginPath()
-    ctx.moveTo(ms - foldSize, -ms)
-    ctx.lineTo(ms, -ms)
-    ctx.lineTo(ms, -ms + foldSize)
-    ctx.closePath()
-    ctx.fill()
-  }
-
-  ctx.restore()
-
-  ctx.strokeStyle = palette.border
-  ctx.lineWidth = 0.9
+  ctx.roundRect(-ms, -ms, ms * 2, ms * 2, 1)
+  ctx.fill()
+  ctx.fillStyle = token('a100')
   ctx.beginPath()
-  ctx.roundRect(-ms, -ms, size, size, 2)
-  ctx.stroke()
-}
-
-function drawGeoJsonThumbnail(ctx, ms) {
-  drawMapThumbnailBase(ctx, ms, {
-    bgA: token('place-wash'),
-    bgB: token('place-wash-edge'),
-    grid: withAlpha('place-line', 0.13),
-    border: withAlpha('place-line', 0.52),
-    fold: withAlpha('place-line', 0.13),
-    vignette: withAlpha('place-strong', 0.08),
-  })
-
-  drawLucideIcon(ctx, mapIcon.node, 0, 0, ms * 1.45, withAlpha('place-line', 0.52), 1.85, 1)
-  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, withAlpha('surface', 0.92), 2.2, 1)
-  drawLucideIcon(ctx, mapPinIcon.node, ms * 0.28, ms * 0.02, ms * 0.72, token('place'), 1.65, 1)
-}
-
-function drawGpxThumbnail(ctx, ms) {
-  drawMapThumbnailBase(ctx, ms, {
-    bgA: token('route-wash'),
-    bgB: token('route-wash-edge'),
-    grid: withAlpha('route', 0.13),
-    border: withAlpha('route', 0.52),
-    fold: withAlpha('route', 0.13),
-    vignette: withAlpha('route-strong', 0.08),
-  })
-
-  drawLucideIcon(ctx, mapIcon.node, 0, 0, ms * 1.45, withAlpha('route', 0.45), 1.75, 0.95)
-  drawLucideIcon(ctx, routeIcon.node, 0, 0, ms * 1.02, withAlpha('surface', 0.96), 2.2, 1)
-  drawLucideIcon(ctx, routeIcon.node, 0, 0, ms * 1.02, token('route'), 1.35, 1)
+  ctx.arc(0, 0, ms * 0.76, 0, Math.PI * 2)
+  ctx.fill()
+  const size = ms * 0.84
+  drawLucideIcon(ctx, icon.node, 0, 0, size, token('a700'), size / 12)
 }
 
 export function drawMediaContent(ctx, media, ms, imageCache) {
@@ -930,9 +857,9 @@ export function drawMediaContent(ctx, media, ms, imageCache) {
       ctx.fillRect(-ms + 4, ly, lw, 1.5)
     }
   } else if (media.type === 'geojson') {
-    drawGeoJsonThumbnail(ctx, ms)
+    drawGeoTile(ctx, ms, mapPinIcon)
   } else if (media.type === 'gpx') {
-    drawGpxThumbnail(ctx, ms)
+    drawGeoTile(ctx, ms, routeIcon)
   } else if (media.type === 'citation') {
     ctx.fillStyle = token('a100')
     ctx.beginPath()
@@ -992,7 +919,7 @@ function drawBirthdayHat(ctx, top) {
 
 const CONFETTI_MS = 1600
 const CONFETTI_COUNT = 22
-const CONFETTI_COLORS = [token('a500'), token('a700'), token('place-line'), token('warning-mark')]
+const CONFETTI_COLORS = [token('a500'), token('a700'), token('success'), token('warning-mark')]
 const CONFETTI_STORE = 'pz-confettis'
 const confettiBursts = new Map() // id → { start, cx, cy, scale }
 const confettiQueue = []

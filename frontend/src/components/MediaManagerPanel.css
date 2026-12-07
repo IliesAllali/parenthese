@@ -55,7 +55,7 @@
 
 .mm-list-wrap { display: grid; gap: var(--pz-space-12); padding-top: var(--pz-space-20); border-top: 1px solid var(--pz-line); }
 .mm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pz-space-8); }
-.mm-item { display: flex; align-items: center; gap: var(--pz-space-12); padding: var(--pz-space-8); border: 1px solid var(--pz-line); border-radius: var(--pz-r-m); }
+.mm-item { display: flex; align-items: center; gap: var(--pz-space-12); padding: var(--pz-space-8) var(--pz-space-8) var(--pz-space-8) var(--pz-space-8); border: 1px solid var(--pz-line); border-radius: var(--pz-r-m); }
 .mm-preview {
   width: 48px;
   height: 48px;

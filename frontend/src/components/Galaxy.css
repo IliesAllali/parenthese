@@ -20,7 +20,7 @@
   background: var(--pz-surface);
   border: 1px solid var(--pz-a200);
   color: var(--pz-ink);
-  font-size: var(--pz-text-meta);
+  font-size: var(--pz-text-label);
   font-weight: 500;
   font-family: "DM Sans", system-ui, sans-serif;
   padding: var(--pz-space-8) var(--pz-space-20);

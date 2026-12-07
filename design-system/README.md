@@ -38,7 +38,7 @@ The same tokens are Tailwind theme values: the class is the Tailwind namespace f
 - **Spacing**: base 4, `--pz-space-2` to `--pz-space-64`, the number being the size in pixels.
 - **Radii**: named by nesting level, `--pz-radius-sheet` (22), `--pz-radius-card` (14), `--pz-radius-control` (10), `--pz-radius-inner` (4), plus `pill`, `round` and `portrait`. See [decisions/0005](decisions/0005-concentric-radii.md).
 - **Shadows**: none. A hairline border sets a surface apart, `--pz-scrim` a window; `--pz-ring-focus` and `--pz-ring-selected` are outlines. See [decisions/0004](decisions/0004-shadows.md).
-- **Other hues**: maps, places and warnings have their own tokens (`--pz-place-*`, `--pz-route-*`, `--pz-warning*`), with the values already on screen. A translucent variant is written from its token with `color-mix()`. See [decisions/0007](decisions/0007-map-and-status-colours.md).
+- **Other hues**: warnings and the marks that rate a result have their own tokens (`--pz-warning*`, `--pz-success-mark`), with the values already on screen. Places and routes are terracotta, like the rest of the palette. A translucent variant is written from its token with `color-mix()`. See [decisions/0007](decisions/0007-map-and-status-colours.md).
 
 ### Concentric corners
 
@@ -111,7 +111,7 @@ Colours are compared in OKLab: two colours less than 0.03 apart are grouped, and
 
 ## Contributing
 
-To propose a token, a component or a rule, or to take a ready-made migration issue, read [CONTRIBUTING.md](CONTRIBUTING.md).
+To propose a token, a component or a rule, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Decisions
 

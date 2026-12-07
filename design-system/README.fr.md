@@ -38,7 +38,7 @@ Les mêmes tokens sont des valeurs du thème Tailwind : la classe est l'espace d
 - **Espacement** : base 4, `--pz-space-2` à `--pz-space-64`, le nombre étant la taille en pixels.
 - **Rayons** : nommés par niveau d'emboîtement, `--pz-radius-sheet` (22), `--pz-radius-card` (14), `--pz-radius-control` (10), `--pz-radius-inner` (4), plus `pill`, `round` et `portrait`. Voir [decisions/0005](decisions/0005-concentric-radii.fr.md).
 - **Ombres** : aucune. Un filet détache une surface, `--pz-scrim` une fenêtre ; `--pz-ring-focus` et `--pz-ring-selected` sont des contours. Voir [decisions/0004](decisions/0004-shadows.fr.md).
-- **Autres teintes** : cartes, lieux et alertes ont leurs propres tokens (`--pz-place-*`, `--pz-route-*`, `--pz-warning*`), aux valeurs déjà à l'écran. Une variante transparente s'écrit à partir de son token avec `color-mix()`. Voir [decisions/0007](decisions/0007-map-and-status-colours.fr.md).
+- **Autres teintes** : les alertes et les pastilles qui notent un résultat ont leurs propres tokens (`--pz-warning*`, `--pz-success-mark`), aux valeurs déjà à l'écran. Les lieux et les trajets sont en terracotta, comme le reste de la palette. Une variante transparente s'écrit à partir de son token avec `color-mix()`. Voir [decisions/0007](decisions/0007-map-and-status-colours.fr.md).
 
 ### Coins concentriques
 
@@ -111,7 +111,7 @@ Les couleurs sont comparées en OKLab : deux couleurs à moins de 0,03 l'une de 
 
 ## Contribuer
 
-Pour proposer un token, un composant ou une règle, ou pour prendre une issue de migration toute prête, lisez [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
+Pour proposer un token, un composant ou une règle, lisez [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
 
 ## Décisions
 

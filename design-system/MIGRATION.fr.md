@@ -2,75 +2,44 @@
 
 [English version](MIGRATION.md)
 
-Le CSS de Parenthèse écrit encore beaucoup de couleurs, de tailles et de rayons à la main. Ils passent aux tokens fichier par fichier, par petites issues qu'une personne nouvelle peut prendre en moins d'une heure. Cette page donne l'ordre dans lequel ces issues sont ouvertes.
+En décembre 2026, le CSS et le canevas de Parenthèse sont passés des valeurs écrites à la main aux tokens du design system. Cette page dit comment chaque valeur a été remplacée, ce qui reste et pourquoi.
 
-## Comment une issue est faite
+## Comment une valeur a été remplacée
 
-- Un fichier par issue, ou deux petits fichiers qui vont ensemble.
-- Seulement les valeurs dont le token a **exactement** la même valeur : `node design-system/audit.mjs --replacements <fichier>` donne « use var(…) » et la valeur du token est celle qui est écrite. L'écran ne change pas, la relecture est donc courte.
-- Étiquettes `design-system` et `good first issue`, et un lien vers [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).
-- Au plus 15 de ces issues ouvertes à la fois. Quand l'une se ferme, on ouvre le fichier suivant de la liste ci-dessous.
+- Une valeur égale à un token prend ce token : `#2a2622` devient `var(--pz-ink)`.
+- Une valeur sans token exact prend le pas le plus proche de l'échelle : texte de 12 à 30 px, et jamais sous 14 px pour un texte qu'on lit ; espacement sur une grille de 4 px ; rayons par emboîtement (`sheet` > `card` > `control` > `inner`) ; couleurs de la palette, à ΔE 0,05 ou moins (Oklab) et de même teinte. L'écran bouge de l'arrondi, 2 px au plus.
+- Une couleur transparente s'écrit depuis son token avec `color-mix(in srgb, var(--pz-ink) 55%, transparent)`, qui donne la même couleur que le `rgba()` remplacé.
+- Une ombre portée a laissé la place à une bordure de 1 px ; un contour à `--pz-ring-*` ou à un `outline` de même largeur.
+- Les positions (un décalage sous une barre, 50 % pour centrer) ne sont pas des tailles et restent telles quelles.
 
-## Vague 1, ouverte
+## Pull requests
 
-| Issue | Fichier | Valeurs |
-|---|---|---|
-| [#315](https://github.com/IliesAllali/parenthese/issues/315) | `components/VideoThumb.css` | 3 |
-| [#316](https://github.com/IliesAllali/parenthese/issues/316) | `components/EditConfirmModal.css`, `components/ContributionSessionModal.css` | 6 |
-| [#317](https://github.com/IliesAllali/parenthese/issues/317) | `components/Skeleton.css` | 5 |
-| [#318](https://github.com/IliesAllali/parenthese/issues/318) | `components/EditModeOverlay.css` | 5 |
-| [#319](https://github.com/IliesAllali/parenthese/issues/319) | `App.css` | 6 |
-| [#320](https://github.com/IliesAllali/parenthese/issues/320) | `components/PortraitCropModal.css` | 6 |
-| [#321](https://github.com/IliesAllali/parenthese/issues/321) | `components/DraftRestoreBanner.css` | 7 |
-| [#322](https://github.com/IliesAllali/parenthese/issues/322) | `components/ProvisionalNotice.css` | 7 |
-| [#323](https://github.com/IliesAllali/parenthese/issues/323) | `components/ProposalCard.css` | 9 |
-| [#324](https://github.com/IliesAllali/parenthese/issues/324) | `components/search/ExpandableSearch.css` | 10 |
-| [#325](https://github.com/IliesAllali/parenthese/issues/325) | `components/TreeCreationWizard.css` | 10 |
-| [#326](https://github.com/IliesAllali/parenthese/issues/326) | `components/annotations/SizeOptions.css` | 10 |
-| [#327](https://github.com/IliesAllali/parenthese/issues/327) | `components/PhotoStartPanel.css` | 12 |
-| [#328](https://github.com/IliesAllali/parenthese/issues/328) | `components/search/SearchResultsDropdown.css` | 13 |
-| [#329](https://github.com/IliesAllali/parenthese/issues/329) | `components/ZoomControl.css` | 13 |
-
-Ensemble, elles font passer le compteur de 349 couleurs, 216 tailles de texte et 154 rayons à 332, 204 et 126.
-
-## Vague 2, la suivante
-
-Fichiers sous `frontend/src/`, dans cet ordre. Le nombre est celui des remplacements exacts en décembre 2026 ; recomptez avec `--replacements` avant d'ouvrir l'issue.
-
-| Fichier | Valeurs |
+| Pull request | Ce qui a changé |
 |---|---|
-| `components/GeoMediaThumbnail.css` | 1 |
-| `index.css` | 2 |
-| `components/navbar/AvatarMenu.css` | 3 |
-| `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
-| `components/annotations/StickerPicker.css` | 10 |
-| `components/ImmichFacePanel.css` | 11 |
-| `components/MediaManagerPanel.css` | 12 |
-| `components/annotations/AnnotationToolbar.css` | 13 |
-| `components/navbar/NavMenu.css` | 14 |
-| `components/annotations/TextOptions.css` | 18 |
-| `components/MomentSheet.css` | 20 |
-| `components/FamilyOnboarding.css` | 21 |
-| `components/Galaxy.css` | 21 |
-| `components/AddPersonPanel.css` | 24 |
-| `components/MediaPeople.css` | 24 |
-| `components/navbar/ContextualNavbar.css` | 25 |
+| #335 | Arbre et barre : valeurs à portée d'un token |
+| #336 | Fenêtres des médias |
+| #337 | Réglages et écran d'erreur |
+| #338 | Canevas et favicon, par le `tokens.js` généré |
+| #339 | Les lieux et les trajets deviennent une pastille terracotta, voir [decisions/0007](decisions/0007-map-and-status-colours.md) |
+| #340 | Les couleurs, transparences et longueurs restantes de la planche ; `withAlpha` pour le canevas |
+| #341 | Les seize petits fichiers qui étaient laissés aux nouveaux venus |
+| #342 | Les autres feuilles de style : réglages, fenêtres des médias, recherche, menus, annotations |
+| #343 | Les anneaux et contours écrits en box-shadow deviennent des outline ou --pz-ring-focus ; les dernières ombres portées laissent la place à un trait |
 
-## Vague 3, les gros fichiers
+Le compteur de `node design-system/audit.mjs` est passé de 349 couleurs, 216 tailles de texte, 154 rayons et 62 ombres à 30, 3, 0 et 0.
 
-Ils sont trop longs pour une issue de moins d'une heure. Découpez chacun par partie du fichier (un groupe de règles, un panneau), une douzaine de valeurs par issue.
+## Ce qui reste écrit à la main
 
-| Fichier | Valeurs |
-|---|---|
-| `components/SearchSourcesPanel.css` | 30 |
-| `components/ImmichAssetPicker.css` | 41 |
-| `components/MediaViewer.css` | 71 |
-| `components/SettingsPanels.css` | 119 |
+- Les quatre couleurs du logo Google sur le bouton de connexion (`ProviderButton.jsx`) : elles appartiennent à la marque. Elles sont listées dans `exceptions.json`.
 
-## Ce qui attend une décision
+Les couleurs avec lesquelles on dessine et écrit sur une photo, et la taille d'un autocollant ou d'un texte posé dessus, sont des tokens de contenu, `--pz-annot-*` : elles gardent leurs valeurs, voir [decisions/0008](decisions/0008-canvas-annotations-and-exceptions.fr.md).
 
-Les autres valeurs en dur (environ 750 dans le CSS) n'ont pas de token de valeur exactement égale. `--replacements` dit pour elles « closest token » ou « no token of this hue yet ». Les remplacer change l'écran, un peu ou plus, ce ne sont donc pas des premières issues : chaque groupe demande d'abord une décision de direction artistique, dans une [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
+Une valeur de cette liste ne passe à un token qu'après une [proposition Design system](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
-## Hors du champ
+## Le canevas
 
-L'arbre dessiné sur un canvas (`components/galaxy/renderers.js`) et les autres couleurs posées en JavaScript sont comptés par le cliquet mais n'entrent pas dans ces issues : un canvas ne lit pas directement les variables CSS, et ses couleurs font partie du dessin de l'arbre.
+L'arbre dessiné sur un canevas ne lit pas les variables CSS. Il lit les valeurs de `frontend/src/styles/tokens.js`, généré avec `tokens.css`, par `components/galaxy/colors.js` : `ctx.fillStyle = token('ink')`. Une couleur avec transparence s'écrit depuis son token avec `withAlpha`, du même fichier : `withAlpha('ink', 0.08)`.
+
+## Le nouveau code
+
+`npm --prefix frontend run lint` lance `audit.mjs --check` : un fichier qui gagne une couleur, une taille, un rayon ou une ombre en dur échoue, avec le token à utiliser à la place. Une valeur qu'aucun token ne donne demande d'abord une proposition, voir [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md).

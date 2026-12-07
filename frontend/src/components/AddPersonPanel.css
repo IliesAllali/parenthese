@@ -35,7 +35,7 @@
 .apn-error-text { margin: calc(-1 * var(--pz-space-8)) 0 0; font: 500 var(--pz-text-meta) var(--pz-sans); color: var(--pz-danger); }
 
 .apn-section { display: grid; gap: var(--pz-space-12); padding-top: var(--pz-space-16); border-top: 1px solid var(--pz-line-soft); }
-.apn-types .pz-tab { font-size: var(--pz-text-meta); padding: 0 var(--pz-space-8); }
+.apn-types .pz-tab { font-size: var(--pz-text-label); padding: 0 var(--pz-space-8); }
 .apn-sex .pz-tab { white-space: nowrap; padding: 0 var(--pz-space-4); }
 
 .apn-relation { position: relative; }

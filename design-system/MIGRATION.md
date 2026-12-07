@@ -2,75 +2,44 @@
 
 [Version française](MIGRATION.fr.md)
 
-The CSS of Parenthèse still writes many colours, sizes and radii by hand. They move to tokens file by file, through small issues that a newcomer can take in under an hour. This page is the order in which those issues are opened.
+In December 2026 the CSS and the canvas of Parenthèse moved from values written by hand to the tokens of the design system. This page says how each value was replaced, what is left and why.
 
-## How an issue is made
+## How a value was replaced
 
-- One file per issue, or two small files that belong together.
-- Only the values whose token has **exactly** the same value: `node design-system/audit.mjs --replacements <file>` gives "use var(…)" and the token's value equals the value written. The screen does not change, so the review is short.
-- Labels `design-system` and `good first issue`, and a link to [CONTRIBUTING.md](CONTRIBUTING.md).
-- At most 15 of these issues are open at once. When one closes, the next file of the list below is opened.
+- A value equal to a token takes that token: `#2a2622` becomes `var(--pz-ink)`.
+- A value with no exact token takes the closest step of the scale: text from 12 to 30 px, and never under 14 px for text people read; spacing on a 4 px grid; radii by nesting (`sheet` > `card` > `control` > `inner`); colours of the palette, within ΔE 0.05 (Oklab) and the same hue. The screen moves by the rounding, at most 2 px.
+- A translucent colour is written from its token with `color-mix(in srgb, var(--pz-ink) 55%, transparent)`, which gives the same colour as the `rgba()` it replaces.
+- A drop shadow gave way to a 1 px border; a contour to `--pz-ring-*` or an outline of the same width.
+- Positions (an offset under a bar, 50 % to centre) are not sizes and stay as they are.
 
-## Wave 1, open
+## Pull requests
 
-| Issue | File | Values |
-|---|---|---|
-| [#315](https://github.com/IliesAllali/parenthese/issues/315) | `components/VideoThumb.css` | 3 |
-| [#316](https://github.com/IliesAllali/parenthese/issues/316) | `components/EditConfirmModal.css`, `components/ContributionSessionModal.css` | 6 |
-| [#317](https://github.com/IliesAllali/parenthese/issues/317) | `components/Skeleton.css` | 5 |
-| [#318](https://github.com/IliesAllali/parenthese/issues/318) | `components/EditModeOverlay.css` | 5 |
-| [#319](https://github.com/IliesAllali/parenthese/issues/319) | `App.css` | 6 |
-| [#320](https://github.com/IliesAllali/parenthese/issues/320) | `components/PortraitCropModal.css` | 6 |
-| [#321](https://github.com/IliesAllali/parenthese/issues/321) | `components/DraftRestoreBanner.css` | 7 |
-| [#322](https://github.com/IliesAllali/parenthese/issues/322) | `components/ProvisionalNotice.css` | 7 |
-| [#323](https://github.com/IliesAllali/parenthese/issues/323) | `components/ProposalCard.css` | 9 |
-| [#324](https://github.com/IliesAllali/parenthese/issues/324) | `components/search/ExpandableSearch.css` | 10 |
-| [#325](https://github.com/IliesAllali/parenthese/issues/325) | `components/TreeCreationWizard.css` | 10 |
-| [#326](https://github.com/IliesAllali/parenthese/issues/326) | `components/annotations/SizeOptions.css` | 10 |
-| [#327](https://github.com/IliesAllali/parenthese/issues/327) | `components/PhotoStartPanel.css` | 12 |
-| [#328](https://github.com/IliesAllali/parenthese/issues/328) | `components/search/SearchResultsDropdown.css` | 13 |
-| [#329](https://github.com/IliesAllali/parenthese/issues/329) | `components/ZoomControl.css` | 13 |
-
-Together they bring the counter from 349 colours, 216 font sizes and 154 radii to 332, 204 and 126.
-
-## Wave 2, next
-
-Files under `frontend/src/`, in this order. The number is the count of exact replacements in December 2026; count again with `--replacements` before opening the issue.
-
-| File | Values |
+| Pull request | What moved |
 |---|---|
-| `components/GeoMediaThumbnail.css` | 1 |
-| `index.css` | 2 |
-| `components/navbar/AvatarMenu.css` | 3 |
-| `components/annotations/TextInputOverlay.css`, `components/annotations/DrawingOptions.css` | 8 |
-| `components/annotations/StickerPicker.css` | 10 |
-| `components/ImmichFacePanel.css` | 11 |
-| `components/MediaManagerPanel.css` | 12 |
-| `components/annotations/AnnotationToolbar.css` | 13 |
-| `components/navbar/NavMenu.css` | 14 |
-| `components/annotations/TextOptions.css` | 18 |
-| `components/MomentSheet.css` | 20 |
-| `components/FamilyOnboarding.css` | 21 |
-| `components/Galaxy.css` | 21 |
-| `components/AddPersonPanel.css` | 24 |
-| `components/MediaPeople.css` | 24 |
-| `components/navbar/ContextualNavbar.css` | 25 |
+| #335 | Tree and toolbar: values within reach of a token |
+| #336 | Media windows |
+| #337 | Settings and the error screen |
+| #338 | Canvas and favicon, through the generated `tokens.js` |
+| #339 | Places and routes become a terracotta pastille, see [decisions/0007](decisions/0007-map-and-status-colours.md) |
+| #340 | The remaining colours, transparencies and lengths of the design board; `withAlpha` for the canvas |
+| #341 | The sixteen small files that were left for newcomers |
+| #342 | The other style sheets: settings, media windows, search, menus, annotations |
+| #343 | Rings and contours written as box-shadow become outlines or --pz-ring-focus; the last drop shadows give way to a line |
 
-## Wave 3, large files
+The counter of `node design-system/audit.mjs` went from 349 colours, 216 font sizes, 154 radii and 62 shadows to 30, 3, 0 and 0.
 
-These are too long for one issue of under an hour. Split each by section of the file (one rule group, one panel), a dozen values per issue.
+## What stays written by hand
 
-| File | Values |
-|---|---|
-| `components/SearchSourcesPanel.css` | 30 |
-| `components/ImmichAssetPicker.css` | 41 |
-| `components/MediaViewer.css` | 71 |
-| `components/SettingsPanels.css` | 119 |
+- The four colours of the Google logo on the sign-in button (`ProviderButton.jsx`): they belong to the brand. They are listed in `exceptions.json`.
 
-## What waits for a decision
+The colours people draw and write with on a photo, and the size of a sticker or a text placed on it, are content tokens, `--pz-annot-*`: they keep their values, see [decisions/0008](decisions/0008-canvas-annotations-and-exceptions.md).
 
-The other hard-coded values (about 750 in CSS) have no token of exactly the same value. `--replacements` says "closest token" or "no token of this hue yet" for them. Replacing them changes the screen, slightly or not, so they are not good first issues: each group needs a decision on the art direction first, in a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
+A value from this list moves to a token only after a [Design system proposal](https://github.com/IliesAllali/parenthese/issues/new?template=design-system.md).
 
-## Out of scope
+## The canvas
 
-The tree drawn on a canvas (`components/galaxy/renderers.js`) and the other colours set in JavaScript are counted by the ratchet but do not go into these issues: a canvas does not read CSS variables directly, and its colours are part of how the tree is drawn.
+The tree drawn on a canvas cannot read CSS variables. It reads the values of `frontend/src/styles/tokens.js`, generated with `tokens.css`, through `components/galaxy/colors.js`: `ctx.fillStyle = token('ink')`. A colour with transparency is written from its token with `withAlpha`, from the same file: `withAlpha('ink', 0.08)`.
+
+## New code
+
+`npm --prefix frontend run lint` runs `audit.mjs --check`: a file that gains a hard-coded colour, size, radius or shadow fails, with the token to use instead. A value no token gives needs a proposal first, see [CONTRIBUTING.md](CONTRIBUTING.md).

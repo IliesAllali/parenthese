@@ -5,7 +5,7 @@
 }
 
 .sticker-picker__label {
-  font-size: var(--pz-text-meta);
+  font-size: var(--pz-text-label);
   font-weight: 450;
   color: var(--pz-muted);
   text-transform: uppercase;

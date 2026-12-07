@@ -83,7 +83,7 @@
   min-height: var(--pz-button-height);
   padding: var(--pz-space-8) var(--pz-space-12);
   border: 0;
-  border-radius: var(--pz-radius-control);
+  border-radius: var(--pz-radius-card);
   background: transparent;
   color: var(--pz-ink);
   font: 500 var(--pz-text-body)/1.25 var(--pz-sans);

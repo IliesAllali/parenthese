@@ -50,7 +50,7 @@
 
 .pcrop-shapes { width: min(100%, 300px); margin: 0 auto; }
 .pcrop-shapes .pz-tab { display: grid; place-items: center; min-height: var(--pz-control-height-compact); padding: 0; color: var(--pz-muted); }
-.pcrop-shapes .pz-tab.is-active { color: var(--pz-a700); }
+.pcrop-shapes .pz-tab.is-active { color: var(--pz-a700, var(--pz-a700)); }
 .pcrop-shapes .pz-tab:disabled { cursor: default; opacity: .5; }
 .pcrop-ico { display: block; border: 1.75px solid currentColor; }
 .pcrop-ico--round { width: 20px; height: 20px; border-radius: var(--pz-radius-round); }

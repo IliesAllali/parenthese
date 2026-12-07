@@ -1,6 +1,6 @@
 # 0007. Colours of maps, places and warnings
 
-[Version française](0007-map-and-status-colours.fr.md) · Decided, December 2026
+[Version française](0007-map-and-status-colours.fr.md) · Decided, December 2026 · Amended, December 2026: places and routes take the palette
 
 ## Context
 
@@ -18,26 +18,23 @@ New tokens carry the colours as they are on screen today. No hue changes.
 
 | Token | Value | Use |
 |---|---|---|
-| `--pz-place-line` | #3f6d55 | the line of a place on a map preview |
-| `--pz-place-strong` | #2f5a46 | the point of a place on a map preview |
-| `--pz-place-soft` | #4f7660 | a place point in the map viewer, the grid of a place preview |
-| `--pz-place-wash`, `--pz-place-wash-edge` | #edf8ee, #dbe9dc | background of a place preview |
-| `--pz-route` | #37668f | a route, a link to open a map (text, AA on the paper, the surface and the route wash) |
-| `--pz-route-strong` | #2f5a7e | the point of a route, a map link hovered |
-| `--pz-route-soft` | #4076aa | a route traced in the map viewer |
-| `--pz-route-wash`, `--pz-route-wash-edge` | #edf5fc, #dbe9f8 | background of a route preview |
 | `--pz-warning`, `--pz-warning-bg`, `--pz-warning-border` | #7a5600, #fff1d6, #ecd29a | a conflict to settle: text 5.95:1 on its background |
 | `--pz-warning-mark`, `--pz-success-mark` | #e0b25a, #7fae74 | the dot next to a word that rates a result; never text |
 | `--pz-success-border`, `--pz-success-border-soft` | #b9d8b2, #cfe3cb | an approved card, a badge on the success background |
 | `--pz-danger-border` | #f1c9c4 | a rejected card, a delete badge, the danger zone of the settings |
 
-Translucent variants are not tokens: they are written from the token, `color-mix(in srgb, var(--pz-route) 24%, transparent)`, which gives the same colour as the former `rgba()`.
+Translucent variants are not tokens: they are written from the token, `color-mix(in srgb, var(--pz-warning) 24%, transparent)`, which gives the same colour as the former `rgba()`.
+
+## Amendment: places and routes
+
+The green of places and the blue of routes are gone, with their eleven tokens (`--pz-place-*`, `--pz-route-*`) and the `pine` and `blue` primitives. Next to the photos of a family, they made a place read as a map application rather than as a memory.
+
+A place and a route are now a Lucide icon (`map-pin`, `route`, stroke 2 like every icon of the app) in terracotta, `--pz-a700`, in a round pastille of `--pz-a100` on a tile of `--pz-a50`: the same shape as the icons of the menu. The tree on the canvas, the preview in the profile and the window that opens a memory draw it the same way. In that window, the map has no grid: the route is drawn in `--pz-a700` on `--pz-a50`, with its start (an open dot) and its end (a full dot), and each place is the same pastille. A map link is `--pz-a700` like any link.
 
 ## Not covered
 
 Replaced by [decision 0008](0008-canvas-annotations-and-exceptions.md).
 
-- The tree drawn on the canvas (`frontend/src/components/galaxy/renderers.js`) draws its places and routes with its own values, including `--pz-place` (#2f6b4e). It reads no CSS variable yet.
 - The colours a person picks to draw on a photo (`annotations/`) and the colours of a sign-in provider's logo are content and brands, not the interface: they stay as they are.
 
 ## Consequences

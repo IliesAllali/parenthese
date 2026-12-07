@@ -38,7 +38,7 @@
   border: 1px solid var(--pz-line);
   border-radius: var(--pz-radius-pill);
   background: var(--pz-surface);
-  font: 500 var(--pz-text-meta) var(--pz-sans);
+  font: 500 var(--pz-text-label) var(--pz-sans);
   color: var(--pz-ink);
   cursor: pointer;
 }

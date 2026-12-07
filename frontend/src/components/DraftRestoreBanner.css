@@ -36,7 +36,7 @@
   border: 0;
   border-radius: var(--pz-radius-pill);
   cursor: pointer;
-  font: 500 var(--pz-text-meta) var(--pz-sans);
+  font: 500 var(--pz-text-label) var(--pz-sans);
   transition: background-color 160ms ease, transform 140ms var(--pz-ease);
 }
 .draft-restore-btn:active { transform: scale(.97); }
