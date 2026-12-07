@@ -2,11 +2,13 @@ import { memo, useEffect, useImperativeHandle, useRef, useState, useCallback } f
 import { getPersonMedias, getParents, getChildren, getPersonUnions, persons as graphPersons, unions as graphUnions, filiations as graphFiliations } from '../data/mockData'
 import { PERSON_R, FLOAT_SPEED, FLOAT_AMPLITUDE, REPULSION_RADIUS, REPULSION_STRENGTH, MAX_ORBIT_MEDIAS, ENTRANCE_NODE_DURATION, ENTRANCE_CAMERA_DURATION, ENTRANCE_CAMERA_FROM_SCALE, ENTRANCE_REDUCED_DURATION, ENTRANCE_LINE_DELAY, ENTRANCE_LINE_DURATION, ENTRANCE_ORBIT_DELAY, ENTRANCE_ORBIT_DURATION, ENTRANCE_ORBIT_STAGGER, INIT_MAX_SCALE } from './galaxy/constants'
 import { easeOutCubic } from './galaxy/utils'
-import { generateNodeRandomData, coupleBarMeta } from './galaxy/elkLayout'
+import { generateNodeRandomData, coupleBarMeta, restoreLayoutState } from './galaxy/elkLayout'
 import { planRedessin, threadReveal } from './galaxy/redessin'
 import { computeBlockLayout, subgraphOf } from './galaxy/blockLayout'
 import { centredView, closeFamily, familyIndex } from './galaxy/centredView'
-import { computeSentiers, keepTrails, revealOf, sentierAlpha, sentiersShownAt } from './galaxy/sentiers'
+import { computeSentiers, revealOf, sentierAlpha, sentiersShownAt } from './galaxy/sentiers'
+import { layoutInBackground } from './galaxy/layoutClient'
+import { boxesOf } from './galaxy/viewLayout'
 import { downloadPlacement, placementSnapshot } from './galaxy/placementExport'
 import { hasGhosts, withGhosts } from '../utils/ghosts'
 
@@ -557,51 +559,57 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
   useEffect(() => {
     if (indexRef.current.rev !== graphRevision) indexRef.current = { rev: graphRevision, index: familyIndex({ persons: graphPersons, unions: graphUnions, filiations: graphFiliations }) }
     pendingCentreRef.current = null
-    focusPersonIdRef.current = focusPersonId
     const view = centredView(indexRef.current.index, focusPersonId, depth)
     if (view.personIds && revealKey) for (const id of revealKey.split(',')) view.personIds.add(id)
-    shownRef.current = view.personIds
-    const viewGraph = view.personIds ? subgraphOf(view.personIds) : null
-    viewGraphRef.current = viewGraph
-    const graph = hasGhosts(ghosts)
-      ? withGhosts(viewGraph || { persons: graphPersons, unions: graphUnions, filiations: graphFiliations }, ghosts, !viewGraph)
-      : viewGraph
+    const full = { persons: graphPersons, unions: graphUnions, filiations: graphFiliations }
+    const viewGraph = view.personIds ? subgraphOf(view.personIds, full) : null
+    const graph = hasGhosts(ghosts) ? withGhosts(viewGraph || full, ghosts, !viewGraph) : viewGraph
     const legacy = annotationData.some((a) => !readAnchor(a))
-    const prevCouples = coupleBarMeta
-    const departure = legacy && graph ? computeBlockLayout(null, focusPersonId) : null
-    let result = computeBlockLayout(graph, focusPersonId)
-    let layoutInput = graph || { persons: graphPersons, unions: graphUnions, filiations: graphFiliations }
-    if (legacy) {
-      const anchored = anchorLegacy(annotationData, layoutCenters(departure || result))
-      for (const ann of anchored) updateAnnotationInStore(ann.id, { style: ann.style })
-      if (anchored.length) onAnnotationsAnchoredRef.current?.(anchored)
-    }
-
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const cssW = canvas.clientWidth || window.innerWidth
-    const cssH = canvas.clientHeight || window.innerHeight
-
-    let sentier = null
-    if (view.personIds && sentiersShownAt(depth)) {
-      const familyFrame = frameView(result, focusPersonId, depth, { card: personCard(), maxScale: INIT_MAX_SCALE })
-      const free = freeArea(cssW, cssH, null)
-      const distance = new Map(), visible = new Set()
-      if (familyFrame) for (const n of result.children) {
-        if (n._type !== 'person' || !view.personIds.has(String(n._data?.id))) continue
-        const id = String(n._data.id)
-        const sx = (n.x + n.width / 2) * familyFrame.scale + familyFrame.x, sy = (n.y + n.height / 2) * familyFrame.scale + familyFrame.y
-        if (sx > free.left && sx < free.right && sy > free.top && sy < free.bottom) visible.add(id)
-        distance.set(id, Math.hypot(sx - (free.left + free.right) / 2, sy - (free.top + free.bottom) / 2))
+    let cancelled = false
+    const run = async () => {
+      const departure = legacy && graph ? (await layoutInBackground({ kind: 'layout', graph: full, focus: focusPersonId })).result : null
+      let { result, state } = await layoutInBackground({ kind: 'layout', graph: graph || full, focus: focusPersonId })
+      if (cancelled) return
+      let layoutInput = graph || full
+      if (legacy) {
+        const anchored = anchorLegacy(annotationData, layoutCenters(departure || result))
+        for (const ann of anchored) updateAnnotationInStore(ann.id, { style: ann.style })
+        if (anchored.length) onAnnotationsAnchoredRef.current?.(anchored)
       }
-      const found = computeSentiers(indexRef.current.index, view.personIds, { visible, distance, phone: cssW <= 768 })
-      const layoutOf = (ids) => new Map(computeBlockLayout(subgraphOf(ids), focusPersonId).children.filter((n) => n._type === 'person').map((n) => [String(n._data.id), n]))
-      const kept = found.members.length ? keepTrails(found, view.personIds, layoutOf) : { members: [] }
-      if (!kept.members.length) result = computeBlockLayout(graph, focusPersonId)
-      else {
-        const wide = subgraphOf(new Set([...view.personIds, ...kept.members.map((m) => m.personId)]))
-        layoutInput = hasGhosts(ghosts) ? withGhosts(wide, ghosts, false) : wide
-        result = computeBlockLayout(layoutInput, focusPersonId)
+
+      const canvas = canvasRef.current
+      if (!canvas) return
+      const cssW = canvas.clientWidth || window.innerWidth
+      const cssH = canvas.clientHeight || window.innerHeight
+
+      let kept = null
+      if (view.personIds && sentiersShownAt(depth)) {
+        const familyFrame = frameView(result, focusPersonId, depth, { card: personCard(), maxScale: INIT_MAX_SCALE })
+        const free = freeArea(cssW, cssH, null)
+        const distance = new Map(), visible = new Set()
+        if (familyFrame) for (const n of result.children) {
+          if (n._type !== 'person' || !view.personIds.has(String(n._data?.id))) continue
+          const id = String(n._data.id)
+          const sx = (n.x + n.width / 2) * familyFrame.scale + familyFrame.x, sy = (n.y + n.height / 2) * familyFrame.scale + familyFrame.y
+          if (sx > free.left && sx < free.right && sy > free.top && sy < free.bottom) visible.add(id)
+          distance.set(id, Math.hypot(sx - (free.left + free.right) / 2, sy - (free.top + free.bottom) / 2))
+        }
+        const found = computeSentiers(indexRef.current.index, view.personIds, { visible, distance, phone: cssW <= 768 })
+        if (found.members.length) {
+          const trails = await layoutInBackground({ kind: 'trails', found, shownIds: [...view.personIds], full, focus: focusPersonId, ghosts, base: hasGhosts(ghosts) ? null : boxesOf(result) })
+          if (cancelled) return
+          if (trails.kept.members.length) ({ kept, input: layoutInput, result, state } = trails)
+        }
+      }
+
+      const prevCouples = coupleBarMeta
+      restoreLayoutState(state)
+      focusPersonIdRef.current = focusPersonId
+      shownRef.current = view.personIds
+      viewGraphRef.current = viewGraph
+
+      let sentier = null
+      if (kept) {
         const ghostKey = new Set(kept.members.map((m) => `p-${m.personId}`))
         const byKey = new Map(kept.members.map((m) => [`p-${m.personId}`, m]))
         const dropUnion = new Set([
@@ -621,248 +629,250 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
         }
         sentier = { nodes, unions, couples, edges }
       }
-    }
 
-    const personNodes = result.children.filter((n) => n._type === 'person')
-    let focusNode = focusPersonId != null ? personNodes.find((n) => String(n._data?.id) === String(focusPersonId)) : null
-    if (!focusNode && personNodes.length > 0) {
-      const cx = personNodes.reduce((sum, n) => sum + n.x + n.width / 2, 0) / personNodes.length
-      const cy = personNodes.reduce((sum, n) => sum + n.y + n.height / 2, 0) / personNodes.length
-      const candidates = personNodes.some((n) => n._data?.photo) ? personNodes.filter((n) => n._data?.photo) : personNodes
-      focusNode = candidates.reduce((best, n) => {
-        const d = (n.x + n.width / 2 - cx) ** 2 + (n.y + n.height / 2 - cy) ** 2
-        return !best || d < best.d ? { n, d } : best
-      }, null)?.n || null
-    }
-    const starts = []
-    if (sentier && focusNode) {
-      const fx = focusNode.x + focusNode.width / 2, fy = focusNode.y + focusNode.height / 2
-      const near = (n) => Math.hypot(n.x + n.width / 2 - fx, n.y + n.height / 2 - fy)
-      for (const n of sentier.nodes.filter((g) => g._sentier.step === 1 && !g._sentier.side).sort((a, b) => near(a) - near(b))) {
-        if (starts.length < 2 && !starts.some((g) => g._sentier.trail === n._sentier.trail)) starts.push(n)
+      const personNodes = result.children.filter((n) => n._type === 'person')
+      let focusNode = focusPersonId != null ? personNodes.find((n) => String(n._data?.id) === String(focusPersonId)) : null
+      if (!focusNode && personNodes.length > 0) {
+        const cx = personNodes.reduce((sum, n) => sum + n.x + n.width / 2, 0) / personNodes.length
+        const cy = personNodes.reduce((sum, n) => sum + n.y + n.height / 2, 0) / personNodes.length
+        const candidates = personNodes.some((n) => n._data?.photo) ? personNodes.filter((n) => n._data?.photo) : personNodes
+        focusNode = candidates.reduce((best, n) => {
+          const d = (n.x + n.width / 2 - cx) ** 2 + (n.y + n.height / 2 - cy) ** 2
+          return !best || d < best.d ? { n, d } : best
+        }, null)?.n || null
       }
-    }
-    const arrival = focusNode ? frameView(result, focusNode._data?.id, depth, { card: personCard(), maxScale: INIT_MAX_SCALE }) : null
-    if (arrival && starts.length) {
-      const free = freeArea(cssW, cssH, personCard())
-      const at = (n) => ({ x: (n.x + n.width / 2) * arrival.scale + arrival.x, y: (n.y + n.height / 2) * arrival.scale + arrival.y })
-      const into = (v, lo, hi) => (v < lo ? lo - v : v > hi ? hi - v : 0)
-      for (const g of starts) {
-        const p = at(g), f = at(focusNode)
-        const dx = into(p.x, free.left + 70, free.right - 70), dy = into(p.y, free.top + 50, free.bottom - 70)
-        if (!into(f.x + dx, free.left + 90, free.right - 90) && !into(f.y + dy, free.top + 70, free.bottom - 90)) { arrival.x += dx; arrival.y += dy }
-      }
-    }
-    let { scale, x: offsetX, y: offsetY } = arrival || { scale: 1, x: cssW / 2, y: cssH / 2 }
-
-    const treeId = String(graphPersons[0]?.id ?? '')
-    const last = lastViewRef.current
-    const held = !anchorRef.current && Boolean(last && last.tree === treeId && last.focus === focusPersonId && last.depth === depth && last.reveal === revealKey)
-    if (held) {
-      const entering = entranceRef.current?.camera && !entranceRef.current.finished
-      anchorOn(selectedPersonIdRef.current ?? focusPersonId, entering ? entranceRef.current.camera.to : targetTransformRef.current)
-    }
-    const anc = anchorRef.current
-    anchorRef.current = null
-    const ancNode = anc && personNodes.find((n) => String(n._data?.id) === anc.id)
-    if (ancNode) {
-      scale = anc.scale
-      offsetX = anc.sx - (ancNode.x + ancNode.width / 2) * scale
-      offsetY = anc.sy - (ancNode.y + ancNode.height / 2) * scale
-    }
-
-    const prevTransform = transformRef.current
-    const init = { x: offsetX, y: offsetY, scale }
-    initialTransformRef.current = init
-    transformRef.current = init
-    targetTransformRef.current = init
-    const prevLayout = layoutDataRef.current
-    const prevRandom = nodeRandomDataRef.current
-    nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges)
-    if (prevLayout) for (const n of result.children) if (prevRandom.has(n.id)) nodeRandomDataRef.current.set(n.id, prevRandom.get(n.id))
-    lastViewRef.current = { tree: treeId, rev: graphRevision, focus: focusPersonId, depth, reveal: revealKey }
-    const moving = Boolean(prevLayout && last && last.tree === treeId && last.rev === graphRevision && (last.focus !== focusPersonId || last.depth !== depth || last.reveal !== revealKey)) && !prefersReducedMotion()
-    transitionRef.current = null
-    const born = new Set()
-    if (moving) {
-      const centre = (n) => ({ x: n.x + n.width / 2, y: n.y + n.height / 2 })
-      const toNow = (n) => {
-        const c = centre(n)
-        return { x: (c.x * prevTransform.scale + prevTransform.x - init.x) / init.scale, y: (c.y * prevTransform.scale + prevTransform.y - init.y) / init.scale }
-      }
-      const oldById = new Map(prevLayout.children.map((n) => [n.id, n]))
-      const newIds = new Set(result.children.map((n) => n.id))
-      const far = Math.hypot(cssW, cssH) / init.scale
-      const from = new Map()
-      for (const n of result.children) {
-        const o = oldById.get(n.id)
-        if (o && ancNode) {
-          const p = toNow(o), c = centre(n)
-          if (Math.hypot(p.x - c.x, p.y - c.y) < far) { from.set(n.id, { dx: p.x - c.x, dy: p.y - c.y }); continue }
+      const starts = []
+      if (sentier && focusNode) {
+        const fx = focusNode.x + focusNode.width / 2, fy = focusNode.y + focusNode.height / 2
+        const near = (n) => Math.hypot(n.x + n.width / 2 - fx, n.y + n.height / 2 - fy)
+        for (const n of sentier.nodes.filter((g) => g._sentier.step === 1 && !g._sentier.side).sort((a, b) => near(a) - near(b))) {
+          if (starts.length < 2 && !starts.some((g) => g._sentier.trail === n._sentier.trail)) starts.push(n)
         }
-        if (!o || !ancNode) born.add(n.id)
       }
+      const arrival = focusNode ? frameView(result, focusNode._data?.id, depth, { card: personCard(), maxScale: INIT_MAX_SCALE }) : null
+      if (arrival && starts.length) {
+        const free = freeArea(cssW, cssH, personCard())
+        const at = (n) => ({ x: (n.x + n.width / 2) * arrival.scale + arrival.x, y: (n.y + n.height / 2) * arrival.scale + arrival.y })
+        const into = (v, lo, hi) => (v < lo ? lo - v : v > hi ? hi - v : 0)
+        for (const g of starts) {
+          const p = at(g), f = at(focusNode)
+          const dx = into(p.x, free.left + 70, free.right - 70), dy = into(p.y, free.top + 50, free.bottom - 70)
+          if (!into(f.x + dx, free.left + 90, free.right - 90) && !into(f.y + dy, free.top + 70, free.bottom - 90)) { arrival.x += dx; arrival.y += dy }
+        }
+      }
+      let { scale, x: offsetX, y: offsetY } = arrival || { scale: 1, x: cssW / 2, y: cssH / 2 }
+
+      const treeId = String(graphPersons[0]?.id ?? '')
+      const last = lastViewRef.current
+      const held = !anchorRef.current && Boolean(last && last.tree === treeId && last.focus === focusPersonId && last.depth === depth && last.reveal === revealKey)
+      if (held) {
+        const entering = entranceRef.current?.camera && !entranceRef.current.finished
+        anchorOn(selectedPersonIdRef.current ?? focusPersonId, entering ? entranceRef.current.camera.to : targetTransformRef.current)
+      }
+      const anc = anchorRef.current
+      anchorRef.current = null
+      const ancNode = anc && personNodes.find((n) => String(n._data?.id) === anc.id)
       if (ancNode) {
-        const index = indexRef.current.index
+        scale = anc.scale
+        offsetX = anc.sx - (ancNode.x + ancNode.width / 2) * scale
+        offsetY = anc.sy - (ancNode.y + ancNode.height / 2) * scale
+      }
+
+      const prevTransform = transformRef.current
+      const init = { x: offsetX, y: offsetY, scale }
+      initialTransformRef.current = init
+      transformRef.current = init
+      targetTransformRef.current = init
+      const prevLayout = layoutDataRef.current
+      const prevRandom = nodeRandomDataRef.current
+      nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges)
+      if (prevLayout) for (const n of result.children) if (prevRandom.has(n.id)) nodeRandomDataRef.current.set(n.id, prevRandom.get(n.id))
+      lastViewRef.current = { tree: treeId, rev: graphRevision, focus: focusPersonId, depth, reveal: revealKey }
+      const moving = Boolean(prevLayout && last && last.tree === treeId && last.rev === graphRevision && (last.focus !== focusPersonId || last.depth !== depth || last.reveal !== revealKey)) && !prefersReducedMotion()
+      transitionRef.current = null
+      const born = new Set()
+      if (moving) {
+        const centre = (n) => ({ x: n.x + n.width / 2, y: n.y + n.height / 2 })
+        const toNow = (n) => {
+          const c = centre(n)
+          return { x: (c.x * prevTransform.scale + prevTransform.x - init.x) / init.scale, y: (c.y * prevTransform.scale + prevTransform.y - init.y) / init.scale }
+        }
+        const oldById = new Map(prevLayout.children.map((n) => [n.id, n]))
+        const newIds = new Set(result.children.map((n) => n.id))
+        const far = Math.hypot(cssW, cssH) / init.scale
+        const from = new Map()
         for (const n of result.children) {
-          if (!born.has(n.id)) continue
-          const pid = n._type === 'person' ? String(n._data?.id) : n._type === 'union' ? String(n._data?.p1Key || '').replace(/^p-/, '') : null
-          if (pid == null) continue
-          const kin = n._type === 'person' ? [...(index.parents.get(pid) || []), ...(index.children.get(pid) || []), ...(index.partners.get(pid) || [])] : [pid]
-          const origin = kin.map((id) => oldById.get(`p-${id}`)).find(Boolean)
-          if (!origin) continue
-          const p = toNow(origin), c = centre(n)
-          from.set(n.id, { dx: p.x - c.x, dy: p.y - c.y })
+          const o = oldById.get(n.id)
+          if (o && ancNode) {
+            const p = toNow(o), c = centre(n)
+            if (Math.hypot(p.x - c.x, p.y - c.y) < far) { from.set(n.id, { dx: p.x - c.x, dy: p.y - c.y }); continue }
+          }
+          if (!o || !ancNode) born.add(n.id)
         }
-      }
-      const anchor = ancNode || focusNode
-      const plan = planRedessin({
-        layout: result, couples: coupleBarMeta, prevLayout, prevCouples, born, anchor,
-        pace: last.focus === focusPersonId && last.depth === depth ? 2.2 : 1,
-        view: { x0: -init.x / init.scale, y0: -init.y / init.scale, x1: (cssW - init.x) / init.scale, y1: (cssH - init.y) / init.scale },
-      })
-      for (const id of born) from.delete(id)
-      const leaving = ancNode ? prevLayout.children.filter((o) => !newIds.has(o.id)).map((o) => {
-        const p = toNow(o)
-        return { ...o, x: p.x - o.width / 2, y: p.y - o.height / 2, _fold: plan.fold.get(o.id) }
-      }) : []
-      const leavingIds = new Set(leaving.map((o) => o.id))
-      const leavingEdges = (prevLayout.edges || []).filter((e) => !e._renvoi && (leavingIds.has(e.sources[0]) || leavingIds.has(e.targets[0])))
-      const leavingCouples = prevCouples.filter((m) => leavingIds.has(m.elkId) || leavingIds.has(m.p1Key) || leavingIds.has(m.p2Key))
-      transitionRef.current = { start: -1, duration: plan.glideMs, end: plan.endMs, from, leaving, leavingEdges, leavingCouples, randomData: prevRandom, plan }
-    }
-
-    const nodeSchedule = new Map()
-    const coupleSchedule = new Map()
-    const edgeSchedule = new Map()
-    const orbitSchedule = new Map()
-    let maxEndMs = 0
-    let camera = null
-    const firstOpen = treeId !== '' && openedTreeRef.current !== treeId
-    if (treeId) openedTreeRef.current = treeId
-    const plan = transitionRef.current?.plan
-    if (!firstOpen) {
-      for (const n of result.children) nodeSchedule.set(n.id, born.has(n.id) ? { startMs: plan?.bornStart.get(n.id) ?? 60, duration: plan?.bornMs ?? 400 } : { startMs: -Infinity, duration: 1 })
-    } else if (prefersReducedMotion() || !focusNode) {
-      for (const n of result.children) nodeSchedule.set(n.id, { startMs: 0, duration: ENTRANCE_REDUCED_DURATION })
-      maxEndMs = ENTRANCE_REDUCED_DURATION
-    } else {
-      const fx = focusNode.x + focusNode.width / 2, fy = focusNode.y + focusNode.height / 2
-      const sx = fx * init.scale + init.x, sy = fy * init.scale + init.y
-      const at = (sc) => ({ scale: sc, x: sx - fx * sc, y: sy - fy * sc })
-      camera = { from: at(Math.min(MAX_SCALE, Math.max(ENTRANCE_CAMERA_FROM_SCALE, init.scale * 1.6))), to: init, durationMs: ENTRANCE_CAMERA_DURATION }
-      camera.last = camera.from
-      const entersAt = (n) => {
-        const nx = n.x + n.width / 2 - fx, ny = n.y + n.height / 2 - fy
-        for (let i = 0; i <= 60; i++) {
-          const sc = camera.from.scale + (init.scale - camera.from.scale) * easeOutQuint(i / 60)
-          const px = sx + nx * sc, py = sy + ny * sc
-          if (px > -40 && px < cssW + 40 && py > -40 && py < cssH + 40) return (i / 60) * camera.durationMs
+        if (ancNode) {
+          const index = indexRef.current.index
+          for (const n of result.children) {
+            if (!born.has(n.id)) continue
+            const pid = n._type === 'person' ? String(n._data?.id) : n._type === 'union' ? String(n._data?.p1Key || '').replace(/^p-/, '') : null
+            if (pid == null) continue
+            const kin = n._type === 'person' ? [...(index.parents.get(pid) || []), ...(index.children.get(pid) || []), ...(index.partners.get(pid) || [])] : [pid]
+            const origin = kin.map((id) => oldById.get(`p-${id}`)).find(Boolean)
+            if (!origin) continue
+            const p = toNow(origin), c = centre(n)
+            from.set(n.id, { dx: p.x - c.x, dy: p.y - c.y })
+          }
         }
-        return null
+        const anchor = ancNode || focusNode
+        const plan = planRedessin({
+          layout: result, couples: coupleBarMeta, prevLayout, prevCouples, born, anchor,
+          pace: last.focus === focusPersonId && last.depth === depth ? 2.2 : 1,
+          view: { x0: -init.x / init.scale, y0: -init.y / init.scale, x1: (cssW - init.x) / init.scale, y1: (cssH - init.y) / init.scale },
+        })
+        for (const id of born) from.delete(id)
+        const leaving = ancNode ? prevLayout.children.filter((o) => !newIds.has(o.id)).map((o) => {
+          const p = toNow(o)
+          return { ...o, x: p.x - o.width / 2, y: p.y - o.height / 2, _fold: plan.fold.get(o.id) }
+        }) : []
+        const leavingIds = new Set(leaving.map((o) => o.id))
+        const leavingEdges = (prevLayout.edges || []).filter((e) => !e._renvoi && (leavingIds.has(e.sources[0]) || leavingIds.has(e.targets[0])))
+        const leavingCouples = prevCouples.filter((m) => leavingIds.has(m.elkId) || leavingIds.has(m.p1Key) || leavingIds.has(m.p2Key))
+        transitionRef.current = { start: -1, duration: plan.glideMs, end: plan.endMs, from, leaving, leavingEdges, leavingCouples, randomData: prevRandom, plan }
       }
-      for (const n of result.children) {
-        const t = n === focusNode ? 0 : entersAt(n)
-        if (t == null) { nodeSchedule.set(n.id, { startMs: -Infinity, duration: 1 }); continue }
-        const startMs = t === 0 ? 0 : Math.max(0, t - 120) + Math.random() * 40
-        nodeSchedule.set(n.id, { startMs, duration: ENTRANCE_NODE_DURATION })
-        maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_NODE_DURATION)
-      }
-      transformRef.current = camera.from
-      targetTransformRef.current = camera.from
-    }
 
-    coupleBarMeta.forEach(({ elkId, p1Key, p2Key }) => {
-      const s1 = nodeSchedule.get(p1Key)
-      const s2 = nodeSchedule.get(p2Key)
-      if (s1 && s2) {
-        const startMs = Math.max(s1.startMs, s2.startMs) + ENTRANCE_NODE_DURATION * 0.5 + ENTRANCE_LINE_DELAY * 0.3
-        coupleSchedule.set(elkId, { startMs, duration: ENTRANCE_LINE_DURATION })
-        maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_LINE_DURATION)
+      const nodeSchedule = new Map()
+      const coupleSchedule = new Map()
+      const edgeSchedule = new Map()
+      const orbitSchedule = new Map()
+      let maxEndMs = 0
+      let camera = null
+      const firstOpen = treeId !== '' && openedTreeRef.current !== treeId
+      if (treeId) openedTreeRef.current = treeId
+      const plan = transitionRef.current?.plan
+      if (!firstOpen) {
+        for (const n of result.children) nodeSchedule.set(n.id, born.has(n.id) ? { startMs: plan?.bornStart.get(n.id) ?? 60, duration: plan?.bornMs ?? 400 } : { startMs: -Infinity, duration: 1 })
+      } else if (prefersReducedMotion() || !focusNode) {
+        for (const n of result.children) nodeSchedule.set(n.id, { startMs: 0, duration: ENTRANCE_REDUCED_DURATION })
+        maxEndMs = ENTRANCE_REDUCED_DURATION
+      } else {
+        const fx = focusNode.x + focusNode.width / 2, fy = focusNode.y + focusNode.height / 2
+        const sx = fx * init.scale + init.x, sy = fy * init.scale + init.y
+        const at = (sc) => ({ scale: sc, x: sx - fx * sc, y: sy - fy * sc })
+        camera = { from: at(Math.min(MAX_SCALE, Math.max(ENTRANCE_CAMERA_FROM_SCALE, init.scale * 1.6))), to: init, durationMs: ENTRANCE_CAMERA_DURATION }
+        camera.last = camera.from
+        const entersAt = (n) => {
+          const nx = n.x + n.width / 2 - fx, ny = n.y + n.height / 2 - fy
+          for (let i = 0; i <= 60; i++) {
+            const sc = camera.from.scale + (init.scale - camera.from.scale) * easeOutQuint(i / 60)
+            const px = sx + nx * sc, py = sy + ny * sc
+            if (px > -40 && px < cssW + 40 && py > -40 && py < cssH + 40) return (i / 60) * camera.durationMs
+          }
+          return null
+        }
+        for (const n of result.children) {
+          const t = n === focusNode ? 0 : entersAt(n)
+          if (t == null) { nodeSchedule.set(n.id, { startMs: -Infinity, duration: 1 }); continue }
+          const startMs = t === 0 ? 0 : Math.max(0, t - 120) + Math.random() * 40
+          nodeSchedule.set(n.id, { startMs, duration: ENTRANCE_NODE_DURATION })
+          maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_NODE_DURATION)
+        }
+        transformRef.current = camera.from
+        targetTransformRef.current = camera.from
       }
-    })
 
-    if (result.edges) {
-      result.edges.forEach(edge => {
-        const sourceId = edge.sources[0]
-        const sSource = nodeSchedule.get(sourceId)
-        if (sSource) {
-          const startMs = sSource.startMs + ENTRANCE_LINE_DELAY
-          edgeSchedule.set(edge.id, { startMs, duration: ENTRANCE_LINE_DURATION })
+      coupleBarMeta.forEach(({ elkId, p1Key, p2Key }) => {
+        const s1 = nodeSchedule.get(p1Key)
+        const s2 = nodeSchedule.get(p2Key)
+        if (s1 && s2) {
+          const startMs = Math.max(s1.startMs, s2.startMs) + ENTRANCE_NODE_DURATION * 0.5 + ENTRANCE_LINE_DELAY * 0.3
+          coupleSchedule.set(elkId, { startMs, duration: ENTRANCE_LINE_DURATION })
           maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_LINE_DURATION)
         }
       })
-    }
 
-    result.children.forEach(node => {
-      if (node._type !== 'person') return
-      const sNode = nodeSchedule.get(node.id)
-      if (!sNode) return
-      const pMedias = getPersonMedias(node._data.id)
-      const count = Math.min(pMedias.length, MAX_ORBIT_MEDIAS)
-      for (let i = 0; i < count; i++) {
-        const startMs = sNode.startMs + sNode.duration + ENTRANCE_ORBIT_DELAY + i * ENTRANCE_ORBIT_STAGGER
-        orbitSchedule.set(`${node.id}:${i}`, { startMs, duration: ENTRANCE_ORBIT_DURATION })
-        maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_ORBIT_DURATION)
+      if (result.edges) {
+        result.edges.forEach(edge => {
+          const sourceId = edge.sources[0]
+          const sSource = nodeSchedule.get(sourceId)
+          if (sSource) {
+            const startMs = sSource.startMs + ENTRANCE_LINE_DELAY
+            edgeSchedule.set(edge.id, { startMs, duration: ENTRANCE_LINE_DURATION })
+            maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_LINE_DURATION)
+          }
+        })
       }
-    })
 
-    if (!firstOpen && born.size) {
-      const at = (id) => nodeSchedule.get(id)?.startMs ?? -Infinity
-      const after = (...ids) => {
-        const startMs = Math.max(...ids.map(at))
-        return plan?.threads || !Number.isFinite(startMs) ? { startMs: -Infinity, duration: 1 } : { startMs: startMs + 120, duration: 300 }
-      }
-      for (const { elkId, p1Key, p2Key } of coupleBarMeta) if (coupleSchedule.has(elkId)) coupleSchedule.set(elkId, after(p1Key, p2Key, elkId))
-      for (const e of result.edges || []) edgeSchedule.set(e.id, after(e.sources[0], e.targets[0]))
-      for (const [k, v] of orbitSchedule) if (Number.isFinite(v.startMs)) orbitSchedule.set(k, { startMs: at(k.slice(0, k.lastIndexOf(':'))) + 260, duration: 300 })
-      maxEndMs = (plan?.endMs ?? 600) + 200
-    }
-
-    entranceRef.current = {
-      camera,
-      startTime: -1,
-      nodeSchedule, coupleSchedule, edgeSchedule, orbitSchedule,
-      totalDurationMs: maxEndMs,
-      finished: false,
-    }
-
-    sentiersRef.current = null
-    hoveredSentierRef.current = null
-    if (sentier) {
-      const frame = arrival || init
-      const { nodes } = sentier
-      const randomData = generateNodeRandomData(nodes)
-      for (const rd of randomData.values()) rd.orbitSlots = []
-      const wait = prefersReducedMotion() ? 0 : firstOpen ? maxEndMs : (plan?.endMs ?? 0)
-      sentiersRef.current = { nodes, unions: sentier.unions, couples: sentier.couples, edges: sentier.edges, whole: { children: [...result.children, ...nodes, ...sentier.unions], edges: [...(result.edges || []), ...sentier.edges] }, allCouples: [...coupleBarMeta, ...sentier.couples], randomData, baseScale: frame.scale, showFrom: performance.now() + wait, alpha: new Map() }
-    }
-
-    offsetsRef.current = new Map()
-    reorderRef.current = null
-    layoutDataRef.current = result
-    const couplesNow = [...coupleBarMeta]
-    placementRef.current = () => placementSnapshot({ input: layoutInput, focusPersonId, depth, result, couples: couplesNow, sentier })
-    needsRedrawRef.current = true
-    setLayoutReady(true)
-    if (ancNode && !held && !(last && last.focus === focusPersonId && last.depth === depth)) {
-      if (pendingFocusRef.current?.id === String(focusPersonId)) pendingFocusRef.current = null
-      const keep = scale
-      requestAnimationFrame(() => {
-        const target = frameView(result, focusNode._data?.id, depth, { card: personCard(), maxScale: Math.min(MAX_SCALE, Math.max(keep, READABLE_SCALE)), keepScale: keep })
-        if (target) targetTransformRef.current = target
+      result.children.forEach(node => {
+        if (node._type !== 'person') return
+        const sNode = nodeSchedule.get(node.id)
+        if (!sNode) return
+        const pMedias = getPersonMedias(node._data.id)
+        const count = Math.min(pMedias.length, MAX_ORBIT_MEDIAS)
+        for (let i = 0; i < count; i++) {
+          const startMs = sNode.startMs + sNode.duration + ENTRANCE_ORBIT_DELAY + i * ENTRANCE_ORBIT_STAGGER
+          orbitSchedule.set(`${node.id}:${i}`, { startMs, duration: ENTRANCE_ORBIT_DURATION })
+          maxEndMs = Math.max(maxEndMs, startMs + ENTRANCE_ORBIT_DURATION)
+        }
       })
+
+      if (!firstOpen && born.size) {
+        const at = (id) => nodeSchedule.get(id)?.startMs ?? -Infinity
+        const after = (...ids) => {
+          const startMs = Math.max(...ids.map(at))
+          return plan?.threads || !Number.isFinite(startMs) ? { startMs: -Infinity, duration: 1 } : { startMs: startMs + 120, duration: 300 }
+        }
+        for (const { elkId, p1Key, p2Key } of coupleBarMeta) if (coupleSchedule.has(elkId)) coupleSchedule.set(elkId, after(p1Key, p2Key, elkId))
+        for (const e of result.edges || []) edgeSchedule.set(e.id, after(e.sources[0], e.targets[0]))
+        for (const [k, v] of orbitSchedule) if (Number.isFinite(v.startMs)) orbitSchedule.set(k, { startMs: at(k.slice(0, k.lastIndexOf(':'))) + 260, duration: 300 })
+        maxEndMs = (plan?.endMs ?? 600) + 200
+      }
+
+      entranceRef.current = {
+        camera,
+        startTime: -1,
+        nodeSchedule, coupleSchedule, edgeSchedule, orbitSchedule,
+        totalDurationMs: maxEndMs,
+        finished: false,
+      }
+
+      sentiersRef.current = null
+      hoveredSentierRef.current = null
+      if (sentier) {
+        const frame = arrival || init
+        const { nodes } = sentier
+        const randomData = generateNodeRandomData(nodes)
+        for (const rd of randomData.values()) rd.orbitSlots = []
+        const wait = prefersReducedMotion() ? 0 : firstOpen ? maxEndMs : (plan?.endMs ?? 0)
+        sentiersRef.current = { nodes, unions: sentier.unions, couples: sentier.couples, edges: sentier.edges, whole: { children: [...result.children, ...nodes, ...sentier.unions], edges: [...(result.edges || []), ...sentier.edges] }, allCouples: [...coupleBarMeta, ...sentier.couples], randomData, baseScale: frame.scale, showFrom: performance.now() + wait, alpha: new Map() }
+      }
+
+      offsetsRef.current = new Map()
+      reorderRef.current = null
+      layoutDataRef.current = result
+      const couplesNow = [...coupleBarMeta]
+      placementRef.current = () => placementSnapshot({ input: layoutInput, focusPersonId, depth, result, couples: couplesNow, sentier })
+      needsRedrawRef.current = true
+      setLayoutReady(true)
+      if (ancNode && !held && !(last && last.focus === focusPersonId && last.depth === depth)) {
+        if (pendingFocusRef.current?.id === String(focusPersonId)) pendingFocusRef.current = null
+        const keep = scale
+        requestAnimationFrame(() => {
+          const target = frameView(result, focusNode._data?.id, depth, { card: personCard(), maxScale: Math.min(MAX_SCALE, Math.max(keep, READABLE_SCALE)), keepScale: keep })
+          if (target) targetTransformRef.current = target
+        })
+      }
+      if (pendingFocusRef.current) {
+        const { id, ifCovered } = pendingFocusRef.current
+        pendingFocusRef.current = null
+        requestAnimationFrame(() => zoomApiRef?.current?.focusPerson?.(id, { ifCovered }))
+      }
+      if (pendingFrameRef.current) {
+        const ids = pendingFrameRef.current
+        pendingFrameRef.current = null
+        requestAnimationFrame(() => zoomApiRef?.current?.focusPersons?.(ids))
+      }
     }
-    if (pendingFocusRef.current) {
-      const { id, ifCovered } = pendingFocusRef.current
-      pendingFocusRef.current = null
-      requestAnimationFrame(() => zoomApiRef?.current?.focusPerson?.(id, { ifCovered }))
-    }
-    if (pendingFrameRef.current) {
-      const ids = pendingFrameRef.current
-      pendingFrameRef.current = null
-      requestAnimationFrame(() => zoomApiRef?.current?.focusPersons?.(ids))
-    }
+    run().catch((error) => { if (error.name !== 'AbortError') throw error })
+    return () => { cancelled = true }
   }, [graphRevision, focusPersonId, depth, ghosts, revealKey])
 
   useEffect(() => {
