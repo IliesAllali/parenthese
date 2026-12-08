@@ -14,6 +14,10 @@ REPO_DIR="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
 LOCK_FILE="${PARENTHESE_DEPLOY_LOCK:-/tmp/parenthese-deploy.lock}"
 STATE_DIR="${PARENTHESE_DEPLOY_STATE_DIR:-/var/lib/parenthese}"
 BUILD_ENV_FILE="${PARENTHESE_BUILD_ENV:-/etc/parenthese/build.env}"
+BUILD_USER="${PARENTHESE_BUILD_USER:-parenthese-build}"
+BUILD_HOME="${PARENTHESE_BUILD_HOME:-/var/lib/parenthese-build}"
+API_USER="${PARENTHESE_API_USER:-parenthese}"
+BUILT_DIRS="backend/node_modules backend/dist backend/src/generated frontend/node_modules frontend/dist"
 
 log() { echo "[deploy] $*"; }
 
@@ -48,6 +52,35 @@ fi
 SUDO=""
 if [ "$(id -u)" != "0" ]; then SUDO="sudo"; fi
 
+# Le code des paquets npm ne tourne jamais en root : installation et builds sous BUILD_USER, migrations sous API_USER
+as_user() {
+  local user="$1"
+  shift
+  if [ "$(id -u)" = "0" ]; then
+    runuser -u "$user" -- env CHECKPOINT_DISABLE=1 "$@"
+  else
+    env CHECKPOINT_DISABLE=1 "$@"
+  fi
+}
+
+prepare_build_user() {
+  [ "$(id -u)" = "0" ] || return 0
+  if ! id -u "$BUILD_USER" >/dev/null 2>&1; then
+    log "Création du compte de build $BUILD_USER"
+    useradd --system --user-group --home-dir "$BUILD_HOME" --create-home --shell /usr/sbin/nologin "$BUILD_USER"
+  fi
+  install -d -o "$BUILD_USER" -g "$BUILD_USER" -m 700 "$BUILD_HOME"
+  local path
+  for path in $BUILT_DIRS; do
+    if [ ! -d "$REPO_DIR/$path" ]; then
+      install -d -o "$BUILD_USER" -g "$BUILD_USER" -m 755 "$REPO_DIR/$path"
+    elif [ "$(stat -c %U "$REPO_DIR/$path")" != "$BUILD_USER" ]; then
+      log "$path confié à $BUILD_USER"
+      chown -R -P "$BUILD_USER:$BUILD_USER" "$REPO_DIR/$path"
+    fi
+  done
+}
+
 # 3. Ce qui a changé depuis le dernier déploiement réussi
 mkdir -p "$STATE_DIR"
 NEW_SHA="$(git -C "$REPO_DIR" rev-parse HEAD)"
@@ -75,12 +108,12 @@ fi
 
 install_deps() {
   local dir="$1"
-  if [ "$FULL" = "1" ] || [ ! -d "$REPO_DIR/$dir/node_modules" ] || changed "$dir/package-lock.json" "$dir/package.json"; then
+  if [ "$FULL" = "1" ] || [ ! -f "$REPO_DIR/$dir/node_modules/.package-lock.json" ] || changed "$dir/package-lock.json" "$dir/package.json"; then
     log "npm ci ($dir)"
-    if ! (cd "$REPO_DIR/$dir" && npm ci --no-audit --no-fund); then
+    if ! (cd "$REPO_DIR/$dir" && as_user "$BUILD_USER" npm ci --no-audit --no-fund); then
       log "npm ci a échoué ($dir), cache npm purgé, nouvel essai"
-      npm cache clean --force
-      (cd "$REPO_DIR/$dir" && npm ci --no-audit --no-fund)
+      as_user "$BUILD_USER" npm cache clean --force
+      (cd "$REPO_DIR/$dir" && as_user "$BUILD_USER" npm ci --no-audit --no-fund)
     fi
   else
     log "Dépendances $dir inchangées"
@@ -88,8 +121,8 @@ install_deps() {
 }
 
 fix_perms() {
-  find "$REPO_DIR/$1" -type d -exec chmod 755 {} +
-  find "$REPO_DIR/$1" -type f -exec chmod 644 {} +
+  as_user "$BUILD_USER" find "$REPO_DIR/$1" -type d -exec chmod 755 {} +
+  as_user "$BUILD_USER" find "$REPO_DIR/$1" -type f -exec chmod 644 {} +
 }
 
 # Sauvegarde de la base avant migration, à côté de celles de deploy/backup.sh ($BACKUP_ROOT/pre-migration).
@@ -97,7 +130,7 @@ fix_perms() {
 # attente, historique divergent, base injoignable) déclenche le dump, et un dump raté arrête le déploiement.
 # Les PREMIGRATION_KEEP derniers dumps sont gardés (10 par défaut).
 predeploy_dump() {
-  if (cd "$REPO_DIR/backend" && npx --no-install prisma migrate status >/dev/null 2>&1); then
+  if (cd "$REPO_DIR/backend" && as_user "$API_USER" HOME=/tmp node_modules/.bin/prisma migrate status >/dev/null 2>&1); then
     log "Aucune migration en attente, pas de sauvegarde avant migration"
     return 0
   fi
@@ -129,6 +162,8 @@ predeploy_dump() {
   )
 }
 
+prepare_build_user
+
 # 4. Backend
 BACKEND_CHANGED=0
 if changed backend ecosystem.config.cjs; then
@@ -138,13 +173,13 @@ if changed backend ecosystem.config.cjs; then
     || { echo "ERROR: Node $(node -v) trop ancien pour Prisma 7 (^20.19, ^22.12 ou 24+)"; exit 1; }
   install_deps backend
   # Le client Prisma n'existe qu'après prisma:generate (src/generated) : on vérifie ses dépendances, pas le client
-  (cd "$REPO_DIR/backend" && node -e "require('fastify'); require('zod'); require('@prisma/adapter-pg'); require.resolve('@prisma/client/runtime/client')") \
+  (cd "$REPO_DIR/backend" && as_user "$BUILD_USER" node -e "require('fastify'); require('zod'); require('@prisma/adapter-pg'); require.resolve('@prisma/client/runtime/client')") \
     || { echo "ERROR: dépendances backend manquantes après installation"; exit 1; }
   log "Build backend"
-  (cd "$REPO_DIR/backend" && NODE_ENV='' npm run prisma:generate && NODE_ENV='' npm run build)
+  (cd "$REPO_DIR/backend" && as_user "$BUILD_USER" NODE_ENV='' npm run prisma:generate && as_user "$BUILD_USER" NODE_ENV='' npm run build)
   predeploy_dump
   log "Migrations"
-  (cd "$REPO_DIR/backend" && npm run prisma:deploy)
+  (cd "$REPO_DIR/backend" && as_user "$API_USER" HOME=/tmp node_modules/.bin/prisma migrate deploy)
 else
   log "Backend inchangé"
 fi
@@ -153,7 +188,7 @@ fi
 if changed frontend; then
   install_deps frontend
   log "Build frontend"
-  (cd "$REPO_DIR/frontend" && npm run build)
+  (cd "$REPO_DIR/frontend" && as_user "$BUILD_USER" npm run build)
   fix_perms frontend/dist
 else
   log "Frontend inchangé"
