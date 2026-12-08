@@ -156,7 +156,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
       expect(linked.statusCode).toBe(200)
       const linkCookie = String(linked.headers['set-cookie']).split(';')[0]
       const start = await app.inject({ method: 'GET', url: '/auth/oidc/start?link=1', headers: { cookie: linkCookie }, remoteAddress })
-      const cookie = String(start.headers['set-cookie']).split(';')[0]
+      const cookie = ([] as string[]).concat(start.headers['set-cookie'] ?? []).find((value) => value.startsWith('parenthese_oidc='))?.split(';')[0] ?? ''
       const back = await app.inject({ method: 'GET', url: '/auth/oidc/callback?code=c&state=s', headers: { cookie }, remoteAddress })
       const fragment = new URLSearchParams(String(back.headers.location).split('#')[1] ?? '')
       if (!fragment.get('oidc')) return { error: fragment.get('oidc_error'), claim: fragment.get('oidc_claim') }
