@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     title: t('Ce que les gestionnaires gardent en main'),
     rows: [
-      { icon: EyeOff, head: t('Ils choisissent ce que la famille voit des vivants'), text: t('Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo. Un nouvel arbre part avec ses vivants discrets.') },
+      { icon: EyeOff, head: t('Ils choisissent ce que la famille voit des vivants'), text: t('Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.') },
       { icon: Download, head: t('Eux seuls téléchargent l’arbre'), text: t('L’export de l’arbre entier, en fichier GEDCOM, leur est réservé.') },
       { icon: Inbox, head: t('Ce que la famille ajoute attend leur accord') },
       { icon: RotateCcw, head: t('Changer le mot de passe ferme l’arbre'), text: t('Tous ceux qui l’ouvraient avec l’ancien mot de passe n’y ont plus accès. Le nouveau lien part à qui on veut.') },

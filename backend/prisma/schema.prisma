@@ -340,8 +340,7 @@ model TreeSettings {
   // Une forme choisie en recadrant une photo l'emporte toujours.
   portraitShape            String             @default("varied")
   surnameShown             Boolean            @default(true)
-  // Faux pour les arbres d'avant le réglage (migration du 04/12), à qui il est proposé une fois
-  livingDiscreet           Boolean            @default(true)
+  livingDiscreet           Boolean            @default(false)
   livingAskedAt            DateTime?
   updatedAt                DateTime           @updatedAt
   tree                     Tree               @relation(fields: [treeId], references: [id], onDelete: Cascade)

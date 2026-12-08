@@ -11,7 +11,6 @@ import type { MembershipRole } from '../types/auth.js'
 import { nextSiblingOrder } from '../lib/sibling-order.js'
 import { sexOrNull, type PersonSex } from '../lib/person-sex.js'
 import { mostlySurnamesInCapitals } from '../lib/tree-display.js'
-import { isLiving } from '../lib/family-view.js'
 import { presumedDeceased } from '../lib/presumed-deceased.js'
 
 const treeIdParamSchema = z.object({
@@ -727,7 +726,6 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
             birthDate,
             deathDate,
             isDeceased,
-            familyView: isLiving({ birthDate, deathDate, isDeceased }) ? 'discreet' : null,
             birthPlace,
             profession,
             notes,
