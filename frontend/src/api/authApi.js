@@ -80,18 +80,16 @@ export function oidcStartUrl(returnTo = '/') {
   return `${API_BASE_URL}/auth/oidc/start?returnTo=${encodeURIComponent(returnTo)}`
 }
 
-// Relier le fournisseur au compte connecté : un ticket de deux minutes, à usage unique, puis le départ OIDC qui le porte
-export async function requestOidcLinkTicket(token) {
-  const data = await apiRequest('/auth/oidc/link', {
+export async function requestOidcLink(token) {
+  await apiRequest('/auth/oidc/link', {
     method: 'POST',
     headers: bearer(token),
+    credentials: 'include',
   })
-
-  return data?.ticket
 }
 
-export function oidcLinkUrl(ticket) {
-  return `${API_BASE_URL}/auth/oidc/start?link=${encodeURIComponent(ticket)}`
+export function oidcLinkUrl() {
+  return `${API_BASE_URL}/auth/oidc/start?link=1`
 }
 
 // Jeton de passage reçu au retour du fournisseur, échangé une seule fois contre une session

@@ -26,6 +26,7 @@ import type { OidcClaimJwtPayload } from '../types/auth.js'
 // une session sur /auth/oidc/exchange. Le cookie lie le retour au navigateur qui a commencé la connexion.
 
 const PENDING_COOKIE = 'parenthese_oidc'
+const LINK_COOKIE = 'parenthese_oidc_link'
 const PENDING_MAX_AGE_S = 10 * 60
 const HANDOFF_TTL_S = 60
 const CLAIM_TTL_S = 10 * 60
@@ -180,9 +181,11 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       const query = (request.query as Record<string, unknown> | undefined) ?? {}
       // Ticket de rattachement : vérifié et consommé ici, le compte voyage dans le cookie signé
       let linkUserId: string | undefined
-      if (typeof query.link === 'string') {
+      if (query.link !== undefined) {
+        const signed = request.cookies[LINK_COOKIE] ? request.unsignCookie(request.cookies[LINK_COOKIE]) : null
+        reply.clearCookie(LINK_COOKIE, { path: '/' })
         let ticket: LinkTicketPayload | null = null
-        try { ticket = app.jwt.verify<LinkTicketPayload>(query.link) } catch { ticket = null }
+        try { ticket = signed?.valid && signed.value ? app.jwt.verify<LinkTicketPayload>(signed.value) : null } catch { ticket = null }
         if (!ticket || ticket.kind !== 'oidc_link' || typeof ticket.exp !== 'number' || !consumeOnce(ticket.jti, ticket.exp)) {
           return redirectToApp(reply, '/', 'oidc_error=oidc_link_expired')
         }
@@ -289,8 +292,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
     },
   )
 
-  // Ticket de rattachement pour le compte connecté (session par en-tête) : la navigation vers /start ne peut pas
-  // porter l'en-tête, le ticket le remplace, deux minutes et une seule fois
+  // Le ticket reste dans le navigateur qui l'a demandé : un lien /start?link envoyé à quelqu'un d'autre ne relie rien
   app.post(
     '/link',
     { config: { rateLimit: { max: 10, timeWindow: '1 minute' } } },
@@ -302,7 +304,15 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
         { kind: 'oidc_link', sub: request.actor.userId, jti: randomUUID() },
         { expiresIn: `${LINK_TICKET_TTL_S}s` },
       )
-      return reply.send({ ticket })
+      reply.setCookie(LINK_COOKIE, ticket, {
+        path: '/',
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: secureCookie,
+        signed: true,
+        maxAge: LINK_TICKET_TTL_S,
+      })
+      return reply.send({ ok: true })
     },
   )
 
