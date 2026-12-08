@@ -251,4 +251,6 @@ export default {
   "Mot de passe changé.": "Password changed.",
   "Désormais, {name} suffit pour entrer.": "From now on, {name} is all you need to sign in.",
   "1 personne": "1 person",
+  "Changer mon prénom": "Change my first name",
+  "Votre prénom n’a pas pu être enregistré. Réessayez.": "Your first name couldn't be saved. Please try again.",
 }

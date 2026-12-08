@@ -45,6 +45,10 @@ const provisionalSchema = z.object({
   firstName: z.string().max(60).optional().nullable(),
 })
 
+const firstNameSchema = z.object({
+  firstName: z.string().max(60),
+})
+
 function isUniqueViolation(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && (error as { code?: string }).code === 'P2002'
 }
@@ -387,6 +391,25 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     // hasPassword : l'écran de suppression demande le mot de passe, ou l'email pour un compte sans mot de passe.
     // oidcLinked : le compte se connecte déjà par le fournisseur ; sinon le compte propose « Relier à … »
     return reply.send({ user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: confirmsWithPassword(user.passwordHash), oidcLinked: (user.identities?.length ?? 0) > 0, provisional: false } })
+  })
+
+  app.patch('/me', async (request, reply) => {
+    if (!request.actor || request.actor.kind !== 'user') {
+      return reply.code(401).send({ error: 'authentication_required' })
+    }
+
+    const parsed = firstNameSchema.safeParse(request.body)
+    const firstName = parsed.success ? trimmedFirstName(parsed.data.firstName) : null
+    if (!firstName) {
+      return reply.code(400).send({ error: 'invalid_payload' })
+    }
+
+    const user = await app.prisma.user.update({
+      where: { id: request.actor.userId },
+      data: { firstName },
+      select: { firstName: true },
+    })
+    return reply.send({ user: { firstName: user.firstName } })
   })
 
   app.get('/me/last-tree', async (request, reply) => {
