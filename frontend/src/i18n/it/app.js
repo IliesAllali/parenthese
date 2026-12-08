@@ -93,6 +93,8 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': 'Il formato del documento non corrisponde al tipo di contenuto selezionato.',
   'Ajoutez le texte de la citation.': 'Aggiungi il testo della citazione.',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": 'L’albero non ha più spazio per nuovi ricordi. Il proprietario può eliminarne alcuni.',
+  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse ha poco spazio al momento. Riprova più tardi.",
+  "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "Un albero non ancora conservato ha poco spazio per i ricordi. Conserva il tuo albero per aggiungerne altri.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": 'Nome dell’albero non valido: da 2 a 120 caratteri.',
   'Mots de passe invalides : entre 8 et 128 caractères.': 'Password non valide: da 8 a 128 caratteri.',
   'Erreur formulaire : {error}': 'Errore del modulo: {error}',

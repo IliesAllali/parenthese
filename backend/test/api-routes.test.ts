@@ -800,7 +800,7 @@ describe('Moments de l’onglet Vie', () => {
 describe('Écritures en plusieurs temps : tout passe par une transaction', () => {
   // Le client de la transaction est un autre objet que app.prisma : une écriture faite hors transaction se voit
   const txClient = () => ({
-    annotation: { create: vi.fn().mockResolvedValue({ id: 'a' }), updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
+    annotation: { create: vi.fn().mockResolvedValue({ id: 'a' }), updateMany: vi.fn().mockResolvedValue({ count: 1 }), findMany: vi.fn().mockResolvedValue([]) },
     mediaItem: { updateMany: vi.fn().mockResolvedValue({ count: 1 }), findMany: vi.fn().mockResolvedValue([]), update: vi.fn() },
     lifeEvent: { create: vi.fn().mockResolvedValue({ id: 'e-1', status: 'approved' }), update: vi.fn(), updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
     contributionSession: { create: vi.fn() },
@@ -991,6 +991,38 @@ describe('Import GEDCOM : décès présumé après 110 ans (live du 22/11)', () 
     expect(byName.Paul).toMatchObject({ isDeceased: false })
     // Un décès daté reste une date, sans le drapeau « date inconnue »
     expect(byName.Louise).toMatchObject({ isDeceased: false, deathDate: new Date('1950-01-01T00:00:00.000Z') })
+    await app.close()
+  })
+})
+
+describe('imports GEDCOM simultanés', () => {
+  it('un seul import à la fois pour les comptes provisoires, une place reste aux vrais comptes', async () => {
+    const app = createApp()
+    await app.ready()
+    const sign = (userId: string, email: string | null) => (app as any).jwt.sign({ kind: 'user', sub: userId, jti: randomUUID(), userId, email }, { expiresIn: '1h' })
+    prismaMock.person.findMany.mockResolvedValue([])
+    prismaMock.union.findMany.mockResolvedValue([])
+    prismaMock.parentChildLink.findMany.mockResolvedValue([])
+    prismaMock.person.create.mockImplementation(async () => ({ id: `p-${randomUUID()}` }))
+    const content = ['0 HEAD', '0 @I1@ INDI', '1 NAME Jean /Martin/', '0 TRLR'].join('\n')
+    const importAs = (token: string) => app.inject({ method: 'POST', url: '/trees/tree-1/import/gedcom', headers: { authorization: `Bearer ${token}` }, payload: { content } })
+
+    let release = () => {}
+    const original = prismaMock.$transaction.getMockImplementation()
+    prismaMock.$transaction.mockImplementationOnce(async (callback: (client: unknown) => Promise<unknown>) => {
+      await new Promise<void>((resolve) => { release = resolve })
+      return callback(prismaMock)
+    })
+    const first = importAs(sign('provisoire-1', null))
+    await vi.waitFor(() => expect(prismaMock.$transaction).toHaveBeenCalled())
+
+    expect((await importAs(sign('provisoire-2', null))).json()).toEqual({ error: 'gedcom_import_busy' })
+    if (original) prismaMock.$transaction.mockImplementation(original)
+    expect((await importAs(sign('user-1', 'anais@example.com'))).statusCode).toBe(200)
+
+    release()
+    expect((await first).statusCode).toBe(200)
+    expect((await importAs(sign('provisoire-2', null))).statusCode).toBe(200)
     await app.close()
   })
 })

@@ -25,6 +25,7 @@ import { sexSchema } from '../lib/person-sex.js'
 import { FAMILY_VIEWS } from '../lib/family-view.js'
 import { ASK_TOKEN_PATTERN, MAX_ASK_ABOUT, MAX_ASK_NAME, askSummary, countTreePersons, createAsk, findValidAsk, listTreeAsks, markAskSent, renewAsk } from '../lib/family-asks.js'
 import { ContributionRouteError, resolveSubmissionContext, submissionLabel } from './contributions.js'
+import { rateLimitKey } from '../lib/rate-limit-key.js'
 
 const MAX_TREES_PER_ACCOUNT = 10
 
@@ -592,7 +593,7 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         max: 10,
         timeWindow: '1 hour',
         hook: 'preHandler',
-        keyGenerator: (request) => (request.actor?.kind === 'user' ? `user:${request.actor.userId}` : request.ip),
+        keyGenerator: (request) => (request.actor?.kind === 'user' ? `user:${request.actor.userId}` : rateLimitKey(request.ip)),
       },
     },
   }, async (request, reply) => {

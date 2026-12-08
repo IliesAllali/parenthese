@@ -87,6 +87,8 @@ export default {
   "Le format de fichier ne correspond pas au type de média choisi.": "Das Dateiformat passt nicht zur gewählten Medienart.",
   "Ajoutez le texte de la citation.": "Füge den Text des Zitats hinzu.",
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": "In diesem Stammbaum ist kein Platz mehr für neue Erinnerungen. Der Eigentümer kann welche löschen.",
+  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse hat gerade zu wenig Speicherplatz. Versuch es später noch einmal.",
+  "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "Ein noch nicht behaltener Stammbaum hat wenig Platz für Erinnerungen. Behalte deinen Stammbaum, um weitere hinzuzufügen.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": "Ungültiger Name des Stammbaums: 2 bis 120 Zeichen.",
   "Mots de passe invalides : entre 8 et 128 caractères.": "Ungültige Passwörter: 8 bis 128 Zeichen.",
   "Erreur formulaire : {error}": "Fehler im Formular: {error}",

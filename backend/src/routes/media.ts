@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, stat, statfs, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { Prisma } from '../generated/prisma/client.js'
@@ -214,15 +214,27 @@ async function treeDiskUsage(treeId: string): Promise<number> {
   return total
 }
 
-// Place disque d'un arbre : total, et part des envois en attente de relecture (limite l'envoi en boucle)
-export async function exceedsStorageQuota(app: FastifyRequest['server'], treeId: string, incomingBytes: number, isPending: boolean): Promise<boolean> {
+export type StorageRefusal = { status: 413 | 507; error: 'storage_quota_exceeded' | 'provisional_quota_exceeded' | 'storage_full' }
+
+// Place disque : celle du serveur d'abord (un disque plein arrête aussi la base), puis celle de l'arbre, plus
+// petite pour un arbre provisoire (ouvert sans compte, donc à la portée d'un script), puis la part des envois
+// en attente de relecture
+export async function storageRefusal(app: FastifyRequest['server'], treeId: string, incomingBytes: number, isPending: boolean): Promise<StorageRefusal | null> {
   const MB = 1024 * 1024
-  if ((await treeDiskUsage(treeId)) + incomingBytes > env.MEDIA_QUOTA_PER_TREE_MB * MB) {
-    return true
+  const disk = await statfs(getStorageRoot()).catch(() => null)
+  if (disk && disk.bavail * disk.bsize - incomingBytes < env.MEDIA_MIN_FREE_DISK_MB * MB) {
+    return { status: 507, error: 'storage_full' }
+  }
+
+  const tree = await app.prisma.tree.findUnique({ where: { id: treeId }, select: { owner: { select: { email: true } } } })
+  const provisional = tree?.owner?.email === null
+  const quotaMb = provisional ? Math.min(env.MEDIA_QUOTA_PROVISIONAL_MB, env.MEDIA_QUOTA_PER_TREE_MB) : env.MEDIA_QUOTA_PER_TREE_MB
+  if ((await treeDiskUsage(treeId)) + incomingBytes > quotaMb * MB) {
+    return { status: 413, error: provisional ? 'provisional_quota_exceeded' : 'storage_quota_exceeded' }
   }
 
   if (!isPending) {
-    return false
+    return null
   }
 
   const pending = await app.prisma.mediaItem.aggregate({
@@ -230,6 +242,8 @@ export async function exceedsStorageQuota(app: FastifyRequest['server'], treeId:
     _sum: { sizeBytes: true },
   })
   return (pending._sum.sizeBytes ?? 0) + incomingBytes > env.MEDIA_PENDING_QUOTA_PER_TREE_MB * MB
+    ? { status: 413, error: 'storage_quota_exceeded' }
+    : null
 }
 
 // Seules les routes d'envoi acceptent un gros corps (fichier en base64), le reste de l'API est à 1 Mo (app.ts).
@@ -422,8 +436,12 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
         }
       }
 
-      if (await exceedsStorageQuota(app, params.data.id, prepared.buffer.length + (thumbnail?.length ?? 0), isPending)) {
-        return reply.code(413).send({ error: 'storage_quota_exceeded' })
+      const refused = await storageRefusal(app, params.data.id, prepared.buffer.length + (thumbnail?.length ?? 0), isPending)
+
+      if (refused) {
+
+        return reply.code(refused.status).send({ error: refused.error })
+
       }
     }
 
@@ -673,8 +691,12 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
       throw error
     }
 
-    if (await exceedsStorageQuota(app, params.data.id, prepared.buffer.length, false)) {
-      return reply.code(413).send({ error: 'storage_quota_exceeded' })
+    const refused = await storageRefusal(app, params.data.id, prepared.buffer.length, false)
+
+    if (refused) {
+
+      return reply.code(refused.status).send({ error: refused.error })
+
     }
 
     const relativePath = path.posix.join(
@@ -1221,8 +1243,12 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
       throw error
     }
 
-    if (await exceedsStorageQuota(app, params.data.id, prepared.buffer.length, false)) {
-      return reply.code(413).send({ error: 'storage_quota_exceeded' })
+    const refused = await storageRefusal(app, params.data.id, prepared.buffer.length, false)
+
+    if (refused) {
+
+      return reply.code(refused.status).send({ error: refused.error })
+
     }
 
     const previous = await app.prisma.tree.findFirst({
@@ -1474,8 +1500,9 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
     if (!thumbnail) {
       return reply.code(400).send({ error: 'invalid_thumbnail' })
     }
-    if (await exceedsStorageQuota(app, params.data.id, thumbnail.length, false)) {
-      return reply.code(413).send({ error: 'storage_quota_exceeded' })
+    const refused = await storageRefusal(app, params.data.id, thumbnail.length, false)
+    if (refused) {
+      return reply.code(refused.status).send({ error: refused.error })
     }
     const thumbPath = await storeMediaThumbnail(app.prisma, getStorageRoot(), media, thumbnail)
     if (!thumbPath) {
@@ -1552,8 +1579,12 @@ export const mediaRoutes: FastifyPluginAsync = async (app) => {
       throw error
     }
 
-    if (await exceedsStorageQuota(app, params.data.id, prepared.buffer.length, false)) {
-      return reply.code(413).send({ error: 'storage_quota_exceeded' })
+    const refused = await storageRefusal(app, params.data.id, prepared.buffer.length, false)
+
+    if (refused) {
+
+      return reply.code(refused.status).send({ error: refused.error })
+
     }
 
     const photoId = randomUUID()

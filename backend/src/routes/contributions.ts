@@ -5,7 +5,7 @@ import { Prisma } from '../generated/prisma/client.js'
 import { z } from 'zod'
 import { env, UPLOAD_BODY_LIMIT } from '../config/env.js'
 import { sanitizeAnnotationContentForRead } from '../lib/annotation-content.js'
-import { AnnotationChangeError, applyAnnotationChange, normalizedAnnotationAfter, releaseRejectedPhotos, validateAnnotationChange } from '../lib/annotation-changes.js'
+import { AnnotationChangeError, applyAnnotationChange, normalizedAnnotationAfter, releaseDeletedAnnotationPhotos, releaseRejectedPhotos, validateAnnotationChange } from '../lib/annotation-changes.js'
 import { softDeletePersonCascade, softDeleteUnionCascade } from '../lib/entity-deletion.js'
 import { actorAskId, discreetIds, revealedByAsk, treeLivingDiscreet, withoutRevealed } from '../lib/family-view.js'
 import { actorAsk } from '../lib/family-asks.js'
@@ -338,14 +338,17 @@ async function applyContributionChange(
   change: ParsedChange,
   actorUserId: string | null,
   refs: RefMap = new Map(),
-  // Fichiers à effacer une fois la transaction validée (suppression d'une personne)
   filesToRemove: string[] = [],
 ): Promise<{ entityId: string | null }> {
   // Annotation (dessin, texte, sticker, photo posée sur l'arbre) : posée ici, dans la transaction qui accepte
   // la proposition. Avant la 1.5.1, le navigateur du relecteur la posait après coup, et pouvait la perdre.
   if (change.entityType === 'annotation') {
     try {
-      return await applyAnnotationChange(tx, treeId, { action: change.action, entityId: change.entityId, after: change.after }, actorUserId)
+      const applied = await applyAnnotationChange(tx, treeId, { action: change.action, entityId: change.entityId, after: change.after }, actorUserId)
+      if (change.action === 'delete' && change.entityId) {
+        filesToRemove.push(...await releaseDeletedAnnotationPhotos(tx, path.resolve(env.MEDIA_STORAGE_PATH), treeId, [change.entityId]))
+      }
+      return applied
     } catch (error) {
       if (error instanceof AnnotationChangeError) throw new ContributionRouteError(400, error.code)
       throw error
