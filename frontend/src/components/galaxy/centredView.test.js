@@ -48,14 +48,25 @@ describe('centredView', () => {
     expect(centredView(famille, 'moi', DIRECT_LINE).personIds.has('compagne')).toBe(false)
   })
 
-  it('tout l’arbre : toutes les personnes reliées, pas les isolées', () => {
+  it('tout l’arbre : toutes les personnes, même celles qui ne sont reliées à personne', () => {
     const view = centredView(index, 'moi', Infinity)
-    expect(view.personIds.size).toBe(graph.persons.length - 1)
-    expect(view.personIds.has('seul')).toBe(false)
+    expect(view.personIds.size).toBe(graph.persons.length)
+    expect(view.personIds.has('seul')).toBe(true)
+  })
+
+  it('tout l’arbre : une famille importée sans lien avec la première s’affiche aussi', () => {
+    const deux = familyIndex({
+      persons: ['p', 'm', 'moi', 'cp', 'cm', 'cousine'].map(P),
+      unions: [U('u1', 'p', 'm'), U('u2', 'cp', 'cm')],
+      filiations: [F('moi', 'u1'), F('cousine', 'u2')],
+    })
+    expect(ids(centredView(deux, 'moi', Infinity))).toEqual(['cm', 'cousine', 'cp', 'm', 'moi', 'p'])
+    expect(centredView(deux, 'moi', AUTO_DEPTH).personIds.has('cousine')).toBe(false)
+    expect(centredView(deux, 'moi', DIRECT_LINE).personIds.has('cousine')).toBe(false)
   })
 
   it('profondeur automatique : une petite famille se montre en entier', () => {
-    expect(ids(centredView(index, 'moi', AUTO_DEPTH))).toEqual(ids(centredView(index, 'moi', Infinity)))
+    expect(ids(centredView(index, 'moi', AUTO_DEPTH))).toEqual(ids(centredView(index, 'moi', 99)))
   })
 
   it('ascendants et descendants : toute la lignée et le conjoint, sans oncle, cousin ni belle-famille', () => {

@@ -96,6 +96,7 @@ function autoView(index, centre) {
 export function centredView(index, centreId, depth = Infinity) {
   const centre = centreId != null ? String(centreId) : null
   if (centre == null || !index.ids.has(centre)) return { personIds: null }
+  if (depth === Infinity) return { personIds: new Set(index.ids) }
   if (depth === DIRECT_LINE) return { personIds: lineOf(index, centre) }
   return { personIds: depth === AUTO_DEPTH ? autoView(index, centre) : viewAt(index, centre, depth) }
 }
