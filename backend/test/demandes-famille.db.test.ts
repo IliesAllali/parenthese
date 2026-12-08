@@ -67,6 +67,7 @@ describe.skipIf(!TEST_DB)('demander à la famille, vraie base', () => {
     const tree = await call('POST', '/trees', owner, { name: 'Arbre', slug: `demandes-${run}`, visitorPassword: SHARE, contributorPassword: SHARE })
     expect(tree.status).toBe(201)
     treeId = tree.body.tree.id
+    expect((await call('PATCH', `/trees/${treeId}/settings`, owner, { livingDiscreet: true })).status).toBe(200)
     camille = await addPerson({ firstName: 'Camille', lastName: 'Martin', birthDate: '1990-03-01' })
     thomas = await addPerson({ firstName: 'Thomas', lastName: 'Martin', birthDate: '1988-07-01', profession: 'Menuisier' })
     robert = await addPerson({ firstName: 'Robert', lastName: 'Martin', birthDate: '1955-01-01', birthPlace: 'Tulle' })

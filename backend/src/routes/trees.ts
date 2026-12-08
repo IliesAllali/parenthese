@@ -1434,7 +1434,7 @@ export const treeRoutes: FastifyPluginAsync = async (app) => {
         surnameUppercase: payload.data.surnameUppercase ?? false,
         surnameShown: payload.data.surnameShown ?? true,
         portraitShape: payload.data.portraitShape ?? 'varied',
-        livingDiscreet: payload.data.livingDiscreet ?? true,
+        livingDiscreet: payload.data.livingDiscreet ?? false,
         livingAskedAt: payload.data.livingDiscreet === undefined ? null : new Date(),
       },
       update: {

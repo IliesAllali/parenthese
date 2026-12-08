@@ -126,5 +126,5 @@ export default {
   "Seuls le prénom de {name} et sa place dans l’arbre sont partagés avec la famille.": "Only {name}’s first name and place in the tree are shared with the family.",
   "Elle voit tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "They see the whole tree. A living person kept private only shows a first name and a place, without dates, places, photos or memories.",
   "Ils choisissent ce que la famille voit des vivants": "They choose what the family sees of living people",
-  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo. Un nouvel arbre part avec ses vivants discrets.": "Profile by profile, or in the list of living people. What is hidden never leaves the server, not even through a photo’s address. A new tree starts with its living people private.",
+  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "Profile by profile, or in the list of living people. What is hidden never leaves the server, not even through a photo’s address.",
 }

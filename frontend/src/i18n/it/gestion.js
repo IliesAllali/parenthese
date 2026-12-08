@@ -123,5 +123,5 @@ export default {
   "Seuls le prénom de {name} et sa place dans l’arbre sont partagés avec la famille.": "Con la famiglia si condividono solo il nome di {name} e il suo posto nell’albero.",
   "Elle voit tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "Vede tutto l’albero. Una persona in vita riservata mostra solo nome e posto, senza date, luoghi, foto né ricordi.",
   "Ils choisissent ce que la famille voit des vivants": "Scelgono cosa vede la famiglia delle persone in vita",
-  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo. Un nouvel arbre part avec ses vivants discrets.": "Scheda per scheda, o nell’elenco delle persone in vita. Ciò che è nascosto non lascia mai il server, nemmeno tramite l’indirizzo di una foto. Un nuovo albero parte con le persone in vita riservate.",
+  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "Scheda per scheda, o nell’elenco delle persone in vita. Ciò che è nascosto non lascia mai il server, nemmeno tramite l’indirizzo di una foto.",
 }

@@ -74,6 +74,7 @@ describe.skipIf(!TEST_DB)('vivants discrets, vraie base', () => {
 
     owner = await account('auteure')
     treeId = await makeTree(owner, 'discrets')
+    expect((await call('PATCH', `/trees/${treeId}/settings`, owner, { livingDiscreet: true })).status).toBe(200)
     sophie = await addPerson(owner, treeId, { firstName: 'Sophie', lastName: 'Dupont', birthDate: '1960-05-01', birthPlace: 'Brive', profession: 'Architecte', notes: 'Cabinet à Bordeaux' })
     robert = await addPerson(owner, treeId, { firstName: 'Robert', lastName: 'Dupont', birthDate: '1920-01-01', deathDate: '1995-01-01' })
     expect((await call('POST', `/trees/${treeId}/persons/${sophie}/avatar`, owner, pixel)).status).toBe(201)
@@ -93,7 +94,7 @@ describe.skipIf(!TEST_DB)('vivants discrets, vraie base', () => {
   const graph = async (token: string, query = '') => (await call('GET', `/trees/${treeId}/graph${query}`, token)).body
   const mediaToken = async (token: string) => (await graph(token)).mediaToken as string
 
-  it('un nouvel arbre part discret : la famille ne reçoit que le prénom et la place', async () => {
+  it('un arbre rendu discret : la famille ne reçoit que le prénom et la place', async () => {
     for (const token of [share, reader]) {
       const body = await graph(token)
       const person = body.graph.persons.find((p: { id: string }) => p.id === sophie)
@@ -178,15 +179,23 @@ describe.skipIf(!TEST_DB)('vivants discrets, vraie base', () => {
     expect((await call('PATCH', `/trees/${oldTree}/settings`, oldShare, { livingDiscreet: true })).status).toBe(401)
   })
 
-  it('un import GEDCOM rend ses vivants discrets, même dans un arbre resté ouvert', async () => {
+  it('un nouvel arbre montre ses vivants en entier, et la question reste à poser', async () => {
+    const fresh = await makeTree(owner, 'ouvert')
+    const person = await addPerson(owner, fresh, { firstName: 'Claire', lastName: 'Martin', birthDate: '1985-02-03' })
+    expect((await call('GET', `/trees/${fresh}/graph`, owner)).body.livingPrivacy).toEqual({ discreetByDefault: false, proposed: false })
+    const freshShare = (await call('POST', `/trees/${fresh}/access/unlock`, undefined, { password: SHARE })).body.token
+    const persons = (await call('GET', `/trees/${fresh}/graph`, freshShare)).body.graph.persons
+    expect(persons.find((p: { id: string }) => p.id === person)).toMatchObject({ lastName: 'Martin', discreet: false })
+  })
+
+  it('un import GEDCOM suit le réglage de l’arbre : ouvert, ses vivants restent en entier', async () => {
     const oldTree = await makeTree(owner, 'import')
-    await app.prisma.treeSettings.update({ where: { treeId: oldTree }, data: { livingDiscreet: false } })
     const content = ['0 HEAD', '0 @I1@ INDI', '1 NAME Lucie /Bernard/', '1 BIRT', '2 DATE 1990', '1 OCCU Pilote',
       '0 @I2@ INDI', '1 NAME Henri /Bernard/', '1 BIRT', '2 DATE 1890', '0 TRLR'].join('\n')
     expect((await call('POST', `/trees/${oldTree}/import/gedcom`, owner, { content })).status).toBe(200)
     const oldShare = (await call('POST', `/trees/${oldTree}/access/unlock`, undefined, { password: SHARE })).body.token
     const persons = (await call('GET', `/trees/${oldTree}/graph`, oldShare)).body.graph.persons
-    expect(persons.find((p: { firstName: string }) => p.firstName === 'Lucie')).toMatchObject({ lastName: '', profession: null, discreet: true })
+    expect(persons.find((p: { firstName: string }) => p.firstName === 'Lucie')).toMatchObject({ lastName: 'Bernard', profession: 'Pilote', discreet: false })
     expect(persons.find((p: { firstName: string }) => p.firstName === 'Henri')).toMatchObject({ lastName: 'Bernard', discreet: false })
   })
 })

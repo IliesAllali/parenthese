@@ -117,5 +117,5 @@ export default {
   "Seuls le prénom de {name} et sa place dans l’arbre sont partagés avec la famille.": "Nur der Vorname von {name} und der Platz im Stammbaum werden mit der Familie geteilt.",
   "Elle voit tout l’arbre. Une personne en vie gardée discrète n’y a que son prénom et sa place, sans dates, lieux, photos ni souvenirs.": "Sie sieht den ganzen Stammbaum. Eine verborgene lebende Person zeigt nur Vornamen und Platz, ohne Daten, Orte, Fotos oder Erinnerungen.",
   "Ils choisissent ce que la famille voit des vivants": "Sie wählen, was die Familie von Lebenden sieht",
-  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo. Un nouvel arbre part avec ses vivants discrets.": "Profil für Profil oder in der Liste der lebenden Personen. Was verborgen ist, verlässt nie den Server, auch nicht über die Adresse eines Fotos. Ein neuer Stammbaum beginnt mit verborgenen Lebenden.",
+  "Fiche par fiche, ou dans la liste des personnes en vie. Ce qui est masqué ne part jamais du serveur, pas même par l’adresse d’une photo.": "Profil für Profil oder in der Liste der lebenden Personen. Was verborgen ist, verlässt nie den Server, auch nicht über die Adresse eines Fotos.",
 }
