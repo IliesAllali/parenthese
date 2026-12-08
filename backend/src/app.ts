@@ -29,11 +29,14 @@ import { gedcomRoutes } from './routes/gedcom.js'
 import { treeRoutes } from './routes/trees.js'
 import { visitRoutes } from './routes/visits.js'
 import type { AnyJwtPayload } from './types/auth.js'
+import { rateLimitKey } from './lib/rate-limit-key.js'
 
 // Les adresses des médias portent un jeton (<img src> n'envoie pas d'en-tête), le retour OIDC un code
-// d'autorisation : jamais dans les journaux
+// d'autorisation, une invitation à co-gérer son jeton dans le chemin : jamais dans les journaux
 export function redactUrl(url: string | undefined): string | undefined {
-  return url?.replace(/([?&](?:token|code)=)[^&#]*/g, '$1[masqué]')
+  return url
+    ?.replace(/([?&](?:token|code)=)[^&#]*/g, '$1[masqué]')
+    .replace(/^(\/(?:api\/)?invitations\/)[^/?#]+/, '$1[masqué]')
 }
 
 export function createApp() {
@@ -92,6 +95,7 @@ export function createApp() {
 
   app.register(rateLimit, {
     global: false,
+    keyGenerator: (request) => rateLimitKey(request.ip),
   })
 
   app.register(jwt, {

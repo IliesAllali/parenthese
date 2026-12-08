@@ -1738,5 +1738,8 @@ describe('API security and authz', () => {
   it('masks tokens in logged addresses', async () => {
     const { redactUrl } = await import('../src/app.js')
     expect(redactUrl('/trees/t/media/m?token=abc.def&v=2')).toBe('/trees/t/media/m?token=[masqué]&v=2')
+    expect(redactUrl('/invitations/Ab3_xYz-0123456789abcd/accept')).toBe('/invitations/[masqué]/accept')
+    expect(redactUrl('/api/invitations/Ab3_xYz-0123456789abcd')).toBe('/api/invitations/[masqué]')
+    expect(redactUrl('/trees/t/invitations/inv-1')).toBe('/trees/t/invitations/inv-1')
   })
 })
