@@ -964,6 +964,19 @@ async function hiddenOnMedia(app: FastifyInstance, treeId: string, mediaId: stri
   return withoutRevealed(discreetIds(persons, await treeLivingDiscreet(app, treeId)), await revealedByAsk(app, treeId, actorAskId(actor)))
 }
 
+async function touchesHiddenPerson(app: FastifyInstance, treeId: string, actor: Actor, changes: Array<{ entityType: string; action: string; entityId?: string | null }>): Promise<boolean> {
+  const ids = changes
+    .filter((change) => change.entityType === 'person' && (change.action === 'update' || change.action === 'delete') && change.entityId)
+    .map((change) => change.entityId as string)
+  if (ids.length === 0) return false
+  const persons = await app.prisma.person.findMany({
+    where: { treeId, deletedAt: null, id: { in: ids } },
+    select: { id: true, birthDate: true, deathDate: true, isDeceased: true, familyView: true },
+  })
+  const hidden = withoutRevealed(discreetIds(persons, await treeLivingDiscreet(app, treeId)), await revealedByAsk(app, treeId, actorAskId(actor)))
+  return hidden.size > 0
+}
+
 async function requireAdminMembership(app: FastifyInstance, actor: Actor, treeId: string) {
   if (!actor || actor.kind !== 'user') {
     throw new ContributionRouteError(401, 'authentication_required')
@@ -1030,6 +1043,7 @@ export async function resolveSubmissionContext(app: FastifyInstance, actor: Acto
     const signedBy = ask?.recipientName ?? null
     return {
       autoStatus: policy === 'direct' ? ('approved' as const) : ('pending' as const),
+      manager: false,
       mode: 'tree_access' as const,
       submittedByUserId: null,
       submittedByLabel: signedBy ?? 'Contributeur',
@@ -1072,6 +1086,7 @@ export async function resolveSubmissionContext(app: FastifyInstance, actor: Acto
 
     return {
       autoStatus,
+      manager: hasAdminRight(membership.role),
       mode: 'user' as const,
       submittedByUserId: actor.userId,
       submittedByLabel: actor.email ?? 'Contributeur',
@@ -1110,6 +1125,7 @@ export async function resolveSubmissionContext(app: FastifyInstance, actor: Acto
 
   return {
     autoStatus: policy === 'direct' ? ('approved' as const) : ('pending' as const),
+    manager: false,
     mode: 'tree_access' as const,
     submittedByUserId: actor.userId,
     submittedByLabel: actor.email ?? 'Contributeur',
@@ -1265,7 +1281,10 @@ export const contributionRoutes: FastifyPluginAsync = async (app) => {
     }
 
     try {
-      const context = await resolveSubmissionContext(app, request.actor, params.data.id)
+      const resolved = await resolveSubmissionContext(app, request.actor, params.data.id)
+      const context = resolved.autoStatus === 'approved' && !resolved.manager && await touchesHiddenPerson(app, params.data.id, request.actor, payload.data.changes)
+        ? { ...resolved, autoStatus: 'pending' as const }
+        : resolved
       const now = new Date()
 
       // Une famille n'a jamais des centaines de propositions en attente : au-delà, c'est un envoi en boucle

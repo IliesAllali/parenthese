@@ -74,6 +74,10 @@ export const invalidCredentialsMessage = () => t('Email ou mot de passe incorrec
 export function getAccountErrorMessage(error, providerName = '') {
   const errorCode = error?.payload?.error || error?.message || ''
 
+  if (errorCode === 'recent_sign_in_required') {
+    return t('Pour relier votre compte {name}, déconnectez-vous puis reconnectez-vous, et recommencez dans le quart d’heure.', { name: providerName || t('du fournisseur') })
+  }
+
   if (errorCode === 'image_too_large') {
     return t('Image trop volumineuse (maximum 5 Mo).')
   }

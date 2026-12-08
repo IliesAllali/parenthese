@@ -1016,6 +1016,50 @@ describe('API security and authz', () => {
     await app.close()
   })
 
+  it('sends to review a direct change on a discreet person, so marking them dead does not unmask them', async () => {
+    const app = createApp()
+    await app.ready()
+    prismaMock.tree.findFirst.mockResolvedValue({ id: 'tree-1', rootPersonId: null, settings: { contributorPolicy: 'direct' } })
+    prismaMock.person.findMany.mockResolvedValue([
+      { id: 'sophie', birthDate: new Date('1960-05-01'), deathDate: null, isDeceased: false, familyView: 'discreet' },
+    ])
+    prismaMock.person.updateMany.mockClear()
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/trees/tree-1/contributions/sessions',
+      headers: { authorization: `Bearer ${signShareToken(app)}` },
+      payload: { title: 'Sophie', changes: [{ entityType: 'person', action: 'update', entityId: 'sophie', after: { isDeceased: true } }] },
+    })
+
+    expect(response.statusCode).toBe(201)
+    expect(prismaMock.contributionSession.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'pending' }) }))
+    expect(prismaMock.person.updateMany).not.toHaveBeenCalled()
+    await app.close()
+  })
+
+  it('still applies at once a direct change on a person the family can see', async () => {
+    const app = createApp()
+    await app.ready()
+    prismaMock.tree.findFirst.mockResolvedValue({ id: 'tree-1', rootPersonId: null, settings: { contributorPolicy: 'direct' } })
+    prismaMock.person.findMany.mockResolvedValue([
+      { id: 'robert', birthDate: new Date('1960-05-01'), deathDate: null, isDeceased: false, familyView: 'full' },
+    ])
+    prismaMock.person.updateMany.mockResolvedValue({ count: 1 })
+
+    const response = await app.inject({
+      method: 'POST',
+      url: '/trees/tree-1/contributions/sessions',
+      headers: { authorization: `Bearer ${signShareToken(app)}` },
+      payload: { title: 'Robert', changes: [{ entityType: 'person', action: 'update', entityId: 'robert', after: { profession: 'Instituteur' } }] },
+    })
+
+    expect(response.statusCode).toBe(201)
+    expect(prismaMock.contributionSession.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: 'approved' }) }))
+    expect(prismaMock.person.updateMany).toHaveBeenCalled()
+    await app.close()
+  })
+
   it('drops the link of a rejected new person instead of failing the review', async () => {
     const app = createApp()
     const token = await createUserToken(app)
