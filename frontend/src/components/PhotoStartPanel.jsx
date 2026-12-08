@@ -324,7 +324,7 @@ export default function PhotoStartPanel({
                 return (
                   <li key={person.id} className="psp-face">
                     <span className={`psp-face-photo ${state.preview ? 'is-set' : ''}`} aria-hidden="true">
-                      {state.preview ? <img src={state.preview} alt="" /> : <NoPhotoPortrait />}
+                      {state.preview ? <img src={state.preview} alt="" /> : <NoPhotoPortrait person={person} />}
                     </span>
                     <span className="psp-face-id">
                       <span className="psp-face-name">{treeNameLabel(person)}</span>

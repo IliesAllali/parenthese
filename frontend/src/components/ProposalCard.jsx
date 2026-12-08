@@ -85,7 +85,7 @@ export default function ProposalCard({ person, summary = '', review = null, onCl
       </button>
       <header className="pc-head">
         <div className="pc-photo-wrap">
-          <div className="pc-photo proposal-photo"><NoPhotoPortrait /></div>
+          <div className="pc-photo proposal-photo"><NoPhotoPortrait person={person} /></div>
         </div>
         <div className="pc-id">
           <p className="pz-eyebrow proposal-eyebrow">{ghost?.source === 'draft' ? t('Brouillon') : ghost?.source === 'sent' ? t('En attente') : t('Proposition')}</p>

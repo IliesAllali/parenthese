@@ -92,7 +92,7 @@ export function SelfAsk({ open = false, candidates = [], people = [], previewId 
             <NavMenuItem
               key={person.id}
               className={active ? 'is-active' : ''}
-              icon={<span className="fo-self-thumb">{person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait />}</span>}
+              icon={<span className="fo-self-thumb">{person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait person={person} />}</span>}
               label={treeNameLabel(person)}
               sub={sub || null}
               right={active ? <Check size={16} strokeWidth={2.2} className="fo-self-check" aria-hidden="true" /> : null}

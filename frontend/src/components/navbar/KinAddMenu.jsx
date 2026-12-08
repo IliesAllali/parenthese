@@ -67,7 +67,7 @@ export default function KinAddMenu({
               key={person.id}
               icon={(
                 <span className="apn-avatar">
-                  {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait />}
+                  {person.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait person={person} />}
                 </span>
               )}
               label={treeNameLabel(person)}
@@ -87,7 +87,7 @@ export default function KinAddMenu({
           {getPeople ? (
             <button type="button" role="menuitem" className="navm-item navm-head" onClick={() => setView('who')}>
               <span className="navm-head-mono navm-head-mono--portrait" aria-hidden="true">
-                {target.photo ? <PortraitThumb src={target.photo} crop={target.avatarCrop} /> : <NoPhotoPortrait />}
+                {target.photo ? <PortraitThumb src={target.photo} crop={target.avatarCrop} /> : <NoPhotoPortrait person={target} />}
               </span>
               <span className="navm-text">
                 <strong>{withEmphasis(t('Un proche <em>{ofName}</em>', { ofName: targetName }))}</strong>

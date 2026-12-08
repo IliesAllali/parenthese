@@ -576,7 +576,7 @@ function AddPersonPanel({ visible, persons = [], loading = false, error = '', on
                     <li key={p.id}>
                       <button type="button" className="apn-dropdown-item" onClick={() => handleAddRelation(p)}>
                         <span className="apn-avatar" aria-hidden="true">
-                          {p.photo ? <PortraitThumb src={p.photo} crop={p.avatarCrop} /> : <NoPhotoPortrait />}
+                          {p.photo ? <PortraitThumb src={p.photo} crop={p.avatarCrop} /> : <NoPhotoPortrait person={p} />}
                         </span>
                         <span className="apn-dropdown-name"><PersonName person={p} /></span>
                         {(p.birthYear || p.birthDate) && (

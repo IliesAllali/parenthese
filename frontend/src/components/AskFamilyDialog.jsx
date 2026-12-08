@@ -33,7 +33,7 @@ function matching(people, query, max) {
 export function AskFace({ person, size = 'm' }) {
   return (
     <span className={`ask-face ask-face--${size}`} aria-hidden="true">
-      {person?.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait />}
+      {person?.photo ? <PortraitThumb src={person.photo} crop={person.avatarCrop} /> : <NoPhotoPortrait person={person} />}
     </span>
   )
 }
