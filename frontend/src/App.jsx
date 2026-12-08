@@ -4105,7 +4105,7 @@ function App() {
               await requestOidcLink(auth.userAuth.token)
               window.location.assign(oidcLinkUrl())
             } catch (error) {
-              auth.setAccountError(getAccountErrorMessage(error))
+              auth.setAccountError(getAccountErrorMessage(error, authOptions.oidc?.name || ''))
             }
           } : undefined}
           pendingTreeName={pendingSharedTreeName}
