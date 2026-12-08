@@ -251,4 +251,6 @@ export default {
   "Mot de passe changé.": "密码已更改。",
   "Désormais, {name} suffit pour entrer.": "从现在起，使用{name}即可登录。",
   "1 personne": "1 人",
+  "Changer mon prénom": "修改我的名字",
+  "Votre prénom n’a pas pu être enregistré. Réessayez.": "无法保存你的名字，请重试。",
 }

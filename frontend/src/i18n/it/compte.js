@@ -258,4 +258,6 @@ export default {
   "Mot de passe changé.": "Password cambiata.",
   "Désormais, {name} suffit pour entrer.": "D’ora in poi basta {name} per entrare.",
   "1 personne": "1 persona",
+  "Changer mon prénom": "Cambia il mio nome",
+  "Votre prénom n’a pas pu être enregistré. Réessayez.": "Non è stato possibile salvare il tuo nome. Riprova.",
 }

@@ -4099,6 +4099,8 @@ function App() {
             window.location.assign(oidcStartUrl(getSlugFromPathname() ? window.location.pathname : '/'))
           } : undefined}
           hasPassword={auth.userAuth.user?.hasPassword !== false}
+          accountFirstName={auth.userAuth.user?.firstName || ''}
+          onUpdateFirstName={auth.handleUpdateFirstName}
           oidcLinked={auth.userAuth.user?.oidcLinked === true}
           onLinkOidc={providerAvailable && auth.userAuth.user?.oidcLinked === false ? async () => {
             try {

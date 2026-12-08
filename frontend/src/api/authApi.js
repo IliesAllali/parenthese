@@ -51,6 +51,14 @@ export async function fetchAccountProfile(token) {
   return data
 }
 
+export async function updateAccountFirstName(token, firstName) {
+  return apiRequest('/auth/me', {
+    method: 'PATCH',
+    headers: bearer(token),
+    body: JSON.stringify({ firstName }),
+  })
+}
+
 export async function fetchLastOpenedTree(token) {
   const data = await apiRequest('/auth/me/last-tree', {
     method: 'GET',

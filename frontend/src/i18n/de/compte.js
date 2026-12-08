@@ -250,4 +250,6 @@ export default {
   "Mot de passe changé.": "Passwort geändert.",
   "Désormais, {name} suffit pour entrer.": "Ab jetzt genügt {name} zum Anmelden.",
   "1 personne": "1 Person",
+  "Changer mon prénom": "Meinen Vornamen ändern",
+  "Votre prénom n’a pas pu être enregistré. Réessayez.": "Dein Vorname konnte nicht gespeichert werden. Versuche es noch einmal.",
 }

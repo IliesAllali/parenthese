@@ -12,12 +12,14 @@ import {
   resetPassword,
   startProvisionalAccount,
   resumeProvisionalSession,
+  updateAccountFirstName,
   updateLastOpenedTree,
 } from '../api/authApi'
 import { listTrees } from '../api/treeApi'
 import { getSource, mergeIdentity, toErrorCode, trackAppEvent } from '../utils/analytics'
 import { getAccountDeletionErrorMessage, getAccountErrorMessage } from '../utils/errorMessages'
 import { clearAccountLocalData } from '../utils/localHygiene.js'
+import { t } from '../i18n/index.js'
 
 const USER_TOKEN_STORAGE_KEY = 'user_auth_token'
 const USER_PROFILE_STORAGE_KEY = 'user_auth_profile'
@@ -235,6 +237,19 @@ export function useAuth() {
     return null
   }
 
+  const handleUpdateFirstName = async (firstName) => {
+    const token = userAuth.token
+    try {
+      const response = await updateAccountFirstName(token, firstName)
+      const merged = { ...(loadUserProfile() || {}), firstName: response.user.firstName }
+      saveUserProfile(merged)
+      setUserAuth((current) => (current.token === token ? { ...current, user: merged } : current))
+      return null
+    } catch {
+      return t('Votre prénom n’a pas pu être enregistré. Réessayez.')
+    }
+  }
+
   const persistLastOpenedTree = async (payload) => {
     if (!userAuth.token) {
       return null
@@ -268,6 +283,7 @@ export function useAuth() {
     handlePasswordReset,
     handleLogout,
     handleDeleteAccount,
+    handleUpdateFirstName,
     restoreUserToken,
     restoreUserProfile: loadUserProfile,
     clearStoredUserToken,

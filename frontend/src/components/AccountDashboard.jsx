@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, X } from 'lucide-react'
+import { ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, UserPen, X } from 'lucide-react'
 import logoUrl from '../assets/parenthese-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
@@ -42,6 +42,8 @@ const AccountDashboard = ({
   onStartTreeWizard,
   onLogout,
   onDeleteAccount,
+  accountFirstName = '',
+  onUpdateFirstName,
   onBackToAccess,
   onBackToTree,
   onStartTree,
@@ -55,6 +57,35 @@ const AccountDashboard = ({
   const [deletePassword, setDeletePassword] = useState('')
   const [deleteError, setDeleteError] = useState('')
   const [deleting, setDeleting] = useState(false)
+  const [nameModalOpen, setNameModalOpen] = useState(false)
+  const [newFirstName, setNewFirstName] = useState('')
+  const [nameError, setNameError] = useState('')
+  const [savingName, setSavingName] = useState(false)
+
+  const openNameModal = () => {
+    setNewFirstName(accountFirstName)
+    setNameError('')
+    setNameModalOpen(true)
+  }
+
+  const closeNameModal = () => {
+    if (savingName) return
+    setNameModalOpen(false)
+  }
+
+  const handleNameSubmit = async (event) => {
+    event.preventDefault()
+    if (savingName || !newFirstName.trim()) return
+    setSavingName(true)
+    setNameError('')
+    const errorMessage = await onUpdateFirstName(newFirstName.trim())
+    setSavingName(false)
+    if (errorMessage) {
+      setNameError(errorMessage)
+      return
+    }
+    setNameModalOpen(false)
+  }
 
   const openDeleteModal = () => {
     setDeletePassword('')
@@ -374,6 +405,12 @@ const AccountDashboard = ({
                 {t('Essayer la démo')}
               </button>
             )}
+            {onUpdateFirstName && (
+              <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm account-first-name" onClick={openNameModal} disabled={loading}>
+                <UserPen size={15} aria-hidden="true" />
+                {t('Changer mon prénom')}
+              </button>
+            )}
             {onLinkOidc && !oidcLinked && (
               <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm account-oidc-link" onClick={onLinkOidc} disabled={loading}>
                 <LogIn size={15} aria-hidden="true" />
@@ -396,6 +433,53 @@ const AccountDashboard = ({
           )}
         </div>
       </div>
+
+      {nameModalOpen && (
+        <div className="pz-overlay" onClick={closeNameModal}>
+          <div
+            className="pz-modal account-name-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="accountNameTitle"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="pz-modal-head">
+              <p className="pz-eyebrow">{t('Compte')}</p>
+              <h3 id="accountNameTitle" className="pz-title">{t('Changer mon prénom')}</h3>
+            </div>
+            <button type="button" className="pz-btn pz-btn--ghost pz-btn--icon pz-modal-close" onClick={closeNameModal} aria-label={t('Fermer')} disabled={savingName}>
+              <X size={18} aria-hidden="true" />
+            </button>
+            <form className="pz-auth-form" onSubmit={handleNameSubmit}>
+              <div className="pz-field">
+                <label htmlFor="accountNewFirstName">{t('Prénom')}</label>
+                <input
+                  id="accountNewFirstName"
+                  type="text"
+                  autoComplete="given-name"
+                  value={newFirstName}
+                  maxLength={60}
+                  onChange={(event) => setNewFirstName(event.target.value)}
+                  disabled={savingName}
+                  autoFocus
+                  required
+                />
+              </div>
+
+              {nameError && <div className="account-error pz-error" role="alert">{nameError}</div>}
+
+              <div className="pz-modal-actions">
+                <button type="button" className="pz-btn pz-btn--ghost" onClick={closeNameModal} disabled={savingName}>
+                  {t('Annuler')}
+                </button>
+                <button type="submit" className="pz-btn pz-btn--primary" disabled={savingName || !newFirstName.trim()}>
+                  <PzBusy busy={savingName} busyLabel={t('Enregistrement en cours')}>{t('Enregistrer')}</PzBusy>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {deleteModalOpen && (
         <div className="pz-overlay" onClick={closeDeleteModal}>

@@ -254,6 +254,10 @@ export function gedcomNameValue(firstName: string, lastName: string): string {
   return `${given}/${oneLine(lastName).replace(/\//g, '')}/`
 }
 
+export function knownNamePart(value: string): string {
+  return /^[\s?.]*$/.test(value) ? '' : value
+}
+
 // « Jean /Dupont/ » : lu par indexOf, l'ancienne expression régulière était quadratique sur les espaces
 export function parseGedcomName(value: string): { firstName: string; lastName: string } {
   const open = value.indexOf('/')
@@ -667,6 +671,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
     let personsCreated = 0
     let personsReused = 0
+    let personsSkipped = 0
     let unionsCreated = 0
     let linksCreated = 0
     let eventsCreated = 0
@@ -709,11 +714,14 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
         const profession = clip(findChild(indi, 'OCCU')?.value ?? null, 200)
 
-        // Prénom absent du fichier : chaîne vide, comme un prénom inconnu dans l'arbre
-        const personFirstName = (firstName || '').slice(0, 120)
-        const personLastName = (lastName || '').slice(0, 120)
+        const personFirstName = knownNamePart(firstName || '').slice(0, 120)
+        const personLastName = knownNamePart(lastName || '').slice(0, 120)
         const birthDate = isoDateToDbDate(birthDateIso)
         const deathDate = isoDateToDbDate(deathDateIso)
+        if (!personFirstName && !personLastName && !birthDate && !deathDate) {
+          personsSkipped++
+          continue
+        }
         const photoPath = photoPathForPerson(indi, objeByXref)
 
         const existing = reusablePersons.get(personKey(personFirstName, personLastName, birthDate, deathDate))?.shift()
@@ -859,7 +867,7 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
           action: 'gedcom_imported',
           entityType: 'tree',
           entityId: treeId,
-          payloadJson: { personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs: photoRefs.length, mediaRefs: mediaRefs.length, webPhotos: webPhotoAddresses.size, webPhotoPersons, surnameUppercase: surnamesInCapitals && personsCreated > 0 },
+          payloadJson: { personsCreated, personsReused, personsSkipped, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs: photoRefs.length, mediaRefs: mediaRefs.length, webPhotos: webPhotoAddresses.size, webPhotoPersons, surnameUppercase: surnamesInCapitals && personsCreated > 0 },
         },
       })
     }, { timeout: 60000 })
@@ -870,6 +878,6 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
 
     const software = gedcomSoftware(roots)
     const webPhotos = { count: webPhotoAddresses.size, persons: webPhotoPersons, site: webPhotoSite(webPhotoAddresses, software) }
-    return reply.send({ personsCreated, personsReused, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs, mediaRefs, webPhotos, software })
+    return reply.send({ personsCreated, personsReused, personsSkipped, unionsCreated, linksCreated, eventsCreated, relationsSkipped, photoRefs, mediaRefs, webPhotos, software })
   })
 }
