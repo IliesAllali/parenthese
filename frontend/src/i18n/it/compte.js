@@ -30,6 +30,7 @@ export default {
   "Cette instance n'accepte plus de nouveaux comptes. Demandez à la personne qui l'héberge.": 'Questa istanza non accetta più nuovi conti. Rivolgiti alla persona che la ospita.',
   "Continuer avec {name}": 'Continua con {name}',
   "Pour supprimer le compte, reconnectez-vous avec votre fournisseur de connexion, puis recommencez dans le quart d’heure.": 'Per eliminare il conto, accedi di nuovo tramite il tuo fornitore di accesso e riprova entro un quarto d’ora.',
+  "Pour relier votre compte {name}, déconnectez-vous puis reconnectez-vous, et recommencez dans le quart d’heure.": "Per collegare il tuo account {name}, esci e accedi di nuovo, poi riprova entro un quarto d’ora.",
   "Cette adresse n'est pas celle du compte.": 'Questo indirizzo non è quello del conto.',
   "Votre adresse email, pour confirmer": 'Il tuo indirizzo email, per confermare',
   "Sur cette instance, la connexion passe par le bouton du fournisseur.": 'Su questa istanza l’accesso avviene tramite il pulsante del fornitore.',

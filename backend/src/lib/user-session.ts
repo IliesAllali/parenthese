@@ -22,6 +22,8 @@ export function signUserSession(app: FastifyInstance, user: { id: string; email:
 
 export const SESSION_FIELDS = { id: true, email: true, firstName: true, sessionVersion: true } as const
 
+export const RECENT_SIGN_IN_MS = 15 * 60 * 1000
+
 export const END_ALL_SESSIONS = { sessionVersion: { increment: 1 } } as const
 
 export async function isUserSessionValid(app: FastifyInstance, payload: UserJwtPayload): Promise<boolean> {

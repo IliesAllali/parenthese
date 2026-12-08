@@ -29,6 +29,7 @@ export default {
   "Cette instance n'accepte plus de nouveaux comptes. Demandez à la personne qui l'héberge.": "Diese Instanz nimmt keine neuen Konten mehr an. Frag die Person, die sie betreibt.",
   "Continuer avec {name}": "Weiter mit {name}",
   "Pour supprimer le compte, reconnectez-vous avec votre fournisseur de connexion, puis recommencez dans le quart d’heure.": "Um das Konto zu löschen, melde dich erneut bei deinem Anmeldedienst an und versuch es dann innerhalb einer Viertelstunde noch einmal.",
+  "Pour relier votre compte {name}, déconnectez-vous puis reconnectez-vous, et recommencez dans le quart d’heure.": "Um dein {name}-Konto zu verknüpfen, melde dich ab und wieder an und versuch es dann innerhalb einer Viertelstunde noch einmal.",
   "Cette adresse n'est pas celle du compte.": "Das ist nicht die Adresse des Kontos.",
   "Votre adresse email, pour confirmer": "Deine E-Mail-Adresse, zur Bestätigung",
   "Sur cette instance, la connexion passe par le bouton du fournisseur.": "Auf dieser Instanz meldest du dich über die Schaltfläche des Anbieters an.",

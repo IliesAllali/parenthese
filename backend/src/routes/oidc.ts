@@ -17,7 +17,7 @@ import { confirmsWithPassword } from '../lib/auth.js'
 import { adoptProvisionalAccount } from '../lib/provisional-account.js'
 import { createAccountIfAllowed } from '../lib/registration.js'
 import { claimInvitationsForVerifiedEmail, hasPendingInvitationForEmail } from '../lib/tree-invitations.js'
-import { clearProvisionalCookie, END_ALL_SESSIONS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
+import { clearProvisionalCookie, END_ALL_SESSIONS, RECENT_SIGN_IN_MS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
 import type { OidcClaimJwtPayload } from '../types/auth.js'
 
 // Parcours : /auth/oidc/start pose un cookie signé (state, nonce, vérificateur PKCE) et part chez le fournisseur ;
@@ -299,6 +299,13 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
     async (request, reply) => {
       if (!request.actor || request.actor.kind !== 'user') {
         return reply.code(401).send({ error: 'authentication_required' })
+      }
+      const account = await app.prisma.user.findUnique({ where: { id: request.actor.userId }, select: { email: true } })
+      if (account?.email) {
+        const { iat } = await request.jwtVerify<{ iat?: number }>()
+        if (typeof iat !== 'number' || Date.now() - iat * 1000 > RECENT_SIGN_IN_MS) {
+          return reply.code(403).send({ error: 'recent_sign_in_required' })
+        }
       }
       const ticket = app.jwt.sign(
         { kind: 'oidc_link', sub: request.actor.userId, jti: randomUUID() },

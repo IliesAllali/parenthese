@@ -29,6 +29,7 @@ export default {
   "Cette instance n'accepte plus de nouveaux comptes. Demandez à la personne qui l'héberge.": "此实例已不再接受新账号。请联系托管它的人。",
   "Continuer avec {name}": "使用{name}继续",
   "Pour supprimer le compte, reconnectez-vous avec votre fournisseur de connexion, puis recommencez dans le quart d’heure.": "要删除账号，请使用你的登录提供方重新登录，然后在15分钟内重新开始。",
+  "Pour relier votre compte {name}, déconnectez-vous puis reconnectez-vous, et recommencez dans le quart d’heure.": "要关联你的 {name} 账号，请先退出并重新登录，然后在15分钟内重试。",
   "Cette adresse n'est pas celle du compte.": "这不是该账号个邮箱地址。",
   "Votre adresse email, pour confirmer": "你的邮箱，用于确认",
   "Sur cette instance, la connexion passe par le bouton du fournisseur.": "在这个实例中，登录需要点击提供方按钮。",

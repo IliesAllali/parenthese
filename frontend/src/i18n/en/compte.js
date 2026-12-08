@@ -29,6 +29,7 @@ export default {
   "Cette instance n'accepte plus de nouveaux comptes. Demandez à la personne qui l'héberge.": "This instance no longer accepts new accounts. Ask the person who hosts it.",
   "Continuer avec {name}": "Continue with {name}",
   "Pour supprimer le compte, reconnectez-vous avec votre fournisseur de connexion, puis recommencez dans le quart d’heure.": "To delete the account, sign in again with your sign-in provider, then try again within fifteen minutes.",
+  "Pour relier votre compte {name}, déconnectez-vous puis reconnectez-vous, et recommencez dans le quart d’heure.": "To link your {name} account, sign out, sign in again, then try again within fifteen minutes.",
   "Cette adresse n'est pas celle du compte.": "This isn't the account's email address.",
   "Votre adresse email, pour confirmer": "Your email address, to confirm",
   "Sur cette instance, la connexion passe par le bouton du fournisseur.": "On this instance, sign in with the provider button.",

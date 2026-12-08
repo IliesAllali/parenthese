@@ -8,7 +8,7 @@ import { isMailEnabled } from '../lib/mailer.js'
 import { isOidcEnabled } from '../lib/oidc.js'
 import { createAccountIfAllowed, isRegistrationOpen } from '../lib/registration.js'
 import { acceptInvitation, findPendingInvitationByToken } from '../lib/tree-invitations.js'
-import { clearProvisionalCookie, isUserSessionValid, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
+import { clearProvisionalCookie, isUserSessionValid, RECENT_SIGN_IN_MS, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
 import { revokeUserToken } from '../lib/token-revocation.js'
 import { removeTreeMediaDirectories } from '../lib/tree-purge.js'
 import {
@@ -55,7 +55,6 @@ function trimmedFirstName(value: string | null | undefined): string | null {
 }
 
 // Suppression d'un compte sans mot de passe : connexion chez le fournisseur de moins de 15 minutes
-const RECENT_SIGN_IN_MS = 15 * 60 * 1000
 
 // Un compte avec mot de passe le redonne ; un compte né d'une connexion OIDC, sans mot de passe, retape son email
 const deleteAccountSchema = z.object({

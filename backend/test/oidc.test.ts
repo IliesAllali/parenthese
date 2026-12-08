@@ -374,6 +374,26 @@ describe('rattacher le fournisseur à un compte à mot de passe (avant PASSWORD_
     expect(res.statusCode).toBe(401)
   })
 
+  const linkWith = (iatSecondsAgo: number) => app.inject({
+    method: 'POST',
+    url: '/auth/oidc/link',
+    headers: { authorization: `Bearer ${app.jwt.sign({ kind: 'user', sub: 'user-pw', jti: `s-${iatSecondsAgo}`, userId: 'user-pw', email: 'anais@example.com', iat: Math.floor(Date.now() / 1000) - iatSecondsAgo })}` },
+    remoteAddress: nextAddress(),
+  })
+
+  it('une session ouverte depuis plus d’un quart d’heure ne relie pas le fournisseur à un compte', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({ email: 'anais@example.com' })
+    const old = await linkWith(20 * 60)
+    expect(old.statusCode).toBe(403)
+    expect(old.json()).toEqual({ error: 'recent_sign_in_required' })
+    expect((await linkWith(60)).statusCode).toBe(200)
+  })
+
+  it('un compte provisoire relie le fournisseur quel que soit l’âge de sa session', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({ email: null })
+    expect((await linkWith(20 * 60)).statusCode).toBe(200)
+  })
+
   it("relie l'identité au compte qui a demandé le ticket, même avec un mot de passe et sans regarder l'email", async () => {
     const ticket = await ticketFor('user-pw')
     const { res: started, cookie } = await startLink(ticket)
