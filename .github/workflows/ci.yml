@@ -141,9 +141,6 @@ jobs:
       run:
         working-directory: backend
 
-    # Les tests vitest remplacent Prisma par un mock et fixent leurs propres variables d'environnement :
-    # ils n'utilisent pas la base. Elle sert à vérifier que les migrations s'appliquent sur une base
-    # vide (ce que fait le premier démarrage Docker) et qu'elles reproduisent exactement schema.prisma.
     services:
       postgres:
         image: postgres:16
@@ -195,6 +192,8 @@ jobs:
 
       - name: Tests
         run: npm test
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/genealogy
 
   docker:
     name: Docker (auto-hébergement)

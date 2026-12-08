@@ -86,7 +86,7 @@ import {
   forwardFamilyAsk,
 } from './api/treeApi'
 import { getImmichErrorMessage, unassignImmichPerson } from './api/immichApi.js'
-import { declineOidcClaim, fetchAuthOptions, oidcLinkUrl, oidcStartUrl, requestOidcLinkTicket } from './api/authApi'
+import { declineOidcClaim, fetchAuthOptions, oidcLinkUrl, oidcStartUrl, requestOidcLink } from './api/authApi'
 import { isInAppBrowser, providerBlockedHere } from './utils/inAppBrowser'
 import { useAuth } from './hooks/useAuth'
 import { useTreeAccess, getTreeTokenStorageKey, getSlugFromPathname, readTreeAccessRole, TREE_ID_FROM_ENV } from './hooks/useTreeAccess'
@@ -3734,13 +3734,11 @@ function App() {
     openInvite('after_keep', dialog)
   }, [tree.treeContext.accessToken, auth.provisional, accountEmail]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Par le fournisseur depuis un arbre provisoire : le ticket de rattachement désigne le compte provisoire, qui devient
-  // le compte au retour, ou rejoint avec ses arbres le compte déjà relié à cette identité
   const startProviderKeepingTree = async (reason) => {
-    const ticket = await requestOidcLinkTicket(auth.userAuth.token)
+    await requestOidcLink(auth.userAuth.token)
     rememberPendingKeepReason(reason)
     trackAppEvent('oidc_started', { purpose: 'keep', reason })
-    window.location.assign(oidcLinkUrl(ticket))
+    window.location.assign(oidcLinkUrl())
   }
   const handleKeepWithProvider = async () => {
     answerKeepPrompt('oidc')
@@ -4103,9 +4101,9 @@ function App() {
           hasPassword={auth.userAuth.user?.hasPassword !== false}
           oidcLinked={auth.userAuth.user?.oidcLinked === true}
           onLinkOidc={providerAvailable && auth.userAuth.user?.oidcLinked === false ? async () => {
-            // Relier le fournisseur au compte : le serveur donne un ticket court, le départ OIDC le porte
             try {
-              window.location.assign(oidcLinkUrl(await requestOidcLinkTicket(auth.userAuth.token)))
+              await requestOidcLink(auth.userAuth.token)
+              window.location.assign(oidcLinkUrl())
             } catch (error) {
               auth.setAccountError(getAccountErrorMessage(error))
             }
