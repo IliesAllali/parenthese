@@ -932,6 +932,41 @@ describe('Import GEDCOM', () => {
   })
 })
 
+describe('Import GEDCOM, fiches « ? » laissées par Geneanet', () => {
+  it('une fiche sans nom ni date n est pas créée, un « ? » compte comme inconnu, ses liens tombent avec elle', async () => {
+    const app = createApp()
+    const auth = { authorization: `Bearer ${await createUserToken(app)}` }
+    prismaMock.person.findMany.mockResolvedValue([])
+    prismaMock.union.findMany.mockResolvedValue([])
+    prismaMock.parentChildLink.findMany.mockResolvedValue([])
+    prismaMock.parentChildLink.findFirst.mockResolvedValue(null)
+    prismaMock.person.create.mockClear()
+    prismaMock.parentChildLink.create.mockClear()
+    prismaMock.person.create.mockImplementation(async ({ data }: { data: { firstName: string; lastName: string } }) => ({ id: `p-${data.firstName || '_'}-${data.lastName || '_'}` }))
+    prismaMock.union.create.mockImplementation(async () => ({ id: 'u-1' }))
+
+    const content = [
+      '0 HEAD',
+      '0 @I1@ INDI', '1 NAME Jean /Martin/',
+      '0 @I2@ INDI', '1 NAME ? /?/',
+      '0 @I3@ INDI', '1 NAME ? /?/', '1 SEX F',
+      '0 @I4@ INDI',
+      '0 @I5@ INDI', '1 NAME ? /Durand/',
+      '0 @I6@ INDI', '1 NAME ? /?/', '1 BIRT', '2 DATE 1850',
+      '0 @F1@ FAM', '1 HUSB @I2@', '1 WIFE @I3@', '1 CHIL @I1@',
+      '0 TRLR',
+    ].join('\n')
+    const response = await app.inject({ method: 'POST', url: '/trees/tree-1/import/gedcom', headers: auth, payload: { content } })
+
+    expect(response.statusCode).toBe(200)
+    expect(response.json()).toMatchObject({ personsCreated: 3, personsSkipped: 3, unionsCreated: 0, linksCreated: 0 })
+    const created = prismaMock.person.create.mock.calls.map((call: [{ data: { firstName: string; lastName: string } }]) => [call[0].data.firstName, call[0].data.lastName])
+    expect(created).toEqual([['Jean', 'Martin'], ['', 'Durand'], ['', '']])
+    expect(prismaMock.parentChildLink.create).not.toHaveBeenCalled()
+    await app.close()
+  })
+})
+
 describe('Import GEDCOM, noms de famille en capitales', () => {
   const importer = async (content: string, existing: Array<Record<string, unknown>> = []) => {
     const app = createApp()
