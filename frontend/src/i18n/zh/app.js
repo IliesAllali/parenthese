@@ -96,6 +96,8 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': '文件格式与所选媒体类型不匹配。',
   'Ajoutez le texte de la citation.': '请添加引文文字。',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": '这棵家谱树已经没有空间放新回忆了。它的所有者可以删除一些。',
+  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse 目前空间不足，请稍后再试。",
+  "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "尚未保留的家谱树存放回忆的空间有限。保留你的家谱树即可添加更多。",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": '家谱树名无效：必须为2到120个字符。',
   'Mots de passe invalides : entre 8 et 128 caractères.': '密码无效：必须为8到128个字符。',
   'Erreur formulaire : {error}': '表单错误：{error}',

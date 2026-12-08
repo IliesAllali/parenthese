@@ -95,6 +95,8 @@ export default {
   'Le format de fichier ne correspond pas au type de média choisi.': 'The file format does not match the media type you chose.',
   'Ajoutez le texte de la citation.': 'Add the text of the quote.',
   "L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.": 'This tree has no room left for new memories. Its owner can delete some.',
+  "Parenthèse manque de place pour le moment. Réessayez plus tard.": "Parenthèse is short on space right now. Try again later.",
+  "Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.": "A tree you haven't kept yet has little room for memories. Keep your tree to add more.",
   "Nom d'arbre invalide : entre 2 et 120 caractères.": 'Invalid tree name: between 2 and 120 characters.',
   'Mots de passe invalides : entre 8 et 128 caractères.': 'Invalid passwords: between 8 and 128 characters.',
   'Erreur formulaire : {error}': 'Form error: {error}',

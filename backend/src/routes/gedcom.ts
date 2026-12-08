@@ -38,8 +38,15 @@ const MAX_IMPORTED_MEDIA_REFS = 20_000
 
 class GedcomTooLargeError extends Error {}
 
-// Un import à la fois sur toute l'instance : chacun tient une connexion de la base pendant sa transaction
-let importInProgress = false
+// Chaque import tient une connexion de la base pendant sa transaction : deux à la fois sur l'instance, dont un
+// seul pour tous les comptes provisoires, ouverts sans inscription. Un vrai compte trouve toujours une place.
+const MAX_CONCURRENT_IMPORTS = 2
+let importsRunning = 0
+let provisionalImportRunning = false
+
+function importSlotTaken(provisional: boolean): boolean {
+  return importsRunning >= MAX_CONCURRENT_IMPORTS || (provisional && provisionalImportRunning)
+}
 
 function clip(value: string | null, max: number): string | null {
   if (value === null) return null
@@ -591,7 +598,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
       return reply.code(403).send({ error: 'forbidden' })
     }
 
-    if (importInProgress) {
+    const provisional = !actor.email
+    if (importSlotTaken(provisional)) {
       return reply.code(429).send({ error: 'gedcom_import_busy' })
     }
 
@@ -676,7 +684,11 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
       }),
     )
 
-    importInProgress = true
+    if (importSlotTaken(provisional)) {
+      return reply.code(429).send({ error: 'gedcom_import_busy' })
+    }
+    importsRunning++
+    if (provisional) provisionalImportRunning = true
     try {
     await app.prisma.$transaction(async (tx) => {
       for (const indi of indiNodes) {
@@ -852,7 +864,8 @@ export const gedcomRoutes: FastifyPluginAsync = async (app) => {
       })
     }, { timeout: 60000 })
     } finally {
-      importInProgress = false
+      importsRunning--
+      if (provisional) provisionalImportRunning = false
     }
 
     const software = gedcomSoftware(roots)

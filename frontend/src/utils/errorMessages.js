@@ -123,6 +123,14 @@ export function getAccountErrorMessage(error, providerName = '') {
     return t('Un autre import est en cours sur Parenthèse. Réessayez dans une minute.')
   }
 
+  if (errorCode === 'provisional_quota_exceeded') {
+    return t('Un arbre pas encore gardé a peu de place pour les souvenirs. Gardez votre arbre pour en ajouter d’autres.')
+  }
+
+  if (errorCode === 'storage_full') {
+    return t('Parenthèse manque de place pour le moment. Réessayez plus tard.')
+  }
+
   if (errorCode === 'storage_quota_exceeded') {
     return t("L'arbre n'a plus de place pour de nouveaux souvenirs. Son propriétaire peut en supprimer.")
   }

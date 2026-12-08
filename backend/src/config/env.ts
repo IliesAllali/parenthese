@@ -62,6 +62,8 @@ const envSchema = z.object({
   // Place disque par arbre, et part réservée aux envois de la famille en attente de relecture
   MEDIA_QUOTA_PER_TREE_MB: z.coerce.number().int().positive().default(5120),
   MEDIA_PENDING_QUOTA_PER_TREE_MB: z.coerce.number().int().positive().default(500),
+  MEDIA_QUOTA_PROVISIONAL_MB: z.coerce.number().int().positive().default(500),
+  MEDIA_MIN_FREE_DISK_MB: z.coerce.number().int().nonnegative().default(2048),
   // Instances Immich autorisées sur ce serveur, séparées par des virgules. Les administrateurs
   // d'un arbre choisissent leur connexion parmi cette liste : sans elle, la reconnaissance
   // des visages reste éteinte et le serveur ne peut pas servir de proxy vers un service interne.

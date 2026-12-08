@@ -20,7 +20,7 @@ import { computeBlurhash } from '../lib/blurhash.js'
 import { decryptImmichApiKey, encryptImmichApiKey } from '../lib/immich-secret.js'
 import { removeAvatarFiles } from '../lib/photo-thumbnail.js'
 import { IMAGE_MIME_TYPES, InvalidMediaError, isImmichAvatarPath, removeStoredFile, sniffMimeType } from '../lib/media-files.js'
-import { exceedsStorageQuota, getStorageRoot, prepareUploadedFile } from './media.js'
+import { getStorageRoot, prepareUploadedFile, storageRefusal } from './media.js'
 
 // Reconnaissance des visages : associer une personne de l'arbre à une personne Immich, dont la
 // vignette devient son portrait. Chaque arbre porte sa propre connexion Immich : une adresse
@@ -515,8 +515,9 @@ export const immichRoutes: FastifyPluginAsync = async (app) => {
       throw error
     }
 
-    if (await exceedsStorageQuota(app, treeId, prepared.buffer.length, false)) {
-      return reply.code(413).send({ error: 'storage_quota_exceeded' })
+    const refused = await storageRefusal(app, treeId, prepared.buffer.length, false)
+    if (refused) {
+      return reply.code(refused.status).send({ error: refused.error })
     }
 
     const relativePath = buildAvatarRelativePath(treeId, personId, prepared.extension)
