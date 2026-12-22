@@ -1,0 +1,33 @@
+{{- if .Values.database.volumeClaim.create }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: "{{ .Values.database.volumeClaim.name }}"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: "{{ .Values.database.volumeClaim.size }}"
+  {{- with .Values.database.volumeClaim.class }}
+  storageClassName: "{{ . }}"
+  {{- end }}
+{{- end }}
+{{- if .Values.api.volumeClaim.create }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: "{{ .Values.api.volumeClaim.name }}"
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: "{{ .Values.api.volumeClaim.size }}"
+  {{- with .Values.api.volumeClaim.class }}
+  storageClassName: "{{ . }}"
+  {{- end }}
+{{- end }}
+

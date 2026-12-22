@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: "{{ .Release.Namespace }}"
+spec:
+  replicas: {{ .Values.web.replicas }}
+  selector:
+    matchLabels:
+      app: parenthese-web
+  template:
+    metadata:
+      labels:
+        app: parenthese-web
+    spec:
+      containers:
+        - name: web
+          image: >-
+            {{ .Values.web.image.name }}:{{ .Values.web.image.tag | default .Chart.AppVersion }}
+          ports:
+            - containerPort: 80
