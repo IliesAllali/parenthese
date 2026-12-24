@@ -18,7 +18,7 @@
     "account:reset-link": "node dist/cli/account-reset-link.js"
   },
   "dependencies": {
-    "@fastify/cookie": "^11.1.5",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/cors": "^11.4.3",
     "@fastify/jwt": "^10.2.9",
     "@fastify/rate-limit": "^11.3.0",
@@ -27,8 +27,8 @@
     "@prisma/client": "^7.10.1",
     "blurhash": "^2.0.5",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.9",
-    "nodemailer": "^10.6.7",
+    "fastify": "^5.12.10",
+    "nodemailer": "^10.6.8",
     "openid-client": "^6.9.1",
     "pg": "^8.23.1",
     "sharp": "^0.35.6",
@@ -40,7 +40,7 @@
     "@types/pg": "^8.23.1",
     "prisma": "^7.10.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
