@@ -131,6 +131,46 @@ describe.skipIf(!TEST_DB)('mot de passe oublié, vraie base', () => {
       expect((await login(email, 'nouveau-mot-de-passe')).status).toBe(200)
     })
 
+    async function startedTree(firstName: string) {
+      const started = await call('POST', '/auth/provisional', undefined, { firstName })
+      const tree = await call('POST', '/trees', started.body.token, { name: `Famille ${firstName}`, slug: `oubli-${firstName}-${run}`, visitorPassword: 'partage-demo-1', contributorPassword: 'partage-demo-1' })
+      expect(tree.status).toBe(201)
+      return { token: started.body.token as string, treeId: tree.body.tree.id as string }
+    }
+    const ownerOf = async (treeId: string) => (await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId
+
+    it('ouvert dans le navigateur d’un arbre commencé sans compte : l’arbre rejoint le compte', async () => {
+      const { email, userId } = await register('reprise')
+      const { token, treeId } = await startedTree('reprise')
+      const link = await requestLink(email)
+      const reset = await call('POST', '/auth/password/reset', token, { token: link, password: 'nouveau-mot-de-passe' })
+      expect(reset.status).toBe(200)
+      expect(await ownerOf(treeId)).toBe(userId)
+      expect((await call('GET', '/auth/me', token)).status).toBe(401)
+      expect(reset.body.treeKept).toBe(true)
+    })
+
+    it('un lien refusé ne déplace pas l’arbre', async () => {
+      const { token, treeId } = await startedTree('refus')
+      const before = await ownerOf(treeId)
+      expect((await call('POST', '/auth/password/reset', token, { token: 'x'.repeat(43), password: 'nouveau-mot-de-passe' })).status).toBe(410)
+      expect(await ownerOf(treeId)).toBe(before)
+    })
+
+    it('ouvert dans un autre navigateur : l’arbre reste dans le premier, et le rejoint quand on s’y connecte', async () => {
+      const { email, userId } = await register('ailleurs')
+      const { token, treeId } = await startedTree('ailleurs')
+      const link = await requestLink(email)
+      const reset = await call('POST', '/auth/password/reset', undefined, { token: link, password: 'nouveau-mot-de-passe' })
+      expect(reset.body.treeKept).toBe(false)
+      expect(await ownerOf(treeId)).not.toBe(userId)
+      expect((await call('GET', '/auth/me', token)).body.user.provisional).toBe(true)
+
+      const back = await call('POST', '/auth/login', token, { email, password: 'nouveau-mot-de-passe' })
+      expect(back.body.treeKept).toBe(true)
+      expect(await ownerOf(treeId)).toBe(userId)
+    })
+
     it('un lien déjà servi ne marche plus', async () => {
       const { email } = await register('deuxfois')
       const link = await requestLink(email)

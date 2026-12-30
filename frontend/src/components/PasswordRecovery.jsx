@@ -8,16 +8,17 @@ import { locale, t } from '../i18n/index.js'
 import { getAccountErrorMessage } from '../utils/errorMessages'
 import { richText } from '../utils/richText.jsx'
 
-function BackToLogin({ onBack, disabled }) {
+function BackToLogin({ onBack, disabled, stepFocus = false }) {
   return (
-    <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm pz-auth-back" onClick={onBack} disabled={disabled}>
+    <button type="button" className="pz-btn pz-btn--ghost pz-btn--sm pz-auth-back" onClick={onBack} disabled={disabled} autoFocus={stepFocus}>
       <ArrowLeft size={15} aria-hidden="true" />
       {t('Retour à la connexion')}
     </button>
   )
 }
 
-export function ForgotPassword({ mailEnabled, contact, oidcName, onOidcLogin, onBack, defaultEmail = '' }) {
+export function ForgotPassword({ mailEnabled, contact, oidcName, onOidcLogin, onBack, defaultEmail = '', titleId, inSheet = false }) {
+  const Title = inSheet ? 'h2' : 'h1'
   const [email, setEmail] = useState(defaultEmail)
   const [sentTo, setSentTo] = useState('')
   const [busy, setBusy] = useState(false)
@@ -43,10 +44,10 @@ export function ForgotPassword({ mailEnabled, contact, oidcName, onOidcLogin, on
     return (
       <>
         <div className="pz-auth-head">
-          <h1 className="pz-title">{richText(t('Regardez vos *mails*'))}</h1>
+          <Title id={titleId} className="pz-title">{richText(t('Regardez vos *mails*'))}</Title>
           <p className="pz-sub">{richText(t('Si un compte existe pour {slot}, un lien valable 30 minutes vient de partir.'), <strong>{sentTo}</strong>)}</p>
         </div>
-        <BackToLogin onBack={onBack} />
+        <BackToLogin onBack={onBack} stepFocus />
       </>
     )
   }
@@ -55,7 +56,7 @@ export function ForgotPassword({ mailEnabled, contact, oidcName, onOidcLogin, on
     <>
       <BackToLogin onBack={onBack} disabled={busy} />
       <div className="pz-auth-head">
-        <h1 className="pz-title">{richText(t('Mot de passe *oublié*'))}</h1>
+        <Title id={titleId} className="pz-title">{richText(t('Mot de passe *oublié*'))}</Title>
       </div>
 
       {onOidcLogin && <ProviderButton name={oidcName} onClick={onOidcLogin} disabled={busy} />}
@@ -72,6 +73,7 @@ export function ForgotPassword({ mailEnabled, contact, oidcName, onOidcLogin, on
               placeholder={t('camille@exemple.fr')}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              data-step-focus=""
               required
             />
           </div>

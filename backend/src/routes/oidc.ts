@@ -19,7 +19,7 @@ import { adoptProvisionalAccount } from '../lib/provisional-account.js'
 import { createAccountIfAllowed } from '../lib/registration.js'
 import { claimInvitationsForVerifiedEmail, hasPendingInvitationForEmail } from '../lib/tree-invitations.js'
 import { clearProvisionalCookie, END_ALL_SESSIONS, RECENT_SIGN_IN_MS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
-import type { OidcClaimJwtPayload } from '../types/auth.js'
+import type { OidcClaimJwtPayload, OidcHandoffJwtPayload } from '../types/auth.js'
 
 // Parcours : /auth/oidc/start pose un cookie signé (state, nonce, vérificateur PKCE) et part chez le fournisseur ;
 // /auth/oidc/callback vérifie tout, trouve ou crée le compte, et renvoie vers l'app avec un jeton de passage dans le
@@ -32,7 +32,7 @@ const PENDING_MAX_AGE_S = 10 * 60
 const HANDOFF_TTL_S = 60
 const CLAIM_TTL_S = 10 * 60
 
-type HandoffPayload = { kind: 'oidc_handoff'; sub: string; jti: string; exp?: number }
+type HandoffPayload = OidcHandoffJwtPayload & { exp?: number }
 type ClaimPayload = OidcClaimJwtPayload & { exp: number }
 
 const usedTokens = new Map<string, number>()
@@ -82,7 +82,7 @@ const pendingSchema = z.object({
 const LINK_TICKET_TTL_S = 120
 type LinkTicketPayload = { kind: 'oidc_link'; sub: string; jti: string; exp?: number }
 
-type LinkResult = { userId: string } | { error: 'oidc_identity_taken' | 'oidc_failed' }
+type LinkResult = { userId: string; treeKept?: boolean } | { error: 'oidc_identity_taken' | 'oidc_failed' }
 
 async function linkIdentity(app: FastifyInstance, userId: string, identity: OidcIdentity): Promise<LinkResult> {
   const user = await app.prisma.user.findUnique({ where: { id: userId }, select: { id: true } })
@@ -101,12 +101,12 @@ const exchangeSchema = z.object({
   code: z.string().min(1).max(4096),
 })
 
-type AccountResult = { userId: string } | { claimUserId: string } | { error: 'registration_closed' | 'oidc_email_missing' | 'oidc_email_unverified' | 'oidc_email_taken' }
+type AccountResult = { userId: string; treeKept?: boolean } | { claimUserId: string } | { error: 'registration_closed' | 'oidc_email_missing' | 'oidc_email_unverified' | 'oidc_email_taken' }
 
 async function resolveAccount(app: FastifyInstance, identity: OidcIdentity, provisionalUserId?: string): Promise<AccountResult> {
   const found = await findAccount(app, identity)
   if (found && provisionalUserId && 'userId' in found) {
-    await adoptProvisionalAccount(app.prisma, provisionalUserId, found.userId)
+    return { userId: found.userId, treeKept: await adoptProvisionalAccount(app.prisma, provisionalUserId, found.userId) }
   }
   if (found) return found
 
@@ -121,7 +121,7 @@ async function resolveAccount(app: FastifyInstance, identity: OidcIdentity, prov
         identities: { create: { issuer: identity.issuer, subject: identity.subject } },
       },
     })
-    return { userId: provisionalUserId }
+    return { userId: provisionalUserId, treeKept: true }
   }
 
   const created = await createAccountIfAllowed(app.prisma, (tx) => tx.user.create({
@@ -286,7 +286,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       if (provisional) clearProvisionalCookie(request, reply)
 
       const handoff = app.jwt.sign(
-        { kind: 'oidc_handoff', sub: result.userId, jti: randomUUID() },
+        { kind: 'oidc_handoff', sub: result.userId, jti: randomUUID(), ...(result.treeKept ? { treeKept: true } : {}) },
         { expiresIn: `${HANDOFF_TTL_S}s` },
       )
       return redirectToApp(reply, returnTo, `oidc=${encodeURIComponent(handoff)}`)
@@ -352,6 +352,7 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       }
 
       return reply.send({
+        treeKept: payload.treeKept === true,
         token: signUserSession(app, user),
         user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: confirmsWithPassword(user.passwordHash) },
       })
@@ -392,13 +393,15 @@ export const oidcRoutes: FastifyPluginAsync = async (app) => {
       }
       if ('error' in result) return reply.code(result.error === 'invalid_handoff' ? 401 : 409).send({ error: result.error })
 
+      let treeKept = false
       if (claim.adopt) {
-        await adoptProvisionalAccount(app.prisma, claim.adopt, result.id)
+        treeKept = await adoptProvisionalAccount(app.prisma, claim.adopt, result.id)
         clearProvisionalCookie(request, reply)
       }
       await claimInvitationsForVerifiedEmail(app.prisma, result.id, claim.email)
 
       return reply.send({
+        treeKept,
         token: signUserSession(app, result),
         user: { id: result.id, email: result.email, firstName: result.firstName, hasPassword: false, oidcLinked: true, provisional: false },
       })

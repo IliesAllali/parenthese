@@ -1,6 +1,6 @@
 // Traductions anglaises, clé = texte français exact passé à t().
 export default {
-  'Merci, c’est envoyé': 'Danke, ist abgeschickt',
+  "Merci, c’est envoyé à la personne qui gère l’arbre": "Danke, es ist bei der Person, die den Stammbaum verwaltet",
   // App.jsx : récapitulatif des modifications
   "Nouvelle personne": "Neue Person",
   "Personne": "Person",

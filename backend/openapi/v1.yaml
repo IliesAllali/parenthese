@@ -53,6 +53,9 @@ components:
           type: string
         user:
           $ref: '#/components/schemas/User'
+        treeKept:
+          type: boolean
+          description: A tree started without an account in this browser (its provisional session sent as Bearer) has joined the account
       required: [token, user]
     Tree:
       type: object
@@ -580,6 +583,52 @@ paths:
                 $ref: '#/components/schemas/AuthResponse'
         '401':
           description: Handoff invalid, expired or already used (invalid_handoff)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/email:
+    post:
+      tags: [Auth]
+      summary: What the account screen shows next for this address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+              required: [email]
+      responses:
+        '200':
+          description: password (the account has one), new (no account), provider (an account that only opens with the OIDC provider)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  next:
+                    type: string
+                    enum: [password, new, provider]
+                required: [next]
+        '400':
+          description: Invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: PASSWORD_LOGIN=false (password_login_disabled)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: More than 10 different addresses in 15 minutes from the same connection, shared with /auth/register and /auth/keep (too_many_emails)
           content:
             application/json:
               schema:

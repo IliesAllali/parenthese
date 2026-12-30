@@ -20,6 +20,9 @@ const InviteDialog = ({
   saving,
   error,
   message,
+  accountFirstName = '',
+  suggestedFirstName = '',
+  onSaveFirstName,
   seasonal = false,
   onClose,
   onRotatePassword,
@@ -37,6 +40,8 @@ const InviteDialog = ({
   const [newPassword, setNewPassword] = useState('')
   const [localError, setLocalError] = useState('')
   const [manualCopy, setManualCopy] = useState('')
+  const [firstName, setFirstName] = useState(null)
+  const [firstNameError, setFirstNameError] = useState('')
 
   useEffect(() => {
     if (!visible) return undefined
@@ -53,12 +58,26 @@ const InviteDialog = ({
     setManualCopy('')
   }, [knownPassword, visible])
 
+  useEffect(() => {
+    if (!visible) return
+    setFirstName(accountFirstName.trim() ? null : suggestedFirstName.trim())
+    setFirstNameError('')
+  }, [visible]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!visible) return null
+
+  // Sans attendre la réponse : le partage du téléphone doit s'ouvrir dans le même geste
+  const saveFirstName = () => {
+    const typed = firstName?.trim()
+    if (!typed || typed === accountFirstName) return
+    onSaveFirstName?.(typed).then((failure) => setFirstNameError(failure || ''))
+  }
 
   const shareLink = buildShareLink(shareUrl, knownPassword)
   const inviteText = knownPassword && shareUrl ? buildInviteText(shareLink, { seasonal }) : ''
 
   const handleSend = async (text) => {
+    saveFirstName()
     if (await shareText(text)) {
       setManualCopy('')
       notify(t('Message copié'))
@@ -68,6 +87,7 @@ const InviteDialog = ({
   }
 
   const handleCopy = async (value, label, what) => {
+    saveFirstName()
     if (await copyText(value)) {
       setManualCopy('')
       notify(label)
@@ -107,6 +127,19 @@ const InviteDialog = ({
         <Button variant="ghost" iconOnly className="pz-modal-close" onClick={onClose} aria-label={t('Fermer')}>
           <X size={18} strokeWidth={2} />
         </Button>
+
+        {firstName !== null && (
+          <Field
+            label={t('Votre prénom')}
+            hint={t('Pour que la famille sache qui partage l’arbre.')}
+            error={firstNameError}
+            name="given-name"
+            autoComplete="given-name"
+            maxLength={60}
+            value={firstName}
+            onChange={(e) => { setFirstName(e.target.value); setFirstNameError('') }}
+          />
+        )}
 
         <section className="contrib-block" aria-labelledby="invite-link-title">
           <h2 id="invite-link-title" className="contrib-block-title">{t("Le lien de l'arbre")}</h2>

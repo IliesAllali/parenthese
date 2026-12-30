@@ -6,7 +6,7 @@ import TreeCreationWizard from './TreeCreationWizard.jsx'
 
 const noop = () => {}
 const clean = (html) => html.replaceAll('&#x27;', "'").replaceAll('&quot;', '"')
-const sheet = (props) => clean(renderToStaticMarkup(<KeepTreeSheet onSubmit={noop} onClose={noop} {...props} />))
+const sheet = (props) => clean(renderToStaticMarkup(<KeepTreeSheet onLookup={noop} onLogin={noop} onRegister={noop} onClose={noop} {...props} />))
 
 describe('« Commencez par vous », seul écran avant l’arbre', () => {
   const html = clean(renderToStaticMarkup(<TreeCreationWizard visible loading={false} onClose={noop} onSubmit={noop} />))
@@ -24,13 +24,15 @@ describe('« Gardez votre arbre »', () => {
   beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date('2026-11-30T10:00:00.000Z')) })
   afterEach(() => { vi.useRealTimers() })
 
-  it('à la cinquième personne : email et mot de passe, « Plus tard », et la date de suppression', () => {
+  it('à la cinquième personne : l’email d’abord, « Plus tard », et la date de suppression', () => {
     const html = sheet({ reason: 'fifth', deletionAt: '2026-12-30T10:00:00.000Z' })
     expect(html).toContain('Gardez <em>votre arbre</em>')
     expect(html).toContain('seront supprimés le 30 décembre si vous ne revenez pas avant')
-    expect(html).toContain('id="keepEmail"')
+    expect(html).toContain('id="accountEmail"')
+    expect(html).toContain('Si vous avez déjà un compte, votre arbre le rejoindra.')
+    expect(html).not.toContain('id="accountPassword"')
     expect(html).toContain('Plus tard')
-    expect(html).toContain('Garder mon arbre')
+    expect(html).toContain('Continuer')
     expect(html).not.toContain('Prénom')
   })
 
@@ -38,7 +40,6 @@ describe('« Gardez votre arbre »', () => {
     const html = sheet({ reason: 'share' })
     expect(html).toContain("Pour l'envoyer, <em>gardez votre arbre</em>")
     expect(html).toContain('Annuler')
-    expect(html).toContain('Garder et envoyer')
     expect(html).not.toContain('Plus tard')
   })
 
@@ -58,17 +59,15 @@ describe('« Gardez votre arbre »', () => {
   it('pour inviter un co-gérant : le compte est demandé, « Annuler »', () => {
     const html = sheet({ reason: 'manager' })
     expect(html).toContain('Pour inviter, <em>gardez votre arbre</em>')
-    expect(html).toContain('Garder mon arbre')
     expect(html).toContain('Annuler')
     expect(html).not.toContain('Plus tard')
   })
 
   it('avec Google : le bouton au-dessus du formulaire, son « G », puis « ou »', () => {
-    const html = sheet({ reason: 'menu', oidcName: 'Google', onOidc: noop, onLogin: noop })
+    const html = sheet({ reason: 'menu', oidcName: 'Google', onOidc: noop })
     expect(html).toContain('Continuer avec Google')
     expect(html).toContain('pz-provider-mark')
-    expect(html.indexOf('Continuer avec Google')).toBeLessThan(html.indexOf('id="keepEmail"'))
-    expect(html).toMatch(/Déjà un compte/)
+    expect(html.indexOf('Continuer avec Google')).toBeLessThan(html.indexOf('id="accountEmail"'))
   })
 
   it('un autre fournisseur garde son nom, sans le « G »', () => {
