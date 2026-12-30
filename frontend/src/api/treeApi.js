@@ -190,6 +190,19 @@ export async function deleteTree(treeId, token) {
   return data
 }
 
+export async function startTreeDuplication(treeId, { name, withMedia }, token) {
+  return apiRequest(`/trees/${encodeURIComponent(treeId)}/duplicate`, {
+    method: 'POST',
+    headers: bearer(token),
+    idempotent: true,
+    body: JSON.stringify({ name, withMedia }),
+  })
+}
+
+export async function fetchTreeDuplication(treeId, copyId, token) {
+  return apiRequest(`/trees/${encodeURIComponent(treeId)}/duplicate/${encodeURIComponent(copyId)}`, { headers: bearer(token) })
+}
+
 export async function createPerson(treeId, payload, token) {
   const data = await apiRequest(`/trees/${encodeURIComponent(treeId)}/persons`, {
     method: 'POST',

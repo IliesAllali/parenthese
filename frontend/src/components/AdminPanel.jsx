@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, ImagePlus, Trash2, Unplug } from 'lucide-react'
+import { Copy, Download, ImagePlus, Trash2, Unplug } from 'lucide-react'
 import './SettingsPanels.css'
 import {
   deleteTree,
@@ -26,6 +26,7 @@ import { t } from '../i18n/index.js'
 import { gedcomSizeError, readGedcomFile } from '../utils/gedcomText.js'
 import { readGedcomBundle, zipErrorMessage } from '../utils/gedcomBundle.js'
 import Skeleton from './Skeleton.jsx'
+import DuplicateTreeDialog from './DuplicateTreeDialog.jsx'
 import TreeVisualField from './TreeVisualField.jsx'
 import PortraitShapeField from './PortraitShapeField.jsx'
 import { trackAppEvent } from '../utils/analytics.js'
@@ -76,6 +77,7 @@ const AdminPanel = ({
   livingCount = 0,
   discreetCount = 0,
   onOpenLiving = null,
+  onTreeDuplicated = null,
 }) => {
   const [section, setSection] = useState('tree')
   const sections = [
@@ -100,6 +102,7 @@ const AdminPanel = ({
   const [savingPortraitShape, setSavingPortraitShape] = useState(false)
 
   const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [showDuplicate, setShowDuplicate] = useState(false)
   const [confirmLeave, setConfirmLeave] = useState(false)
   const [deleteConfirmName, setDeleteConfirmName] = useState('')
   const [gedcomFile, setGedcomFile] = useState(null)
@@ -124,6 +127,7 @@ const AdminPanel = ({
     setSuccessMessage('')
     setSection('tree')
     setShowDeleteModal(false)
+    setShowDuplicate(false)
     setDeleteConfirmName('')
     setGedcomFile(null)
     setImportingGedcom(false)
@@ -703,6 +707,21 @@ const AdminPanel = ({
                         </button>
                       </div>
                     </div>
+
+                    {isOwner && onTreeDuplicated && (
+                      <div className="ts-row">
+                        <div className="ts-row-text">
+                          <strong>{t('Dupliquer cet arbre')}</strong>
+                          <p className="pz-small">{t("La famille n'a pas accès à la copie.")}</p>
+                        </div>
+                        <div className="ts-row-actions">
+                          <button type="button" className="pz-btn pz-btn--secondary pz-btn--sm" onClick={() => setShowDuplicate(true)} disabled={saving || !tree}>
+                            <Copy size={15} aria-hidden="true" />
+                            {t('Dupliquer')}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </SettingsSection>
@@ -836,6 +855,16 @@ const AdminPanel = ({
           </div>
         </div>
       </Dialog>
+
+      {showDuplicate && (
+        <DuplicateTreeDialog
+          treeId={treeId}
+          treeName={tree?.name ?? ''}
+          authToken={authToken}
+          onClose={() => setShowDuplicate(false)}
+          onDuplicated={onTreeDuplicated}
+        />
+      )}
 
       <Dialog
         open={showDeleteModal}

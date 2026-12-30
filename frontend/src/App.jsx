@@ -3881,6 +3881,13 @@ function App() {
     }
   }
 
+  const handleTreeDuplicated = async (copy) => {
+    const { trees } = await auth.loadAccountTrees(auth.userAuth.token)
+    const entry = trees.find((candidate) => String(candidate.id) === String(copy.id)) ?? { ...copy, role: 'owner', accessMode: 'member' }
+    await openAccountTree(entry, auth.userAuth.token)
+    setAdminPanelVisible(false)
+  }
+
   const handleGedcomImported = useCallback(async (result, treeIdOverride = null, bundledFiles = []) => {
     await refreshTreeAndKeepSelection(null, { relayout: true })
     const refs = Array.isArray(result?.photoRefs) ? result.photoRefs : []
@@ -4538,6 +4545,7 @@ function App() {
         oidcName={authOptions.oidc?.name || ''}
         onTreeDeleted={handleTreeDeleted}
         onLeftTree={handleTreeDeleted}
+        onTreeDuplicated={auth.provisional || isDemoMode ? null : handleTreeDuplicated}
         onOpenShare={() => { setAdminPanelVisible(false); handleShareClick('settings') }}
         onKeepRequired={auth.provisional ? () => { setAdminPanelVisible(false); setKeepSheet({ reason: 'manager' }) } : undefined}
         onTreeUpdated={(updated) => {

@@ -13,7 +13,7 @@ const PLAN = [
   'person_added', 'portrait_added', 'portraits_bulk_placed', 'proposal_reviewed', 'proposal_sent',
   'self_ask_answered', 'self_ask_shown', 'share_copied', 'share_panel_opened', 'shared_link_opened',
   'sign_in_failed', 'signed_in', 'souvenir_picker_opened',
-  'tree_create_failed', 'tree_created', 'tree_edits_saved', 'tree_interaction', 'tree_opened',
+  'tree_create_failed', 'tree_created', 'tree_duplicate_failed', 'tree_duplicated', 'tree_edits_saved', 'tree_interaction', 'tree_opened',
   'tree_time_spent', 'tree_viewed', 'tree_wizard_closed', 'tree_wizard_opened',
 ]
 const FORBIDDEN_KEYS = /[{,]\s*(name|first_?name|last_?name|label|title|caption|text|comment|slug|email|url|path|place|note)\s*:/i
