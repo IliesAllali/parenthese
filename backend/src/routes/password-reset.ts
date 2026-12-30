@@ -5,7 +5,7 @@ import { env } from '../config/env.js'
 import { hashPassword } from '../lib/auth.js'
 import { mailLocale } from '../lib/mail-templates.js'
 import { isMailEnabled, sendMail } from '../lib/mailer.js'
-import { isOidcEnabled } from '../lib/oidc.js'
+import { opensOnlyWithProvider } from '../lib/oidc.js'
 import { createResetLink, usableResetToken } from '../lib/password-reset.js'
 import { adoptStartedTree, END_ALL_SESSIONS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
 
@@ -63,7 +63,7 @@ export const passwordResetRoutes: FastifyPluginAsync = async (app) => {
             select: { id: true, firstName: true, passwordHash: true, identities: { select: { id: true }, take: 1 } },
           })
           if (!user) return
-          if (!user.passwordHash && user.identities.length && isOidcEnabled()) {
+          if (opensOnlyWithProvider(user)) {
             await sendMail(email, 'password_reset_provider', locale, { name: user.firstName, provider: env.OIDC_PROVIDER_NAME })
             return
           }

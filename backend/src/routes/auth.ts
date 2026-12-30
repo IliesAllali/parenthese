@@ -4,8 +4,9 @@ import { z } from 'zod'
 
 import { env } from '../config/env.js'
 import { confirmsWithPassword, hashPassword, verifyPassword } from '../lib/auth.js'
+import { refuseEmailLookup } from '../lib/email-lookups.js'
 import { isMailEnabled } from '../lib/mailer.js'
-import { isOidcEnabled } from '../lib/oidc.js'
+import { isOidcEnabled, opensOnlyWithProvider } from '../lib/oidc.js'
 import { createAccountIfAllowed, isRegistrationOpen } from '../lib/registration.js'
 import { acceptInvitation, findPendingInvitationByToken } from '../lib/tree-invitations.js'
 import { adoptStartedTree, clearProvisionalCookie, isUserSessionValid, RECENT_SIGN_IN_MS, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
@@ -32,7 +33,9 @@ const credentialsSchema = z.object({
   password: z.string().min(8).max(128),
 })
 
-// Prénom du compte, facultatif : seulement à l'inscription (la connexion ne le demande pas)
+const emailSchema = z.object({ email: z.string().trim().email().max(320) })
+
+// Prénom du compte, facultatif : l'invitation à co-gérer le demande encore, l'app le demande sinon au premier partage
 const registerSchema = credentialsSchema.extend({
   firstName: z.string().max(60).optional().nullable(),
   // Lien d'invitation à co-gérer un arbre : ouvre un compte même inscription fermée, à l'adresse invitée seulement
@@ -141,6 +144,30 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     },
   )
 
+  // La première étape de l'écran de compte. Le corps porte l'adresse, jamais l'URL ; la réponse ne dit rien d'autre
+  // que la suite à montrer.
+  app.post(
+    '/email',
+    { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
+    async (request, reply) => {
+      if (!env.PASSWORD_LOGIN) {
+        return reply.code(403).send({ error: 'password_login_disabled' })
+      }
+      const parsed = emailSchema.safeParse(request.body)
+      if (!parsed.success) {
+        return reply.code(400).send({ error: 'invalid_payload', details: parsed.error.flatten() })
+      }
+      const email = parsed.data.email.toLowerCase()
+      if (refuseEmailLookup(request, reply, email)) return reply
+
+      const user = await app.prisma.user.findUnique({
+        where: { email },
+        select: { passwordHash: true, identities: { select: { id: true }, take: 1 } },
+      })
+      return reply.send({ next: !user ? 'new' : opensOnlyWithProvider(user) ? 'provider' : 'password' })
+    },
+  )
+
   app.post(
     '/provisional',
     { config: { rateLimit: { max: 20, timeWindow: '1 minute' } } },
@@ -225,6 +252,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       }
 
       const email = parsed.data.email.trim().toLowerCase()
+      if (refuseEmailLookup(request, reply, email)) return reply
       if (await app.prisma.user.findUnique({ where: { email }, select: { id: true } })) {
         return reply.code(409).send({ error: 'email_already_exists' })
       }
@@ -282,6 +310,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(403).send({ error: 'registration_closed' })
       }
 
+      if (!invitation && refuseEmailLookup(request, reply, email)) return reply
       const existing = await app.prisma.user.findUnique({ where: { email } })
       if (existing) {
         return reply.code(409).send({ error: 'email_already_exists' })
