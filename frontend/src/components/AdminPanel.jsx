@@ -862,7 +862,10 @@ const AdminPanel = ({
           treeName={tree?.name ?? ''}
           authToken={authToken}
           onClose={() => setShowDuplicate(false)}
-          onDuplicated={onTreeDuplicated}
+          onDuplicated={async (copy) => {
+            await onTreeDuplicated(copy)
+            setShowDuplicate(false)
+          }}
         />
       )}
 

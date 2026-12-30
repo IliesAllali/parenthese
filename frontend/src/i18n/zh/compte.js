@@ -124,6 +124,7 @@ export default {
   "Vous avez déjà {n} arbres, le maximum pour un compte. Supprimez-en un pour faire une copie.": "你已经有 {n} 棵家谱树，这是每个账户的上限。请先删除一棵再复制。",
   "Une autre copie est en cours. Réessayez dans un moment.": "另一个副本正在复制中。请稍后再试。",
   "La copie n'a pas abouti. Réessayez.": "复制没有成功。请重试。",
+  "Vous êtes dans « {name} ».": "你现在在《{name}》中。",
   "Supprimer cet arbre": "删除这棵家谱树",
   "Toutes les personnes, les souvenirs et les médias sont effacés, pour toute la famille. C'est définitif.": "所有人物、回忆和媒体都会被删除，对全家都生效。这是永久性的。",
   "Dernière vérification": "最后确认",

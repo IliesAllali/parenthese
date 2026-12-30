@@ -18,12 +18,16 @@ export default function DuplicateTreeDialog({ treeId, treeName, authToken, onClo
   const [error, setError] = useState('')
   const busy = useRef(false)
   const lifetime = useRef(null)
+  const nameField = useRef(null)
 
   useEffect(() => {
     const controller = new AbortController()
     lifetime.current = controller.signal
     return () => controller.abort()
   }, [])
+
+  // Après l'ouverture de la fenêtre, pour qu'elle rende ensuite le focus au bouton
+  useEffect(() => { nameField.current?.focus() }, [])
 
   const submit = async (event) => {
     event.preventDefault()
@@ -73,11 +77,11 @@ export default function DuplicateTreeDialog({ treeId, treeName, authToken, onClo
     >
       <form id={FORM_ID} className="ts-duplicate" onSubmit={submit}>
         <Field
+          ref={nameField}
           label={t('Nom de la copie')}
           value={name}
           maxLength={NAME_MAX}
           autoComplete="off"
-          autoFocus
           error={nameError}
           disabled={locked}
           onChange={(event) => { setName(event.target.value); setNameError('') }}

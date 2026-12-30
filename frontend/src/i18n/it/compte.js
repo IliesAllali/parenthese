@@ -127,6 +127,7 @@ export default {
   "Vous avez déjà {n} arbres, le maximum pour un compte. Supprimez-en un pour faire une copie.": "Hai già {n} alberi, il massimo per un account. Eliminane uno per fare una copia.",
   "Une autre copie est en cours. Réessayez dans un moment.": "È in corso un’altra copia. Riprova tra un momento.",
   "La copie n'a pas abouti. Réessayez.": "La copia non è riuscita. Riprova.",
+  "Vous êtes dans « {name} ».": "Sei in “{name}”.",
   "Supprimer cet arbre": 'Elimina questo albero',
   "Toutes les personnes, les souvenirs et les médias sont effacés, pour toute la famille. C'est définitif.": 'Tutte le persone, i ricordi e i contenuti multimediali vengono cancellati per tutta la famiglia. È definitivo.',
   "Dernière vérification": 'Ultima verifica',

@@ -124,6 +124,7 @@ export default {
   "Vous avez déjà {n} arbres, le maximum pour un compte. Supprimez-en un pour faire une copie.": "Du hast schon {n} Stammbäume, mehr sind pro Konto nicht möglich. Lösche einen, um eine Kopie zu machen.",
   "Une autre copie est en cours. Réessayez dans un moment.": "Gerade läuft eine andere Kopie. Versuch es gleich noch einmal.",
   "La copie n'a pas abouti. Réessayez.": "Das Kopieren hat nicht geklappt. Versuch es noch einmal.",
+  "Vous êtes dans « {name} ».": "Du bist in „{name}“.",
   "Supprimer cet arbre": "Diesen Stammbaum löschen",
   "Toutes les personnes, les souvenirs et les médias sont effacés, pour toute la famille. C'est définitif.": "Alle Personen, Erinnerungen und Medien werden gelöscht, für die ganze Familie. Das ist endgültig.",
   "Dernière vérification": "Letzte Prüfung",

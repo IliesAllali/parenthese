@@ -124,6 +124,7 @@ export default {
   "Vous avez déjà {n} arbres, le maximum pour un compte. Supprimez-en un pour faire une copie.": "You already have {n} trees, the most an account can have. Delete one to make a copy.",
   "Une autre copie est en cours. Réessayez dans un moment.": "Another copy is in progress. Try again in a moment.",
   "La copie n'a pas abouti. Réessayez.": "The copy didn't go through. Try again.",
+  "Vous êtes dans « {name} ».": "You are in “{name}”.",
   "Supprimer cet arbre": "Delete this tree",
   "Toutes les personnes, les souvenirs et les médias sont effacés, pour toute la famille. C'est définitif.": "All people, memories and media are erased for the whole family. This is permanent.",
   "Dernière vérification": "Final check",
