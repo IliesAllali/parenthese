@@ -75,34 +75,40 @@ export function crossedLines(result) {
 }
 
 export function computeBlockLayout(graphData, referenceId = null) {
-  const direct = settleSides(graphData, referenceId, false)
-  if (!direct._switched || graphData.persons.length > SECOND_TRY_MAX) return direct
-  const reserved = settleSides(graphData, referenceId, true)
-  return crossedLines(reserved) < crossedLines(direct) ? reserved : direct
+  const small = graphData.persons.length <= SECOND_TRY_MAX
+  const attempt = (freeSides) => {
+    const direct = settleSides(graphData, referenceId, { reserveFirst: false, freeSides })
+    if (!direct._switched || !small) return direct
+    return fewerCrossings(direct, settleSides(graphData, referenceId, { reserveFirst: true, freeSides }))
+  }
+  const best = attempt(false)
+  return best._inlaws.some(p => p.locked) && small && crossedLines(best) ? fewerCrossings(best, attempt(true)) : best
 }
 
-function settleSides(graphData, referenceId, reserveFirst) {
+const fewerCrossings = (kept, other) => (crossedLines(other) < crossedLines(kept) ? other : kept)
+
+function settleSides(graphData, referenceId, options) {
   const forced = new Map()
   const learnedTurn = new Map()
-  let result = layoutOnce(graphData, referenceId, forced, learnedTurn, reserveFirst)
+  let result = layoutOnce(graphData, referenceId, forced, learnedTurn, options)
   for (let pass = 0; pass < 4 && result._inlaws?.length; pass++) {
     const byId = new Map(result.children.map(n => [n.id, n]))
     const persons = result.children.filter(n => n._type === 'person')
     const pivot = persons.length ? (Math.min(...persons.map(n => n.x)) + Math.max(...persons.map(n => n.x + n.width))) / 2 : 0
     let changed = false
-    for (const { anchorId, side } of result._inlaws) {
+    for (const { anchorId, side, locked } of result._inlaws) {
       const a = byId.get(anchorId)
       if (!a) continue
       const want = a.x + a.width / 2 < pivot ? -1 : 1
-      if (want !== side && forced.get(anchorId) !== want) { forced.set(anchorId, want); changed = true }
+      if (!locked && want !== side && forced.get(anchorId) !== want) { forced.set(anchorId, want); changed = true }
     }
     if (!changed) break
-    result = layoutOnce(graphData, referenceId, forced, learnedTurn, reserveFirst)
+    result = layoutOnce(graphData, referenceId, forced, learnedTurn, options)
   }
   return result
 }
 
-function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, reserveFirst) {
+function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, { reserveFirst, freeSides }) {
   const result = computeLayout(graphData, referenceId)
   const nodes = result.children
   const byId = new Map(nodes.map(n => [n.id, n]))
@@ -229,7 +235,11 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, reserveFirs
   }
 
   const pathSide = new Map()
-  const inlawSide = (chain, id, outer) => (chain.length === 3 && pathSide.get(chain)) || ((chain.length === 3 && outer) ? outer : (forcedSide.get(id) ?? (chain.indexOf(id) < chain.length / 2 ? -1 : 1)))
+  const lockedSide = (chain, id, kid) => {
+    const i = chain.indexOf(kid)
+    return !freeSides && i > 0 && i < chain.length - 1 ? Math.sign(chain.indexOf(id) - i) : 0
+  }
+  const inlawSide = (chain, id, outer, kid) => lockedSide(chain, id, kid) || (chain.length === 3 && pathSide.get(chain)) || ((chain.length === 3 && outer) ? outer : (forcedSide.get(id) ?? (chain.indexOf(id) < chain.length / 2 ? -1 : 1)))
   const turned = []
   const turn = (chain) => { chain.reverse(); turned.push(chain) }
   function orient(chain, kid, side) {
@@ -354,7 +364,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, reserveFirs
         const pc = chainOf.get(pu)
         const top = topChainOf(pc)
         if (placed.has(pc) || placed.has(top)) continue
-        plannedSide.set(id, inlawSide(trial, id, outer))
+        plannedSide.set(id, inlawSide(trial, id, outer, kidOfChain))
         orient(trial, kidOfChain, plannedSide.get(id))
       }
       retournee = trial.find(id => byId.get(id)._type === 'union') !== buildOrder[0]
@@ -411,7 +421,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, reserveFirs
       if (placed.has(pc)) continue
       const top = topChainOf(pc)
       if (placed.has(top)) continue
-      const side = plannedSide.get(id) ?? inlawSide(chain, id, outer)
+      const side = plannedSide.get(id) ?? inlawSide(chain, id, outer, kidOfChain)
       const saved = anchor
       anchor = { kid: id, end: side < 0 ? 'right' : 'left', path: pathOf(id) }
       const block = buildBlock(top, null, side)
@@ -633,7 +643,7 @@ function layoutOnce(graphData, referenceId, forcedSide, learnedTurn, reserveFirs
     const attachSide = built.length
       ? (built.every(p => p.side < 0) ? -1 : built.every(p => p.side > 0) ? 1 : 0)
       : (overhang(-1) && !overhang(1) ? -1 : overhang(1) && !overhang(-1) ? 1 : 0)
-    for (const p of built) inlaws.push({ anchorId: p.anchorId, side: p.side })
+    for (const p of built) inlaws.push({ anchorId: p.anchorId, side: p.side, locked: lockedSide(chain, p.anchorId, kidOfChain) !== 0 })
 
     const members = new Set(chain)
     for (const b of childBlocks) { for (const m of b.members) members.add(m); external.push(...b.external) }
