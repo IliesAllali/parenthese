@@ -691,8 +691,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       targetTransformRef.current = init
       const prevLayout = layoutDataRef.current
       const prevRandom = nodeRandomDataRef.current
-      nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges)
-      if (prevLayout) for (const n of result.children) if (prevRandom.has(n.id)) nodeRandomDataRef.current.set(n.id, prevRandom.get(n.id))
+      nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges, prevLayout ? prevRandom : null)
       lastViewRef.current = { tree: treeId, rev: graphRevision, focus: focusPersonId, depth, reveal: revealKey }
       const moving = Boolean(prevLayout && last && last.tree === treeId && last.rev === graphRevision && (last.focus !== focusPersonId || last.depth !== depth || last.reveal !== revealKey)) && !prefersReducedMotion()
       transitionRef.current = null

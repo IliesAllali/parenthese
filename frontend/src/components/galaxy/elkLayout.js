@@ -821,7 +821,7 @@ export function computeLayout(graphData, referenceId = null) {
   return { children: allNodes, edges: allEdges, generationConflicts, referenceId: reference ?? null }
 }
 
-export function generateNodeRandomData(children, edges = []) {
+export function generateNodeRandomData(children, edges = [], previous = null) {
   const data = new Map()
   const renvoiChildren = new Set([...edges.filter(e => e._renvoi).map(e => e.targets[0]), ...children.filter(n => n._familyTab).map(n => n.id)])
   const deg = (d) => d * Math.PI / 180
@@ -843,6 +843,12 @@ export function generateNodeRandomData(children, edges = []) {
   }
 
   children.forEach(node => {
+    const orbitShape = node._compact ? 'compact' : `${compactSide.get(node.id) || 0}:${renvoiChildren.has(node.id)}`
+    const kept = previous?.get(node.id)
+    if (kept?.orbitShape === orbitShape) {
+      data.set(node.id, { ...kept })
+      return
+    }
     const angle = Math.random() * Math.PI * 2
     const radius = Math.random() * JITTER_RADIUS
     data.set(node.id, {
@@ -857,6 +863,8 @@ export function generateNodeRandomData(children, edges = []) {
       anchorAngleOffset: (Math.random() - 0.5) * ANGLE_VARIATION * 2,
       labelRotation: (Math.random() - 0.5) * 0.12,
       frameRotation: (Math.random() - 0.5) * 0.15,
+      ...kept,
+      orbitShape,
       orbitSlots: node._compact ? [] : Array.from({ length: MAX_ORBIT_MEDIAS }, (_, i) => ({
         angle: orbitAngle(node.id, i) + (Math.random() - 0.5) * (renvoiChildren.has(node.id) ? 0.2 : 0.5),
         dist: ORBIT_RADIUS + (Math.random() - 0.5) * 12,
