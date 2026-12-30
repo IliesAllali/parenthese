@@ -8,8 +8,8 @@ import { buildMediaUrl } from '../utils/mediaToken.js'
 import { normalizeSex } from '../utils/kinship/facts.js'
 
 // Démo : noms et lieux restent français, les textes descriptifs sont traduits.
-// Personne au centre à l’ouverture de la démo : Sophie, qui a des grands-parents et des petits-enfants
-export const DEMO_HOME_ID = 8
+// Personne au centre à l’ouverture de la démo : Robert, au milieu des générations, avec ses deux mariages
+export const DEMO_HOME_ID = 3
 
 export let persons = [
   { id: 1, firstName: 'Jean', sex: 'male', lastName: 'Dupont', birthYear: 1890, deathYear: 1965, isAlive: false, photo: '/demo/jean.webp', frameType: 'polaroid', birthPlace: 'Limoges', region: 'Haute-Vienne', profession: t('Menuisier'), nationality: t('Française'), note: t('Patriarche de la famille') },
