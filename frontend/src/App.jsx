@@ -100,7 +100,7 @@ import { useAnnotations } from './hooks/useAnnotations'
 import AnnotationToolbar from './components/annotations/AnnotationToolbar'
 import TextInputOverlay from './components/annotations/TextInputOverlay'
 import { joinFirstNames, splitFirstNames } from './utils/firstNames.js'
-import { addAnnotation, annotations, filiations, getChildren, getParents, getPersonById, getPersonMedias, getPersonUnions, medias, persons, replaceGraph, unions } from './data/mockData'
+import { DEMO_HOME_ID, addAnnotation, annotations, filiations, getChildren, getParents, getPersonById, getPersonMedias, getPersonUnions, medias, persons, replaceGraph, unions } from './data/mockData'
 import { gedcomSizeError, readGedcomFile } from './utils/gedcomText'
 import { readGedcomBundle, zipErrorMessage } from './utils/gedcomBundle.js'
 import { materializeFile } from './utils/zipReader.js'
@@ -720,7 +720,7 @@ function App() {
     persons,
     unions,
     filiations,
-    rootPersonId: tree.treeContext.rootPersonId,
+    rootPersonId: tree.treeContext.accessMode === 'demo' && getPersonById(DEMO_HOME_ID) ? DEMO_HOME_ID : tree.treeContext.rootPersonId,
     revision: tree.graphRevision,
   })
 
