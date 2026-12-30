@@ -24,6 +24,10 @@ export type OidcIdentity = {
   firstName: string | null
 }
 
+export function opensOnlyWithProvider(user: { passwordHash: string | null; identities: unknown[] }): boolean {
+  return !user.passwordHash && user.identities.length > 0 && isOidcEnabled()
+}
+
 export function isOidcEnabled(): boolean {
   return Boolean(env.OIDC_ISSUER)
 }

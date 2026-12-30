@@ -62,24 +62,6 @@
     "title": "Portret van een onbekende, Bestanddeelnr 927-0170.jpg",
     "date": "1974-02-20"
   },
-  "philippe.webp": {
-    "candidate": "philippe-03",
-    "source_page": "https://www.pexels.com/photo/close-up-shot-of-an-elderly-man-smiling-8185930/",
-    "file_url": "https://images.pexels.com/photos/8185930/pexels-photo-8185930.jpeg",
-    "license": "Pexels License",
-    "author": null,
-    "title": "close-up-shot-of-an-elderly-man-smiling-8185930",
-    "date": null
-  },
-  "claire.webp": {
-    "candidate": "claire-03",
-    "source_page": "https://www.pexels.com/photo/portrait-of-elderly-woman-on-grey-background-12645006/",
-    "file_url": "https://images.pexels.com/photos/12645006/pexels-photo-12645006.jpeg",
-    "license": "Pexels License",
-    "author": null,
-    "title": "portrait-of-elderly-woman-on-grey-background-12645006",
-    "date": null
-  },
   "sophie.webp": {
     "candidate": "sophie-06",
     "source_page": "https://www.pexels.com/photo/joyful-portrait-of-senior-woman-in-green-dress-36792488/",
@@ -206,24 +188,6 @@
     "title": "FATHER AND DAUGHTER ENJOYING THE FOURTH OF JULY HOLIDAY WHILE ON A PICNIC IN A PARK AT SLEEPY EYE, MINNESOTA. WHICH... - NARA - 558186.jpg",
     "date": "Taken in July 1974"
   },
-  "souvenir-diplome.webp": {
-    "candidate": "diplome-07",
-    "source_page": "https://www.pexels.com/photo/person-holding-diploma-2293027/",
-    "file_url": "https://images.pexels.com/photos/2293027/pexels-photo-2293027.jpeg",
-    "license": "Pexels License",
-    "author": null,
-    "title": "person-holding-diploma-2293027",
-    "date": null
-  },
-  "souvenir-diplome-thumb.webp": {
-    "candidate": "diplome-07",
-    "source_page": "https://www.pexels.com/photo/person-holding-diploma-2293027/",
-    "file_url": "https://images.pexels.com/photos/2293027/pexels-photo-2293027.jpeg",
-    "license": "Pexels License",
-    "author": null,
-    "title": "person-holding-diploma-2293027",
-    "date": null
-  },
   "souvenir-plan-cabinet.webp": {
     "candidate": "plan-01",
     "source_page": "https://www.pexels.com/photo/house-floor-plan-271667/",
@@ -270,5 +234,999 @@
     "title": "Bruiloft te Giethoorn, Weeknummer 47-34",
     "date": "1947-08-07",
     "modifications": "extrait de 0:07 à 0:32, sans le son, mis à l’échelle en 640x480, fondu au début et à la fin, encodé en H.264"
+  },
+  "auguste.webp": {
+    "candidate": "acs5-47",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140105_(11796616946).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Ca_20140105_%2811796616946%29.jpg",
+    "license": "Public domain",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140105 (11796616946).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "leonie.webp": {
+    "candidate": "acs6-64",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140828_(15062963252).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Ca_20140828_%2815062963252%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140828 (15062963252).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "emile.webp": {
+    "candidate": "acs5-20",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140614_(14419080401).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Ca_20140614_%2814419080401%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140614 (14419080401).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "jeanne.webp": {
+    "candidate": "acs2-44",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140116_(11986809255).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ca_20140116_%2811986809255%29.jpg",
+    "license": "Public domain",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140116 (11986809255).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "germaine.webp": {
+    "candidate": "acs4-7",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CA_20131230_(11655474006).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/CA_20131230_%2811655474006%29.jpg",
+    "license": "Public domain",
+    "author": "Costică Acsinte Archive",
+    "title": "CA 20131230 (11655474006).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "henri.webp": {
+    "candidate": "acs3-68",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140915_(15062050730).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Ca_20140915_%2815062050730%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140915 (15062050730).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "paulette.webp": {
+    "candidate": "acs3-74",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20141003_(15429215081).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Ca_20141003_%2815429215081%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20141003 (15429215081).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "marcel.webp": {
+    "candidate": "acs4-41",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CA_20131211_(11326758445).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/CA_20131211_%2811326758445%29.jpg",
+    "license": "Public domain",
+    "author": "Costică Acsinte Archive",
+    "title": "CA 20131211 (11326758445).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "gustave.webp": {
+    "candidate": "sur1-55",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Portret_van_Herman_Leerdam,_voorganger_bij_de_Evangelische_Broederschap_in_Lange,_Bestanddeelnr_252-6736.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Portret_van_Herman_Leerdam%2C_voorganger_bij_de_Evangelische_Broederschap_in_Lange%2C_Bestanddeelnr_252-6736.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Portret van Herman Leerdam, voorganger bij de Evangelische Broederschap in Lange, Bestanddeelnr 252-6736.jpg",
+    "date": "1947"
+  },
+  "eugenie.webp": {
+    "candidate": "sur1-63",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Portret_van_mevrouw_Leerdam_Haar_man_Herman_was_voorganger_van_de_Evangelische_,_Bestanddeelnr_252-6739.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Portret_van_mevrouw_Leerdam_Haar_man_Herman_was_voorganger_van_de_Evangelische_%2C_Bestanddeelnr_252-6739.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Portret van mevrouw Leerdam Haar man Herman was voorganger van de Evangelische , Bestanddeelnr 252-6739.jpg",
+    "date": "1947"
+  },
+  "raymond.webp": {
+    "candidate": "doc1-27",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_black_man,_Chicago._-_NARA_-_556149.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/A_black_man%2C_Chicago._-_NARA_-_556149.jpg",
+    "license": "Public domain",
+    "author": "John H. White",
+    "title": "A black man, Chicago. - NARA - 556149.jpg",
+    "date": "June 1973"
+  },
+  "pierre.webp": {
+    "candidate": "acs3-75",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20141003_(15432411505).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Ca_20141003_%2815432411505%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20141003 (15432411505).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "denise.webp": {
+    "candidate": "acs6-4",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CA_20131211_(11326853284).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/CA_20131211_%2811326853284%29.jpg",
+    "license": "Public domain",
+    "author": "Costică Acsinte Archive",
+    "title": "CA 20131211 (11326853284).jpg",
+    "date": "plaque non datée, vers 1935-1960"
+  },
+  "souvenir-sabotiers.webp": {
+    "candidate": "inc1-25",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sabotiers_For%C3%AAt_de_Foug%C3%A8res.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sabotiers_For%C3%AAt_de_Foug%C3%A8res.jpg",
+    "license": "Public domain",
+    "author": "E. Marie Rousselière",
+    "title": "Sabotiers Forêt de Fougères.jpg",
+    "date": "circa 1900"
+  },
+  "souvenir-sabotiers-thumb.webp": {
+    "candidate": "inc1-25",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sabotiers_For%C3%AAt_de_Foug%C3%A8res.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Sabotiers_For%C3%AAt_de_Foug%C3%A8res.jpg",
+    "license": "Public domain",
+    "author": "E. Marie Rousselière",
+    "title": "Sabotiers Forêt de Fougères.jpg",
+    "date": "circa 1900"
+  },
+  "souvenir-lavoir.webp": {
+    "candidate": "lieux-21",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Limoges.Laveuses_du_pont_Saint-%C3%89tienne.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Limoges.Laveuses_du_pont_Saint-%C3%89tienne.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Limoges.Laveuses du pont Saint-Étienne.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-lavoir-thumb.webp": {
+    "candidate": "lieux-21",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Limoges.Laveuses_du_pont_Saint-%C3%89tienne.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Limoges.Laveuses_du_pont_Saint-%C3%89tienne.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Limoges.Laveuses du pont Saint-Étienne.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-gare-brive.webp": {
+    "candidate": "lieux-45",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bossot_et_Guionie_72_-_BRIVES_-_La_Gare.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Bossot_et_Guionie_72_-_BRIVES_-_La_Gare.jpg",
+    "license": "Public domain",
+    "author": "Bossot et Guionie, éditeurs à Brive",
+    "title": "Bossot et Guionie 72 - BRIVES - La Gare.jpg",
+    "date": "before 15 December 1918"
+  },
+  "souvenir-gare-brive-thumb.webp": {
+    "candidate": "lieux-45",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bossot_et_Guionie_72_-_BRIVES_-_La_Gare.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Bossot_et_Guionie_72_-_BRIVES_-_La_Gare.jpg",
+    "license": "Public domain",
+    "author": "Bossot et Guionie, éditeurs à Brive",
+    "title": "Bossot et Guionie 72 - BRIVES - La Gare.jpg",
+    "date": "before 15 December 1918"
+  },
+  "souvenir-sortie-usine.webp": {
+    "candidate": "lieux-14",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Limoges.Avenue_Garibaldi.Sortie_des_usines.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Limoges.Avenue_Garibaldi.Sortie_des_usines.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Limoges.Avenue Garibaldi.Sortie des usines.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-sortie-usine-thumb.webp": {
+    "candidate": "lieux-14",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Limoges.Avenue_Garibaldi.Sortie_des_usines.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Limoges.Avenue_Garibaldi.Sortie_des_usines.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Limoges.Avenue Garibaldi.Sortie des usines.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-tranchee.webp": {
+    "candidate": "luth-2",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_(03_of_10).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_%2803_of_10%29.jpg",
+    "license": "Public domain",
+    "author": "Luthier, Émile (1885-19..). Concepteur",
+    "title": "Album de photographies de la Première Guerre mondiale composé par le soldat Luthier - btv1b104633375 (03 of 10).jpg",
+    "date": "1915"
+  },
+  "souvenir-tranchee-thumb.webp": {
+    "candidate": "luth-2",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_(03_of_10).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_%2803_of_10%29.jpg",
+    "license": "Public domain",
+    "author": "Luthier, Émile (1885-19..). Concepteur",
+    "title": "Album de photographies de la Première Guerre mondiale composé par le soldat Luthier - btv1b104633375 (03 of 10).jpg",
+    "date": "1915"
+  },
+  "souvenir-lettre-1915.webp": {
+    "candidate": "luth-5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_(06_of_10).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_%2806_of_10%29.jpg",
+    "license": "Public domain",
+    "author": "Luthier, Émile (1885-19..). Concepteur",
+    "title": "Album de photographies de la Première Guerre mondiale composé par le soldat Luthier - btv1b104633375 (06 of 10).jpg",
+    "date": "1915"
+  },
+  "souvenir-lettre-1915-thumb.webp": {
+    "candidate": "luth-5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_(06_of_10).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Album_de_photographies_de_la_Premi%C3%A8re_Guerre_mondiale_compos%C3%A9_par_le_soldat_Luthier_-_btv1b104633375_%2806_of_10%29.jpg",
+    "license": "Public domain",
+    "author": "Luthier, Émile (1885-19..). Concepteur",
+    "title": "Album de photographies de la Première Guerre mondiale composé par le soldat Luthier - btv1b104633375 (06 of 10).jpg",
+    "date": "1915"
+  },
+  "souvenir-couture.webp": {
+    "candidate": "sou-3",
+    "source_page": "https://commons.wikimedia.org/wiki/File:21-9-27,_concours_des_apprenties_(de_la_couture_parisienne)_-_btv1b53189711k.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/21-9-27%2C_concours_des_apprenties_%28de_la_couture_parisienne%29_-_btv1b53189711k.jpg",
+    "license": "Public domain",
+    "author": "Agence Rol. Agence photographique (commanditaire)",
+    "title": "21-9-27, concours des apprenties (de la couture parisienne) - btv1b53189711k.jpg",
+    "date": "1927"
+  },
+  "souvenir-couture-thumb.webp": {
+    "candidate": "sou-3",
+    "source_page": "https://commons.wikimedia.org/wiki/File:21-9-27,_concours_des_apprenties_(de_la_couture_parisienne)_-_btv1b53189711k.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/21-9-27%2C_concours_des_apprenties_%28de_la_couture_parisienne%29_-_btv1b53189711k.jpg",
+    "license": "Public domain",
+    "author": "Agence Rol. Agence photographique (commanditaire)",
+    "title": "21-9-27, concours des apprenties (de la couture parisienne) - btv1b53189711k.jpg",
+    "date": "1927"
+  },
+  "souvenir-classe-1942.webp": {
+    "candidate": "acs5-61",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140614_(14235790619).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Ca_20140614_%2814235790619%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140614 (14235790619).jpg",
+    "date": "1942"
+  },
+  "souvenir-classe-1942-thumb.webp": {
+    "candidate": "acs5-61",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ca_20140614_(14235790619).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Ca_20140614_%2814235790619%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Costică Acsinte Archive",
+    "title": "Ca 20140614 (14235790619).jpg",
+    "date": "1942"
+  },
+  "souvenir-hopital.webp": {
+    "candidate": "nur-26",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Verpleegster_voert_peuter,_Bestanddeelnr_900-7979.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Verpleegster_voert_peuter%2C_Bestanddeelnr_900-7979.jpg",
+    "license": "CC0",
+    "author": "Fotograaf Onbekend / Anefo",
+    "title": "Verpleegster voert peuter, Bestanddeelnr 900-7979.jpg",
+    "date": "1945"
+  },
+  "souvenir-hopital-thumb.webp": {
+    "candidate": "nur-26",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Verpleegster_voert_peuter,_Bestanddeelnr_900-7979.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Verpleegster_voert_peuter%2C_Bestanddeelnr_900-7979.jpg",
+    "license": "CC0",
+    "author": "Fotograaf Onbekend / Anefo",
+    "title": "Verpleegster voert peuter, Bestanddeelnr 900-7979.jpg",
+    "date": "1945"
+  },
+  "souvenir-charpente.webp": {
+    "candidate": "sou-16",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CARPENTERS_AT_WORK_ON_THE_FIRST_UNIT_OF_THE_NEW_ALPINE_VILLAGE_AT_THE_OUTSKIRTS_OF_HELEN,_GEORGIA,_NEAR_ROBERTSTOWN...._-_NARA_-_557730.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/CARPENTERS_AT_WORK_ON_THE_FIRST_UNIT_OF_THE_NEW_ALPINE_VILLAGE_AT_THE_OUTSKIRTS_OF_HELEN%2C_GEORGIA%2C_NEAR_ROBERTSTOWN...._-_NARA_-_557730.jpg",
+    "license": "Public domain",
+    "author": "Al Stephenson",
+    "title": "CARPENTERS AT WORK ON THE FIRST UNIT OF THE NEW ALPINE VILLAGE AT THE OUTSKIRTS OF HELEN, GEORGIA, NEAR ROBERTSTOWN.... - NARA - 557730.jpg",
+    "date": "June 1975"
+  },
+  "souvenir-charpente-thumb.webp": {
+    "candidate": "sou-16",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CARPENTERS_AT_WORK_ON_THE_FIRST_UNIT_OF_THE_NEW_ALPINE_VILLAGE_AT_THE_OUTSKIRTS_OF_HELEN,_GEORGIA,_NEAR_ROBERTSTOWN...._-_NARA_-_557730.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/CARPENTERS_AT_WORK_ON_THE_FIRST_UNIT_OF_THE_NEW_ALPINE_VILLAGE_AT_THE_OUTSKIRTS_OF_HELEN%2C_GEORGIA%2C_NEAR_ROBERTSTOWN...._-_NARA_-_557730.jpg",
+    "license": "Public domain",
+    "author": "Al Stephenson",
+    "title": "CARPENTERS AT WORK ON THE FIRST UNIT OF THE NEW ALPINE VILLAGE AT THE OUTSKIRTS OF HELEN, GEORGIA, NEAR ROBERTSTOWN.... - NARA - 557730.jpg",
+    "date": "June 1975"
+  },
+  "souvenir-anse-pecheurs.webp": {
+    "candidate": "mart2-17",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Isles_of_spice_and_palm_(1915)_(14778712232).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Isles_of_spice_and_palm_%281915%29_%2814778712232%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Internet Archive Book Images",
+    "title": "Isles of spice and palm (1915) (14778712232).jpg",
+    "date": "1915"
+  },
+  "souvenir-anse-pecheurs-thumb.webp": {
+    "candidate": "mart2-17",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Isles_of_spice_and_palm_(1915)_(14778712232).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Isles_of_spice_and_palm_%281915%29_%2814778712232%29.jpg",
+    "license": "No known copyright restrictions",
+    "author": "Internet Archive Book Images",
+    "title": "Isles of spice and palm (1915) (14778712232).jpg",
+    "date": "1915"
+  },
+  "souvenir-marche-fdf.webp": {
+    "candidate": "mart2-5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fort-de-France.Le_march%C3%A9.1908.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Fort-de-France.Le_march%C3%A9.1908.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Fort-de-France.Le marché.1908.jpg",
+    "date": "1908"
+  },
+  "souvenir-marche-fdf-thumb.webp": {
+    "candidate": "mart2-5",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fort-de-France.Le_march%C3%A9.1908.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Fort-de-France.Le_march%C3%A9.1908.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Fort-de-France.Le marché.1908.jpg",
+    "date": "1908"
+  },
+  "souvenir-hotel-de-ville-fdf.webp": {
+    "candidate": "lim2-4",
+    "source_page": "https://commons.wikimedia.org/wiki/File:7_phot._de_la_Martinique_vers_1930._Enregistr%C3%A9_en_1936_-_btv1b532736526_(03_of_14).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/7_phot._de_la_Martinique_vers_1930._Enregistr%C3%A9_en_1936_-_btv1b532736526_%2803_of_14%29.jpg",
+    "license": "Public domain",
+    "author": "Anonyme (Société de géographie / BnF)",
+    "title": "7 phot. de la Martinique vers 1930. Enregistré en 1936 - btv1b532736526 (03 of 14).jpg",
+    "date": "1930"
+  },
+  "souvenir-hotel-de-ville-fdf-thumb.webp": {
+    "candidate": "lim2-4",
+    "source_page": "https://commons.wikimedia.org/wiki/File:7_phot._de_la_Martinique_vers_1930._Enregistr%C3%A9_en_1936_-_btv1b532736526_(03_of_14).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/7_phot._de_la_Martinique_vers_1930._Enregistr%C3%A9_en_1936_-_btv1b532736526_%2803_of_14%29.jpg",
+    "license": "Public domain",
+    "author": "Anonyme (Société de géographie / BnF)",
+    "title": "7 phot. de la Martinique vers 1930. Enregistré en 1936 - btv1b532736526 (03 of 14).jpg",
+    "date": "1930"
+  },
+  "souvenir-bibliotheque-schoelcher.webp": {
+    "candidate": "mart2-0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fort-de-France.Biblioth%C3%A8que_Schoelcher.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Fort-de-France.Biblioth%C3%A8que_Schoelcher.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Fort-de-France.Bibliothèque Schoelcher.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-bibliotheque-schoelcher-thumb.webp": {
+    "candidate": "mart2-0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fort-de-France.Biblioth%C3%A8que_Schoelcher.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Fort-de-France.Biblioth%C3%A8que_Schoelcher.jpg",
+    "license": "Public domain",
+    "author": "Anonyme",
+    "title": "Fort-de-France.Bibliothèque Schoelcher.jpg",
+    "date": "between 1900 and 1910"
+  },
+  "souvenir-plage-1960.webp": {
+    "candidate": "frs-13",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Strand_bij_een_badplaats._Frankrijk,_Bestanddeelnr_254-6033.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Strand_bij_een_badplaats._Frankrijk%2C_Bestanddeelnr_254-6033.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Strand bij een badplaats. Frankrijk, Bestanddeelnr 254-6033.jpg",
+    "date": "1960"
+  },
+  "souvenir-plage-1960-thumb.webp": {
+    "candidate": "frs-13",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Strand_bij_een_badplaats._Frankrijk,_Bestanddeelnr_254-6033.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Strand_bij_een_badplaats._Frankrijk%2C_Bestanddeelnr_254-6033.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Strand bij een badplaats. Frankrijk, Bestanddeelnr 254-6033.jpg",
+    "date": "1960"
+  },
+  "souvenir-avignon.webp": {
+    "candidate": "frs-8",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Geparkeerde_autos_op_het_plein_voor_het_Palais_des_Papes,_Bestanddeelnr_254-0232.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Geparkeerde_autos_op_het_plein_voor_het_Palais_des_Papes%2C_Bestanddeelnr_254-0232.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Geparkeerde autos op het plein voor het Palais des Papes, Bestanddeelnr 254-0232.jpg",
+    "date": "Unknown date"
+  },
+  "souvenir-avignon-thumb.webp": {
+    "candidate": "frs-8",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Geparkeerde_autos_op_het_plein_voor_het_Palais_des_Papes,_Bestanddeelnr_254-0232.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Geparkeerde_autos_op_het_plein_voor_het_Palais_des_Papes%2C_Bestanddeelnr_254-0232.jpg",
+    "license": "CC0",
+    "author": "Willem van de Poll",
+    "title": "Geparkeerde autos op het plein voor het Palais des Papes, Bestanddeelnr 254-0232.jpg",
+    "date": "Unknown date"
+  },
+  "souvenir-forge-1895.mp4": {
+    "candidate": "film-forgerons",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Les_Forgerons-_Film_1895.webm",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Les_Forgerons-_Film_1895.webm",
+    "license": "Public domain",
+    "author": "Louis Lumière",
+    "title": "Les Forgerons- Film 1895.webm",
+    "date": "1895",
+    "modifications": "extrait de 0:20 à 0:46, sans le son, mis à l’échelle en 640x480, fondu au début et à la fin, encodé en H.264"
+  },
+  "camille.webp": {
+    "candidate": "J5WDVQRQ6Y",
+    "source_page": "https://stocksnap.io/photo/girl-portrait-J5WDVQRQ6Y",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/J5WDVQRQ6Y.jpg",
+    "license": "CC0",
+    "author": "Kristin Hardwick",
+    "title": "Girl Portrait Free Stock Photo",
+    "date": ""
+  },
+  "hugo.webp": {
+    "candidate": "6WLI9TCF5G",
+    "source_page": "https://stocksnap.io/photo/people-man-6WLI9TCF5G",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/6WLI9TCF5G.jpg",
+    "license": "CC0",
+    "author": "Brooke Cagle",
+    "title": "People Man Free Stock Photo",
+    "date": ""
+  },
+  "manon.webp": {
+    "candidate": "TJHZP9PY4F",
+    "source_page": "https://stocksnap.io/photo/woman-model-TJHZP9PY4F",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/TJHZP9PY4F.jpg",
+    "license": "CC0",
+    "author": "Candace McDaniel",
+    "title": "Woman Model Free Stock Photo",
+    "date": ""
+  },
+  "louise.webp": {
+    "candidate": "FTJJPWM4MM",
+    "source_page": "https://stocksnap.io/photo/christmas-family-FTJJPWM4MM",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/FTJJPWM4MM.jpg",
+    "license": "CC0",
+    "author": "Family Moments",
+    "title": "Christmas Family Free Stock Photo",
+    "date": ""
+  },
+  "gabriel.webp": {
+    "candidate": "WLXK0Y3HZA",
+    "source_page": "https://stocksnap.io/photo/child-boy-WLXK0Y3HZA",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/WLXK0Y3HZA.jpg",
+    "license": "CC0",
+    "author": "Candace McDaniel",
+    "title": "Child Boy Free Stock Photo",
+    "date": ""
+  },
+  "rose.webp": {
+    "candidate": "RA8TCORE8X",
+    "source_page": "https://stocksnap.io/photo/baby-boy-RA8TCORE8X",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/RA8TCORE8X.jpg",
+    "license": "CC0",
+    "author": "Candace McDaniel",
+    "title": "Baby Boy Free Stock Photo",
+    "date": ""
+  },
+  "catherine.webp": {
+    "candidate": "NE76DY6WWW",
+    "source_page": "https://stocksnap.io/photo/family-christmas-NE76DY6WWW",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/NE76DY6WWW.jpg",
+    "license": "CC0",
+    "author": "Family Moments",
+    "title": "Family Christmas Free Stock Photo",
+    "date": ""
+  },
+  "elodie.webp": {
+    "candidate": "ERZMZFMG2G",
+    "source_page": "https://stocksnap.io/photo/mother-daughter-ERZMZFMG2G",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/ERZMZFMG2G.jpg",
+    "license": "CC0",
+    "author": "Family First",
+    "title": "Mother Daughter Free Stock Photo",
+    "date": ""
+  },
+  "nicolas.webp": {
+    "candidate": "CACAIXFZ2V",
+    "source_page": "https://stocksnap.io/photo/young-man-CACAIXFZ2V",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/CACAIXFZ2V.jpg",
+    "license": "CC0",
+    "author": "Kristin Hardwick",
+    "title": "Young Man Free Stock Photo",
+    "date": ""
+  },
+  "karim.webp": {
+    "candidate": "5BRQF1DZ8W",
+    "source_page": "https://stocksnap.io/photo/older-businessman-5BRQF1DZ8W",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/5BRQF1DZ8W.jpg",
+    "license": "CC0",
+    "author": "Bruce Mars",
+    "title": "Older Businessman Free Stock Photo",
+    "date": ""
+  },
+  "ines.webp": {
+    "candidate": "GGRTMOL7FT",
+    "source_page": "https://stocksnap.io/photo/woman-portrait-GGRTMOL7FT",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/GGRTMOL7FT.jpg",
+    "license": "CC0",
+    "author": "Matt Moloney",
+    "title": "Woman Portrait Free Stock Photo",
+    "date": ""
+  },
+  "adam.webp": {
+    "candidate": "LHZMZE0JL0",
+    "source_page": "https://stocksnap.io/photo/male-portrait-LHZMZE0JL0",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/LHZMZE0JL0.jpg",
+    "license": "CC0",
+    "author": "Matt Moloney",
+    "title": "Male Portrait Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-bordeaux.webp": {
+    "candidate": "c2143907",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Place_de_la_Bourse_et_miroir.JPG",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Place_de_la_Bourse_et_miroir.JPG",
+    "license": "Public domain",
+    "author": "moi-meme",
+    "title": "Place de la Bourse et miroir.JPG",
+    "date": "2007-04-28"
+  },
+  "souvenir-bordeaux-thumb.webp": {
+    "candidate": "c2143907",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Place_de_la_Bourse_et_miroir.JPG",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Place_de_la_Bourse_et_miroir.JPG",
+    "license": "Public domain",
+    "author": "moi-meme",
+    "title": "Place de la Bourse et miroir.JPG",
+    "date": "2007-04-28"
+  },
+  "souvenir-cheval.webp": {
+    "candidate": "AB8OYII48Q",
+    "source_page": "https://stocksnap.io/photo/horse-eye-AB8OYII48Q",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/AB8OYII48Q.jpg",
+    "license": "CC0",
+    "author": "Free Nature Stock",
+    "title": "Horse Eye Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-cheval-thumb.webp": {
+    "candidate": "AB8OYII48Q",
+    "source_page": "https://stocksnap.io/photo/horse-eye-AB8OYII48Q",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/AB8OYII48Q.jpg",
+    "license": "CC0",
+    "author": "Free Nature Stock",
+    "title": "Horse Eye Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-cuisine.webp": {
+    "candidate": "70RXKSHZDO",
+    "source_page": "https://stocksnap.io/photo/food-chef-70RXKSHZDO",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/70RXKSHZDO.jpg",
+    "license": "CC0",
+    "author": "Matt Bango",
+    "title": "Food Chef Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-cuisine-thumb.webp": {
+    "candidate": "70RXKSHZDO",
+    "source_page": "https://stocksnap.io/photo/food-chef-70RXKSHZDO",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/70RXKSHZDO.jpg",
+    "license": "CC0",
+    "author": "Matt Bango",
+    "title": "Food Chef Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-sapin.webp": {
+    "candidate": "VPGBUDUWJB",
+    "source_page": "https://stocksnap.io/photo/light-christmas-VPGBUDUWJB",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/VPGBUDUWJB.jpg",
+    "license": "CC0",
+    "author": "Kelly Ishmael",
+    "title": "Light Christmas Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-sapin-thumb.webp": {
+    "candidate": "VPGBUDUWJB",
+    "source_page": "https://stocksnap.io/photo/light-christmas-VPGBUDUWJB",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/VPGBUDUWJB.jpg",
+    "license": "CC0",
+    "author": "Kelly Ishmael",
+    "title": "Light Christmas Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-chien.webp": {
+    "candidate": "TBA5BQMCQE",
+    "source_page": "https://stocksnap.io/photo/dog-puppy-TBA5BQMCQE",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/TBA5BQMCQE.jpg",
+    "license": "CC0",
+    "author": "Matt Bango",
+    "title": "Dog Puppy Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-chien-thumb.webp": {
+    "candidate": "TBA5BQMCQE",
+    "source_page": "https://stocksnap.io/photo/dog-puppy-TBA5BQMCQE",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/TBA5BQMCQE.jpg",
+    "license": "CC0",
+    "author": "Matt Bango",
+    "title": "Dog Puppy Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-plage-annees-70.webp": {
+    "candidate": "OYRAD9NWTE",
+    "source_page": "https://stocksnap.io/photo/beach-sea-OYRAD9NWTE",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/OYRAD9NWTE.jpg",
+    "license": "CC0",
+    "author": "Vintage Film Pics",
+    "title": "Beach Sea Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-plage-annees-70-thumb.webp": {
+    "candidate": "OYRAD9NWTE",
+    "source_page": "https://stocksnap.io/photo/beach-sea-OYRAD9NWTE",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/OYRAD9NWTE.jpg",
+    "license": "CC0",
+    "author": "Vintage Film Pics",
+    "title": "Beach Sea Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-diapositive.webp": {
+    "candidate": "SOTOLPW7KP",
+    "source_page": "https://stocksnap.io/photo/hand-frame-SOTOLPW7KP",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/SOTOLPW7KP.jpg",
+    "license": "CC0",
+    "author": "Gemma Evans",
+    "title": "Hand Frame Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-diapositive-thumb.webp": {
+    "candidate": "SOTOLPW7KP",
+    "source_page": "https://stocksnap.io/photo/hand-frame-SOTOLPW7KP",
+    "file_url": "https://cdn.stocksnap.io/img-thumbs/960w/SOTOLPW7KP.jpg",
+    "license": "CC0",
+    "author": "Gemma Evans",
+    "title": "Hand Frame Free Stock Photo",
+    "date": ""
+  },
+  "souvenir-gymnopedie.mp3": {
+    "candidate": "gymnopedie-1",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gymnopedie_No._1..ogg",
+    "license": "CC0",
+    "author": "Teknopazzo (œuvre : Erik Satie, domaine public)",
+    "title": "Gymnopedie No. 1..ogg",
+    "date": ""
+  },
+  "souvenir-velo.webp": {
+    "candidate": "velo",
+    "source_page": "https://archive.org/details/DriveYou1955",
+    "file_url": "https://archive.org/download/DriveYou1955/DriveYou1955.mp4",
+    "license": "Public domain",
+    "author": "Sullivan Company",
+    "title": "Drive Your Bicycle",
+    "date": "1955",
+    "film_id": "DriveYou1955",
+    "timecode": "00:05:21.1",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "rights": null,
+    "possible_copyright_status": null,
+    "note": "Film éducatif de The Sullivan Company (Glendale). Pas de mention de copyright vue sur la copie, qui commence sans générique de début."
+  },
+  "souvenir-velo-thumb.webp": {
+    "candidate": "velo",
+    "source_page": "https://archive.org/details/DriveYou1955",
+    "file_url": "https://archive.org/download/DriveYou1955/DriveYou1955.mp4",
+    "license": "Public domain",
+    "author": "Sullivan Company",
+    "title": "Drive Your Bicycle",
+    "date": "1955",
+    "film_id": "DriveYou1955",
+    "timecode": "00:05:21.1",
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "rights": null,
+    "possible_copyright_status": null,
+    "note": "Film éducatif de The Sullivan Company (Glendale). Pas de mention de copyright vue sur la copie, qui commence sans générique de début."
+  },
+  "philippe-70.webp": {
+    "candidate": "Fl15",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_SHELL_OIL_SCIENTIST_AT_JOHN_PENNEKAMP_CORAL_REEF_STATE_PARK_THE_PROTECTED_OCEAN_WATERS_OF_THIS_UNDERWATER_PARK..._-_NARA_-_548725.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/A_SHELL_OIL_SCIENTIST_AT_JOHN_PENNEKAMP_CORAL_REEF_STATE_PARK_THE_PROTECTED_OCEAN_WATERS_OF_THIS_UNDERWATER_PARK..._-_NARA_-_548725.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "A SHELL OIL SCIENTIST AT JOHN PENNEKAMP CORAL REEF STATE PARK THE PROTECTED OCEAN WATERS OF THIS UNDERWATER PARK... - NARA - 548725.jpg",
+    "date": "June 1973"
+  },
+  "marc-70.webp": {
+    "candidate": "Fl30",
+    "source_page": "https://commons.wikimedia.org/wiki/File:ACCORDIONIST_IN_A_POLKA_BAND_AT_THE_GIBBON_BALLROOM_AT_GIBBON,_MINNESOTA,_20_MILES_NORTH_OF_NEW_ULM._IT_WAS..._-_NARA_-_558283.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/ACCORDIONIST_IN_A_POLKA_BAND_AT_THE_GIBBON_BALLROOM_AT_GIBBON%2C_MINNESOTA%2C_20_MILES_NORTH_OF_NEW_ULM._IT_WAS..._-_NARA_-_558283.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "ACCORDIONIST IN A POLKA BAND AT THE GIBBON BALLROOM AT GIBBON, MINNESOTA, 20 MILES NORTH OF NEW ULM. IT WAS... - NARA - 558283.jpg",
+    "date": "July 1974"
+  },
+  "bruno-70.webp": {
+    "candidate": "Fl101",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CLOSEUP_OF_A_MEMBER_OF_THE_CONCORD_SINGERS,_A_GROUP_IN_NEW_ULM,_MINNESOTA,_WHO_SPECIALIZE_IN_GERMAN_SONGS._THE_GROUP..._-_NARA_-_558261.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/CLOSEUP_OF_A_MEMBER_OF_THE_CONCORD_SINGERS%2C_A_GROUP_IN_NEW_ULM%2C_MINNESOTA%2C_WHO_SPECIALIZE_IN_GERMAN_SONGS._THE_GROUP..._-_NARA_-_558261.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CLOSEUP OF A MEMBER OF THE CONCORD SINGERS, A GROUP IN NEW ULM, MINNESOTA, WHO SPECIALIZE IN GERMAN SONGS. THE GROUP... - NARA - 558261.jpg",
+    "date": "July 1974"
+  },
+  "alain-70.webp": {
+    "candidate": "To54",
+    "source_page": "https://commons.wikimedia.org/wiki/File:D%27AUG_DAYS_(PRONOUNCED_DOG)_IS_A_MONTH_LONG_PRESENTATION_OF_ALL_THE_ARTS_AT_DOWNTOWN_CINCINNATI%27S_IMMENSELY_POPULAR..._-_NARA_-_553279.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/D%27AUG_DAYS_%28PRONOUNCED_DOG%29_IS_A_MONTH_LONG_PRESENTATION_OF_ALL_THE_ARTS_AT_DOWNTOWN_CINCINNATI%27S_IMMENSELY_POPULAR..._-_NARA_-_553279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "D'AUG DAYS (PRONOUNCED DOG) IS A MONTH LONG PRESENTATION OF ALL THE ARTS AT DOWNTOWN CINCINNATI'S IMMENSELY POPULAR... - NARA - 553279.jpg",
+    "date": "August 1973"
+  },
+  "nicole-70.webp": {
+    "candidate": "To54",
+    "source_page": "https://commons.wikimedia.org/wiki/File:D%27AUG_DAYS_(PRONOUNCED_DOG)_IS_A_MONTH_LONG_PRESENTATION_OF_ALL_THE_ARTS_AT_DOWNTOWN_CINCINNATI%27S_IMMENSELY_POPULAR..._-_NARA_-_553279.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/D%27AUG_DAYS_%28PRONOUNCED_DOG%29_IS_A_MONTH_LONG_PRESENTATION_OF_ALL_THE_ARTS_AT_DOWNTOWN_CINCINNATI%27S_IMMENSELY_POPULAR..._-_NARA_-_553279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "D'AUG DAYS (PRONOUNCED DOG) IS A MONTH LONG PRESENTATION OF ALL THE ARTS AT DOWNTOWN CINCINNATI'S IMMENSELY POPULAR... - NARA - 553279.jpg",
+    "date": "August 1973"
+  },
+  "monique-70.webp": {
+    "candidate": "To93",
+    "source_page": "https://commons.wikimedia.org/wiki/File:FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS_-_NARA_-_553191.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS_-_NARA_-_553191.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "FOUNTAIN SQUARE IN DOWNTOWN CINCINNATI IS A PUBLIC SQUARE THAT WORKS FOR THE CITY AND ITS PEOPLE IN A MYRIAD OF WAYS - NARA - 553191.jpg",
+    "date": "June 1973"
+  },
+  "claire-70.webp": {
+    "candidate": "To119",
+    "source_page": "https://commons.wikimedia.org/wiki/File:FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553165.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553165.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "FOUNTAIN SQUARE IN DOWNTOWN CINCINNATI IS A PUBLIC SQUARE THAT WORKS FOR THE CITY AND ITS PEOPLE IN A MYRIAD OF WAYS... - NARA - 553165.jpg",
+    "date": "May 1973"
+  },
+  "helene-70.webp": {
+    "candidate": "Er76",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Blue_Hill_ski_area_-_DPLA_-_f57f3429220ba5f54144a99761195366.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Blue_Hill_ski_area_-_DPLA_-_f57f3429220ba5f54144a99761195366.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Halberstadt, Ernst, 1910-1987",
+    "title": "Blue Hill ski area - DPLA - f57f3429220ba5f54144a99761195366.jpg",
+    "date": "20 February 1973"
+  },
+  "brigitte-70.webp": {
+    "candidate": "Er83",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission,_available_-_DPLA_-_97c1b1670db9c4ccf41b86a91f4a4899.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission%2C_available_-_DPLA_-_97c1b1670db9c4ccf41b86a91f4a4899.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Halberstadt, Ernst, 1910-1987",
+    "title": "Boston area - Blue Hill ski slopes. 10 miles from center of Boston just across line into Milton - Great Blue Hill ski area maintained by Metropolitan District Commission, available - DPLA - 97c1b1670db9c4ccf41b86a91f4a4899.jpg",
+    "date": "20 February 1973"
+  },
+  "antoine-peche.webp": {
+    "candidate": "Fis16",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20180710-FS-PJK-5608_TONED_(41638489190).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/20180710-FS-PJK-5608_TONED_%2841638489190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "U.S. Department of Agriculture\n\nPreston Keres/Office of Comm",
+    "title": "20180710-FS-PJK-5608 TONED (41638489190).jpg",
+    "date": "2018-07-10 18:04"
+  },
+  "julien-peche.webp": {
+    "candidate": "Fis84",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fishing_below_Jackson_Lake_Dam_(48876357098).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Fishing_below_Jackson_Lake_Dam_%2848876357098%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "GrandTetonNPS",
+    "title": "Fishing below Jackson Lake Dam (48876357098).jpg",
+    "date": "Taken on 19 May 2019, 18:36:48"
+  },
+  "laurent-photo.webp": {
+    "candidate": "Bir86",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lake_Erie_Coastal_Ohio_Trail_-_A_Birder_at_Ottawa_National_Wildlife_Refuge_-_NARA_-_7719844.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Lake_Erie_Coastal_Ohio_Trail_-_A_Birder_at_Ottawa_National_Wildlife_Refuge_-_NARA_-_7719844.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Unknown authorUnknown author or not provided",
+    "title": "Lake Erie Coastal Ohio Trail - A Birder at Ottawa National Wildlife Refuge - NARA - 7719844.jpg",
+    "date": "1995 – 2013"
+  },
+  "olivier-peche.webp": {
+    "candidate": "Fis9",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2005_Forest_Service_018_(5559045583).jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/2005_Forest_Service_018_%285559045583%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Forest Service - Northern Region",
+    "title": "2005 Forest Service 018 (5559045583).jpg",
+    "date": "Taken on 18 July 2004, 10:42:5"
+  },
+  "celine-jumelles.webp": {
+    "candidate": "Bir92",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mother_and_son_share_a_moment_together_while_birdwatching.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Mother_and_son_share_a_moment_together_while_birdwatching.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "U.S. Fish and Wildlife Service",
+    "title": "Mother and son share a moment together while birdwatching.jpg",
+    "date": "Not given\n\nTransferred by Fæ o"
+  },
+  "souvenir-combi.webp": {
+    "candidate": "Fl56",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BEACH_AT_LITTLE_DUCK_KEY._CAMPING_IS_POPULAR_THROUGHOUT_THE_KEYS,_AND_MANY_HAVE_LARGE_COMMERCIAL_FACILITIES._THESE_DO..._-_NARA_-_548801.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/BEACH_AT_LITTLE_DUCK_KEY._CAMPING_IS_POPULAR_THROUGHOUT_THE_KEYS%2C_AND_MANY_HAVE_LARGE_COMMERCIAL_FACILITIES._THESE_DO..._-_NARA_-_548801.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "BEACH AT LITTLE DUCK KEY. CAMPING IS POPULAR THROUGHOUT THE KEYS, AND MANY HAVE LARGE COMMERCIAL FACILITIES. THESE DO... - NARA - 548801.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-combi-thumb.webp": {
+    "candidate": "Fl56",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BEACH_AT_LITTLE_DUCK_KEY._CAMPING_IS_POPULAR_THROUGHOUT_THE_KEYS,_AND_MANY_HAVE_LARGE_COMMERCIAL_FACILITIES._THESE_DO..._-_NARA_-_548801.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/BEACH_AT_LITTLE_DUCK_KEY._CAMPING_IS_POPULAR_THROUGHOUT_THE_KEYS%2C_AND_MANY_HAVE_LARGE_COMMERCIAL_FACILITIES._THESE_DO..._-_NARA_-_548801.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "BEACH AT LITTLE DUCK KEY. CAMPING IS POPULAR THROUGHOUT THE KEYS, AND MANY HAVE LARGE COMMERCIAL FACILITIES. THESE DO... - NARA - 548801.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-tente.webp": {
+    "candidate": "Fl78",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CAMPERS_ENJOY_A_SWIM_AT_BAHIA_HONDA_STATE_PARK_IN_THE_LOWER_FLORIDA_KEYS_-_NARA_-_548749.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/CAMPERS_ENJOY_A_SWIM_AT_BAHIA_HONDA_STATE_PARK_IN_THE_LOWER_FLORIDA_KEYS_-_NARA_-_548749.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CAMPERS ENJOY A SWIM AT BAHIA HONDA STATE PARK IN THE LOWER FLORIDA KEYS - NARA - 548749.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-tente-thumb.webp": {
+    "candidate": "Fl78",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CAMPERS_ENJOY_A_SWIM_AT_BAHIA_HONDA_STATE_PARK_IN_THE_LOWER_FLORIDA_KEYS_-_NARA_-_548749.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/CAMPERS_ENJOY_A_SWIM_AT_BAHIA_HONDA_STATE_PARK_IN_THE_LOWER_FLORIDA_KEYS_-_NARA_-_548749.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CAMPERS ENJOY A SWIM AT BAHIA HONDA STATE PARK IN THE LOWER FLORIDA KEYS - NARA - 548749.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-barque.webp": {
+    "candidate": "Fl73",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BOATING_ON_ONE_OF_THE_LAKES_IN_CENTURY_VILLAGE_RETIREMENT_COMMUNITY_-_NARA_-_548553.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/BOATING_ON_ONE_OF_THE_LAKES_IN_CENTURY_VILLAGE_RETIREMENT_COMMUNITY_-_NARA_-_548553.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "BOATING ON ONE OF THE LAKES IN CENTURY VILLAGE RETIREMENT COMMUNITY - NARA - 548553.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-barque-thumb.webp": {
+    "candidate": "Fl73",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BOATING_ON_ONE_OF_THE_LAKES_IN_CENTURY_VILLAGE_RETIREMENT_COMMUNITY_-_NARA_-_548553.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/BOATING_ON_ONE_OF_THE_LAKES_IN_CENTURY_VILLAGE_RETIREMENT_COMMUNITY_-_NARA_-_548553.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "BOATING ON ONE OF THE LAKES IN CENTURY VILLAGE RETIREMENT COMMUNITY - NARA - 548553.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-hamac.webp": {
+    "candidate": "Fl80",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CAMPERS_ON_LITTLE_DUCK_KEY_SLEEP_IN_THEIR_OWN_HAMMOCKS_-_NARA_-_548799.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/CAMPERS_ON_LITTLE_DUCK_KEY_SLEEP_IN_THEIR_OWN_HAMMOCKS_-_NARA_-_548799.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CAMPERS ON LITTLE DUCK KEY SLEEP IN THEIR OWN HAMMOCKS - NARA - 548799.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-hamac-thumb.webp": {
+    "candidate": "Fl80",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CAMPERS_ON_LITTLE_DUCK_KEY_SLEEP_IN_THEIR_OWN_HAMMOCKS_-_NARA_-_548799.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/CAMPERS_ON_LITTLE_DUCK_KEY_SLEEP_IN_THEIR_OWN_HAMMOCKS_-_NARA_-_548799.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CAMPERS ON LITTLE DUCK KEY SLEEP IN THEIR OWN HAMMOCKS - NARA - 548799.jpg",
+    "date": "June 1973"
+  },
+  "souvenir-accordeon.webp": {
+    "candidate": "Fl94",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CHRISTY_HENGEL,_IS_ONE_OF_A_FEW_MANUFACTURERS_OF_CONCERTINAS_IN_THE_U.S._TODAY._HE_HAND_CRAFTS_HIS_INSTRUMENT_WHICH..._-_NARA_-_558357.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/CHRISTY_HENGEL%2C_IS_ONE_OF_A_FEW_MANUFACTURERS_OF_CONCERTINAS_IN_THE_U.S._TODAY._HE_HAND_CRAFTS_HIS_INSTRUMENT_WHICH..._-_NARA_-_558357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CHRISTY HENGEL, IS ONE OF A FEW MANUFACTURERS OF CONCERTINAS IN THE U.S. TODAY. HE HAND CRAFTS HIS INSTRUMENT WHICH... - NARA - 558357.jpg",
+    "date": "July 1974"
+  },
+  "souvenir-accordeon-thumb.webp": {
+    "candidate": "Fl94",
+    "source_page": "https://commons.wikimedia.org/wiki/File:CHRISTY_HENGEL,_IS_ONE_OF_A_FEW_MANUFACTURERS_OF_CONCERTINAS_IN_THE_U.S._TODAY._HE_HAND_CRAFTS_HIS_INSTRUMENT_WHICH..._-_NARA_-_558357.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/CHRISTY_HENGEL%2C_IS_ONE_OF_A_FEW_MANUFACTURERS_OF_CONCERTINAS_IN_THE_U.S._TODAY._HE_HAND_CRAFTS_HIS_INSTRUMENT_WHICH..._-_NARA_-_558357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Flip Schulke",
+    "title": "CHRISTY HENGEL, IS ONE OF A FEW MANUFACTURERS OF CONCERTINAS IN THE U.S. TODAY. HE HAND CRAFTS HIS INSTRUMENT WHICH... - NARA - 558357.jpg",
+    "date": "July 1974"
+  },
+  "souvenir-guitare.webp": {
+    "candidate": "To108",
+    "source_page": "https://commons.wikimedia.org/wiki/File:FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553152.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553152.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "FOUNTAIN SQUARE IN DOWNTOWN CINCINNATI IS A PUBLIC SQUARE THAT WORKS FOR THE CITY AND ITS PEOPLE IN A MYRIAD OF WAYS... - NARA - 553152.jpg",
+    "date": "May 1973"
+  },
+  "souvenir-guitare-thumb.webp": {
+    "candidate": "To108",
+    "source_page": "https://commons.wikimedia.org/wiki/File:FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553152.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/FOUNTAIN_SQUARE_IN_DOWNTOWN_CINCINNATI_IS_A_PUBLIC_SQUARE_THAT_WORKS_FOR_THE_CITY_AND_ITS_PEOPLE_IN_A_MYRIAD_OF_WAYS..._-_NARA_-_553152.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Tom Hubbard",
+    "title": "FOUNTAIN SQUARE IN DOWNTOWN CINCINNATI IS A PUBLIC SQUARE THAT WORKS FOR THE CITY AND ITS PEOPLE IN A MYRIAD OF WAYS... - NARA - 553152.jpg",
+    "date": "May 1973"
+  },
+  "souvenir-potager.webp": {
+    "candidate": "Er14",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_%22CITY_FARMER%22_TENDS_HIS_VEGETABLES_IN_THE_FENWAY_GARDENS_ADMINISTERED_BY_THE_FENWAY_CIVIC_ASSOCIATION._AN_OUTGROWTH..._-_NARA_-_550760.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/A_%22CITY_FARMER%22_TENDS_HIS_VEGETABLES_IN_THE_FENWAY_GARDENS_ADMINISTERED_BY_THE_FENWAY_CIVIC_ASSOCIATION._AN_OUTGROWTH..._-_NARA_-_550760.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Ernst Halberstadt",
+    "title": "A \"CITY FARMER\" TENDS HIS VEGETABLES IN THE FENWAY GARDENS ADMINISTERED BY THE FENWAY CIVIC ASSOCIATION. AN OUTGROWTH... - NARA - 550760.jpg",
+    "date": "August 1973"
+  },
+  "souvenir-potager-thumb.webp": {
+    "candidate": "Er14",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_%22CITY_FARMER%22_TENDS_HIS_VEGETABLES_IN_THE_FENWAY_GARDENS_ADMINISTERED_BY_THE_FENWAY_CIVIC_ASSOCIATION._AN_OUTGROWTH..._-_NARA_-_550760.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/A_%22CITY_FARMER%22_TENDS_HIS_VEGETABLES_IN_THE_FENWAY_GARDENS_ADMINISTERED_BY_THE_FENWAY_CIVIC_ASSOCIATION._AN_OUTGROWTH..._-_NARA_-_550760.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Ernst Halberstadt",
+    "title": "A \"CITY FARMER\" TENDS HIS VEGETABLES IN THE FENWAY GARDENS ADMINISTERED BY THE FENWAY CIVIC ASSOCIATION. AN OUTGROWTH... - NARA - 550760.jpg",
+    "date": "August 1973"
+  },
+  "souvenir-ski.webp": {
+    "candidate": "Er78",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission,_available_-_DPLA_-_28dd0e8b4aa144765ab65e766910d734.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission%2C_available_-_DPLA_-_28dd0e8b4aa144765ab65e766910d734.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Halberstadt, Ernst, 1910-1987",
+    "title": "Boston area - Blue Hill ski slopes. 10 miles from center of Boston just across line into Milton - Great Blue Hill ski area maintained by Metropolitan District Commission, available - DPLA - 28dd0e8b4aa144765ab65e766910d734.jpg",
+    "date": "20 February 1973"
+  },
+  "souvenir-ski-thumb.webp": {
+    "candidate": "Er78",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission,_available_-_DPLA_-_28dd0e8b4aa144765ab65e766910d734.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Boston_area_-_Blue_Hill_ski_slopes._10_miles_from_center_of_Boston_just_across_line_into_Milton_-_Great_Blue_Hill_ski_area_maintained_by_Metropolitan_District_Commission%2C_available_-_DPLA_-_28dd0e8b4aa144765ab65e766910d734.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Halberstadt, Ernst, 1910-1987",
+    "title": "Boston area - Blue Hill ski slopes. 10 miles from center of Boston just across line into Milton - Great Blue Hill ski area maintained by Metropolitan District Commission, available - DPLA - 28dd0e8b4aa144765ab65e766910d734.jpg",
+    "date": "20 February 1973"
+  },
+  "souvenir-peche.webp": {
+    "candidate": "Ar122",
+    "source_page": "https://commons.wikimedia.org/wiki/File:PLUM_BEACH,_SHEEPSHEAD_BAY_-_NARA_-_547884.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/PLUM_BEACH%2C_SHEEPSHEAD_BAY_-_NARA_-_547884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Arthur Tress",
+    "title": "PLUM BEACH, SHEEPSHEAD BAY - NARA - 547884.jpg",
+    "date": "May 1973"
+  },
+  "souvenir-peche-thumb.webp": {
+    "candidate": "Ar122",
+    "source_page": "https://commons.wikimedia.org/wiki/File:PLUM_BEACH,_SHEEPSHEAD_BAY_-_NARA_-_547884.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/PLUM_BEACH%2C_SHEEPSHEAD_BAY_-_NARA_-_547884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Arthur Tress",
+    "title": "PLUM BEACH, SHEEPSHEAD BAY - NARA - 547884.jpg",
+    "date": "May 1973"
+  },
+  "souvenir-linge.webp": {
+    "candidate": "Ar70",
+    "source_page": "https://commons.wikimedia.org/wiki/File:HOUSE_ON_HUNTER%27S_POINT,_BORDERING_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547950.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/HOUSE_ON_HUNTER%27S_POINT%2C_BORDERING_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Arthur Tress",
+    "title": "HOUSE ON HUNTER'S POINT, BORDERING THE JOHN F. KENNEDY AIRPORT - NARA - 547950.jpg",
+    "date": "May 1973"
+  },
+  "souvenir-linge-thumb.webp": {
+    "candidate": "Ar70",
+    "source_page": "https://commons.wikimedia.org/wiki/File:HOUSE_ON_HUNTER%27S_POINT,_BORDERING_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547950.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/08/HOUSE_ON_HUNTER%27S_POINT%2C_BORDERING_THE_JOHN_F._KENNEDY_AIRPORT_-_NARA_-_547950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "author": "Arthur Tress",
+    "title": "HOUSE ON HUNTER'S POINT, BORDERING THE JOHN F. KENNEDY AIRPORT - NARA - 547950.jpg",
+    "date": "May 1973"
   }
 }

@@ -35,6 +35,7 @@ export type OidcHandoffJwtPayload = {
   kind: 'oidc_handoff'
   sub: string
   jti: string
+  treeKept?: boolean
 }
 
 // Ticket de rattachement d'une identité OIDC au compte connecté (120 s, à usage unique, porté par /auth/oidc/start) :

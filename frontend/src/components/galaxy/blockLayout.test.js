@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { computeBlockLayout, filCroiseAutreFamille } from './blockLayout'
+import { computeBlockLayout, filCroiseAutreFamille, subgraphOf } from './blockLayout'
+import { AUTO_DEPTH, DIRECT_LINE, centredView, familyIndex } from './centredView'
+import { computeSentiers } from './sentiers'
+import { boxesOf, runLayoutJob } from './viewLayout'
+import famille from './__fixtures__/famille-remariage.json'
 import { COMPACT_W, PERSON_W } from './constants'
 
 const person = (id) => ({ id, firstName: id, lastName: '' })
@@ -162,4 +166,38 @@ describe('computeBlockLayout, couple tourné vers les familles de chacun', () =>
     const x = (id) => { const n = children.find(c => c.id === id); return n.x + n.width / 2 }
     expect(Math.sign(x('p-marc') - x('p-nadia'))).toBe(Math.sign(x('u-uLH') - x('u-uPO')))
   })
+})
+
+describe('computeBlockLayout, parents de deux conjoints dont l’un est remarié', () => {
+  const persons = famille.persons.map(([id, firstName, birthDate]) => ({ id: String(id), firstName, lastName: '', birthDate: String(birthDate) }))
+  const couples = famille.couples.filter(([, b]) => b != null)
+  const full = {
+    persons,
+    unions: couples.map(([a, b]) => union(`${a}+${b}`, String(a), String(b))),
+    filiations: famille.couples.flatMap(([a, b, kids]) => kids.map((k, i) => (
+      b == null
+        ? { ...fil(`f${k}`, String(k), null), parentId: String(a), displayOrder: i + 1 }
+        : { ...fil(`f${k}`, String(k), `${a}+${b}`), displayOrder: i + 1 }
+    ))),
+  }
+  const index = familyIndex(full)
+  const [JEAN_MARIE, GUSTAVE_EUGENIE] = [['p-1', 'p-2'], ['p-19', 'p-20']]
+  const expectInOrder = (result) => {
+    const x = (id) => { const n = result.children.find((c) => c.id === id); return n.x + n.width / 2 }
+    expect(x('p-3')).toBeLessThan(x('p-9'))
+    expect(Math.max(...JEAN_MARIE.map(x))).toBeLessThan(Math.min(...GUSTAVE_EUGENIE.map(x)))
+  }
+
+  for (const [name, depth] of [['la famille', AUTO_DEPTH], ['ascendants et descendants', DIRECT_LINE], ['tout l’arbre', Infinity]]) {
+    it(`garde chaque couple de parents du côté de son enfant : ${name}`, () => {
+      const { personIds } = centredView(index, '8', depth)
+      const result = computeBlockLayout(subgraphOf(personIds, full), '8')
+      expectInOrder(result)
+      if (depth === Infinity) return
+      const found = computeSentiers(index, personIds)
+      const trails = runLayoutJob({ kind: 'trails', found, shownIds: [...personIds], full, focus: '8', base: boxesOf(result) })
+      expect(trails.kept.members.length).toBeGreaterThan(0)
+      expectInOrder(trails.result)
+    })
+  }
 })

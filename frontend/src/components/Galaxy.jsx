@@ -691,8 +691,7 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
       targetTransformRef.current = init
       const prevLayout = layoutDataRef.current
       const prevRandom = nodeRandomDataRef.current
-      nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges)
-      if (prevLayout) for (const n of result.children) if (prevRandom.has(n.id)) nodeRandomDataRef.current.set(n.id, prevRandom.get(n.id))
+      nodeRandomDataRef.current = generateNodeRandomData(result.children, result.edges, prevLayout ? prevRandom : null)
       lastViewRef.current = { tree: treeId, rev: graphRevision, focus: focusPersonId, depth, reveal: revealKey }
       const moving = Boolean(prevLayout && last && last.tree === treeId && last.rev === graphRevision && (last.focus !== focusPersonId || last.depth !== depth || last.reveal !== revealKey)) && !prefersReducedMotion()
       transitionRef.current = null
@@ -1160,13 +1159,13 @@ const Galaxy = ({ onPersonSelect, onMediaSelect, selectedPersonId, selfPersonId 
 
       const ctx = canvas.getContext('2d')
       ctx.setTransform(dprRef.current, 0, 0, dprRef.current, 0, 0)
-      drawBackground(ctx, canvas)
+      const cssW = canvas.width / dprRef.current
+      const cssH = canvas.height / dprRef.current
+      drawBackground(ctx, cssW, cssH)
       ctx.save()
       ctx.translate(x, y)
       ctx.scale(scale, scale)
 
-      const cssW = canvas.width / dprRef.current
-      const cssH = canvas.height / dprRef.current
       const view = { x0: -x / scale, y0: -y / scale, x1: (cssW - x) / scale, y1: (cssH - y) / scale, scale }
       const sinceRecentre = transition ? timestamp - transition.start : 0
       let leavingFade = 0

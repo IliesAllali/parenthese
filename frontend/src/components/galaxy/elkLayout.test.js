@@ -1,6 +1,30 @@
 import { describe, it, expect } from 'vitest'
-import { computeLayout, normalizeFiliationsForLayout, separatedPairUnions, coupleBarMeta } from './elkLayout'
+import { computeLayout, generateNodeRandomData, normalizeFiliationsForLayout, separatedPairUnions, coupleBarMeta } from './elkLayout'
 import { PERSON_W } from './constants'
+
+describe('generateNodeRandomData', () => {
+  const person = (id, x, extra = {}) => ({ id, x, y: 0, _type: 'person', ...extra })
+  const full = [person('p-1', 0), person('p-2', 200)]
+  const reduced = [person('p-1', 0), person('p-2', 100, { _compact: true, _compactPartner: 'p-1' })]
+
+  it('retire les souvenirs d’un conjoint qui passe en petit, et les rend quand il redevient grand', () => {
+    const wide = generateNodeRandomData(full)
+    const small = generateNodeRandomData(reduced, [], wide)
+    expect(small.get('p-2').orbitSlots).toEqual([])
+    const back = generateNodeRandomData(full, [], small)
+    expect(back.get('p-2').orbitSlots.length).toBeGreaterThan(0)
+  })
+
+  it('écarte les souvenirs du côté où le conjoint vient se coller', () => {
+    const small = generateNodeRandomData(reduced, [], generateNodeRandomData(full))
+    for (const slot of small.get('p-1').orbitSlots) expect(Math.cos(slot.angle)).toBeLessThan(0.5)
+  })
+
+  it('garde les mêmes emplacements quand rien ne change autour de la personne', () => {
+    const first = generateNodeRandomData(full)
+    expect(generateNodeRandomData(full, [], first)).toEqual(first)
+  })
+})
 
 describe('normalizeFiliationsForLayout', () => {
   it('collapses two direct biological parents into one union filiation when a union exists', () => {

@@ -57,19 +57,24 @@ export async function deleteAccountRecords(tx: Prisma.TransactionClient, userId:
 
 // Un compte provisoire rejoint un compte qui existe déjà (connexion par mot de passe ou par le fournisseur depuis
 // l'arbre provisoire) : ses arbres changent de propriétaire, puis le compte provisoire disparaît. Rien n'est copié,
-// les identifiants des arbres et des personnes ne changent pas.
-export async function adoptProvisionalAccount(prisma: PrismaClient, provisionalUserId: string, targetUserId: string): Promise<void> {
-  if (provisionalUserId === targetUserId) return
+// les identifiants des arbres et des personnes ne changent pas. Renvoie true quand un arbre a suivi.
+export async function adoptProvisionalAccount(
+  prisma: PrismaClient,
+  provisionalUserId: string,
+  targetUserId: string,
+  { opensNext = true }: { opensNext?: boolean } = {},
+): Promise<boolean> {
+  if (provisionalUserId === targetUserId) return false
 
-  await prisma.$transaction(async (tx) => {
+  return prisma.$transaction(async (tx) => {
     const provisional = await tx.user.findUnique({
       where: { id: provisionalUserId },
       select: { email: true, lastOpenedTreeId: true, lastOpenedAccessMode: true, lastOpenedRole: true, lastOpenedAt: true },
     })
     // Déjà gardé ou déjà rattaché par une requête simultanée : rien à reprendre
-    if (!provisional || !isProvisional(provisional)) return
+    if (!provisional || !isProvisional(provisional)) return false
 
-    await tx.tree.updateMany({ where: { ownerUserId: provisionalUserId }, data: { ownerUserId: targetUserId } })
+    const moved = await tx.tree.updateMany({ where: { ownerUserId: provisionalUserId }, data: { ownerUserId: targetUserId } })
     await tx.treeMembership.updateMany({ where: { userId: provisionalUserId }, data: { userId: targetUserId } })
     // Arbres de la famille ouverts par leur lien depuis l'arbre provisoire : ils suivent aussi. Ceux que le compte
     // retrouvé a déjà gardent sa ligne, la copie provisoire part avec le compte (cascade).
@@ -82,7 +87,7 @@ export async function adoptProvisionalAccount(prisma: PrismaClient, provisionalU
     await tx.treeVisit.updateMany({ where: { visitorKey: `user:${provisionalUserId}` }, data: { visitorKey: `user:${targetUserId}`, userId: targetUserId } })
 
     // L'arbre provisoire est celui qu'on vient de faire : c'est lui qui s'ouvre
-    if (provisional.lastOpenedTreeId) {
+    if (opensNext && provisional.lastOpenedTreeId) {
       await tx.user.update({
         where: { id: targetUserId },
         data: {
@@ -95,6 +100,7 @@ export async function adoptProvisionalAccount(prisma: PrismaClient, provisionalU
     }
 
     await tx.user.delete({ where: { id: provisionalUserId } })
+    return moved.count > 0
   })
 }
 

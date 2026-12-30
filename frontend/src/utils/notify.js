@@ -25,7 +25,7 @@ export function notify(message, { duration = NOTIFY_DURATION, action = null } = 
   return () => dismissNotification(id)
 }
 
-export const sentText = () => t('Merci, c’est envoyé')
+export const sentText = () => t('Merci, c’est envoyé à la personne qui gère l’arbre')
 
 export function notifySent() {
   return notify(sentText())

@@ -1,6 +1,6 @@
 // Traductions chinoises, clé = texte français exact passé à t().
 export default {
-  'Merci, c’est envoyé': '谢谢，已发送',
+  "Merci, c’est envoyé à la personne qui gère l’arbre": "谢谢，已发送给管理这棵家谱树的人",
   // App.jsx : récapitulatif des modifications
   'Nouvelle personne': '新增人物',
   'Personne': '人物',

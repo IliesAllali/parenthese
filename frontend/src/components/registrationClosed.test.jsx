@@ -22,14 +22,16 @@ describe('inscription fermée, écrans sans session', () => {
     expect(closed).toContain("J'ai reçu un lien de famille")
   })
 
-  it("l'écran de connexion n'a plus de bascule vers la création, même ouvert en mode création", () => {
+  it("l'écran de connexion n'annonce plus la création, même ouvert en mode création", () => {
     const props = { authenticated: false, trees: [], onLogin: noop, onRegister: noop, onBackToAccess: noop }
     const open = renderToStaticMarkupText(<AccountDashboard {...props} defaultMode="register" />)
     const closed = renderToStaticMarkupText(<AccountDashboard {...props} defaultMode="register" canRegister={false} />)
-    expect(open).toContain('Créer mon compte')
-    expect(closed).not.toContain('Créer mon compte')
-    expect(closed).not.toContain('Créer un compte')
-    expect(closed).toContain('Se connecter')
+    const login = renderToStaticMarkupText(<AccountDashboard {...props} />)
+    expect(open).toContain('Créez votre <em>compte</em>')
+    expect(login).toContain('vous le créerez juste après')
+    expect(closed).toContain('Retrouvez votre <em>famille</em>')
+    expect(closed).not.toContain('vous le créerez juste après')
+    expect(closed).toContain('Continuer')
   })
 
   it("la porte d'un arbre partagé ne propose plus « Je n'ai pas de compte »", () => {

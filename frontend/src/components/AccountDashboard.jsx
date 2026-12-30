@@ -1,14 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useState } from 'react'
 import { ChevronRight, KeyRound, LogIn, LogOut, Plus, Sparkles, UserPen, X } from 'lucide-react'
 import logoUrl from '../assets/parenthese-logo.svg?url'
 import './AccountScreens.css'
 import PzBusy from './PzBusy.jsx'
-import ProviderButton from './ProviderButton.jsx'
-import { ClaimAccount, ForgotPassword, NewPassword } from './PasswordRecovery.jsx'
+import AccountSteps from './AccountSteps.jsx'
+import { ClaimAccount, NewPassword } from './PasswordRecovery.jsx'
 import LanguageSwitch from './navbar/LanguageSwitch'
 import { t } from '../i18n/index.js'
-import { invalidCredentialsMessage } from '../utils/errorMessages'
-import { PRIVACY_URL } from '../utils/siteLinks.js'
 import { richText } from '../utils/richText.jsx'
 import { visualOf } from '../utils/treeVisual.js'
 import TreeMark from './TreeMark.jsx'
@@ -37,6 +35,8 @@ const AccountDashboard = ({
   onLinkOidc,
   oidcLinked = false,
   pendingTreeName = '',
+  keepsTree = false,
+  onLookup,
   onLogin,
   onRegister,
   onOpenTree,
@@ -50,10 +50,8 @@ const AccountDashboard = ({
   onStartTree,
   onUseDemo,
 }) => {
-  const [mode, setMode] = useState(defaultMode === 'register' ? 'register' : 'login')
-  const [firstName, setFirstName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [entryStep, setEntryStep] = useState('email')
+  const [step, setStep] = useState('email')
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [deletePassword, setDeletePassword] = useState('')
   const [deleteError, setDeleteError] = useState('')
@@ -119,45 +117,13 @@ const AccountDashboard = ({
     setDeletePassword('')
   }
 
-  useEffect(() => {
-    setMode(defaultMode === 'register' ? 'register' : 'login')
-  }, [defaultMode])
-
-  const isRegister = mode === 'register' && canRegister
-
-  const openForgot = () => {
+  const leaveRecovery = (nextStep) => {
     onClearError?.()
     onLeaveRecovery?.()
-    setMode('forgot')
+    setEntryStep(nextStep)
   }
 
-  const backToLogin = () => {
-    onClearError?.()
-    onLeaveRecovery?.()
-    setMode('login')
-  }
-
-  const canSubmitAuth = useMemo(() => {
-    if (loading) return false
-    if (!email.trim()) return false
-    if (password.length < 8) return false
-    if (isRegister && !firstName.trim()) return false
-    return true
-  }, [email, firstName, isRegister, loading, password.length])
-
-  const handleAuthSubmit = async (event) => {
-    event.preventDefault()
-    if (!canSubmitAuth) {
-      return
-    }
-
-    const safeEmail = email.trim().toLowerCase()
-    if (isRegister) {
-      await onRegister?.(firstName.trim(), safeEmail, password)
-      return
-    }
-    await onLogin(safeEmail, password)
-  }
+  const createIntent = defaultMode === 'register' && canRegister
 
   const closeButton = onBackToTree && (
     <button type="button" className="pz-btn pz-btn--ghost pz-btn--icon pz-screen-close" onClick={onBackToTree} aria-label={t("Revenir à l'arbre")}>
@@ -172,8 +138,8 @@ const AccountDashboard = ({
       loading={loading}
       errorMessage={errorMessage}
       onSubmit={(newPassword) => onResetPassword?.(recovery.token, newPassword)}
-      onForgot={openForgot}
-      onBack={backToLogin}
+      onForgot={() => leaveRecovery('forgot')}
+      onBack={() => leaveRecovery('email')}
     />
   ) : recovery?.kind === 'claim' ? (
     <ClaimAccount
@@ -182,17 +148,8 @@ const AccountDashboard = ({
       loading={loading}
       errorMessage={errorMessage}
       onConfirm={() => onConfirmClaim?.(recovery.code)}
-      onDecline={() => { onDeclineClaim?.(recovery.code); backToLogin() }}
-      onBack={backToLogin}
-    />
-  ) : !authenticated && mode === 'forgot' ? (
-    <ForgotPassword
-      mailEnabled={mailEnabled}
-      contact={instanceContact}
-      oidcName={oidcName}
-      onOidcLogin={onOidcLogin}
-      onBack={backToLogin}
-      defaultEmail={email.trim()}
+      onDecline={() => { onDeclineClaim?.(recovery.code); leaveRecovery('email') }}
+      onBack={() => leaveRecovery('email')}
     />
   ) : null
 
@@ -216,132 +173,55 @@ const AccountDashboard = ({
           <img src={logoUrl} alt="Parenthèse" className="pz-screen-logo" />
 
           <div className="pz-card pz-screen-card pz-auth">
-            <div className="pz-auth-head">
-              <h1 className="pz-title">{isRegister ? richText(t('Créez votre *compte*')) : richText(t('Retrouvez votre *famille*'))}</h1>
-            </div>
+            <AccountSteps
+              title={richText(createIntent ? t('Créez votre *compte*') : t('Retrouvez votre *famille*'))}
+              hint={keepsTree
+                ? t('Si vous avez déjà un compte, votre arbre le rejoindra.')
+                : canRegister && !createIntent ? t('Si vous n’avez pas encore de compte, vous le créerez juste après.') : ''}
+              note={pendingTreeName && (
+                <p className="account-pending-tree pz-auth-note">
+                  {t("Vous reviendrez ensuite sur l'arbre « {name} », rattaché à votre compte.", { name: pendingTreeName })}
+                </p>
+              )}
+              keepsTree={keepsTree}
+              initialStep={entryStep}
+              canRegister={canRegister || keepsTree}
+              passwordLogin={passwordLogin}
+              oidcName={oidcName}
+              onOidc={onOidcLogin}
+              mailEnabled={mailEnabled}
+              instanceContact={instanceContact}
+              loading={loading}
+              errorMessage={errorMessage}
+              providerErrorMessage={providerErrorMessage}
+              onClearError={onClearError}
+              onLookup={onLookup}
+              onLogin={onLogin}
+              onRegister={onRegister}
+              onStep={setStep}
+            />
 
-            {pendingTreeName && (
-              <p className="account-pending-tree pz-auth-note">
-                {t("Vous reviendrez ensuite sur l'arbre « {name} », rattaché à votre compte.", { name: pendingTreeName })}
-              </p>
-            )}
-
-            {onOidcLogin && <ProviderButton name={oidcName} onClick={onOidcLogin} disabled={loading} alone={!passwordLogin} />}
-
-            {(providerErrorMessage || (!passwordLogin && errorMessage)) && <div className="account-error pz-error" role="alert">{providerErrorMessage || errorMessage}</div>}
-
-            {onOidcLogin && passwordLogin && <div className="pz-divider">{t('ou')}</div>}
-
-            {passwordLogin && (
-              <form className="pz-auth-form" onSubmit={handleAuthSubmit}>
-                {isRegister && (
-                  <div className="pz-field">
-                    <label htmlFor="accountFirstName">{t('Prénom')}</label>
-                    <input
-                      id="accountFirstName"
-                      type="text"
-                      autoComplete="given-name"
-                      placeholder="Camille"
-                      value={firstName}
-                      maxLength={100}
-                      onChange={(event) => setFirstName(event.target.value)}
-                      required
-                    />
-                  </div>
-                )}
-
-                <div className="pz-field">
-                  <label htmlFor="accountEmail">{t('Email')}</label>
-                  <input
-                    id="accountEmail"
-                    type="email"
-                    autoComplete="email"
-                    placeholder={t('camille@exemple.fr')}
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="pz-field">
-                  {isRegister ? (
-                    <label htmlFor="accountPassword">{t('Mot de passe')}</label>
-                  ) : (
-                    <div className="pz-field-head">
-                      <label htmlFor="accountPassword">{t('Mot de passe')}</label>
-                      <button type="button" className="pz-link" onClick={openForgot} disabled={loading}>{t('Mot de passe oublié ?')}</button>
-                    </div>
-                  )}
-                  <input
-                    id="accountPassword"
-                    type="password"
-                    autoComplete={isRegister ? 'new-password' : 'current-password'}
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    minLength={8}
-                    required
-                  />
-                  {isRegister && <p className="pz-hint">{t('8 caractères minimum.')}</p>}
-                </div>
-
-                {errorMessage && (
-                  <div className="account-error pz-error" role="alert">
-                    <span>
-                      {errorMessage}
-                      {!isRegister && errorMessage === invalidCredentialsMessage() && (
-                        <> <button type="button" className="pz-link" onClick={openForgot}>{t('Mot de passe oublié ?')}</button></>
-                      )}
-                    </span>
-                  </div>
-                )}
-
-                <button type="submit" className="pz-btn pz-btn--primary pz-btn--block" disabled={!canSubmitAuth}>
-                  <PzBusy busy={loading} busyLabel={isRegister ? t('Création du compte') : t('Connexion')}>{isRegister ? t('Créer mon compte') : t('Se connecter')}</PzBusy>
+            {step === 'email' && (
+              <>
+                <div className="pz-divider">{t('ou')}</div>
+                <button
+                  type="button"
+                  className="pz-btn pz-btn--secondary pz-btn--block account-shared-link"
+                  onClick={onBackToAccess}
+                  disabled={loading}
+                >
+                  <KeyRound size={16} aria-hidden="true" />
+                  {t("J'ai reçu un lien de famille")}
                 </button>
-
-                {isRegister && (
-                  <p className="pz-small pz-auth-legal">
-                    {richText(
-                      t('En créant un compte, vous acceptez {slot}.'),
-                      <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-                        {t('la façon dont Parenthèse traite vos données')}
-                      </a>,
-                    )}
-                  </p>
-                )}
-              </form>
+              </>
             )}
-
-            <div className="pz-divider">{t('ou')}</div>
-
-            <button
-              type="button"
-              className="pz-btn pz-btn--secondary pz-btn--block account-shared-link"
-              onClick={onBackToAccess}
-              disabled={loading}
-            >
-              <KeyRound size={16} aria-hidden="true" />
-              {t("J'ai reçu un lien de famille")}
-            </button>
           </div>
 
-          {onStartTree && !isRegister ? (
+          {onStartTree && step === 'email' && (
             <p className="pz-auth-switch pz-small">
               {t("Pas encore d'arbre ?")}{' '}
-              <button type="button" className="pz-link account-signup-toggle" onClick={onStartTree} disabled={loading}>
+              <button type="button" className="pz-link account-steps-link" onClick={onStartTree} disabled={loading}>
                 {t('Créer mon arbre')}
-              </button>
-            </p>
-          ) : canRegister && (
-            <p className="pz-auth-switch pz-small">
-              {isRegister ? t('Déjà inscrit ?') : t('Pas encore de compte ?')}{' '}
-              <button
-                type="button"
-                className="pz-link account-signup-toggle"
-                onClick={() => setMode(isRegister ? 'login' : 'register')}
-                disabled={loading}
-              >
-                {isRegister ? t('Se connecter') : t('Créer un compte')}
               </button>
             </p>
           )}

@@ -284,3 +284,7 @@
 @media (max-width: 560px) { .ts-preview { top: calc(-1 * var(--pz-space-24)); } }
 .ts-preview-stage { position: relative; overflow: hidden; border-radius: var(--pz-r-m); background: var(--pz-bg); }
 .ts-preview-stage canvas { display: block; width: 100%; height: 100%; }
+
+.ts-duplicate { display: grid; gap: var(--pz-space-16); }
+.ts-duplicate-progress { margin: 0; font: 400 var(--pz-text-meta)/1.45 var(--pz-sans); font-variant-numeric: tabular-nums; color: var(--pz-muted); }
+.ts-duplicate-progress:empty { display: none; }

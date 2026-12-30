@@ -27,7 +27,7 @@ import { ASK_TOKEN_PATTERN, MAX_ASK_ABOUT, MAX_ASK_NAME, askSummary, countTreePe
 import { ContributionRouteError, resolveSubmissionContext, submissionLabel } from './contributions.js'
 import { rateLimitKey } from '../lib/rate-limit-key.js'
 
-const MAX_TREES_PER_ACCOUNT = 10
+export const MAX_TREES_PER_ACCOUNT = 10
 
 const treeIdParamSchema = z.object({
   id: z.string().min(1),

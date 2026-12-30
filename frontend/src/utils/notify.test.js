@@ -7,9 +7,9 @@ import en from '../i18n/en/index.js'
 describe('confirmation d’envoi du proche', () => {
   it('un seul texte, quel que soit ce qui est envoyé', () => {
     notifySent()
-    expect(currentNotification().message).toBe('Merci, c’est envoyé')
+    expect(currentNotification().message).toBe('Merci, c’est envoyé à la personne qui gère l’arbre')
     dismissNotification()
-    expect(en['Merci, c’est envoyé']).toBe("Thanks, it's sent")
+    expect(en['Merci, c’est envoyé à la personne qui gère l’arbre']).toBe("Thanks, it's been sent to the person who manages the tree")
   })
 
   it('les fiches, souvenirs, photos et moments passent tous par notifySent', () => {
