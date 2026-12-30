@@ -1,6 +1,6 @@
 import { API_BASE_URL, apiRequest, bearer } from './client'
 
-// provisionalToken : session d'un arbre provisoire (#251) ; l'arbre rejoint le compte retrouvé
+// provisionalToken : session d'un arbre provisoire (#251) ; l'arbre rejoint le compte retrouvé, créé ou récupéré
 export async function loginUser(email, password, provisionalToken = '') {
   const data = await apiRequest('/auth/login', {
     method: 'POST',
@@ -12,9 +12,10 @@ export async function loginUser(email, password, provisionalToken = '') {
 }
 
 // invitationToken : lien d'invitation à co-gérer un arbre, qui ouvre un compte même inscription fermée
-export async function registerUser(firstName, email, password, invitationToken) {
+export async function registerUser(firstName, email, password, invitationToken, provisionalToken = '') {
   const data = await apiRequest('/auth/register', {
     method: 'POST',
+    ...(provisionalToken ? { headers: bearer(provisionalToken) } : {}),
     body: JSON.stringify({ firstName, email, password, ...(invitationToken ? { invitationToken } : {}) }),
   })
 
@@ -153,9 +154,10 @@ export async function checkPasswordResetLink(token) {
   })
 }
 
-export async function resetPassword(token, password) {
+export async function resetPassword(token, password, provisionalToken = '') {
   return apiRequest('/auth/password/reset', {
     method: 'POST',
+    ...(provisionalToken ? { headers: bearer(provisionalToken) } : {}),
     body: JSON.stringify({ token, password }),
   })
 }

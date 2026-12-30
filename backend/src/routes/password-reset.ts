@@ -7,7 +7,7 @@ import { mailLocale } from '../lib/mail-templates.js'
 import { isMailEnabled, sendMail } from '../lib/mailer.js'
 import { isOidcEnabled } from '../lib/oidc.js'
 import { createResetLink, usableResetToken } from '../lib/password-reset.js'
-import { END_ALL_SESSIONS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
+import { adoptStartedTree, END_ALL_SESSIONS, SESSION_FIELDS, signUserSession } from '../lib/user-session.js'
 
 const PER_EMAIL_MAX = 3
 const PER_EMAIL_WINDOW_MS = 60 * 60 * 1000
@@ -107,7 +107,9 @@ export const passwordResetRoutes: FastifyPluginAsync = async (app) => {
       })
       if (!user) return reply.code(410).send({ error: 'reset_link_invalid' })
 
+      const treeKept = await adoptStartedTree(app, request, reply, user.id)
       return reply.send({
+        treeKept,
         token: signUserSession(app, user),
         user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: true, provisional: false },
       })

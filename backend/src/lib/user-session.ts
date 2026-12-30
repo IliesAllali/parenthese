@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 
 import { env } from '../config/env.js'
 import type { UserJwtPayload } from '../types/auth.js'
-import { isProvisional, PROVISIONAL_COOKIE, PROVISIONAL_MAX_AGE_S, PROVISIONAL_SESSION_EXPIRES_IN } from './provisional-account.js'
+import { adoptProvisionalAccount, isProvisional, PROVISIONAL_COOKIE, PROVISIONAL_MAX_AGE_S, PROVISIONAL_SESSION_EXPIRES_IN } from './provisional-account.js'
 import { isUserTokenRevoked } from './token-revocation.js'
 
 export function signUserSession(app: FastifyInstance, user: { id: string; email: string | null; sessionVersion: number }): string {
@@ -46,4 +46,11 @@ export function setProvisionalCookie(request: FastifyRequest, reply: FastifyRepl
 
 export function clearProvisionalCookie(request: FastifyRequest, reply: FastifyReply): void {
   if (request.cookies[PROVISIONAL_COOKIE] !== undefined) reply.clearCookie(PROVISIONAL_COOKIE, { path: '/' })
+}
+
+export async function adoptStartedTree(app: FastifyInstance, request: FastifyRequest, reply: FastifyReply, targetUserId: string, options?: { opensNext?: boolean }): Promise<boolean> {
+  if (request.actor?.kind !== 'user' || request.actor.email !== null) return false
+  const kept = await adoptProvisionalAccount(app.prisma, request.actor.userId, targetUserId, options)
+  clearProvisionalCookie(request, reply)
+  return kept
 }

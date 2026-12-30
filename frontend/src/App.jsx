@@ -3030,7 +3030,7 @@ function App() {
         .catch(() => {})
 
       if (RECOVERY) {
-        await authOptionsReady
+        await Promise.all([authOptionsReady, auth.resumeProvisional()])
         if (!active) return
         tree.setBootState('account')
         return
@@ -3303,6 +3303,7 @@ function App() {
     if (
       tree.bootState === 'account' &&
       auth.authenticated &&
+      !auth.provisional && // arbre sans compte : l'écran de connexion, son arbre rejoindra le compte
       !auth.accountLoading &&
       auth.accountTrees.length === 0 &&
       !accountFromTree &&
@@ -3312,7 +3313,7 @@ function App() {
       setAccountEntryMode('register')
       openTreeWizard('account_empty')
     }
-  }, [tree.bootState, auth.authenticated, auth.accountLoading, auth.accountTrees.length, accountFromTree]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tree.bootState, auth.authenticated, auth.provisional, auth.accountLoading, auth.accountTrees.length, accountFromTree]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // « Créer mon arbre » sans compte : l'arbre de démo derrière, « Commencez par vous » devant
   const handleStartWithoutAccount = (from = '') => {
@@ -3513,10 +3514,12 @@ function App() {
   }
 
   const handleRegister = async (firstName, email, password) => {
-    const success = await auth.handleRegister(firstName, email, password)
+    const keepReason = auth.provisional ? pendingKeepReasonRef.current || 'menu' : ''
+    const success = await auth.handleRegister(firstName, email, password, undefined, { keepReason })
     if (!success) {
       return
     }
+    pendingKeepReasonRef.current = ''
     trackAppEvent('account_registered', { from_shared_tree: Boolean(pendingSharedTreeRef.current?.treeId), source: getSource() })
 
     const token = auth.restoreUserToken()
@@ -3525,6 +3528,11 @@ function App() {
       // L'arbre de la famille est rattaché au compte et rouvert ; « Faire le mien » ouvre aussi l'assistant
       if (resumed === 'opened' && ownTreeAfterSignupRef.current) openTreeWizard('own_tree')
       ownTreeAfterSignupRef.current = false
+      return
+    }
+
+    if (success === 'kept') {
+      await openAfterSignIn()
       return
     }
 

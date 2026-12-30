@@ -99,6 +99,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
     const { token, userId, treeId } = await provisionalTree('paul')
     const kept = await call('POST', '/auth/keep', token, { email: mail('paul'), password: 'mot-de-passe-solide' })
     expect(kept.status).toBe(200)
+    expect(kept.body.treeKept).toBe(true)
     expect(kept.body.user).toMatchObject({ id: userId, email: mail('paul'), firstName: 'paul', provisional: false })
     expect((await call('GET', '/auth/me', token)).status).toBe(401)
 
@@ -124,6 +125,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
 
     const login = await call('POST', '/auth/login', token, { email: mail('ancien'), password: 'mot-de-passe-solide' })
     expect(login.status).toBe(200)
+    expect(login.body.treeKept).toBe(true)
     const session = login.body.token as string
     expect((await call('GET', `/trees/${treeId}/graph`, session)).status).toBe(200)
     expect((await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(registered.body.user.id)
@@ -141,6 +143,57 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
     expect(login.status).toBe(200)
     const shared = await prisma.userTreeAccess.findMany({ where: { userId: registered.body.user.id }, select: { treeId: true } })
     expect(shared.map((access) => access.treeId)).toContain(family.treeId)
+  })
+
+  it('créer un compte depuis l’arbre provisoire : l’arbre rejoint le nouveau compte', async () => {
+    const { token, userId, treeId } = await provisionalTree('lise')
+    const registered = await call('POST', '/auth/register', token, { email: mail('lise'), password: 'mot-de-passe-solide' })
+    expect(registered.status).toBe(201)
+    const session = registered.body.token as string
+    expect((await call('GET', `/trees/${treeId}/graph`, session)).status).toBe(200)
+    expect((await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(registered.body.user.id)
+    expect(await prisma.user.findUnique({ where: { id: userId } })).toBeNull()
+    expect((await call('GET', '/auth/me', token)).status).toBe(401)
+    expect(registered.body.treeKept).toBe(true)
+  })
+
+  it('créer un compte par une invitation : l’arbre suit, et c’est l’arbre de l’invitation qui s’ouvre', async () => {
+    const owner = await provisionalTree('denis')
+    const kept = await call('POST', '/auth/keep', owner.token, { email: mail('denis'), password: 'mot-de-passe-solide' })
+    const invited = await call('POST', `/trees/${owner.treeId}/invitations`, kept.body.token, { email: mail('invitee') })
+    expect(invited.status).toBe(201)
+    const invitationToken = invited.body.token as string
+    const own = await provisionalTree('invitee')
+    await call('PUT', '/auth/me/last-tree', own.token, { treeId: own.treeId, accessMode: 'member' })
+
+    const registered = await call('POST', '/auth/register', own.token, { email: mail('invitee'), password: 'mot-de-passe-solide', invitationToken })
+    expect(registered.status).toBe(201)
+    expect(registered.body).toMatchObject({ treeKept: true, joinedTreeId: owner.treeId })
+    expect((await call('GET', `/trees/${own.treeId}/graph`, registered.body.token)).status).toBe(200)
+    expect((await call('GET', '/auth/me/last-tree', registered.body.token)).body.lastTree.treeId).toBe(owner.treeId)
+  })
+
+  it('l’arbre ne suit qu’avec la session provisoire du navigateur : ni identifiant, ni session fermée, ni autre compte', async () => {
+    const { token, userId, treeId } = await provisionalTree('zoe')
+    const forged = await call('POST', '/auth/register', undefined, { email: mail('forge'), password: 'mot-de-passe-solide', provisionalUserId: userId, userId, adopt: userId })
+    expect(forged.status).toBe(201)
+    expect(forged.body.treeKept).toBe(false)
+    const other = await call('POST', '/auth/register', forged.body.token, { email: mail('autre'), password: 'mot-de-passe-solide' })
+    expect(other.body.treeKept).toBe(false)
+    expect((await call('GET', '/auth/me', forged.body.token)).status).toBe(200)
+
+    await call('POST', '/auth/logout', token)
+    const closed = await call('POST', '/auth/login', token, { email: mail('forge'), password: 'mot-de-passe-solide' })
+    expect(closed.status).toBe(200)
+    expect(closed.body.treeKept).toBe(false)
+    expect((await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(userId)
+  })
+
+  it('se connecter sans arbre commencé, ou avec un compte provisoire sans arbre : rien n’est annoncé comme gardé', async () => {
+    await call('POST', '/auth/register', undefined, { email: mail('simple'), password: 'mot-de-passe-solide' })
+    expect((await call('POST', '/auth/login', undefined, { email: mail('simple'), password: 'mot-de-passe-solide' })).body.treeKept).toBe(false)
+    const empty = await call('POST', '/auth/provisional', undefined, { firstName: 'Vide' })
+    expect((await call('POST', '/auth/login', empty.body.token, { email: mail('simple'), password: 'mot-de-passe-solide' })).body.treeKept).toBe(false)
   })
 
   describe('par le fournisseur (Google)', () => {
@@ -161,13 +214,14 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
       const fragment = new URLSearchParams(String(back.headers.location).split('#')[1] ?? '')
       if (!fragment.get('oidc')) return { error: fragment.get('oidc_error'), claim: fragment.get('oidc_claim') }
       const exchanged = await call('POST', '/auth/oidc/exchange', undefined, { code: fragment.get('oidc') })
-      return { token: exchanged.body.token as string, user: exchanged.body.user }
+      return { token: exchanged.body.token as string, user: exchanged.body.user, treeKept: exchanged.body.treeKept }
     }
 
     it('nouvelle adresse : le compte provisoire devient le compte, avec l’email et le prénom tapé', async () => {
       const { token, userId, treeId } = await provisionalTree('jeanne')
       const kept = await keepWithProvider(token, { subject: `g-jeanne-${run}`, email: mail('jeanne-g'), emailVerified: true, firstName: 'Jeannette' })
       expect(kept.user).toMatchObject({ id: userId, email: mail('jeanne-g'), firstName: 'jeanne' })
+      expect(kept.treeKept).toBe(true)
       expect((await call('GET', `/trees/${treeId}/graph`, kept.token)).status).toBe(200)
       expect((await prisma.userIdentity.findMany({ where: { userId } })).map((row) => row.issuer)).toEqual([ISSUER])
     })
@@ -179,6 +233,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
       const second = await provisionalTree('hugo2')
       const back = await keepWithProvider(second.token, { subject, email: mail('hugo-g'), emailVerified: true })
       expect(back.user?.id).toBe(owner.user.id)
+      expect(back.treeKept).toBe(true)
       expect((await prisma.tree.findUnique({ where: { id: second.treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(owner.user.id)
     })
 
@@ -192,6 +247,7 @@ describe.skipIf(!TEST_DB)('compte provisoire, vraie base', () => {
 
       const confirmed = await call('POST', '/auth/oidc/claim', undefined, { code: result.claim })
       expect(confirmed.status).toBe(200)
+      expect(confirmed.body.treeKept).toBe(true)
       expect(confirmed.body.user.id).toBe(registered.body.user.id)
       expect((await prisma.tree.findUnique({ where: { id: treeId }, select: { ownerUserId: true } }))?.ownerUserId).toBe(registered.body.user.id)
     })

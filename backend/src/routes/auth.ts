@@ -8,11 +8,10 @@ import { isMailEnabled } from '../lib/mailer.js'
 import { isOidcEnabled } from '../lib/oidc.js'
 import { createAccountIfAllowed, isRegistrationOpen } from '../lib/registration.js'
 import { acceptInvitation, findPendingInvitationByToken } from '../lib/tree-invitations.js'
-import { clearProvisionalCookie, isUserSessionValid, RECENT_SIGN_IN_MS, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
+import { adoptStartedTree, clearProvisionalCookie, isUserSessionValid, RECENT_SIGN_IN_MS, SESSION_FIELDS, setProvisionalCookie, signUserSession } from '../lib/user-session.js'
 import { revokeUserToken } from '../lib/token-revocation.js'
 import { removeTreeMediaDirectories } from '../lib/tree-purge.js'
 import {
-  adoptProvisionalAccount,
   deleteAccountRecords,
   isProvisional,
   PROVISIONAL_COOKIE,
@@ -246,7 +245,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       }
 
       clearProvisionalCookie(request, reply)
-      return reply.send({ token: signUserSession(app, kept), user: { id: kept.id, email: kept.email, firstName: kept.firstName, hasPassword: true, provisional: false } })
+      return reply.send({ treeKept: true, token: signUserSession(app, kept), user: { id: kept.id, email: kept.email, firstName: kept.firstName, hasPassword: true, provisional: false } })
     },
   )
 
@@ -312,7 +311,8 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         }
       }
 
-      return reply.code(201).send({ token: signUserSession(app, user), user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: true }, joinedTreeId })
+      const treeKept = await adoptStartedTree(app, request, reply, user.id, { opensNext: !joinedTreeId })
+      return reply.code(201).send({ token: signUserSession(app, user), user: { id: user.id, email: user.email, firstName: user.firstName, hasPassword: true }, joinedTreeId, treeKept })
     },
   )
 
@@ -352,12 +352,10 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
         return reply.code(401).send({ error: 'invalid_credentials' })
       }
 
-      if (request.actor?.kind === 'user' && request.actor.email === null) {
-        await adoptProvisionalAccount(app.prisma, request.actor.userId, user.id)
-        clearProvisionalCookie(request, reply)
-      }
+      const treeKept = await adoptStartedTree(app, request, reply, user.id)
 
       return reply.send({
+        treeKept,
         token: signUserSession(app, user),
         user: {
           id: user.id,
