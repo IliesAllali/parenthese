@@ -50,7 +50,7 @@ Un **bloc** est une chaîne de couples avec les blocs de ses enfants en dessous,
 
 Les grandes règles :
 - **Le sang de la référence d'abord.** Ses lignées sont construites en premier. La famille d'un conjoint (belle-famille) se colle à lui, au-dessus et de son côté, en poussant les voisins.
-- **Côté des belles-familles.** Chaque belle-famille part du côté opposé au centre de la famille dessinée. Ce côté ne se connaît qu'une fois tout posé : le calcul est refait jusqu'à quatre fois de plus, tant qu'un côté change.
+- **Côté des belles-familles.** Chaque belle-famille part du côté opposé au centre de la famille dessinée. Ce côté ne se connaît qu'une fois tout posé : le calcul est refait jusqu'à quatre fois de plus, tant qu'un côté change. Exception : la personne remariée au milieu d'une chaîne (voir Remariage).
 - **Places réservées.** La famille d'un conjoint garde sa place au-dessus de lui, et sa fratrie garde la sienne sur sa rangée, même si un bloc construit avant voulait la prendre.
 - **Sablier.** Un couple seul sous ses parents glisse entre ses deux couples de parents quand la place est libre.
 - **Famille reliée deux fois** (cousins mariés entre eux) : dessinée une fois, l'autre filiation devient une pastille de renvoi.
@@ -67,6 +67,7 @@ Le détail :
 - **La plus grande lignée d'abord.** Construite en premier, elle reçoit les autres en belles-familles. Dans l'autre sens, une petite branche aspirerait la lignée principale comme famille de conjoint et la pousserait loin.
 - **Trois conjoints ou plus** ayant une famille dans l'arbre : la personne au milieu, ses premiers conjoints à gauche, les suivants à droite, chaque union au-dessus de sa fratrie. Le trait vers un conjoint éloigné passe au-dessus des portraits (`elkLayout` `starOf`, `renderers` `traceJump`).
 - **Remariage.** La chaîne prend son orientation avant que ses enfants soient rangés, pour que chaque union reste au-dessus de ses enfants. Une chaîne dont la prévision a raté est rebâtie une fois, et l'orientation apprise sert aux passes suivantes.
+- **Parents d'un remarié.** Quand l'enfant du bloc est au milieu de la chaîne (il a eu deux conjoints), retourner la chaîne ne le change pas de côté. La famille de chaque conjoint va donc du côté où ce conjoint est dessiné, sans suivre le centre de l'arbre : sinon les parents des deux conjoints s'inversent et leurs fils se croisent (archétype `remariage-grands-parents`). S'il reste un croisement, le côté libre est essayé aussi, et gardé seulement s'il en a moins (jusqu'à 300 personnes).
 - **Conjoint isolé.** Petit portrait collé à son partenaire, du côté libre de la chaîne, jamais entre lui et le parent de ses enfants (`elkLayout` `traverseChain`).
 
 Une fois les blocs posés, quatre retouches rapprochent chaque enfant de ses parents. L'ordre de priorité, choisi par le mainteneur : ne jamais couper l'arbre, puis rapprocher l'enfant de ses parents, l'ordre de naissance d'une fratrie ensuite.
@@ -109,14 +110,14 @@ Les défauts dessinés sont ceux du banc : invariants (`invariants.mjs`), défau
 | Défaut | Ce qu'on voit | Cause | État |
 |---|---|---|---|
 | Coparent sans enfant dans la vue | une personne seule, sans fil | `familyIndex` compte un coparent comme un conjoint ; il entre au bord de la vue même quand l'enfant commun n'y est pas | corrigé dans #350 |
-| Fratrie d'un grand-parent du mauvais côté du couple | les lignes de deux couples d'arrière-grands-parents se croisent au-dessus du couple | le frère ou la sœur du grand-parent de gauche est posé à droite du couple, après la fratrie de l'autre conjoint ; ses parents le suivent | cause à trouver dans `blockLayout` |
+| Fratrie d'un grand-parent du mauvais côté du couple | les lignes de deux couples d'arrière-grands-parents se croisent au-dessus du couple | le frère ou la sœur du grand-parent de gauche est posé à droite du couple, après la fratrie de l'autre conjoint ; ses parents le suivent | corrigé pour un remarié au milieu de sa chaîne (`remariage-grands-parents`) ; ailleurs, cause à trouver dans `blockLayout` |
 | Les sentiers déplacent la famille | les ancêtres changent de côté selon la taille de la fenêtre | les proches estompés entrent dans le calcul du placement (étape 3) | constaté |
 | Ligne de fratrie plus large qu'un écran | une grande fratrie avec ses conjoints s'étale sur plus de 1 440 px | placement par blocs : chaque enfant garde la largeur de sa descendance | connu, chantier de placement global |
 | Fratrie coupée par une famille voisine | une autre famille entre deux frères et sœurs | le frère ou la sœur d'un conjoint a des descendants : la réserve de fratrie ne couvre que sa rangée | en partie corrigé |
 
 ## Coût
 
-Une vue avec sentiers demande plusieurs placements complets : un pour la vue, un par essai de lignée dans `keepTrails` (un même ensemble de personnes n'est calculé qu'une fois), un pour la vue finale. Chacun peut refaire le calcul jusqu'à cinq fois pour le côté des belles-familles, et chaque passe recalcule aussi les X de `computeLayout` qui ne servent pas. Une bascule dans la lignée double ce calcul, jusqu'à 300 personnes.
+Une vue avec sentiers demande plusieurs placements complets : un pour la vue, un par essai de lignée dans `keepTrails` (un même ensemble de personnes n'est calculé qu'une fois), un pour la vue finale. Chacun peut refaire le calcul jusqu'à cinq fois pour le côté des belles-familles, et chaque passe recalcule aussi les X de `computeLayout` qui ne servent pas. Une bascule dans la lignée double ce calcul, jusqu'à 300 personnes, et un remarié au milieu de sa chaîne aussi quand il reste un croisement.
 
 Le calcul tourne dans un worker (`layoutClient.js`, `layoutWorker.js`, `viewLayout.js`) : la page reste fluide pendant qu'un grand arbre se place, et une nouvelle vue annule le calcul en cours. `coupleBarMeta` et `componentOrderPerGen`, calculés dans le worker, sont rendus à la page avec le résultat (`restoreLayoutState`).
 

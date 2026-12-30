@@ -250,4 +250,17 @@ export const archetypes = [
       ],
     },
   },
+  {
+    slug: 'remariage-grands-parents',
+    note: 'Robert a épousé Simone puis Isabelle : au milieu de la chaîne, il ne peut pas changer de côté. Ses parents restent à gauche de ceux d Isabelle, même quand la famille de Marc tire le centre de l arbre à droite.',
+    reference: 'Sophie',
+    graph: {
+      persons: ids([P('Jean', { birthDate: '1890' }), 'Marie', 'Robert', 'Simone', 'Isabel', P('Gustav', { birthDate: '1899' }), 'Eugeni', 'Jacque', 'Moniq', 'Philip', 'Cather', 'Sophie', 'Marc', 'Pierre', 'Denise', 'Thomas', 'Helene', 'Camill', 'Antoin', 'Louise', 'Gabri', 'Hugo', 'Manon', 'Rose']),
+      unions: [U('uJM', 'Jean', 'Marie'), U('uRS', 'Robert', 'Simone'), U('uRI', 'Robert', 'Isabel'), U('uGE', 'Gustav', 'Eugeni'), U('uPD', 'Pierre', 'Denise'), U('uSM', 'Sophie', 'Marc'), U('uJ', 'Jacque', 'Moniq'), U('uP', 'Philip', 'Cather'), U('uT', 'Thomas', 'Helene'), U('uC', 'Camill', 'Antoin'), U('uH', 'Hugo', 'Manon')],
+      filiations: [
+        L('Robert', 'uJM'), L('Isabel', 'uGE'), L('Jacque', 'uRS', 1), L('Philip', 'uRS', 2), L('Sophie', 'uRI', 1), L('Thomas', 'uRI', 2),
+        L('Marc', 'uPD'), L('Camill', 'uSM', 1), L('Hugo', 'uSM', 2), L('Louise', 'uC', 1), L('Gabri', 'uC', 2), L('Rose', 'uH'),
+      ],
+    },
+  },
 ]
