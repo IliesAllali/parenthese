@@ -18,6 +18,7 @@ const IDEMPOTENT_ROUTES = new Set([
   'POST /trees/:id/persons/:personId/media',
   'POST /trees/:id/annotation-photos',
   'POST /trees/:id/persons/:personId/life/events',
+  'POST /trees/:id/duplicate',
 ])
 
 const TTL_MS = 24 * 60 * 60 * 1000
