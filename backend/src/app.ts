@@ -13,6 +13,7 @@ import { isUserSessionValid } from './lib/user-session.js'
 import { registerIdempotency } from './lib/idempotency.js'
 import { startBlurhashFiller } from './lib/blurhash.js'
 import { startProvisionalPurge } from './lib/provisional-account.js'
+import { startUnfinishedCopySweep } from './lib/tree-duplication.js'
 import { purgeAskDrafts } from './lib/family-asks.js'
 import { authRoutes } from './routes/auth.js'
 import { contributionRoutes } from './routes/contributions.js'
@@ -25,6 +26,7 @@ import { oidcRoutes } from './routes/oidc.js'
 import { passwordResetRoutes } from './routes/password-reset.js'
 import { publicRoutes } from './routes/public.js'
 import { annotationRoutes } from './routes/annotations.js'
+import { duplicateRoutes } from './routes/duplicate.js'
 import { exportRoutes } from './routes/export.js'
 import { gedcomRoutes } from './routes/gedcom.js'
 import { treeRoutes } from './routes/trees.js'
@@ -80,7 +82,9 @@ export function createApp() {
     let stopPurge: (() => void) | null = null
     app.addHook('onReady', async () => { stopPurge = startProvisionalPurge(prisma, app.log) })
     app.addHook('onReady', async () => { app.log.info({ count: await purgeAskDrafts(prisma) }, 'ask_drafts_purged') })
-    app.addHook('onClose', async () => { stopPurge?.() })
+    let stopSweep: (() => void) | null = null
+    app.addHook('onReady', async () => { stopSweep = startUnfinishedCopySweep(prisma, getStorageRoot(), app.log) })
+    app.addHook('onClose', async () => { stopPurge?.(); stopSweep?.() })
   }
   app.decorateRequest('actor', null)
 
@@ -184,6 +188,7 @@ export function createApp() {
   app.register(annotationRoutes)
   app.register(gedcomRoutes)
   app.register(exportRoutes)
+  app.register(duplicateRoutes)
   app.register(visitRoutes)
   app.register(immichRoutes)
   app.register(managerRoutes)
