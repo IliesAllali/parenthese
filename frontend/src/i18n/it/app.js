@@ -1,6 +1,6 @@
 // Traduzioni italiane, chiave = testo francese esatto passato a t().
 export default {
-  'Merci, c’est envoyé': 'Grazie, è stato inviato',
+  "Merci, c’est envoyé à la personne qui gère l’arbre": "Grazie, inviato alla persona che gestisce l’albero",
   // App.jsx : récapitulatif des modifications
   'Nouvelle personne': 'Nuova persona',
   'Personne': 'Persona',

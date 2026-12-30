@@ -91,7 +91,7 @@ describe('l’arbre commencé sans compte suit le compte', () => {
   it('un compte créé n’est pas compté comme un compte retrouvé', async () => {
     startedTree()
     api.registerUser.mockResolvedValue({ token: 't', user: account, treeKept: true })
-    expect(await useAuth().handleRegister('Camille', 'camille@example.test', 'mot-de-passe', undefined, { keepReason: 'share' })).toBe('kept')
-    expect(events('account_kept')[0]).toMatchObject({ method: 'register', reason: 'share', joined_existing: false })
+    expect(await useAuth().handleRegister('Camille', 'camille@example.test', 'mot-de-passe')).toBe(true)
+    expect(events('account_kept')[0]).toMatchObject({ method: 'register', joined_existing: false })
   })
 })

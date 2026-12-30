@@ -15,7 +15,7 @@ function GoogleMark() {
   )
 }
 
-function ProviderButton({ name, onClick, disabled = false, alone = false }) {
+function ProviderButton({ name, onClick, disabled = false, alone = false, stepFocus = false }) {
   const google = name.trim().toLowerCase() === 'google'
   return (
     <button
@@ -23,6 +23,7 @@ function ProviderButton({ name, onClick, disabled = false, alone = false }) {
       className={`pz-btn pz-btn--block ${alone ? 'pz-btn--primary' : 'pz-btn--secondary'} pz-provider`}
       onClick={onClick}
       disabled={disabled}
+      data-step-focus={stepFocus ? '' : undefined}
     >
       {google ? <GoogleMark /> : <LogIn size={16} aria-hidden="true" />}
       {t('Continuer avec {name}', { name })}

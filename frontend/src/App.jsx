@@ -86,7 +86,7 @@ import {
   forwardFamilyAsk,
 } from './api/treeApi'
 import { getImmichErrorMessage, unassignImmichPerson } from './api/immichApi.js'
-import { declineOidcClaim, fetchAuthOptions, oidcLinkUrl, oidcStartUrl, requestOidcLink } from './api/authApi'
+import { declineOidcClaim, fetchAuthOptions, lookUpEmail, oidcLinkUrl, oidcStartUrl, requestOidcLink } from './api/authApi'
 import { isInAppBrowser, providerBlockedHere } from './utils/inAppBrowser'
 import { useAuth } from './hooks/useAuth'
 import { useTreeAccess, getTreeTokenStorageKey, getSlugFromPathname, readTreeAccessRole, TREE_ID_FROM_ENV } from './hooks/useTreeAccess'
@@ -3344,7 +3344,6 @@ function App() {
       after_error: Boolean(keepSheet.error),
     })
   }, [keepSheet, auth.provisional]) // eslint-disable-line react-hooks/exhaustive-deps
-  const pendingKeepReasonRef = useRef('')
   const answerKeepPrompt = (choice, how = 'button') => {
     trackAppEvent('keep_prompt_answered', { reason: keepSheet?.reason || 'menu', choice, how, persons: sizeBucket(persons.length) })
   }
@@ -3467,10 +3466,18 @@ function App() {
     }
   }
 
+  const handleLookUpEmail = async (email, from) => {
+    try {
+      const { next } = await lookUpEmail(email)
+      trackAppEvent('account_email_checked', { result: { password: 'known', new: 'new', provider: 'provider' }[next], from })
+      return { next }
+    } catch (error) {
+      return error?.payload?.error === 'invalid_payload' ? { invalid: true } : { error: getAccountErrorMessage(error) }
+    }
+  }
+
   const handleLogin = async (email, password) => {
-    const keepReason = auth.provisional ? pendingKeepReasonRef.current || 'menu' : ''
-    pendingKeepReasonRef.current = ''
-    const success = await auth.handleLogin(email, password, { keepReason, from: pendingSharedTreeRef.current?.treeId ? 'shared_tree' : 'account' })
+    const success = await auth.handleLogin(email, password, { from: pendingSharedTreeRef.current?.treeId ? 'shared_tree' : 'account' })
     if (success) await openAfterSignIn()
   }
 
@@ -3513,13 +3520,12 @@ function App() {
     }
   }
 
-  const handleRegister = async (firstName, email, password) => {
-    const keepReason = auth.provisional ? pendingKeepReasonRef.current || 'menu' : ''
-    const success = await auth.handleRegister(firstName, email, password, undefined, { keepReason })
-    if (!success) {
+  const handleRegister = async (email, password) => {
+    if (auth.provisional) {
+      if (await auth.handleKeep(email, password)) await openAfterSignIn()
       return
     }
-    pendingKeepReasonRef.current = ''
+    if (!(await auth.handleRegister('', email, password))) return
     trackAppEvent('account_registered', { from_shared_tree: Boolean(pendingSharedTreeRef.current?.treeId), source: getSource() })
 
     const token = auth.restoreUserToken()
@@ -3528,11 +3534,6 @@ function App() {
       // L'arbre de la famille est rattaché au compte et rouvert ; « Faire le mien » ouvre aussi l'assistant
       if (resumed === 'opened' && ownTreeAfterSignupRef.current) openTreeWizard('own_tree')
       ownTreeAfterSignupRef.current = false
-      return
-    }
-
-    if (success === 'kept') {
-      await openAfterSignIn()
       return
     }
 
@@ -3725,16 +3726,24 @@ function App() {
   }
 
   const shareAfterKeepRef = useRef('')
-  const handleKeepTree = async (email, password) => {
+  const handleKeepTree = async (choice, email, password) => {
     const reason = keepSheet?.reason
-    answerKeepPrompt('password')
+    answerKeepPrompt(choice)
     setKeepSheet((current) => (current ? { ...current, error: '' } : current))
-    const kept = await auth.handleKeep(email, password, reason)
+    const kept = choice === 'login'
+      ? await auth.handleLogin(email, password, { keepReason: reason })
+      : (await auth.handleKeep(email, password, reason)) && 'kept'
     if (!kept) return
+    if (kept !== 'kept') {
+      setKeepSheet(null)
+      await openAfterSignIn()
+      return
+    }
     const token = auth.restoreUserToken()
     tree.setTreeContext((current) => ({ ...current, accessToken: token }))
     shareAfterKeepRef.current = reason === 'share' ? keepSheet?.dialog || 'invite' : ''
     setKeepSheet(null)
+    if (reason !== 'share') notify(t('Votre arbre est gardé'))
   }
   useEffect(() => {
     if (!shareAfterKeepRef.current || auth.provisional) return
@@ -4102,7 +4111,7 @@ function App() {
             // « Se connecter » depuis un arbre provisoire : l'arbre suit, comme avec le mot de passe
             if (auth.provisional && auth.userAuth.token) {
               try {
-                await startProviderKeepingTree(pendingKeepReasonRef.current || 'menu')
+                await startProviderKeepingTree('menu')
               } catch (error) {
                 auth.setAccountError(getAccountErrorMessage(error))
               }
@@ -4124,6 +4133,8 @@ function App() {
             }
           } : undefined}
           pendingTreeName={pendingSharedTreeName}
+          keepsTree={auth.provisional}
+          onLookup={(email) => handleLookUpEmail(email, 'account')}
           onLogin={handleLogin}
           onRegister={handleRegister}
           onOpenTree={handleOpenTreeFromAccount}
@@ -4492,6 +4503,9 @@ function App() {
         error={contribInviteState.error}
         message={contribInviteState.message}
         seasonal={signupPrompts}
+        accountFirstName={accountUser?.firstName || ''}
+        suggestedFirstName={me.self?.firstName || ''}
+        onSaveFirstName={auth.handleUpdateFirstName}
         onClose={() => setContribInviteState((current) => ({ ...current, visible: false }))}
         onRotatePassword={handleContributionPasswordRotate}
         onRememberPassword={handleContributionPasswordRemember}
@@ -4627,8 +4641,12 @@ function App() {
           passwordLogin={authOptions.passwordLogin !== false}
           oidcName={authOptions.oidc?.name || ''}
           onOidc={providerAvailable ? handleKeepWithProvider : undefined}
-          onSubmit={handleKeepTree}
-          onLogin={() => { answerKeepPrompt('login'); pendingKeepReasonRef.current = keepSheet.reason; setKeepSheet(null); handleUseAccount('login', 'garder') }}
+          mailEnabled={authOptions.mail === true}
+          instanceContact={authOptions.contact || ''}
+          onClearError={() => { auth.clearAccountErrors(); setKeepSheet((current) => (current?.error ? { ...current, error: '' } : current)) }}
+          onLookup={(email) => handleLookUpEmail(email, 'keep')}
+          onLogin={(email, password) => handleKeepTree('login', email, password)}
+          onRegister={(email, password) => handleKeepTree('password', email, password)}
           onClose={(how) => { answerKeepPrompt(keepSheet.reason === 'share' || keepSheet.reason === 'manager' ? 'cancel' : 'later', how); auth.clearAccountErrors(); setKeepSheet(null) }}
         />
       )}

@@ -118,6 +118,7 @@ export function useAuth() {
 
   const handlePasswordReset = (token, password) => signIn(() => resetPassword(token, password, startedTreeToken()), { method: 'reset' })
 
+  // Renvoie 'kept' quand l'arbre commencé sans compte a rejoint le compte
   const signIn = async (request, measure) => {
     const wasProvisional = loadUserProfile()?.provisional === true
     setAccountLoading(true)
@@ -131,7 +132,7 @@ export function useAuth() {
         ...(result.user || {}),
       }
       await openSession(result.token, mergedUser, { ...measure, treeKept: result.treeKept })
-      return true
+      return result.treeKept ? 'kept' : true
     } catch (error) {
       trackAppEvent(wasProvisional ? 'keep_failed' : 'sign_in_failed', { method: measure.method, ...(wasProvisional ? { reason: measure.keepReason || 'menu' } : { from: measure.from || 'account' }), error: toErrorCode(error) })
       setAccountError(getAccountErrorMessage(error))
@@ -141,8 +142,7 @@ export function useAuth() {
     }
   }
 
-  // Renvoie 'kept' quand l'arbre commencé sans compte a rejoint le nouveau
-  const handleRegister = async (firstName, email, password, invitationToken, { keepReason } = {}) => {
+  const handleRegister = async (firstName, email, password, invitationToken) => {
     setAccountLoading(true)
     clearAccountErrors()
 
@@ -152,8 +152,8 @@ export function useAuth() {
         ...(result.user || {}),
         firstName: firstName || result.user?.firstName || '',
       }
-      await openSession(result.token, mergedUser, { method: 'register', keepReason, treeKept: result.treeKept })
-      return result.treeKept ? 'kept' : true
+      await openSession(result.token, mergedUser, { method: 'register', treeKept: result.treeKept })
+      return true
     } catch (error) {
       setAccountError(getAccountErrorMessage(error))
       return false

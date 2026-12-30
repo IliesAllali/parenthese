@@ -2,6 +2,7 @@
 .pz-auth-head { display: grid; gap: var(--pz-space-8); }
 .pz-auth-form { display: grid; gap: var(--pz-space-16); }
 .pz-auth-legal { text-align: center; }
+.pz-auth-legal a { text-decoration: underline; text-underline-offset: 3px; }
 .pz-auth-switch { text-align: center; }
 .pz-auth-switch .pz-link { font-size: var(--pz-text-label); }
 .pz-auth-back { justify-self: start; margin-inline-start: calc(-1 * var(--pz-space-16)); }
@@ -81,4 +82,13 @@
 .account-oidc-linked { margin: var(--pz-space-8) 0 0; font: 400 var(--pz-text-meta) var(--pz-sans); color: var(--pz-muted); }
 
 .pz-provider-mark { width: 18px; height: 18px; flex: none; }
-.keep-tree-login { text-align: center; }
+.account-steps { display: grid; gap: var(--pz-space-20); min-width: 0; }
+.account-steps-head { padding-right: 0; }
+.account-steps-actions { margin-top: var(--pz-space-4); }
+.account-steps-link { position: relative; }
+.account-steps-link::after { content: ""; position: absolute; inset: calc(-1 * var(--pz-space-12)) calc(-1 * var(--pz-space-4)); }
+.account-steps .pz-link:focus-visible { outline: 2px solid var(--pz-focus); outline-offset: 2px; border-radius: var(--pz-radius-control); }
+.account-email { position: relative; }
+.pz-field .account-email.is-set input[type=email][readonly] { padding-right: calc(var(--pz-space-40) * 2); background: var(--pz-sunken); color: var(--pz-ink-2); text-overflow: ellipsis; }
+.pz-field .account-email.is-set input[type=email][readonly]:focus { border-color: var(--pz-line); box-shadow: none; }
+.account-email .account-email-edit { position: absolute; inset: 0 0 0 auto; padding: 0 var(--pz-space-16); }

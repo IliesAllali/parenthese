@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 const PLAN = [
   '$merge_dangerously',
-  'account_kept', 'account_registered', 'account_screen_viewed', 'create_account_clicked',
+  'account_email_checked', 'account_kept', 'account_registered', 'account_screen_viewed', 'create_account_clicked',
   'demo_interaction', 'demo_opened',
   'display_setting_changed', 'draft_banner_answered', 'draft_banner_shown', 'duplicate_opened',
   'edits_save_failed', 'family_welcome_closed', 'gedcom_imported',

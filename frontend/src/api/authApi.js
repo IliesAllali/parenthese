@@ -11,6 +11,11 @@ export async function loginUser(email, password, provisionalToken = '') {
   return data
 }
 
+// Ce que l'écran de compte montre ensuite : password, new ou provider. L'adresse part dans le corps, jamais dans l'URL.
+export async function lookUpEmail(email) {
+  return apiRequest('/auth/email', { method: 'POST', body: JSON.stringify({ email }) })
+}
+
 // invitationToken : lien d'invitation à co-gérer un arbre, qui ouvre un compte même inscription fermée
 export async function registerUser(firstName, email, password, invitationToken, provisionalToken = '') {
   const data = await apiRequest('/auth/register', {

@@ -15,13 +15,12 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
   it('sans fournisseur, rien ne change', () => {
     const html = render({})
     expect(html).not.toContain('Continuer avec')
-    expect(html).toContain('id="accountPassword"')
+    expect(html).toContain('id="accountEmail"')
   })
 
   it('fournisseur et mot de passe : le bouton du fournisseur, puis le formulaire', () => {
     const html = render({ onOidcLogin: noop, oidcName: 'Authentik' })
     expect(html).toContain('Continuer avec Authentik')
-    expect(html).toContain('id="accountPassword"')
     expect(html.indexOf('Continuer avec Authentik')).toBeLessThan(html.indexOf('id="accountEmail"'))
   })
 
@@ -30,7 +29,6 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
     expect(html).toContain('Continuer avec Authentik')
     expect(html).not.toContain('id="accountEmail"')
     expect(html).not.toContain('id="accountPassword"')
-    expect(html).not.toContain('Créer un compte')
     expect(html).toContain("J'ai reçu un lien de famille")
   })
 
@@ -53,18 +51,18 @@ describe('écran de connexion avec un fournisseur OIDC', () => {
     expect(getAccountErrorMessage({ payload: { error: 'oidc_client_rejected' } }, 'GitLab')).not.toMatch(/adresse de retour/)
   })
 
-  it('« Gardez votre arbre » : le refus du fournisseur sous son bouton, celui du mot de passe sous le formulaire', () => {
+  it('« Gardez votre arbre » : le refus du fournisseur sous son bouton, les autres sous le formulaire', () => {
     const html = renderToStaticMarkup(
-      <KeepTreeSheet onSubmit={noop} onClose={noop} onOidc={noop} oidcName="GitLab" providerErrorMessage="GitLab ne répond pas." errorMessage="Mot de passe trop court." />,
+      <KeepTreeSheet onClose={noop} onOidc={noop} oidcName="GitLab" providerErrorMessage="GitLab ne répond pas." errorMessage="Mot de passe trop court." />,
     )
     const provider = html.indexOf('GitLab ne répond pas.')
     expect(provider).toBeGreaterThan(html.indexOf('Continuer avec GitLab'))
-    expect(provider).toBeLessThan(html.indexOf('id="keepEmail"'))
-    expect(html.indexOf('Mot de passe trop court.')).toBeGreaterThan(html.indexOf('id="keepPassword"'))
+    expect(provider).toBeLessThan(html.indexOf('id="accountEmail"'))
+    expect(html.indexOf('Mot de passe trop court.')).toBeGreaterThan(html.indexOf('id="accountEmail"'))
   })
 
   it('« Gardez votre arbre » sans erreur du fournisseur : une seule alerte', () => {
-    const html = renderToStaticMarkup(<KeepTreeSheet onSubmit={noop} onClose={noop} onOidc={noop} oidcName="GitLab" errorMessage="Mot de passe trop court." />)
+    const html = renderToStaticMarkup(<KeepTreeSheet onClose={noop} onOidc={noop} oidcName="GitLab" errorMessage="Mot de passe trop court." />)
     expect(html.split('role="alert"')).toHaveLength(2)
   })
 
