@@ -10,6 +10,7 @@ import { findSelfCandidates, hasAnsweredSelf, markSelfAnswered } from './utils/s
 import { readContributorName, saveContributorName } from './utils/contributorName.js'
 import { datePrecisionsOf } from './utils/dateInput.js'
 import { HELP_URL } from './utils/siteLinks.js'
+import { isEmbedded, openAccountTab } from './utils/embed.js'
 import { fullNameLabel, setSurnameUppercase, shortNameLabel, treeNameLabel } from './utils/personName.js'
 import { setPortraitShape } from './utils/portraitCrop.js'
 import { useUndoable } from './hooks/useUndoable.js'
@@ -1234,14 +1235,13 @@ function App() {
   useEffect(() => {
     if (!isDemoMode || tree.bootState !== 'ready' || auth.authenticated || demoOpenedRef.current) return
     demoOpenedRef.current = true
-    const query = new URLSearchParams(window.location.search)
-    trackAppEvent('demo_opened', { embed: query.has('embed'), source: getSource() })
+    trackAppEvent('demo_opened', { embed: isEmbedded(), source: getSource() })
   }, [isDemoMode, tree.bootState, auth.authenticated])
 
   const trackDemoInteraction = useCallback((type) => {
     if (!isDemoMode || auth.authenticated || demoInteractionsRef.current.has(type)) return
     demoInteractionsRef.current.add(type)
-    trackAppEvent('demo_interaction', { type, embed: new URLSearchParams(window.location.search).has('embed') })
+    trackAppEvent('demo_interaction', { type, embed: isEmbedded() })
   }, [isDemoMode, auth.authenticated])
 
   // Annotations canvas (dessin, stickers, texte). La galaxie remplit annotationViewRef à chaque image :
@@ -3009,7 +3009,7 @@ function App() {
       const query = new URLSearchParams(window.location.search)
 
       // Explicit demo modes (landing iframe / forced demo)
-      if (query.has('embed') || query.has('demo')) {
+      if (isEmbedded() || query.has('demo')) {
         tree.handleUseDemo()
         // Sans attendre : la démo s'ouvre tout de suite, les options (inscription, invitations) arrivent ensuite
         fetchAuthOptions().then((options) => { if (active && options) setAuthOptions(options) }).catch(() => {})
@@ -3379,6 +3379,7 @@ function App() {
     // famille, le compte reste demandé d'abord : il rattache cet arbre.
     const fromFamilyTree = Boolean(ctx.treeId) && ctx.accessMode !== 'member' && ctx.accessMode !== 'demo'
     if (mode === 'register' && ctx.accessMode === 'demo') trackDemoInteraction('create_tree')
+    if (openAccountTab(mode)) return
     if (mode === 'register' && !auth.authenticated && canStartWithoutAccount && !fromFamilyTree) {
       handleStartWithoutAccount(ctx.accessMode === 'demo' ? 'demo' : '')
       return

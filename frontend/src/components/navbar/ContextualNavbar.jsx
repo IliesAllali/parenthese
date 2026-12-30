@@ -11,6 +11,7 @@ import { ANNOTATION_TOOLS, announceTool } from '../annotations/tools.js'
 import { toJourneyRole, toOpaqueTreeId, trackAppEvent } from '../../utils/analytics'
 import { t } from '../../i18n/index.js'
 import { PHONE_QUERY } from '../../utils/sheetDrag'
+import { isEmbedded } from '../../utils/embed.js'
 import './ContextualNavbar.css'
 import { initialOf } from '../../utils/initial.js'
 import PortraitThumb from '../PortraitThumb.jsx'
@@ -203,8 +204,7 @@ function ContextualNavbar({
   }
   const otherGroups = otherItems.length ? [{ label: canAdd && kinTarget ? t('Autre chose') : t('Ajouter'), items: otherItems }] : []
   const ownTreeInAddMenu = signupPrompts && canRegister && isFamily && !authenticated && !showMobileAnnot
-  const isEmbed = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('embed')
-  const demoSignupInBar = signupPrompts && canRegister && isDemo && !isEmbed && !authenticated && !showMobileAnnot
+  const demoSignupInBar = signupPrompts && canRegister && isDemo && !isEmbedded() && !authenticated && !showMobileAnnot
   if (ownTreeInAddMenu) {
     otherGroups.push({ label: t('Votre famille'), items: [{ key: 'own-tree', icon: <TreeDeciduous {...ICON} />, label: t('Faire le mien'), sub: t('un arbre pour votre famille, gratuit'), onSelect: () => handleCreateAccountClick('ajouter') }] })
   }
