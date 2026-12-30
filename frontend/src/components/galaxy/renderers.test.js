@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { drawMediaContent, drawPortrait, resolveFrameType, traceSibship } from './renderers'
+import { drawBackground, drawMediaContent, drawPortrait, resolveFrameType, traceSibship } from './renderers'
 import { setPortraitShape } from '../../utils/portraitCrop.js'
 
 // Contexte canvas minimal qui enregistre les appels de tracé
@@ -9,6 +9,30 @@ const recorder = () => {
   return { ctx, calls, count: (n) => calls.filter(c => c[0] === n).length }
 }
 const src = { cx: 500, cy: 300 }
+
+describe('drawBackground', () => {
+  it("efface tout l'écran quel que soit le zoom du navigateur", () => {
+    const [cssW, cssH] = [1600, 1000]
+    for (const dpr of [0.5, 0.9, 1, 2]) {
+      const canvas = { width: Math.floor(cssW * dpr), height: Math.floor(cssH * dpr) }
+      const { calls } = recorder()
+      const gradient = { addColorStop: () => {} }
+      const ctx = {
+        clearRect: (...args) => calls.push(['clearRect', ...args]),
+        fillRect: (...args) => calls.push(['fillRect', ...args]),
+        createLinearGradient: () => gradient,
+        createRadialGradient: () => gradient,
+      }
+      drawBackground(ctx, canvas.width / dpr, canvas.height / dpr)
+      expect(calls.map(([name]) => name)).toEqual(['clearRect', 'fillRect', 'fillRect'])
+      for (const [, x, y, w, h] of calls) {
+        expect([x, y]).toEqual([0, 0])
+        expect(w * dpr).toBeCloseTo(canvas.width)
+        expect(h * dpr).toBeCloseTo(canvas.height)
+      }
+    }
+  })
+})
 
 describe('traceSibship (accolade franche)', () => {
   it('trace toute la fratrie en un seul chemin et un seul stroke', () => {

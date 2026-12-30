@@ -38,23 +38,23 @@ function pointInView(view, cx, cy) {
   return rectInView(view, cx, cy, cx, cy)
 }
 
-export function drawBackground(ctx, canvas) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
-  const baseGradient = ctx.createLinearGradient(0, 0, 0, canvas.height)
+export function drawBackground(ctx, width, height) {
+  ctx.clearRect(0, 0, width, height)
+  const baseGradient = ctx.createLinearGradient(0, 0, 0, height)
   baseGradient.addColorStop(0, token('bg'))
   baseGradient.addColorStop(0.6, token('bg'))
   baseGradient.addColorStop(1, token('bg'))
   ctx.fillStyle = baseGradient
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.fillRect(0, 0, width, height)
 
   const glowGradient = ctx.createRadialGradient(
-    canvas.width * 0.14, canvas.height * 0.08, 50,
-    canvas.width * 0.14, canvas.height * 0.08, canvas.width * 0.65
+    width * 0.14, height * 0.08, 50,
+    width * 0.14, height * 0.08, width * 0.65
   )
   glowGradient.addColorStop(0, withAlpha('bg', 0.2))
   glowGradient.addColorStop(1, withAlpha('bg', 0))
   ctx.fillStyle = glowGradient
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.fillRect(0, 0, width, height)
 }
 
 function computeCouplePoints(p1Pos, p2Pos, unionPos, p1R, p2R, nodeRandomData, straight = false) {
